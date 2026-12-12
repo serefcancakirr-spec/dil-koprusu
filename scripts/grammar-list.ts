@@ -1,0 +1,27 @@
+// Writes docs/dil-bilgisi-konulari.md: every grammar topic with its full text, for the teacher's check.
+// Run: node scripts/grammar-list.ts
+import { writeFileSync } from 'node:fs';
+import { EN_A1 } from '../src/grammar/en-a1.ts';
+import { EN_A2 } from '../src/grammar/en-a2.ts';
+import { WHICH } from '../src/grammar/grammar-types.ts';
+
+const lines = ['# İngilizce dil bilgisi konuları (A1–A2) – kontrol listesi', '',
+  'Dil Köprüsü, D3a. Her konuda: Ne zaman?, yapı tablosu, 4 örnek, Dikkat! kutusu ve 5 alıştırma.',
+  'Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkların yeri karışıktır (A–D).', ''];
+for (const [name, topics] of [['A1', EN_A1], ['A2', EN_A2]] as const) {
+  lines.push(`## ${name}`, '');
+  topics.forEach((t, n) => {
+    lines.push(`### ${name}.${n + 1} · ${t.title}`, '', `*${t.hint}*`, '', `**Ne zaman?** ${t.when}`, '');
+    lines.push(`| ${t.table.head.map((h) => h || ' ').join(' | ')} |`, `|${t.table.head.map(() => ' --- ').join('|')}|`);
+    for (const row of t.table.rows) lines.push(`| ${row.join(' | ')} |`);
+    lines.push('', '**Örnekler**', '');
+    for (const [en, tr] of t.examples) lines.push(`- ${en} = ${tr}`);
+    lines.push('', `**Dikkat!** ${t.warning}`, '', '**Alıştırma**', '');
+    t.exercises.forEach((e, i) => {
+      lines.push(`${i + 1}. ${e.prompt === WHICH ? WHICH : e.prompt.replace(/____/g, "\\_\\_\\_\\_")}  `, `   **${e.options[0]}** / ${e.options.slice(1).join(' / ')}  `, `   *${e.explanation.replace(/\*\*/g, '')}*`);
+    });
+    lines.push('');
+  });
+}
+writeFileSync(new URL('../docs/dil-bilgisi-konulari.md', import.meta.url), lines.join('\n'));
+console.log('docs/dil-bilgisi-konulari.md');

@@ -4,9 +4,8 @@
 // Pure functions, tested in tests/model/d2-profile.test.ts.
 import { LEVELS, type LanguageId, type Level } from '../languages.ts';
 
-export const PROFILE_KEY = 'dil-koprusu:profile:v1';
-/** Every key the app writes. "Bu cihazdaki verilerimi sil" removes exactly these. */
-export const APP_STORAGE_KEYS = [PROFILE_KEY] as const;
+import { APP_STORAGE_KEYS, PROFILE_KEY } from '../storage-keys.ts';
+export { APP_STORAGE_KEYS, PROFILE_KEY };
 
 /** How the level was set: by the placement test, chosen by the learner, or "A1'den başla". */
 export type LevelSource = 'test' | 'self' | 'start';

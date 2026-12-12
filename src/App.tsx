@@ -1,10 +1,15 @@
 // Dil Köprüsü. D0: language choice. D1: look B + Menti. D2: the choice and level are remembered on this device
-// (`dil-koprusu:profile:v1`), placement test, level picker and road map. No account, no server, no live AI.
+// (`dil-koprusu:profile:v1`), placement test, level picker and road map. D3a: English A1–A2 grammar with progress
+// (`dil-koprusu:grammar:v1`). No account, no server, no live AI.
 import { useEffect, useState } from 'react';
 import { MentiArt } from './components/menti';
 import { Button, Card } from './components/ui';
 import { languageById, type LanguageId, type Level } from './languages';
+import { GRAMMAR, defaultGrammarLevel, topicById, topicsOf } from './grammar/grammar';
+import { doneCount } from './grammar/grammar-progress';
+import { useGrammar } from './grammar/use-grammar';
 import { ChooseLanguage } from './pages/choose-language';
+import { GrammarList, GrammarPractice, GrammarResult, GrammarTopic } from './pages/grammar-pages';
 import { LanguageHome } from './pages/language-home';
 import { LevelPicker } from './pages/level-picker';
 import { PlacementResult, PlacementTest } from './pages/placement-test';
@@ -19,10 +24,15 @@ type View =
   | { name: 'test' }
   | { name: 'result'; level: Level; counts: (number | null)[] }
   | { name: 'pick' }
-  | { name: 'roadmap' };
+  | { name: 'roadmap' }
+  | { name: 'grammar'; level?: Level }
+  | { name: 'topic'; id: string }
+  | { name: 'practice'; id: string; run: number }
+  | { name: 'grammar-result'; id: string; correct: number };
 
 export default function App() {
   const { state, profile, save, clear } = useProfile();
+  const grammar = useGrammar();
   // A saved language opens its page at once; otherwise the language choice.
   const [view, setView] = useState<View>(profile ? { name: 'language' } : { name: 'choose' });
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -34,6 +44,7 @@ export default function App() {
 
   const language = profile && view.name !== 'choose' ? languageById(profile.current) ?? null : null;
   const progress = language ? profile?.languages[language.id] : undefined;
+  const topic = 'id' in view ? topicById(view.id) : undefined;
 
   const choose = (id: LanguageId) => {
     save(chooseLanguage(profile, id));
@@ -52,6 +63,7 @@ export default function App() {
   };
   const deleteData = () => {
     clear();
+    grammar.reset();
     setConfirmDelete(false);
     setDeleted(true);
     setView({ name: 'choose' });
@@ -105,6 +117,8 @@ export default function App() {
             onPick={() => setView({ name: 'pick' })}
             onStartA1={() => setLevel('A1', 'start')}
             onRoadmap={() => setView({ name: 'roadmap' })}
+            onGrammar={() => setView({ name: 'grammar' })}
+            grammarDone={doneCount(grammar.state.progress, GRAMMAR[language.id].map((t) => t.id))}
           />
         )}
         {language && view.name === 'test' && <PlacementTest language={language} onDone={testDone} onQuit={() => setView({ name: 'language' })} />}
@@ -116,6 +130,58 @@ export default function App() {
         )}
         {language && progress && view.name === 'roadmap' && <Roadmap language={language} progress={progress} onBack={() => setView({ name: 'language' })} />}
 
+        {language && view.name === 'grammar' && (() => {
+          const level = view.level ?? defaultGrammarLevel(language.id, progress?.level);
+          if (!level) return null;
+          return (
+            <GrammarList
+              language={language}
+              level={level}
+              onLevel={(l) => setView({ name: 'grammar', level: l })}
+              progress={grammar.state.progress}
+              unreadable={grammar.state.status === 'unreadable'}
+              onOpen={(id) => setView({ name: 'topic', id })}
+              onBack={() => setView({ name: 'language' })}
+            />
+          );
+        })()}
+        {language && view.name === 'topic' && topic && (
+          <GrammarTopic
+            language={language}
+            topic={topic}
+            number={topicsOf(language.id, topic.level).indexOf(topic) + 1}
+            count={topicsOf(language.id, topic.level).length}
+            onPractice={() => setView({ name: 'practice', id: topic.id, run: Date.now() })}
+            onBack={() => setView({ name: 'grammar', level: topic.level })}
+          />
+        )}
+        {language && view.name === 'practice' && topic && (
+          <GrammarPractice
+            key={view.run}
+            language={language}
+            topic={topic}
+            onQuit={() => setView({ name: 'topic', id: topic.id })}
+            onDone={(correct) => {
+              grammar.record(topic.id, { correct, total: topic.exercises.length, date: localDate(new Date()) });
+              setView({ name: 'grammar-result', id: topic.id, correct });
+            }}
+          />
+        )}
+        {language && view.name === 'grammar-result' && topic && (() => {
+          const list = topicsOf(language.id, topic.level);
+          const nextTopic = list[list.indexOf(topic) + 1];
+          return (
+            <GrammarResult
+              topic={topic}
+              correct={view.correct}
+              nextTopic={nextTopic}
+              onTopics={() => setView({ name: 'grammar', level: topic.level })}
+              onRetry={() => setView({ name: 'topic', id: topic.id })}
+              onNext={() => nextTopic && setView({ name: 'topic', id: nextTopic.id })}
+            />
+          );
+        })()}
+
         <div className="mt-7 empty:hidden">
           <InstallAppButton testId="button-install-app" />
         </div>
@@ -125,7 +191,7 @@ export default function App() {
         <p>AI Kulübü · Hesap yok, reklam yok. Verilerin yalnızca bu cihazda.</p>
         {confirmDelete ? (
           <div className="mx-auto mt-3 max-w-md rounded-[14px] border border-[var(--line)] bg-[var(--card)] p-3 text-[var(--ink)]" data-testid="delete-confirm">
-            <p className="font-semibold">Dil seçimin, seviyelerin ve test sonuçların bu cihazdan silinsin mi? Bu geri alınamaz.</p>
+            <p className="font-semibold">Dil seçimin, seviyelerin, test ve alıştırma sonuçların bu cihazdan silinsin mi? Bu geri alınamaz.</p>
             <div className="mt-3 flex flex-wrap justify-center gap-3">
               <Button kind="main" testId="button-delete-yes" onClick={deleteData}>Evet, sil</Button>
               <Button testId="button-delete-no" onClick={() => setConfirmDelete(false)}>Vazgeç</Button>
