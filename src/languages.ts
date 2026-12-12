@@ -1,0 +1,33 @@
+// The languages and levels of Dil Köprüsü (decided with the teacher: English and German first, more later;
+// everyone 12+, starting at A1 and going up to the advanced levels). Pure data, tested in tests/model.
+
+export type LanguageId = 'en' | 'de';
+
+export interface Language {
+  id: LanguageId;
+  /** Turkish name shown in the app. */
+  name: string;
+  /** The language's own name. */
+  nativeName: string;
+  flag: string;
+  /** A short greeting in that language, shown on its button. */
+  hello: string;
+}
+
+export const LANGUAGES: readonly Language[] = [
+  { id: 'en', name: 'İngilizce', nativeName: 'English', flag: '🇬🇧', hello: 'Hello!' },
+  { id: 'de', name: 'Almanca', nativeName: 'Deutsch', flag: '🇩🇪', hello: 'Hallo!' },
+];
+
+/** CEFR levels in learning order. C2 may be added later if the teacher wants it. */
+export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
+export type Level = (typeof LEVELS)[number];
+
+export function languageById(id: string): Language | undefined {
+  return LANGUAGES.find((language) => language.id === id);
+}
+
+/** Text shown after a language is chosen while its lessons are not ready yet. */
+export function comingSoonText(language: Language): string {
+  return `${language.name} dersleri yakında burada olacak. Şu an uygulamanın ilk kurulumu yapılıyor.`;
+}

@@ -1,0 +1,20 @@
+@import 'tailwindcss';
+
+/* Stage D0: a plain, temporary look. The real design is chosen by the teacher in Stage D1. */
+:root {
+  --page: #f6f7fb;
+  --card: #ffffff;
+  --line: #dfe3ec;
+  --ink: #1f2937;
+  --muted: #4b5563;
+  --main: #2f5aa8;
+  --main-dark: #24467f;
+}
+
+html,
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
