@@ -1,0 +1,80 @@
+// English placement test: 20 original questions written for Dil Köprüsü (Stage D2), 4 per level A1–C1.
+// Prompts in English, instructions and explanations in Turkish. options[0] is the correct answer.
+// The A1, A2 (2nd), B1 (1st), B2 (1st) and C1 (1st) questions were shown to the teacher (an English teacher) as samples and approved.
+import type { SourceQuestion } from './placement-model.ts';
+
+const FILL = 'Boşluğa en uygun seçeneği seç.';
+const READ = 'Metni oku ve soruyu cevapla.';
+
+export const PLACEMENT_EN: SourceQuestion[] = [
+  // A1
+  { id: 'en-a1-1', level: 'A1', skill: 'grammar', instruction: FILL, prompt: 'My brother ____ a doctor.',
+    options: ['is', 'are', 'am', 'be'],
+    explanation: '“My brother” tekildir (he), bu yüzden “is” kullanılır. “are” çoğul ve “you” için, “am” yalnızca “I” için kullanılır.' },
+  { id: 'en-a1-2', level: 'A1', skill: 'vocabulary', instruction: FILL, prompt: 'Put on your ____. It’s cold outside.',
+    options: ['coat', 'sunglasses', 'swimsuit', 'sandals'],
+    explanation: 'Soğuk havada mont (coat) giyilir. Güneş gözlüğü, mayo ve sandalet sıcak havada kullanılır.' },
+  { id: 'en-a1-3', level: 'A1', skill: 'grammar', instruction: FILL, prompt: '____ you like pizza?',
+    options: ['Do', 'Are', 'Does', 'Is'],
+    explanation: '“like” bir fiildir; “you” ile Present Simple soru “Do” ile kurulur. “Does” he/she/it içindir; “Are” ve “Is” fiille değil, sıfat ya da isimle kullanılır.' },
+  { id: 'en-a1-4', level: 'A1', skill: 'reading', instruction: READ, text: 'Tom is ten years old. His sister Anna is six.',
+    prompt: 'Who is older?', options: ['Tom', 'Anna', 'They are the same age.', 'The text doesn’t say.'],
+    explanation: 'Tom on, Anna altı yaşında; daha büyük (older) olan Tom.' },
+  // A2
+  { id: 'en-a2-1', level: 'A2', skill: 'grammar', instruction: FILL, prompt: 'We ____ to the cinema last Saturday.',
+    options: ['went', 'go', 'have gone', 'are going'],
+    explanation: '“last Saturday” geçmişte belli bir zamandır, bu yüzden Past Simple (went) kullanılır. Present Perfect (have gone) belli bir geçmiş zamanla kullanılmaz.' },
+  { id: 'en-a2-2', level: 'A2', skill: 'vocabulary', instruction: FILL, prompt: 'I can’t come to the party because I have to ____ my little sister.',
+    options: ['look after', 'look for', 'look at', 'look like'],
+    explanation: '“look after” birine bakmak, ilgilenmek demektir. “look for” aramak, “look at” bakmak (gözle), “look like” benzemek demektir.' },
+  { id: 'en-a2-3', level: 'A2', skill: 'grammar', instruction: FILL, prompt: 'This bag is ____ than that one.',
+    options: ['heavier', 'heavy', 'more heavy', 'heaviest'],
+    explanation: '“than” karşılaştırma ister. Tek heceli ya da -y ile biten kısa sıfatlar -er alır: heavy → heavier. “more heavy” yanlış, “heaviest” en üstünlük bildirir.' },
+  { id: 'en-a2-4', level: 'A2', skill: 'reading', instruction: READ,
+    text: 'LIBRARY: Closed on Sundays. On Saturdays we open at 10 a.m. and close at 2 p.m.',
+    prompt: 'When can you visit the library on a Saturday afternoon?', options: ['At 1 p.m.', 'At 3 p.m.', 'At 5 p.m.', 'You can’t visit on Saturdays.'],
+    explanation: 'Cumartesi kütüphane 10:00–14:00 açık. Öğleden sonra yalnızca 13:00 bu aralıkta.' },
+  // B1
+  { id: 'en-b1-1', level: 'B1', skill: 'vocabulary', instruction: FILL, prompt: 'The museum was so crowded that we could hardly ____ the paintings.',
+    options: ['see', 'look', 'watch', 'seem'],
+    explanation: 'Bir şeyi gözle görebilmek “see” ile anlatılır. “look” tek başına nesne almaz (“look at” gerekir), “watch” hareket eden şeyler için kullanılır, “seem” görünmek demektir.' },
+  { id: 'en-b1-2', level: 'B1', skill: 'grammar', instruction: FILL, prompt: 'I ____ in this city since 2020.',
+    options: ['have lived', 'live', 'am living', 'lived'],
+    explanation: '“since 2020” geçmişte başlayıp hâlâ süren bir durumu gösterir; bunun için Present Perfect (have lived) kullanılır.' },
+  { id: 'en-b1-3', level: 'B1', skill: 'grammar', instruction: FILL, prompt: 'The bridge ____ in 1973.',
+    options: ['was built', 'built', 'has built', 'is building'],
+    explanation: 'Köprü kendini inşa etmez; birileri onu inşa etmiştir. Geçmişte belli bir yılda olduğu için edilgen Past Simple (was built) kullanılır.' },
+  { id: 'en-b1-4', level: 'B1', skill: 'reading', instruction: READ,
+    text: 'Hi Sam, thanks for the invitation! I’d love to come to your barbecue, but I’m working until six on Saturday. Is it OK if I come a bit later?',
+    prompt: 'What does the writer want to do?', options: ['Arrive late at the barbecue', 'Cancel the barbecue', 'Work on Sunday instead', 'Invite Sam to dinner'],
+    explanation: 'Yazar cumartesi altıya kadar çalıştığını söylüyor ve “biraz geç gelsem olur mu?” diye soruyor: partiye geç gelmek istiyor.' },
+  // B2
+  { id: 'en-b2-1', level: 'B2', skill: 'grammar', instruction: FILL, prompt: 'If I ____ about the traffic, I would have left earlier.',
+    options: ['had known', 'knew', 'have known', 'would know'],
+    explanation: 'Geçmişte olmamış bir durum için Third Conditional kullanılır: if + had + V3, would have + V3.' },
+  { id: 'en-b2-2', level: 'B2', skill: 'vocabulary', instruction: FILL, prompt: 'The company had to ____ the launch of its new phone because of technical problems.',
+    options: ['postpone', 'prevent', 'pretend', 'persuade'],
+    explanation: '“postpone” ertelemek demektir: teknik sorunlar yüzünden tanıtım ileri bir tarihe kaldı. “prevent” engellemek, “pretend” -miş gibi yapmak, “persuade” ikna etmek demektir.' },
+  { id: 'en-b2-3', level: 'B2', skill: 'grammar', instruction: FILL, prompt: 'Not only ____ late, but he also forgot his notes.',
+    options: ['did he arrive', 'he arrived', 'he did arrive', 'arrived he'],
+    explanation: 'Cümle “Not only” ile başlayınca özne ile yardımcı fiil yer değiştirir (devrik yapı): “Not only did he arrive late…”.' },
+  { id: 'en-b2-4', level: 'B2', skill: 'reading', instruction: READ,
+    text: 'Although remote work offers flexibility, many employees report that the boundary between their professional and personal lives has become increasingly blurred.',
+    prompt: 'What problem does the sentence describe?', options: ['Work and private life are harder to keep apart.', 'Employees have less flexibility.', 'Offices have become too crowded.', 'Employees prefer working in the office.'],
+    explanation: '“the boundary … has become increasingly blurred” iş ile özel hayat arasındaki sınırın giderek bulanıklaştığını, yani ikisini ayırmanın zorlaştığını söylüyor.' },
+  // C1
+  { id: 'en-c1-1', level: 'C1', skill: 'vocabulary', instruction: FILL,
+    prompt: 'Despite the committee’s assurances, the new policy has been met with considerable scepticism; critics argue that its benefits are largely ____.',
+    options: ['overstated', 'overlooked', 'overcome', 'overtaken'],
+    explanation: 'Eleştirmenler politikaya şüpheyle bakıyor, yani faydalarının abartıldığını (overstated) düşünüyorlar. “overlooked” (gözden kaçırılmış) faydaların aslında var olduğunu söyler ve cümlenin anlamıyla çelişir.' },
+  { id: 'en-c1-2', level: 'C1', skill: 'grammar', instruction: FILL, prompt: 'Had the warning been taken seriously, the damage ____.',
+    options: ['could have been avoided', 'could be avoided', 'would avoid', 'had been avoided'],
+    explanation: '“Had the warning been taken…” “If the warning had been taken…” cümlesinin devrik hâlidir (Third Conditional). Sonuç kısmı “could/would have + V3” olur; hasar kaçınılan şey olduğu için edilgen: could have been avoided.' },
+  { id: 'en-c1-3', level: 'C1', skill: 'vocabulary', instruction: FILL, prompt: 'Her argument was so ____ that even her opponents had to admit she had a point.',
+    options: ['compelling', 'compulsive', 'complacent', 'compliant'],
+    explanation: '“compelling” ikna edici, güçlü demektir; rakipleri bile haklı olduğunu kabul etti. “compulsive” kendini tutamayan, “complacent” kendinden fazla emin/rehavete kapılmış, “compliant” uysal, kurallara uyan demektir.' },
+  { id: 'en-c1-4', level: 'C1', skill: 'reading', instruction: READ,
+    text: 'The author concedes that the data are incomplete, yet maintains that the overall trend is unmistakable.',
+    prompt: 'Which statement best reflects the author’s position?', options: ['The trend is clear even though the data have gaps.', 'The data are complete and the trend is clear.', 'No trend can be identified from the data.', 'The data prove that the trend is temporary.'],
+    explanation: '“concedes” kabul eder (veriler eksik), “yet maintains” yine de savunur (genel eğilim açık). Yani verilerdeki boşluklara rağmen eğilim nettir.' },
+];

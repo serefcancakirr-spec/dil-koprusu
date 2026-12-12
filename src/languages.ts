@@ -29,7 +29,7 @@ export function languageById(id: string): Language | undefined {
 
 /** Text shown after a language is chosen while its lessons are not ready yet. */
 export function comingSoonText(language: Language): string {
-  return `${language.name} dersleri yakında burada olacak. Şu an uygulamanın ilk kurulumu yapılıyor.`;
+  return `${language.name} dersleri yakında burada olacak. Her bölüm kendi aşamasında açılacak.`;
 }
 
 /** The six parts of the app (D1: shown as "yakında" tiles; each arrives in its own stage). */
@@ -41,3 +41,18 @@ export const SECTIONS = [
   { id: 'words', icon: '🃏', name: 'Kelime destem', note: 'Günde en fazla 20 tekrar', stage: 'D4' },
   { id: 'roadmap', icon: '🧭', name: 'Yol haritası', note: 'A1 → C1', stage: 'D2' },
 ] as const;
+
+/** "What you will be able to do" at each level (Turkish summary of the CEFR global scale, written for the app). */
+export const CAN_DO: Record<Level, string> = {
+  A1: 'Kendini tanıtır, basit sorular sorar ve cevaplarsın.',
+  A2: 'Kendini, aileni ve günlük işlerini anlatırsın.',
+  B1: 'Yolculukta idare eder, deneyimlerini ve planlarını anlatırsın.',
+  B2: 'Bildiğin konularda akıcı konuşur, uzun metinlerin ana fikrini anlarsın.',
+  C1: 'Zor metinleri anlar, düşüncelerini düzenli ve esnek biçimde anlatırsın.',
+};
+
+/**
+ * Which placement tests learners can take. German stays hidden until a German teacher has checked it
+ * (teacher's decision, Stage D2). Set `de: true` only after that check.
+ */
+export const PLACEMENT_PUBLISHED: Record<LanguageId, boolean> = { en: true, de: false };

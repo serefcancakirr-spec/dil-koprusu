@@ -66,14 +66,16 @@ const contrast = () => {
     await context.close();
   });
 
-  await check('after choosing a language: chip, six "yakında" tiles, mustard back button', async () => {
+  // Since Stage D2 the language page shows five "yakında" parts (the road map became a real button) and the mustard
+  // call-to-action is "Seviye testine başla" (English) or "Seviyemi kendim seçeyim" (German, test hidden).
+  await check('after choosing a language: chip, five "yakında" tiles, mustard call-to-action', async () => {
     const { context, page } = await open(browser);
     await tid(page, 'button-language-de').click();
     assert((await tid(page, 'language-chip').innerText()).includes('Almanca'), 'chip');
-    for (const id of ['grammar', 'reading', 'listening', 'speaking', 'words', 'roadmap']) {
+    for (const id of ['grammar', 'reading', 'listening', 'speaking', 'words']) {
       assert((await tid(page, `section-${id}`).innerText()).includes('yakında'), id);
     }
-    const bg = await tid(page, 'button-back').evaluate((el) => getComputedStyle(el).backgroundColor);
+    const bg = await tid(page, 'button-pick-level').evaluate((el) => getComputedStyle(el).backgroundColor);
     assert(bg === 'rgb(242, 182, 50)', bg);
     assert((await tid(page, 'hero').innerText()).includes('Hallo!'), 'hero greets in German');
     await context.close();
@@ -85,6 +87,7 @@ const contrast = () => {
       const bad = await page.evaluate(contrast);
       await tid(page, 'button-language-en').click();
       bad.push(...(await page.evaluate(contrast)));
+      await page.evaluate(() => localStorage.clear());
       assert(bad.length === 0, bad.join(' / '));
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       assert(wide <= 0, `scrolls sideways ${wide}px`);
