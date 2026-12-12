@@ -1,20 +1,64 @@
 @import 'tailwindcss';
+/* Outfit is served from the app itself (no Google Fonts request; works offline). Turkish letters are in latin-ext. */
+@import '@fontsource/outfit/400.css';
+@import '@fontsource/outfit/600.css';
+@import '@fontsource/outfit/700.css';
 
-/* Stage D0: a plain, temporary look. The real design is chosen by the teacher in Stage D1. */
+/* Stage D1: look B "Lacivert ve Hardal" (teacher's choice). Navy for headers and main buttons, mustard for the one
+   call-to-action, light blue-grey page, white cards. Every text meets WCAG AA (tests/browser/d1-test.cjs). */
 :root {
-  --page: #f6f7fb;
+  --page: #f4f6fa;
   --card: #ffffff;
-  --line: #dfe3ec;
-  --ink: #1f2937;
-  --muted: #4b5563;
-  --main: #2f5aa8;
-  --main-dark: #24467f;
+  --line: #dde3ee;
+  --ink: #1b2438;
+  --muted: #55607a;
+  --main: #1f3a68;
+  --main-dark: #172d52;
+  --soft: #e6ecf7;
+  --cta: #f2b632;
+  --cta-dark: #e0a51f;
+  --hero-muted: #d5def0;
 }
 
 html,
 body {
   background: var(--page);
   color: var(--ink);
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   -webkit-text-size-adjust: 100%;
 }
+
+/* Menti animations (copied from AI Exam Survival; off with reduced motion) */
+.menti-figure svg g, .menti-figure svg path { transform-box: view-box; }
+.menti-bob { animation: menti-bob 3.2s ease-in-out infinite; }
+.menti-wave { animation: menti-wave 2.4s ease-in-out infinite; }
+.menti-cheer-l { animation: menti-cheer-l 0.9s ease-in-out infinite; }
+.menti-cheer-r { animation: menti-cheer-r 0.9s ease-in-out infinite; }
+.menti-pump { animation: menti-pump 1.4s ease-in-out infinite; }
+.menti-point { animation: menti-point 1.6s ease-in-out infinite; }
+.menti-clap-l { animation: menti-clap-l 0.6s ease-in-out infinite; }
+.menti-clap-r { animation: menti-clap-r 0.6s ease-in-out infinite; }
+.menti-blink { animation: menti-blink 4.5s ease-in-out infinite; }
+.menti-tail { animation: menti-tail 2.6s ease-in-out infinite; }
+.menti-bell { animation: menti-bell 3.2s ease-in-out infinite; }
+.menti-float { animation: menti-float 2.8s ease-in-out infinite; }
+.menti-sparkle { animation: menti-sparkle 1.6s ease-in-out infinite; }
+@keyframes menti-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes menti-wave { 0%, 60%, 100% { transform: rotate(0); } 15%, 45% { transform: rotate(16deg); } 30% { transform: rotate(-6deg); } }
+@keyframes menti-cheer-l { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-10deg); } }
+@keyframes menti-cheer-r { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(10deg); } }
+@keyframes menti-pump { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-12deg); } }
+@keyframes menti-point { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+@keyframes menti-clap-l { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
+@keyframes menti-clap-r { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(14deg); } }
+@keyframes menti-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes menti-tail { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(18deg); } }
+@keyframes menti-bell { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(8deg); } 75% { transform: rotate(-8deg); } }
+@keyframes menti-float { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(-5px); opacity: .7; } }
+@keyframes menti-sparkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) {
+  .menti-figure * { animation: none !important; }
+}
+
+.menti-heart { animation: menti-heart 1.6s ease-in-out infinite; }
+@keyframes menti-heart { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.12); } 30% { transform: scale(1); } }

@@ -31,3 +31,13 @@ export function languageById(id: string): Language | undefined {
 export function comingSoonText(language: Language): string {
   return `${language.name} dersleri yakında burada olacak. Şu an uygulamanın ilk kurulumu yapılıyor.`;
 }
+
+/** The six parts of the app (D1: shown as "yakında" tiles; each arrives in its own stage). */
+export const SECTIONS = [
+  { id: 'grammar', icon: '📘', name: 'Dil bilgisi', note: 'Kısa Türkçe anlatım', stage: 'D3' },
+  { id: 'reading', icon: '📖', name: 'Okuma', note: 'Bölüm bölüm hikâyeler', stage: 'D4' },
+  { id: 'listening', icon: '🎧', name: 'Dinleme', note: 'Yavaş ve doğal hız', stage: 'D5' },
+  { id: 'speaking', icon: '🗣️', name: 'Konuşma', note: 'Dinle, kaydet, karşılaştır', stage: 'D6' },
+  { id: 'words', icon: '🃏', name: 'Kelime destem', note: 'Günde en fazla 20 tekrar', stage: 'D4' },
+  { id: 'roadmap', icon: '🧭', name: 'Yol haritası', note: 'A1 → C1', stage: 'D2' },
+] as const;

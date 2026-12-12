@@ -37,19 +37,34 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 7/7, d0-test 9/9 twice.
-- `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`. `src/App.tsx`: the D0 page (language choice → "yakında").
+  `/dil-koprusu/` and at `/`). Expected today: logic 10/10, d0-test 9/9 and d1-test 8/8, each twice.
+- `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (the six parts, shown as "yakında" tiles until their stage).
+  `src/App.tsx`: home (Menti hero, language choice) → chosen language (chip, "yakında" note, six tiles, back button).
 - Install as an app (PWA, same design as AI Exam Survival Stage 23): `pwa/service-worker.js` + `pwa/vite-plugin.ts` write
   `sw.js` with a version hash; caches start with `dil-koprusu-`; update notice "Yeni sürüm hazır" + "Yenile".
   `public/manifest.webmanifest`, icons in `public/icons` (temporary bridge icon, rebuild with `node scripts/make-icons.cjs`).
 - Website: `.github/workflows/deploy-pages.yml` deploys `dist` on every push to `main`; BASE_PATH from
   `actions/configure-pages`. `404.html` is a copy of `index.html`. Use `%BASE_URL%` in `index.html`; never hard-code `/` for files.
-- D0 look is plain and temporary (system font, blue `#2f5aa8`); the real design comes in D1.
+
+## Look: "Lacivert ve Hardal" (Stage D1, teacher's choice B of three samples A Sıcak Mercan / B / C Ada Yeşili)
+- Colours as tokens in `src/index.css`: page #f4f6fa, white cards, borders #dde3ee, text #1b2438, muted #55607a, navy #1f3a68
+  (header name, hero block, main buttons, `theme-color`), soft navy #e6ecf7 (chips, badges), mustard #f2b632 with dark text for
+  the one call-to-action. Corners: buttons 10px, cards 14px, hero 18px. Font Outfit 400/600/700, served from the app
+  (`@fontsource/outfit`, no Google Fonts request, works offline). No hearts/streaks/leagues/XP, no decorative clutter.
+- `tests/browser/d1-test.cjs` checks contrast (WCAG AA) on tablet and phone, the font, the colours, Menti, and that the app
+  makes no request to any other website. New colours must keep it green.
+- Menti (teacher's choice: the same mascot as AI Exam Survival): `src/components/menti.tsx` copied from AI Exam Survival
+  (only the i18n label replaced by a Turkish one); `menti-*` animations in `index.css`, off with reduced motion. Face in the
+  header, waving in the home hero, pointing after a language is chosen. Decoration only: never reads or writes data.
+- App icon: the teacher wants a bridge; four new bridge designs shown (asma köprü, konuşma balonları, kalın kemer,
+  köprüden yol). Until chosen, the temporary D0 icon stays.
 
 ## Saved data (localStorage)
 - None yet. Every future key starts with `dil-koprusu:` and ends with a version (`:v1`), needs the teacher's approval,
   is listed here, and is never renamed or reshaped. Each tool checks its saved data and never overwrites data it cannot read.
 
 ## Where we are
-- D0 (setup: repository, empty page with language choice, PWA, tests, Pages workflow): built and tested,
-  backup tag `backup/before-stage-d0` (local only). Not merged yet.
+- D0 (setup: repository, empty page with language choice, PWA, tests, Pages workflow): merged (PR #1), deployed at
+  https://serefcancakirr-spec.github.io/dil-koprusu/, approved by the teacher.
+- D1 (look B + Menti + six "yakında" tiles; samples shown, teacher chose B and a bridge icon, asked for new bridge designs):
+  built and tested on branch `d1-tasarim`, backup tag `backup/before-stage-d1` (local only). Icon choice pending; not merged yet.
