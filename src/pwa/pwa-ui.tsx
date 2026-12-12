@@ -10,7 +10,7 @@ export function InstallAppButton({ testId }: { testId: string }) {
     <button
       type="button"
       onClick={() => void installApp()}
-      className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--main)] px-4 font-bold text-[var(--main-dark)] hover:bg-[var(--card)]"
+      className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border-2 border-[var(--main)] px-4 font-bold text-[var(--main)] hover:bg-[var(--soft)]"
       data-testid={testId}
     >
       ⬇ Uygulama olarak yükle
