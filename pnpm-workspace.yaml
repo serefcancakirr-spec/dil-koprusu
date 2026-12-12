@@ -1,0 +1,3 @@
+# Safety: a package version must be at least 1 day old before pnpm installs it
+# (bad releases are usually found and removed within hours). Do not remove.
+minimumReleaseAge: 1440
