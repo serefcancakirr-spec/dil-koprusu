@@ -56,8 +56,9 @@ Reply in the language the teacher writes in (usually Turkish).
 - Menti (teacher's choice: the same mascot as AI Exam Survival): `src/components/menti.tsx` copied from AI Exam Survival
   (only the i18n label replaced by a Turkish one); `menti-*` animations in `index.css`, off with reduced motion. Face in the
   header, waving in the home hero, pointing after a language is chosen. Decoration only: never reads or writes data.
-- App icon: the teacher wants a bridge; four new bridge designs shown (asma köprü, konuşma balonları, kalın kemer,
-  köprüden yol). Until chosen, the temporary D0 icon stays.
+- App icon (teacher's choice after two rounds): two speech bubbles, white "A" (English) and mustard "ß" (German, the
+  teacher's idea), joined by a white bridge, on navy. `node scripts/make-icons.cjs` writes `public/icons/*.png` (maskable
+  versions smaller) and `public/favicon.svg`. A new language later may need a new icon idea.
 
 ## Saved data (localStorage)
 - None yet. Every future key starts with `dil-koprusu:` and ends with a version (`:v1`), needs the teacher's approval,
@@ -67,4 +68,4 @@ Reply in the language the teacher writes in (usually Turkish).
 - D0 (setup: repository, empty page with language choice, PWA, tests, Pages workflow): merged (PR #1), deployed at
   https://serefcancakirr-spec.github.io/dil-koprusu/, approved by the teacher.
 - D1 (look B + Menti + six "yakında" tiles; samples shown, teacher chose B and a bridge icon, asked for new bridge designs):
-  built and tested on branch `d1-tasarim`, backup tag `backup/before-stage-d1` (local only). Icon choice pending; not merged yet.
+  icon = speech bubbles A + ß. Built and tested on branch `d1-tasarim`, backup tag `backup/before-stage-d1` (local only). Not merged yet.
