@@ -45,22 +45,23 @@ async function open(browser, { viewport = { width: 800, height: 1280 }, at = '/'
     await context.close();
   });
 
-  await check('choosing a language shows "yakında" and Geri goes back', async () => {
+  await check('choosing a language opens its page ("yakında" parts); the language chip goes back to the choice', async () => {
     const { context, page } = await open(browser);
     for (const [id, name] of [['en', 'İngilizce'], ['de', 'Almanca']]) {
       await tid(page, `button-language-${id}`).click();
       const text = await tid(page, 'coming-soon').innerText();
       assert(text.includes(name) && text.includes('yakında'), `${id}: ${text}`);
-      await tid(page, 'button-back').click();
+      await tid(page, 'language-chip').click();
       assert(await tid(page, 'button-language-en').isVisible(), 'back');
     }
     await context.close();
   });
 
-  await check('nothing is saved in the browser (no localStorage key)', async () => {
+  // Since Stage D2 choosing a language is remembered (teacher approved); a visit alone still writes nothing.
+  await check('a visit saves nothing in the browser (no localStorage key)', async () => {
     const { context, page } = await open(browser);
-    await tid(page, 'button-language-de').click();
-    await tid(page, 'button-back').click();
+    await page.reload();
+    await page.waitForSelector('[data-testid="button-language-en"]');
     const keys = await page.evaluate(() => Object.keys(localStorage));
     assert(keys.length === 0, `keys: ${keys.join(', ')}`);
     await context.close();

@@ -1,12 +1,61 @@
-// Dil Köprüsü home page. D0: language choice. D1: look B "Lacivert ve Hardal" with Menti and the six parts
-// of the app as "yakında" tiles. Nothing is saved yet (no localStorage key), no account, no live AI.
-import { useState } from 'react';
+// Dil Köprüsü. D0: language choice. D1: look B + Menti. D2: the choice and level are remembered on this device
+// (`dil-koprusu:profile:v1`), placement test, level picker and road map. No account, no server, no live AI.
+import { useEffect, useState } from 'react';
 import { MentiArt } from './components/menti';
-import { LANGUAGES, LEVELS, SECTIONS, comingSoonText, type Language } from './languages';
+import { Button, Card } from './components/ui';
+import { languageById, type LanguageId, type Level } from './languages';
+import { ChooseLanguage } from './pages/choose-language';
+import { LanguageHome } from './pages/language-home';
+import { LevelPicker } from './pages/level-picker';
+import { PlacementResult, PlacementTest } from './pages/placement-test';
+import { Roadmap } from './pages/roadmap';
+import { chooseLanguage, localDate, setProgress } from './profile/profile-model';
+import { useProfile } from './profile/use-profile';
 import { InstallAppButton, UpdateNotice } from './pwa/pwa-ui';
 
+type View =
+  | { name: 'choose' }
+  | { name: 'language' }
+  | { name: 'test' }
+  | { name: 'result'; level: Level; counts: (number | null)[] }
+  | { name: 'pick' }
+  | { name: 'roadmap' };
+
 export default function App() {
-  const [chosen, setChosen] = useState<Language | null>(null);
+  const { state, profile, save, clear } = useProfile();
+  // A saved language opens its page at once; otherwise the language choice.
+  const [view, setView] = useState<View>(profile ? { name: 'language' } : { name: 'choose' });
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleted, setDeleted] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [view]);
+
+  const language = profile && view.name !== 'choose' ? languageById(profile.current) ?? null : null;
+  const progress = language ? profile?.languages[language.id] : undefined;
+
+  const choose = (id: LanguageId) => {
+    save(chooseLanguage(profile, id));
+    setDeleted(false);
+    setView({ name: 'language' });
+  };
+  const setLevel = (level: Level, source: 'self' | 'start') => {
+    if (!language) return;
+    save(setProgress(profile, language.id, { level, source }));
+    setView({ name: 'language' });
+  };
+  const testDone = (level: Level, counts: (number | null)[]) => {
+    if (!language) return;
+    save(setProgress(profile, language.id, { level, source: 'test', testedAt: localDate(new Date()), counts }));
+    setView({ name: 'result', level, counts });
+  };
+  const deleteData = () => {
+    clear();
+    setConfirmDelete(false);
+    setDeleted(true);
+    setView({ name: 'choose' });
+  };
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -18,10 +67,16 @@ export default function App() {
             </span>
             Dil Köprüsü
           </p>
-          {chosen ? (
-            <span className="rounded-full bg-[var(--soft)] px-3 py-1.5 text-sm font-semibold text-[var(--main)]" data-testid="language-chip">
-              {chosen.flag} {chosen.name}
-            </span>
+          {language ? (
+            <button
+              type="button"
+              onClick={() => setView({ name: 'choose' })}
+              className="min-h-10 rounded-full bg-[var(--soft)] px-3 text-sm font-semibold text-[var(--main)] hover:bg-[var(--line)]"
+              aria-label={`Dili değiştir (şu an ${language.name}${progress ? `, ${progress.level}` : ''})`}
+              data-testid="language-chip"
+            >
+              {language.flag} {language.name}{progress ? ` · ${progress.level}` : ''} <span aria-hidden="true">⇄</span>
+            </button>
           ) : (
             <span className="rounded-full bg-[var(--soft)] px-3 py-1.5 text-sm font-semibold text-[var(--main)]" data-testid="trial-badge">deneme sürümü</span>
           )}
@@ -29,67 +84,37 @@ export default function App() {
       </header>
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">
-        <section className="flex items-center gap-4 rounded-[18px] bg-[var(--main)] p-5 text-white" data-testid="hero">
-          <div className="menti-figure w-24 shrink-0 sm:w-32" data-testid="menti">
-            <MentiArt pose={chosen ? 'point' : 'wave'} title="Menti, Dil Köprüsü’nün maskotu" />
-          </div>
-          <div>
-            <h1 className="text-2xl font-bold leading-tight sm:text-3xl">
-              {chosen ? `${chosen.hello} ${chosen.name} yolculuğun burada başlayacak.` : 'Merhaba! Ben Menti. Kartlardan gerçek dile köprü kuralım.'}
-            </h1>
-            <p className="mt-2 text-[15px] leading-relaxed text-[var(--hero-muted)]">
-              {LEVELS[0]}’den ileri seviyelere, Türkçe açıklamalarla. Ücretsiz ve reklamsız.
+        {state.status === 'unreadable' && (
+          <Card className="mb-4 border-[#b3261e]" testId="unreadable-note">
+            <p className="text-[15px] leading-relaxed">
+              Bu cihazda okunamayan eski bir kayıt var. Ona dokunmadık; bu ziyarette yaptığın seçimler kaydedilmeyecek.
+              İstersen aşağıdan “Bu cihazdaki verilerimi sil” ile temizleyebilirsin.
             </p>
-          </div>
-        </section>
-
-        {chosen === null ? (
-          <section className="mt-7" aria-labelledby="choose-title">
-            <h2 id="choose-title" className="text-xl font-bold">Hangi dili öğrenmek istiyorsun?</h2>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              {LANGUAGES.map((language) => (
-                <button
-                  key={language.id}
-                  type="button"
-                  onClick={() => setChosen(language)}
-                  className="flex min-h-20 items-center gap-4 rounded-[14px] border border-[var(--line)] bg-[var(--card)] p-4 text-left transition-colors hover:border-[var(--main)] focus-visible:outline-2 focus-visible:outline-[var(--main)]"
-                  data-testid={`button-language-${language.id}`}
-                >
-                  <span className="text-4xl" aria-hidden="true">{language.flag}</span>
-                  <span>
-                    <span className="block text-lg font-bold">{language.name}</span>
-                    <span className="block text-sm text-[var(--muted)]">{language.nativeName} · {language.hello}</span>
-                  </span>
-                </button>
-              ))}
-            </div>
-          </section>
-        ) : (
-          <section className="mt-7" data-testid="coming-soon" aria-live="polite">
-            <p className="rounded-[14px] border border-[var(--line)] bg-[var(--card)] p-4 leading-relaxed text-[var(--muted)]">{comingSoonText(chosen)}</p>
-            <h2 className="mt-6 text-xl font-bold">Bölümler</h2>
-            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {SECTIONS.map((section) => (
-                <div key={section.id} className="rounded-[14px] border border-[var(--line)] bg-[var(--card)] p-3.5" data-testid={`section-${section.id}`}>
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="text-2xl" aria-hidden="true">{section.icon}</span>
-                    <span className="rounded-full bg-[var(--soft)] px-2 py-0.5 text-xs font-semibold text-[var(--main)]">yakında</span>
-                  </div>
-                  <p className="mt-1.5 font-bold">{section.name}</p>
-                  <p className="text-sm text-[var(--muted)]">{section.note}</p>
-                </div>
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={() => setChosen(null)}
-              className="mt-6 min-h-12 w-full rounded-[10px] bg-[var(--cta)] px-5 font-bold text-[var(--ink)] hover:bg-[var(--cta-dark)] sm:w-auto"
-              data-testid="button-back"
-            >
-              ← Dil seçimine dön
-            </button>
-          </section>
+          </Card>
         )}
+        {deleted && view.name === 'choose' && (
+          <Card className="mb-4" testId="deleted-note"><p className="text-[15px]">Bu cihazdaki verilerin silindi.</p></Card>
+        )}
+
+        {(view.name === 'choose' || !language) && <ChooseLanguage profile={profile} onChoose={choose} />}
+        {language && view.name === 'language' && (
+          <LanguageHome
+            language={language}
+            progress={progress}
+            onTest={() => setView({ name: 'test' })}
+            onPick={() => setView({ name: 'pick' })}
+            onStartA1={() => setLevel('A1', 'start')}
+            onRoadmap={() => setView({ name: 'roadmap' })}
+          />
+        )}
+        {language && view.name === 'test' && <PlacementTest language={language} onDone={testDone} onQuit={() => setView({ name: 'language' })} />}
+        {language && view.name === 'result' && (
+          <PlacementResult level={view.level} counts={view.counts} onStart={() => setView({ name: 'roadmap' })} onPick={() => setView({ name: 'pick' })} />
+        )}
+        {language && view.name === 'pick' && (
+          <LevelPicker language={language} current={progress?.level} onPick={(level) => setLevel(level, 'self')} onCancel={() => setView({ name: 'language' })} />
+        )}
+        {language && progress && view.name === 'roadmap' && <Roadmap language={language} progress={progress} onBack={() => setView({ name: 'language' })} />}
 
         <div className="mt-7 empty:hidden">
           <InstallAppButton testId="button-install-app" />
@@ -97,7 +122,20 @@ export default function App() {
       </main>
 
       <footer className="border-t border-[var(--line)] px-4 py-4 text-center text-sm text-[var(--muted)]" data-testid="footer">
-        AI Kulübü · Hesap yok, reklam yok, hiçbir şey kaydedilmiyor.
+        <p>AI Kulübü · Hesap yok, reklam yok. Verilerin yalnızca bu cihazda.</p>
+        {confirmDelete ? (
+          <div className="mx-auto mt-3 max-w-md rounded-[14px] border border-[var(--line)] bg-[var(--card)] p-3 text-[var(--ink)]" data-testid="delete-confirm">
+            <p className="font-semibold">Dil seçimin, seviyelerin ve test sonuçların bu cihazdan silinsin mi? Bu geri alınamaz.</p>
+            <div className="mt-3 flex flex-wrap justify-center gap-3">
+              <Button kind="main" testId="button-delete-yes" onClick={deleteData}>Evet, sil</Button>
+              <Button testId="button-delete-no" onClick={() => setConfirmDelete(false)}>Vazgeç</Button>
+            </div>
+          </div>
+        ) : (
+          <button type="button" className="mt-2 min-h-11 px-2 font-semibold text-[var(--main)] underline" onClick={() => setConfirmDelete(true)} data-testid="button-delete-data">
+            Bu cihazdaki verilerimi sil
+          </button>
+        )}
       </footer>
       <UpdateNotice />
     </div>

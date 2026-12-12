@@ -26,7 +26,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Original texts and questions only; never copy from textbooks, exams or other apps.
 
 ## Planned stages (each needs its own approval)
-- D0 setup (this stage) → D1 sample screens and design (teacher chooses; mascot question) → D2 skeleton: language choice,
+- D0 setup → D1 sample screens and design (teacher chooses; mascot question) → D2 skeleton: language choice,
   placement test, road map → D3 grammar (short Turkish explanations + practice) → D4 reading bridge (graded stories in
   chapters, tap a word to add it to a deck) + word decks with a daily review cap → D5 listening (clear and natural speed)
   → D6 speaking without AI (shadowing: listen, record, compare; "30 saniye konuş").
@@ -37,9 +37,27 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 10/10, d0-test 9/9 and d1-test 8/8, each twice.
-- `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (the six parts, shown as "yakında" tiles until their stage).
-  `src/App.tsx`: home (Menti hero, language choice) → chosen language (chip, "yakında" note, six tiles, back button).
+  `/dil-koprusu/` and at `/`). Expected today: logic 31/31; d0-test 9/9, d1-test 8/8, d2-test 11/11, each twice. Shared browser helpers (contrast check,
+  `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
+- `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
+  is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
+- `src/App.tsx`: views choose → language → test → result / pick → roadmap (state only, no URL routes). The header chip
+  ("İngilizce · B1 ⇄") goes back to the language choice. Footer: "Verilerin yalnızca bu cihazda" + "Bu cihazdaki verilerimi sil"
+  (asks first). Pages in `src/pages/`, shared buttons/cards/hero in `src/components/ui.tsx`.
+- Pure modules that Node tests import directly use `.ts` in their imports (`src/languages.ts`, `src/profile/profile-model.ts`,
+  `src/placement/*`).
+
+## Placement test (Stage D2)
+- `src/placement/placement-en.ts` and `placement-de.ts`: 20 original questions each, 4 per level A1–C1 (grammar, vocabulary,
+  reading), prompts in the language, instructions and explanations in Turkish, `options[0]` correct (moved to A–D by `arrange`,
+  5 answers on each letter). Explanations never name an option by its letter. Five English ones were the approved samples;
+  the teacher (English teacher) approved them. German stays HIDDEN (`PLACEMENT_PUBLISHED.de = false`) until a German teacher
+  checks it; until then German learners pick their level or start at A1.
+- Rules in `placement-model.ts`: easy → hard; a level is passed with 3+ of 4; after a level with fewer than 2 correct the test
+  stops; suggested level = highest level passed without a gap (A1 if none). "Bilmiyorum" = not correct. No timer, no scores or
+  percentages: the result shows the real correct count per level ("sorulmadı" for levels not reached).
+- Answers stay in memory; leaving the test asks first and saves nothing. The finished test saves level, date and counts.
+- `docs/seviye-testi-sorulari.md` (made by `node scripts/question-list.ts`) lists every question for the teachers to check.
 - Install as an app (PWA, same design as AI Exam Survival Stage 23): `pwa/service-worker.js` + `pwa/vite-plugin.ts` write
   `sw.js` with a version hash; caches start with `dil-koprusu-`; update notice "Yeni sürüm hazır" + "Yenile".
   `public/manifest.webmanifest`, icons in `public/icons` (temporary bridge icon, rebuild with `node scripts/make-icons.cjs`).
@@ -60,12 +78,20 @@ Reply in the language the teacher writes in (usually Turkish).
   teacher's idea), above a suspension bridge (mustard towers, white deck and cables; teacher's wish), on navy. `node scripts/make-icons.cjs` writes `public/icons/*.png` (maskable
   versions smaller) and `public/favicon.svg`. A new language later may need a new icon idea.
 
-## Saved data (localStorage)
-- None yet. Every future key starts with `dil-koprusu:` and ends with a version (`:v1`), needs the teacher's approval,
-  is listed here, and is never renamed or reshaped. Each tool checks its saved data and never overwrites data it cannot read.
+## Saved data (localStorage) – never rename, never change the shape
+- `dil-koprusu:profile:v1` (Stage D2, teacher approved): `{version: 1, current: 'en'|'de', languages: {en?|de?: {level: 'A1'…'C1',
+  source: 'test'|'self'|'start', testedAt?: 'YYYY-MM-DD', counts?: [5 × number 0–4 or null]}}}`. Written only when the learner
+  chooses a language, finishes the test or picks a level (never by a visit). Code: `src/profile/profile-model.ts` (`parseProfile`
+  checks the exact shape; anything else is "unreadable": a note is shown, the value is never overwritten, choices are kept in
+  memory for the visit) and `use-profile.ts`.
+- `APP_STORAGE_KEYS` lists every key; "Bu cihazdaki verilerimi sil" removes exactly these and nothing else.
+- Every future key starts with `dil-koprusu:` and ends with a version (`:v1`), needs the teacher's approval and is listed here.
 
 ## Where we are
 - D0 (setup: repository, empty page with language choice, PWA, tests, Pages workflow): merged (PR #1), deployed at
   https://serefcancakirr-spec.github.io/dil-koprusu/, approved by the teacher.
-- D1 (look B + Menti + six "yakında" tiles; samples shown, teacher chose B and a bridge icon, asked for new bridge designs):
-  icon = speech bubbles A + ß above a suspension bridge. Built and tested on branch `d1-tasarim`, backup tag `backup/before-stage-d1` (local only). Not merged yet.
+- D1 (look B + Menti + six "yakında" tiles; samples shown, teacher chose B; icon = speech bubbles A + ß above a suspension
+  bridge after two rounds): merged (PR #2), deployed, approved by the teacher.
+- D2 (remembered language and level, placement test, level picker, road map, delete my data; plan approved with the new key,
+  German test hidden, 20 questions, "Bilmiyorum" button; samples approved): built and tested on branch `d2-seviye`,
+  backup tag `backup/before-stage-d2` (local only). Not merged yet.

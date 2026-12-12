@@ -1,0 +1,45 @@
+// Small shared building blocks in the D1 look (Lacivert ve Hardal).
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { MentiArt, type MentiPose } from './menti';
+
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { testId: string; kind?: 'cta' | 'main' | 'ghost' };
+
+const KIND = {
+  cta: 'bg-[var(--cta)] text-[var(--ink)] hover:bg-[var(--cta-dark)]',
+  main: 'bg-[var(--main)] text-white hover:bg-[var(--main-dark)]',
+  ghost: 'border-[1.5px] border-[var(--line)] bg-[var(--card)] text-[var(--main)] hover:border-[var(--main)]',
+};
+
+export function Button({ testId, kind = 'ghost', className = '', type = 'button', ...rest }: ButtonProps) {
+  return (
+    <button
+      type={type}
+      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] px-5 text-base font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--main)] disabled:cursor-not-allowed disabled:opacity-60 ${KIND[kind]} ${className}`}
+      data-testid={testId}
+      {...rest}
+    />
+  );
+}
+
+export function Card({ children, className = '', testId }: { children: ReactNode; className?: string; testId?: string }) {
+  return (
+    <div className={`rounded-[14px] border border-[var(--line)] bg-[var(--card)] p-4 ${className}`} data-testid={testId}>
+      {children}
+    </div>
+  );
+}
+
+/** The navy block with Menti and a title. */
+export function Hero({ pose, title, text, testId = 'hero' }: { pose: MentiPose; title: ReactNode; text?: ReactNode; testId?: string }) {
+  return (
+    <section className="flex items-center gap-4 rounded-[18px] bg-[var(--main)] p-5 text-white" data-testid={testId}>
+      <div className="menti-figure w-24 shrink-0 sm:w-32" data-testid="menti" data-pose={pose}>
+        <MentiArt pose={pose} title="Menti, Dil Köprüsü’nün maskotu" />
+      </div>
+      <div className="min-w-0">
+        <h1 className="text-2xl font-bold leading-tight sm:text-3xl">{title}</h1>
+        {text && <p className="mt-2 text-[15px] leading-relaxed text-[var(--hero-muted)]">{text}</p>}
+      </div>
+    </section>
+  );
+}

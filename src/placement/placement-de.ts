@@ -1,0 +1,78 @@
+// German placement test: 20 original questions written for Dil Köprüsü (Stage D2), 4 per level A1–C1.
+// HIDDEN until a German teacher has checked it (PLACEMENT_PUBLISHED.de in languages.ts). options[0] is correct.
+import type { SourceQuestion } from './placement-model.ts';
+
+const FILL = 'Boşluğa en uygun seçeneği seç.';
+const READ = 'Metni oku ve soruyu cevapla.';
+
+export const PLACEMENT_DE: SourceQuestion[] = [
+  // A1
+  { id: 'de-a1-1', level: 'A1', skill: 'grammar', instruction: FILL, prompt: 'Ich ____ aus der Türkei.',
+    options: ['komme', 'kommst', 'kommt', 'kommen'],
+    explanation: '“ich” ile fiil -e eki alır: ich komme. “kommst” du, “kommt” er/sie/es veya ihr, “kommen” wir/sie/Sie içindir.' },
+  { id: 'de-a1-2', level: 'A1', skill: 'vocabulary', instruction: FILL, prompt: 'Es ist kalt. Zieh deine ____ an!',
+    options: ['Jacke', 'Sonnenbrille', 'Badehose', 'Sandalen'],
+    explanation: 'Soğuk havada ceket/mont (Jacke) giyilir. Güneş gözlüğü, mayo ve sandalet sıcak havada kullanılır.' },
+  { id: 'de-a1-3', level: 'A1', skill: 'grammar', instruction: FILL, prompt: '____ wohnst du? – In Berlin.',
+    options: ['Wo', 'Wer', 'Was', 'Wann'],
+    explanation: 'Cevap bir yer (Berlin), bu yüzden “nerede” anlamındaki “Wo” ile sorulur. “Wer” kim, “Was” ne, “Wann” ne zaman demektir.' },
+  { id: 'de-a1-4', level: 'A1', skill: 'reading', instruction: READ, text: 'Lena ist 14 Jahre alt. Ihr Bruder Paul ist 9.',
+    prompt: 'Wer ist jünger?', options: ['Paul', 'Lena', 'Beide sind gleich alt.', 'Das steht nicht im Text.'],
+    explanation: 'Lena 14, Paul 9 yaşında; daha küçük (jünger) olan Paul.' },
+  // A2
+  { id: 'de-a2-1', level: 'A2', skill: 'grammar', instruction: FILL, prompt: 'Gestern ____ wir ins Kino gegangen.',
+    options: ['sind', 'haben', 'hatten', 'werden'],
+    explanation: '“gehen” gibi yer değiştirme bildiren fiiller Perfekt’i “sein” ile kurar: wir sind gegangen.' },
+  { id: 'de-a2-2', level: 'A2', skill: 'vocabulary', instruction: FILL, prompt: 'Ich habe Hunger. Ich möchte etwas ____.',
+    options: ['essen', 'trinken', 'schlafen', 'lesen'],
+    explanation: '“Hunger” açlık demektir; aç olan biri bir şey yemek (essen) ister. “trinken” içmek, “schlafen” uyumak, “lesen” okumaktır.' },
+  { id: 'de-a2-3', level: 'A2', skill: 'grammar', instruction: FILL, prompt: 'Ich gebe ____ Mann das Buch.',
+    options: ['dem', 'den', 'der', 'das'],
+    explanation: '“geben” fiilinde kitabı alan kişi Dativ’dir. “der Mann” Dativ’de “dem Mann” olur.' },
+  { id: 'de-a2-4', level: 'A2', skill: 'reading', instruction: READ,
+    text: 'BÄCKEREI: Montags geschlossen. Dienstag bis Samstag: 7–18 Uhr.',
+    prompt: 'Wann kann man am Dienstag Brot kaufen?', options: ['Um 8 Uhr', 'Um 6 Uhr', 'Um 19 Uhr', 'Am Dienstag gar nicht'],
+    explanation: 'Fırın salıdan cumartesiye 7:00–18:00 açık. Seçeneklerden yalnızca saat 8 bu aralıkta.' },
+  // B1
+  { id: 'de-b1-1', level: 'B1', skill: 'grammar', instruction: FILL, prompt: 'Ich weiß nicht, ob er morgen ____.',
+    options: ['kommt', 'kommen', 'komme', 'kommst'],
+    explanation: '“ob” yan cümle başlatır; fiil sona gider ve özneye (er) göre çekimlenir: ob er morgen kommt.' },
+  { id: 'de-b1-2', level: 'B1', skill: 'vocabulary', instruction: FILL, prompt: 'Kannst du mir bitte das Salz ____?',
+    options: ['geben', 'nehmen', 'bekommen', 'lassen'],
+    explanation: 'Sofrada tuzu birine vermek “geben” ile söylenir: Kannst du mir das Salz geben? “nehmen” almak, “bekommen” elde etmek, “lassen” bırakmak demektir.' },
+  { id: 'de-b1-3', level: 'B1', skill: 'grammar', instruction: FILL, prompt: 'Das ist der Freund, ____ ich gestern getroffen habe.',
+    options: ['den', 'der', 'dem', 'dessen'],
+    explanation: '“treffen” fiili Akkusativ ister (ich habe ihn getroffen). “der Freund” eril olduğu için Akkusativ’deki ilgi zamiri “den” olur.' },
+  { id: 'de-b1-4', level: 'B1', skill: 'reading', instruction: READ,
+    text: 'Liebe Anna, danke für die Einladung! Ich komme gern zu deiner Party, aber ich muss bis 20 Uhr arbeiten. Ist es okay, wenn ich später komme?',
+    prompt: 'Was möchte der Schreiber?', options: ['Später zur Party kommen', 'Die Party absagen', 'Am Sonntag arbeiten', 'Anna zum Essen einladen'],
+    explanation: 'Yazar 20:00’ye kadar çalıştığını söylüyor ve “daha geç gelsem olur mu?” diye soruyor: partiye geç gelmek istiyor.' },
+  // B2
+  { id: 'de-b2-1', level: 'B2', skill: 'grammar', instruction: FILL, prompt: 'Wenn ich mehr Zeit gehabt hätte, ____ ich dich besucht.',
+    options: ['hätte', 'würde', 'wäre', 'habe'],
+    explanation: 'Geçmişte gerçekleşmemiş koşul Konjunktiv II Vergangenheit ile anlatılır: hätte + Partizip II. “besuchen” Perfekt’i “haben” ile kurduğu için “hätte … besucht”.' },
+  { id: 'de-b2-2', level: 'B2', skill: 'vocabulary', instruction: FILL, prompt: 'Wegen technischer Probleme musste die Firma die Präsentation ____.',
+    options: ['verschieben', 'verhindern', 'vortäuschen', 'überzeugen'],
+    explanation: '“verschieben” ertelemek demektir: teknik sorunlar yüzünden sunum ileri bir tarihe kaldı. “verhindern” engellemek, “vortäuschen” -miş gibi yapmak, “überzeugen” ikna etmek demektir.' },
+  { id: 'de-b2-3', level: 'B2', skill: 'grammar', instruction: FILL, prompt: 'Der Brief ____ gestern abgeschickt.',
+    options: ['wurde', 'wird', 'hat', 'ist geworden'],
+    explanation: 'Mektup kendini göndermez; edilgen (Passiv) gerekir. “gestern” geçmiş zaman olduğu için Präteritum: wurde … abgeschickt. Perfekt olsaydı “ist … abgeschickt worden” olurdu.' },
+  { id: 'de-b2-4', level: 'B2', skill: 'reading', instruction: READ,
+    text: 'Obwohl das Homeoffice mehr Flexibilität bietet, berichten viele Beschäftigte, dass die Grenze zwischen Beruf und Privatleben zunehmend verschwimmt.',
+    prompt: 'Welches Problem wird beschrieben?', options: ['Beruf und Privatleben lassen sich schwerer trennen.', 'Die Beschäftigten haben weniger Flexibilität.', 'Die Büros sind zu voll.', 'Die Beschäftigten arbeiten lieber im Büro.'],
+    explanation: '“die Grenze … verschwimmt zunehmend” iş ile özel hayat arasındaki sınırın giderek bulanıklaştığını, yani ikisini ayırmanın zorlaştığını söylüyor.' },
+  // C1
+  { id: 'de-c1-1', level: 'C1', skill: 'grammar', instruction: FILL, prompt: '____ des schlechten Wetters fand das Konzert im Freien statt.',
+    options: ['Trotz', 'Wegen', 'Statt', 'Infolge'],
+    explanation: 'Kötü havaya rağmen konser açık havada yapıldı: “rağmen” anlamı “trotz” (+ Genitiv) ile verilir. “wegen” ve “infolge” sebep bildirir, “statt” yerine demektir.' },
+  { id: 'de-c1-2', level: 'C1', skill: 'vocabulary', instruction: FILL, prompt: 'Seine Argumente waren so ____, dass selbst die Kritiker zustimmen mussten.',
+    options: ['überzeugend', 'übertrieben', 'überflüssig', 'überrascht'],
+    explanation: '“überzeugend” ikna edici demektir; eleştirmenler bile katılmak zorunda kaldı. “übertrieben” abartılı, “überflüssig” gereksiz, “überrascht” şaşırmış demektir.' },
+  { id: 'de-c1-3', level: 'C1', skill: 'grammar', instruction: FILL, prompt: 'Hätte man die Warnung ernst genommen, ____ der Schaden vermieden werden können.',
+    options: ['hätte', 'wäre', 'würde', 'hat'],
+    explanation: 'Geçmişte gerçekleşmemiş bir olasılık: Konjunktiv II Vergangenheit. Kip fiili (können) ile edilgen yapı “hätte … vermieden werden können” şeklindedir.' },
+  { id: 'de-c1-4', level: 'C1', skill: 'reading', instruction: READ,
+    text: 'Der Autor räumt ein, dass die Daten lückenhaft sind, hält aber daran fest, dass der Gesamttrend eindeutig ist.',
+    prompt: 'Welche Aussage gibt die Position des Autors am besten wieder?', options: ['Der Trend ist trotz Lücken in den Daten klar.', 'Die Daten sind vollständig und der Trend ist klar.', 'Aus den Daten lässt sich kein Trend erkennen.', 'Die Daten zeigen, dass der Trend nur vorübergehend ist.'],
+    explanation: '“räumt ein” kabul eder (veriler eksik), “hält aber daran fest” yine de savunur (genel eğilim açık). Yani verilerdeki boşluklara rağmen eğilim nettir.' },
+];
