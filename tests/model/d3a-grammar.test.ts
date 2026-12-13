@@ -102,7 +102,7 @@ test('topic lookup and the first tab follow the learner\'s level', () => {
   assert.equal(defaultGrammarLevel('en', undefined), 'A1');
   assert.equal(defaultGrammarLevel('en', 'A1'), 'A1');
   assert.equal(defaultGrammarLevel('en', 'A2'), 'A2');
-  assert.equal(defaultGrammarLevel('en', 'C1'), 'B2'); // since D3b
+  assert.equal(defaultGrammarLevel('en', 'C1'), 'C1'); // since D3c
   assert.equal(defaultGrammarLevel('de', 'B1'), undefined);
 });
 

@@ -5,12 +5,13 @@ import { EN_A1 } from '../src/grammar/en-a1.ts';
 import { EN_A2 } from '../src/grammar/en-a2.ts';
 import { EN_B1 } from '../src/grammar/en-b1.ts';
 import { EN_B2 } from '../src/grammar/en-b2.ts';
+import { EN_C1 } from '../src/grammar/en-c1.ts';
 import { WHICH } from '../src/grammar/grammar-types.ts';
 
-const lines = ['# İngilizce dil bilgisi konuları (A1–B2) – kontrol listesi', '',
-  'Dil Köprüsü, D3a (A1–A2) ve D3b (B1–B2). Her konuda: Ne zaman?, yapı tablosu, 4 örnek, Dikkat! kutusu ve 5 alıştırma.',
+const lines = ['# İngilizce dil bilgisi konuları (A1–C1) – kontrol listesi', '',
+  'Dil Köprüsü, D3a (A1–A2), D3b (B1–B2) ve D3c (C1). Her konuda: Ne zaman?, yapı tablosu, 4 örnek, Dikkat! kutusu ve 5 alıştırma.',
   'Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkların yeri karışıktır (A–D).', ''];
-for (const [name, topics] of [['A1', EN_A1], ['A2', EN_A2], ['B1', EN_B1], ['B2', EN_B2]] as const) {
+for (const [name, topics] of [['A1', EN_A1], ['A2', EN_A2], ['B1', EN_B1], ['B2', EN_B2], ['C1', EN_C1]] as const) {
   lines.push(`## ${name}`, '');
   topics.forEach((t, n) => {
     lines.push(`### ${name}.${n + 1} · ${t.title}`, '', `*${t.hint}*`, '', `**Ne zaman?** ${t.when}`, '');

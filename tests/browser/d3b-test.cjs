@@ -29,12 +29,12 @@ const saved = (page) => page.evaluate((k) => localStorage.getItem(k), GRAMMAR);
 (async () => {
   const browser = await chromium.launch();
 
-  await check('B1 learner: list opens on B1; four tabs A1, A2, B1, B2 with 10 topics each in the approved order', async () => {
+  await check('B1 learner: list opens on B1; tabs A1–C1 with 10 topics each in the approved order', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('B1') } });
-    assert((await tid(page, 'grammar-tile-note').innerText()).includes('A1–B2 · 40 konu'), 'tile');
+    assert((await tid(page, 'grammar-tile-note').innerText()).includes('A1–C1 · 50 konu'), 'tile'); // since D3c
     await tid(page, 'section-grammar').click();
     assert((await tid(page, 'grammar-tab-B1').getAttribute('aria-selected')) === 'true', 'B1 selected');
-    assert((await page.locator('[role="tab"]').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')))).join('|') === 'A1, 10 konu|A2, 10 konu|B1, 10 konu|B2, 10 konu', 'tabs');
+    assert((await page.locator('[role="tab"]').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')))).join('|') === 'A1, 10 konu|A2, 10 konu|B1, 10 konu|B2, 10 konu|C1, 10 konu', 'tabs'); // C1 since D3c
     const tops = await page.locator('[role="tab"]').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
     assert(new Set(tops).size === 1, 'tabs on one row');
     const ids = await page.locator('[data-testid^="topic-en-"]').evaluateAll((els) => els.map((e) => e.dataset.testid));
