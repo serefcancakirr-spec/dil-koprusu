@@ -1,0 +1,35 @@
+// All grammar topics by language. Stage D3a: English A1 and A2 (10 + 10). German grammar comes after a German teacher's check.
+import type { LanguageId, Level } from '../languages.ts';
+import { EN_A1 } from './en-a1.ts';
+import { EN_A2 } from './en-a2.ts';
+import { arrangeTopic, type Topic } from './grammar-types.ts';
+
+export const GRAMMAR: Record<LanguageId, Topic[]> = {
+  en: [...EN_A1, ...EN_A2].map((topic, i) => arrangeTopic(topic, i)),
+  de: [],
+};
+
+/** Levels that have topics for a language, in order. */
+export function grammarLevels(language: LanguageId): Level[] {
+  const levels: Level[] = [];
+  for (const topic of GRAMMAR[language]) if (!levels.includes(topic.level)) levels.push(topic.level);
+  return levels;
+}
+
+export function topicsOf(language: LanguageId, level: Level): Topic[] {
+  return GRAMMAR[language].filter((topic) => topic.level === level);
+}
+
+export function topicById(id: string): Topic | undefined {
+  return Object.values(GRAMMAR).flat().find((topic) => topic.id === id);
+}
+
+/** The tab that opens first: the learner's level if it has topics, otherwise the highest level below it, otherwise the first. */
+export function defaultGrammarLevel(language: LanguageId, level: Level | undefined): Level | undefined {
+  const levels = grammarLevels(language);
+  if (!levels.length) return undefined;
+  if (!level) return levels[0];
+  const order = ['A1', 'A2', 'B1', 'B2', 'C1'];
+  const below = levels.filter((l) => order.indexOf(l) <= order.indexOf(level));
+  return below.length ? below[below.length - 1] : levels[0];
+}

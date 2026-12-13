@@ -1,0 +1,267 @@
+// Stage D3a: grammar topic list (level tabs), topic page, 5-question practice with Turkish explanations, and the result.
+// Progress is saved only when a practice is finished (dil-koprusu:grammar:v1).
+import { Fragment, useState, type ReactNode } from 'react';
+import { Button, Card, Hero } from '../components/ui';
+import type { MentiPose } from '../components/menti';
+import type { Language, Level } from '../languages';
+import { WHICH, GAP_INSTRUCTION, WHICH_INSTRUCTION, type Topic } from '../grammar/grammar-types';
+import { grammarLevels, topicsOf } from '../grammar/grammar';
+import type { GrammarProgress } from '../grammar/grammar-progress';
+
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+/** Turns `**bold**` into <strong>. */
+export function Rich({ text }: { text: string }) {
+  const parts = text.split(/\*\*(.+?)\*\*/g);
+  return <>{parts.map((p, i) => (i % 2 ? <strong key={i}>{p}</strong> : <Fragment key={i}>{p}</Fragment>))}</>;
+}
+
+function BackLink({ onClick, testId, children }: { onClick: () => void; testId: string; children: ReactNode }) {
+  return (
+    <button type="button" className="min-h-11 px-1 text-sm font-semibold text-[var(--main)] underline" onClick={onClick} data-testid={testId}>
+      {children}
+    </button>
+  );
+}
+
+export function GrammarList({ language, level, onLevel, progress, unreadable, onOpen, onBack }: {
+  language: Language;
+  level: Level;
+  onLevel: (level: Level) => void;
+  progress: GrammarProgress;
+  unreadable: boolean;
+  onOpen: (id: string) => void;
+  onBack: () => void;
+}) {
+  const levels = grammarLevels(language.id);
+  const topics = topicsOf(language.id, level);
+  return (
+    <section data-testid="grammar-list">
+      <BackLink onClick={onBack} testId="button-grammar-back">← {language.name} sayfası</BackLink>
+      <h1 className="mt-1 text-2xl font-bold">Dil bilgisi</h1>
+      <p className="mt-1 text-[15px] text-[var(--muted)]">Kısa Türkçe anlatım + 5 alıştırma. İstediğin konudan başla.</p>
+      {unreadable && (
+        <Card className="mt-3 border-[#b3261e]" testId="grammar-unreadable-note">
+          <p className="text-[15px] leading-relaxed">Bu cihazda okunamayan eski bir dil bilgisi kaydı var. Ona dokunmadık; bu ziyaretteki sonuçların kaydedilmeyecek.</p>
+        </Card>
+      )}
+      <div className="mt-4 flex gap-2" role="tablist" aria-label="Seviye">
+        {levels.map((l) => (
+          <button
+            key={l}
+            type="button"
+            role="tab"
+            aria-selected={l === level}
+            onClick={() => onLevel(l)}
+            className={`min-h-11 rounded-full px-4 text-[15px] font-semibold ${l === level ? 'bg-[var(--main)] text-white' : 'border-[1.5px] border-[var(--line)] bg-[var(--card)] text-[var(--main)] hover:border-[var(--main)]'}`}
+            data-testid={`grammar-tab-${l}`}
+          >
+            {l} · {topicsOf(language.id, l).length} konu
+          </button>
+        ))}
+      </div>
+      <ol className="mt-3 grid gap-2.5" data-testid="grammar-topics">
+        {topics.map((topic, i) => {
+          const result = progress.topics[topic.id];
+          return (
+            <li key={topic.id}>
+              <button
+                type="button"
+                onClick={() => onOpen(topic.id)}
+                className={`flex min-h-16 w-full items-center gap-3 rounded-[14px] border-[1.5px] bg-[var(--card)] p-3 text-left hover:border-[var(--main)] ${result ? 'border-[#9ccfb0]' : 'border-[var(--line)]'}`}
+                data-testid={`topic-${topic.id}`}
+                data-done={result ? 'yes' : 'no'}
+              >
+                <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-bold ${result ? 'bg-[#1d6b42] text-white' : 'bg-[var(--soft)] text-[var(--main)]'}`} aria-hidden="true">
+                  {result ? '✓' : i + 1}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-bold">{topic.title}</span>
+                  <span className="block text-sm text-[var(--muted)]">{topic.hint}</span>
+                </span>
+                {result && (
+                  <span className="shrink-0 text-sm font-semibold text-[#1d6b42]" data-testid={`topic-result-${topic.id}`}>
+                    {result.total}’te {result.correct} doğru
+                  </span>
+                )}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="mt-4 text-center text-sm text-[var(--muted)]" data-testid="grammar-later-note">B1, B2 ve C1 konuları sonraki aşamalarda eklenecek.</p>
+    </section>
+  );
+}
+
+export function GrammarTopic({ language, topic, number, count, onPractice, onBack }: {
+  language: Language;
+  topic: Topic;
+  number: number;
+  count: number;
+  onPractice: () => void;
+  onBack: () => void;
+}) {
+  return (
+    <article data-testid="grammar-topic">
+      <BackLink onClick={onBack} testId="button-topic-back">← Konular</BackLink>
+      <p className="mt-1 text-sm font-semibold text-[var(--muted)]" data-testid="topic-counter">{topic.level} · Konu {number} / {count}</p>
+      <h1 className="text-2xl font-bold" data-testid="topic-title">{topic.title}</h1>
+      <Card className="mt-3" testId="topic-when">
+        <p className="text-[16px] leading-relaxed"><strong>Ne zaman?</strong> <Rich text={topic.when} /></p>
+      </Card>
+      <h2 className="mt-5 text-lg font-bold">Yapı</h2>
+      <div className="mt-2 overflow-x-auto rounded-[14px] border border-[var(--line)] bg-[var(--card)]">
+        <table className="w-full border-collapse text-[15px]" data-testid="topic-table">
+          <thead>
+            <tr>
+              {topic.table.head.map((h, i) => (
+                <th key={i} scope="col" className="bg-[var(--soft)] px-3 py-2 text-left font-semibold text-[var(--main)]">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {topic.table.rows.map((row, r) => (
+              <tr key={r} className="border-t border-[var(--line)]">
+                {row.map((cell, c) => (
+                  <td key={c} className={`px-3 py-2 align-top ${c === 0 ? 'font-semibold' : ''}`}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h2 className="mt-5 text-lg font-bold">Örnekler</h2>
+      <Card className="mt-2 grid gap-3" testId="topic-examples">
+        {topic.examples.map(([en, tr]) => (
+          <div key={en} className="border-l-4 border-[var(--cta)] pl-3">
+            <p className="text-[17px] font-semibold" lang={language.id}>{en}</p>
+            <p className="text-[15px] text-[var(--muted)]">{tr}</p>
+          </div>
+        ))}
+      </Card>
+      <div className="mt-4 rounded-[14px] border border-[#e8cf8f] bg-[#fdf4dc] p-4" data-testid="topic-warning">
+        <p className="text-[16px] leading-relaxed text-[var(--ink)]"><strong>Dikkat!</strong> <Rich text={topic.warning} /></p>
+      </div>
+      <Button kind="cta" className="mt-5 w-full" testId="button-start-practice" onClick={onPractice}>
+        Alıştırmaya başla ({topic.exercises.length} soru)
+      </Button>
+    </article>
+  );
+}
+
+export function GrammarPractice({ language, topic, onDone, onQuit }: {
+  language: Language;
+  topic: Topic;
+  onDone: (correct: number) => void;
+  onQuit: () => void;
+}) {
+  const [index, setIndex] = useState(0);
+  const [chosen, setChosen] = useState<number | null>(null);
+  const [correct, setCorrect] = useState(0);
+  const exercise = topic.exercises[index];
+  const answered = chosen !== null;
+  const isWhich = exercise.prompt === WHICH;
+  const last = index + 1 === topic.exercises.length;
+
+  const choose = (i: number) => {
+    if (answered) return;
+    setChosen(i);
+    if (i === exercise.answer) setCorrect((c) => c + 1);
+  };
+  const next = () => {
+    if (last) {
+      onDone(correct);
+      return;
+    }
+    setIndex(index + 1);
+    setChosen(null);
+    window.scrollTo(0, 0);
+  };
+
+  return (
+    <section data-testid="grammar-practice" aria-labelledby="practice-prompt">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-sm font-semibold text-[var(--muted)]" data-testid="practice-counter">{topic.title} · Soru {index + 1} / {topic.exercises.length}</p>
+        <BackLink onClick={onQuit} testId="button-quit-practice">Konuya dön</BackLink>
+      </div>
+      <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[var(--line)]" aria-hidden="true">
+        <div className="h-full bg-[var(--main)]" style={{ width: `${((index + (answered ? 1 : 0)) / topic.exercises.length) * 100}%` }} />
+      </div>
+      <Card className="mt-4">
+        <p className="text-sm text-[var(--muted)]">{isWhich ? WHICH_INSTRUCTION : GAP_INSTRUCTION}</p>
+        <p id="practice-prompt" className="mt-2 text-[19px] font-semibold leading-snug" lang={isWhich ? 'tr' : language.id} data-testid="practice-prompt">{exercise.prompt}</p>
+      </Card>
+      <div className="mt-3 grid gap-2.5" role="radiogroup" aria-labelledby="practice-prompt">
+        {exercise.options.map((option, i) => {
+          const right = answered && i === exercise.answer;
+          const wrong = answered && i === chosen && i !== exercise.answer;
+          const style = right ? 'border-[#1d6b42] bg-[#e7f4ec]' : wrong ? 'border-[#b3261e] bg-[#fbeaea]' : 'border-[var(--line)] bg-[var(--card)]';
+          const badge = right ? 'bg-[#1d6b42] text-white' : wrong ? 'bg-[#b3261e] text-white' : 'bg-[var(--soft)] text-[var(--main)]';
+          return (
+            <button
+              key={option}
+              type="button"
+              role="radio"
+              aria-checked={chosen === i}
+              aria-disabled={answered}
+              onClick={() => choose(i)}
+              className={`flex min-h-13 items-center gap-3 rounded-[12px] border-[1.5px] p-3 text-left text-base ${style} ${answered ? 'cursor-default' : 'hover:border-[var(--main)]'}`}
+              data-testid={`practice-option-${i}`}
+              data-state={right ? 'right' : wrong ? 'wrong' : 'plain'}
+            >
+              <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-bold ${badge}`}>{LETTERS[i]}</span>
+              <span lang={language.id} className="flex-1">{option}</span>
+              {right && <span className="shrink-0 text-[13px] font-bold text-[#1d6b42]">doğru cevap</span>}
+              {wrong && <span className="shrink-0 text-[13px] font-bold text-[#b3261e]">senin cevabın</span>}
+            </button>
+          );
+        })}
+      </div>
+      {answered && (
+        <>
+          <Card className="mt-3" testId="practice-feedback">
+            <p className={`font-bold ${chosen === exercise.answer ? 'text-[#1d6b42]' : 'text-[#b3261e]'}`} data-testid="practice-verdict" aria-live="polite">
+              {chosen === exercise.answer ? 'Doğru!' : 'Bu sefer olmadı.'}
+            </p>
+            <p className="mt-1 text-[16px] leading-relaxed" data-testid="practice-explanation"><Rich text={exercise.explanation} /></p>
+          </Card>
+          <Button kind="cta" className="mt-4 w-full" testId="button-practice-next" onClick={next}>
+            {last ? 'Sonucu gör' : 'Sonraki soru'}
+          </Button>
+        </>
+      )}
+      {!answered && <p className="mt-3 text-center text-sm text-[var(--muted)]">Bir seçeneğe dokun; doğru cevap ve açıklaması hemen görünür.</p>}
+    </section>
+  );
+}
+
+export function GrammarResult({ topic, correct, nextTopic, onTopics, onRetry, onNext }: {
+  topic: Topic;
+  correct: number;
+  nextTopic: Topic | undefined;
+  onTopics: () => void;
+  onRetry: () => void;
+  onNext: () => void;
+}) {
+  const total = topic.exercises.length;
+  const pose: MentiPose = correct >= 4 ? 'cheer' : correct >= 2 ? 'encourage' : 'comfort';
+  const text = correct === total
+    ? 'Hepsi doğru. Bu konu sende!'
+    : correct >= 4
+      ? 'Çok iyi. Kaçırdığın soruya bir kez daha göz atabilirsin.'
+      : correct >= 2
+        ? 'Yolun yarısındasın. Konuyu bir kez daha okuyup yeniden dene.'
+        : 'Sorun değil, herkes böyle başlar. Konuyu yeniden oku, sonra tekrar dene.';
+  return (
+    <section data-testid="grammar-result">
+      <Hero pose={pose} title={`${total}’te ${correct} doğru`} text={text} testId="grammar-result-hero" />
+      <p className="mt-3 text-center text-sm text-[var(--muted)]">{topic.title}: sonucun kaydedildi.</p>
+      {nextTopic && (
+        <Button kind="cta" className="mt-4 w-full" testId="button-next-topic" onClick={onNext}>Sonraki konu: {nextTopic.title}</Button>
+      )}
+      <Button className="mt-3 w-full" testId="button-retry-topic" onClick={onRetry}>Konuyu yeniden çalış</Button>
+      <Button className="mt-3 w-full" testId="button-result-topics" onClick={onTopics}>Konu listesine dön</Button>
+    </section>
+  );
+}
