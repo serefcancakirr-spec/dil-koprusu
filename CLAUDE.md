@@ -20,6 +20,8 @@ Reply in the language the teacher writes in (usually Turkish).
   (`LEVELS` = A1–C1; C2 only if the teacher asks). Explanations and interface in Turkish.
 - Built in parallel with the AI Exam Survival site.
 - Do NOT add: hearts/energy limits, streak pressure, leagues, XP, chat with strangers, ads, paywalls.
+  Exception (teacher's wish at the D4 plan, Dec 2026): a gentle weekly view "Bu hafta N gün çalıştın" (7 dots Monday–Sunday,
+  nothing resets, missed days never red, Menti congratulates on Sunday). No counting streak, no loss, no reminders.
 - German content must be checked by a German teacher (the teacher will find one) before it is published.
 - Recordings: made once offline with free open-source voice models (no live service). Kokoro has no German voice:
   for German try another free offline model (e.g. Piper) and let the teacher choose by listening to samples.
@@ -37,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 51/51; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 65/65; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -63,6 +65,25 @@ Reply in the language the teacher writes in (usually Turkish).
   (4–5 cheer, 2–3 encourage, 0–1 comfort) and "Sonraki konu" / "Konuyu yeniden çalış" / "Konu listesine dön".
   The English "Dil bilgisi" tile is a real button ("açık", "A1–C1 · 50 konu · N bitti"); other tiles stay "yakında".
 - Review list for the teacher: `docs/dil-bilgisi-konulari.md` (rebuild with `node scripts/grammar-list.ts`).
+
+## Reading and word deck (Stage D4a: English A1–A2; D4b B1–B2 and D4c C1 to come)
+- Stories: `src/reading/en-a1-stories.ts`, `en-a2-stories.ts` (original texts written for the app; 2 stories per level × 3 chapters;
+  A1 about 80–105 words per chapter, A2 about 110–140). "The New Neighbour", chapter 1 "A Truck Next Door" is the teacher's approved
+  sample: keep it word for word. Ids `en-a1-new-neighbour`, `en-a1-grandpa-village`, `en-a2-lost-phone`, `en-a2-cooking-contest`;
+  chapter ids `<story id>-<n>` are saved, never rename. The B1 sample "The Last Bus" (approved at the D4 plan) belongs to D4b.
+- Text marks glossed words as `[[key]]`; `glosses[key]` = `{word? (card headword), tr, pos, note?}` (8–12 per chapter, each marked
+  once). Two questions per chapter, options[0] correct, then moved to `(g + 3i + 1) % 4` (g = chapter number over all English
+  chapters), Turkish explanations. Types and helpers (`sentences`, `sentenceOf`, `glossNote`) in `reading-types.ts`; `stories.ts`
+  has `STORIES` ({en, de: []}), `readingLevels`, `defaultReadingLevel`, `chapterById`, `cardInfo`.
+- Pages `src/pages/reading-pages.tsx`: list with level tabs (learner's level or the highest below), "Bölüm N’den devam et",
+  chapter chips; chapter = text, tap a word → bottom panel (meaning, part of speech, note, "Desteme ekle" / "Destende ✓"),
+  2 questions (lock after one tap), "Bölümü bitir" appears after both; done screen with Menti, weekly view, next chapter.
+- Word deck `src/pages/words-pages.tsx` + `src/words/words-model.ts` (teacher approved rules): card front = headword, its story
+  sentence and "Story · Bölüm N"; "Anlamını göster"; "Tekrar göster" (step 0, back later today) / "Biliyorum" (next review after
+  1, 3, 7, 14, then every 30 days). At most 20 answers a day (`DAILY_LIMIT`), then Menti: "Bugünlük bu kadar". Real counts only.
+- Weekly view `src/pages/week-card.tsx` + `src/words/week.ts`: on the language page, the deck page and the chapter-done screen.
+  A day counts with a finished chapter (reading `days`) or at least one deck answer (words `days`).
+- Review list for the teacher: `node scripts/story-list.ts` writes `docs/okuma-hikayeleri.md`.
 
 ## Placement test (Stage D2)
 - `src/placement/placement-en.ts` and `placement-de.ts`: 20 original questions each, 4 per level A1–C1 (grammar, vocabulary,
@@ -104,6 +125,12 @@ Reply in the language the teacher writes in (usually Turkish).
 - `dil-koprusu:grammar:v1` (Stage D3a, teacher approved): `{version: 1, topics: {<topic id>: {correct, total, date: 'YYYY-MM-DD'}}}`,
   the last finished practice of each topic. Written only when the 5th question of a practice is finished (leaving in the middle
   saves nothing). Code: `src/grammar/grammar-progress.ts` (same unreadable rule: note on the list, never overwritten) and `use-grammar.ts`.
+- `dil-koprusu:reading:v1` (Stage D4a, teacher approved): `{version: 1, chapters: {<chapter id>: 'YYYY-MM-DD'}, days: ['YYYY-MM-DD'…]}`
+  (finished chapters with the last finish date; `days` = dates with a finished chapter, newest 14). Written only when "Bölümü bitir"
+  is tapped (both questions answered). Code: `src/reading/reading-progress.ts`, `use-reading.ts` (same unreadable rule).
+- `dil-koprusu:words:v1` (Stage D4a, teacher approved): `{version: 1, cards: {<chapter id>:<gloss key>: {added, due, step}},
+  reviews: {date, count}, days: [...]}`. Written only on "Desteme ekle", "Tekrar göster" and "Biliyorum". Code:
+  `src/words/words-model.ts`, `use-words.ts` (same unreadable rule).
 - `src/storage-keys.ts`: `APP_STORAGE_KEYS` lists every key; "Bu cihazdaki verilerimi sil" removes exactly these and nothing else.
 - Every future key starts with `dil-koprusu:` and ends with a version (`:v1`), needs the teacher's approval and is listed here.
 
@@ -121,4 +148,9 @@ Reply in the language the teacher writes in (usually Turkish).
 - D3b (B1–B2, 20 topics, no new key; topic list and two samples approved): built and tested on branch `d3b-dil-bilgisi`,
   backup tag `backup/before-stage-d3b` (local only); merged (PR #5), deployed, approved by the teacher.
 - D3c (C1, 10 topics, no new key; topic list and two samples approved): built and tested on branch `d3c-dil-bilgisi`,
-  backup tag `backup/before-stage-d3c` (local only). Not merged yet. English grammar is then complete (A1–C1, 50 topics).
+  backup tag `backup/before-stage-d3c` (local only); merged (PR #6), deployed, approved by the teacher. English grammar is complete
+  (A1–C1, 50 topics).
+- D4 split by the teacher: D4a English A1–A2 stories + word deck, D4b B1–B2, D4c C1. Plan approved with the two new keys
+  (`reading:v1`, `words:v1`), the deck rules (1, 3, 7, 14, 30 days, 20 a day) and the sample stories; the teacher asked for a
+  streak and chose the gentle weekly view. D4a (4 stories, 12 chapters, 24 questions, 123 words to tap): built and tested on branch
+  `d4a-okuma`, backup tag `backup/before-stage-d4a` (local only). Not merged yet.

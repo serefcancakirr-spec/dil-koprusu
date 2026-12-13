@@ -3,6 +3,9 @@ import { Button, Card, Hero } from '../components/ui';
 import { GRAMMAR, grammarLevels } from '../grammar/grammar';
 import { PLACEMENT_PUBLISHED, SECTIONS, comingSoonText, type Language } from '../languages';
 import { turkishDate, type LanguageProgress } from '../profile/profile-model';
+import { STORIES, readingLevels } from '../reading/stories';
+import type { Week } from '../words/week';
+import { WeekCard } from './week-card';
 
 interface Props {
   language: Language;
@@ -14,15 +17,45 @@ interface Props {
   onGrammar: () => void;
   /** Finished grammar topics of this language. */
   grammarDone: number;
+  onReading: () => void;
+  onWords: () => void;
+  /** Finished story chapters of this language. */
+  chaptersDone: number;
+  /** Words in this language's deck and cards due today. */
+  deckCount: number;
+  dueCount: number;
+  week: Week;
+}
+
+function OpenTile({ id, icon, name, note, onClick }: { id: string; icon: string; name: string; note: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="rounded-[14px] border-[1.5px] border-[var(--main)] bg-[var(--card)] p-3.5 text-left hover:bg-[var(--soft)]"
+      data-testid={`section-${id}`}
+    >
+      <div className="flex items-start justify-between gap-2">
+        <span className="text-2xl" aria-hidden="true">{icon}</span>
+        <span className="rounded-full bg-[var(--main)] px-2 py-0.5 text-xs font-semibold text-white">açık</span>
+      </div>
+      <p className="mt-1.5 font-bold">{name}</p>
+      <p className="text-sm text-[var(--muted)]" data-testid={`${id}-tile-note`}>{note}</p>
+    </button>
+  );
 }
 
 const SOURCE_TEXT = { test: 'seviye testine göre', self: 'kendi seçimin', start: 'baştan başladın' } as const;
 
-export function LanguageHome({ language, progress, onTest, onPick, onStartA1, onRoadmap, onGrammar, grammarDone }: Props) {
+export function LanguageHome({ language, progress, onTest, onPick, onStartA1, onRoadmap, onGrammar, grammarDone, onReading, onWords, chaptersDone, deckCount, dueCount, week }: Props) {
   const testOpen = PLACEMENT_PUBLISHED[language.id];
   const grammarCount = GRAMMAR[language.id].length;
   const grammarRange = grammarLevels(language.id);
   const grammarRangeText = grammarRange.length > 1 ? `${grammarRange[0]}–${grammarRange[grammarRange.length - 1]}` : grammarRange[0];
+  const stories = STORIES[language.id];
+  const readingRange = readingLevels(language.id);
+  const readingRangeText = readingRange.length > 1 ? `${readingRange[0]}–${readingRange[readingRange.length - 1]}` : readingRange[0];
+  const openNow = (id: string) => (id === 'grammar' ? grammarCount > 0 : id === 'reading' || id === 'words' ? stories.length > 0 : false);
   return (
     <>
       {progress ? (
@@ -58,32 +91,32 @@ export function LanguageHome({ language, progress, onTest, onPick, onStartA1, on
         </section>
       )}
 
+      {stories.length > 0 && <div className="mt-6"><WeekCard week={week} /></div>}
+
       <section className="mt-7" data-testid="coming-soon" aria-live="polite">
         <h2 className="text-xl font-bold">Bölümler</h2>
         <p className="mt-1 text-[15px] text-[var(--muted)]">
           {grammarCount
-            ? `${language.name} dil bilgisi açıldı (${grammarRangeText}). Diğer bölümler yakında, her biri kendi aşamasında açılacak.`
+            ? `${language.name} dil bilgisi açıldı (${grammarRangeText}).${stories.length ? ` Okuma (${readingRangeText}) ve kelime destesi de açık.` : ''} Diğer bölümler yakında, her biri kendi aşamasında açılacak.`
             : comingSoonText(language)}
         </p>
         <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {SECTIONS.filter((s) => s.id !== 'roadmap').map((section) =>
-            section.id === 'grammar' && grammarCount ? (
-              <button
+            openNow(section.id) ? (
+              <OpenTile
                 key={section.id}
-                type="button"
-                onClick={onGrammar}
-                className="rounded-[14px] border-[1.5px] border-[var(--main)] bg-[var(--card)] p-3.5 text-left hover:bg-[var(--soft)]"
-                data-testid={`section-${section.id}`}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <span className="text-2xl" aria-hidden="true">{section.icon}</span>
-                  <span className="rounded-full bg-[var(--main)] px-2 py-0.5 text-xs font-semibold text-white">açık</span>
-                </div>
-                <p className="mt-1.5 font-bold">{section.name}</p>
-                <p className="text-sm text-[var(--muted)]" data-testid="grammar-tile-note">
-                  {grammarRangeText} · {grammarCount} konu{grammarDone ? ` · ${grammarDone} bitti` : ''}
-                </p>
-              </button>
+                id={section.id}
+                icon={section.icon}
+                name={section.name}
+                onClick={section.id === 'grammar' ? onGrammar : section.id === 'reading' ? onReading : onWords}
+                note={section.id === 'grammar'
+                  ? `${grammarRangeText} · ${grammarCount} konu${grammarDone ? ` · ${grammarDone} bitti` : ''}`
+                  : section.id === 'reading'
+                    ? `${readingRangeText} · ${stories.length} hikâye${chaptersDone ? ` · ${chaptersDone} bölüm bitti` : ''}`
+                    : deckCount
+                      ? `${deckCount} kelime · bugün ${dueCount} tekrar sırada`
+                      : 'Hikâyelerden kelime ekle'}
+              />
             ) : (
               <Card key={section.id} className="p-3.5" testId={`section-${section.id}`}>
                 <div className="flex items-start justify-between gap-2">

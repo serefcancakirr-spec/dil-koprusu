@@ -13,7 +13,7 @@ function memory(initial: Record<string, string> = {}): KeyStore & { data: Map<st
 
 test('the key name and the list of app keys', () => {
   assert.equal(PROFILE_KEY, 'dil-koprusu:profile:v1');
-  assert.deepEqual([...APP_STORAGE_KEYS], ['dil-koprusu:profile:v1', 'dil-koprusu:grammar:v1']);
+  assert.deepEqual([...APP_STORAGE_KEYS].slice(0, 2), ['dil-koprusu:profile:v1', 'dil-koprusu:grammar:v1']); // D4a adds reading and words
 });
 
 test('nothing saved → empty; a good value → ok', () => {

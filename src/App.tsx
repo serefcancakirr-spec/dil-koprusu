@@ -1,6 +1,7 @@
 // Dil Köprüsü. D0: language choice. D1: look B + Menti. D2: the choice and level are remembered on this device
 // (`dil-koprusu:profile:v1`), placement test, level picker and road map. D3a: English A1–A2 grammar with progress
-// (`dil-koprusu:grammar:v1`). No account, no server, no live AI.
+// (`dil-koprusu:grammar:v1`). D4a: English A1–A2 stories (`dil-koprusu:reading:v1`), the word deck
+// (`dil-koprusu:words:v1`) and the weekly view. No account, no server, no live AI.
 import { useEffect, useState } from 'react';
 import { MentiArt } from './components/menti';
 import { Button, Card } from './components/ui';
@@ -17,6 +18,15 @@ import { Roadmap } from './pages/roadmap';
 import { chooseLanguage, localDate, setProgress } from './profile/profile-model';
 import { useProfile } from './profile/use-profile';
 import { InstallAppButton, UpdateNotice } from './pwa/pwa-ui';
+import { ChapterDone, ChapterView, ReadingList } from './pages/reading-pages';
+import { ReviewPage, WordsPage, deckOf } from './pages/words-pages';
+import { STORIES, chapterById, defaultReadingLevel } from './reading/stories';
+import { finishedCount } from './reading/reading-progress';
+import { useReading } from './reading/use-reading';
+import { headword } from './reading/reading-types';
+import { useWords } from './words/use-words';
+import { dueCards } from './words/words-model';
+import { weekOf } from './words/week';
 
 type View =
   | { name: 'choose' }
@@ -28,11 +38,18 @@ type View =
   | { name: 'grammar'; level?: Level }
   | { name: 'topic'; id: string }
   | { name: 'practice'; id: string; run: number }
-  | { name: 'grammar-result'; id: string; correct: number };
+  | { name: 'grammar-result'; id: string; correct: number }
+  | { name: 'reading'; level?: Level }
+  | { name: 'chapter'; chapterId: string }
+  | { name: 'chapter-done'; chapterId: string; correct: number }
+  | { name: 'words' }
+  | { name: 'review'; start: string[] };
 
 export default function App() {
   const { state, profile, save, clear } = useProfile();
   const grammar = useGrammar();
+  const reading = useReading();
+  const words = useWords();
   // A saved language opens its page at once; otherwise the language choice.
   const [view, setView] = useState<View>(profile ? { name: 'language' } : { name: 'choose' });
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -45,6 +62,12 @@ export default function App() {
   const language = profile && view.name !== 'choose' ? languageById(profile.current) ?? null : null;
   const progress = language ? profile?.languages[language.id] : undefined;
   const topic = 'id' in view ? topicById(view.id) : undefined;
+  const today = localDate(new Date());
+  const found = 'chapterId' in view ? chapterById(view.chapterId) : undefined;
+  const deck = language ? deckOf(words.state.progress, language) : [];
+  const deckIds = new Set(deck.map((c) => c.id));
+  const due = dueCards(words.state.progress, today, (id) => deckIds.has(id));
+  const week = weekOf(today, reading.state.progress.days, words.state.progress.days);
 
   const choose = (id: LanguageId) => {
     save(chooseLanguage(profile, id));
@@ -64,6 +87,8 @@ export default function App() {
   const deleteData = () => {
     clear();
     grammar.reset();
+    reading.reset();
+    words.reset();
     setConfirmDelete(false);
     setDeleted(true);
     setView({ name: 'choose' });
@@ -119,6 +144,12 @@ export default function App() {
             onRoadmap={() => setView({ name: 'roadmap' })}
             onGrammar={() => setView({ name: 'grammar' })}
             grammarDone={doneCount(grammar.state.progress, GRAMMAR[language.id].map((t) => t.id))}
+            onReading={() => setView({ name: 'reading' })}
+            onWords={() => setView({ name: 'words' })}
+            chaptersDone={finishedCount(reading.state.progress, STORIES[language.id].flatMap((s) => s.chapters.map((c) => c.id)))}
+            deckCount={deck.length}
+            dueCount={due.length}
+            week={week}
           />
         )}
         {language && view.name === 'test' && <PlacementTest language={language} onDone={testDone} onQuit={() => setView({ name: 'language' })} />}
@@ -182,6 +213,79 @@ export default function App() {
           );
         })()}
 
+        {language && view.name === 'reading' && (() => {
+          const level = view.level ?? defaultReadingLevel(language.id, progress?.level);
+          if (!level) return null;
+          return (
+            <ReadingList
+              language={language}
+              level={level}
+              onLevel={(l) => setView({ name: 'reading', level: l })}
+              progress={reading.state.progress}
+              unreadable={reading.state.status === 'unreadable'}
+              onOpen={(chapterId) => setView({ name: 'chapter', chapterId })}
+              onBack={() => setView({ name: 'language' })}
+            />
+          );
+        })()}
+        {language && view.name === 'chapter' && found && (
+          <ChapterView
+            key={found.chapter.id}
+            language={language}
+            story={found.story}
+            chapter={found.chapter}
+            inDeck={(key) => {
+              const word = headword(key, found.chapter.glosses[key]);
+              return deck.some((c) => headword(c.key, c.gloss) === word);
+            }}
+            onAdd={(key) => words.add(`${found.chapter.id}:${key}`, today)}
+            onFinish={(correct) => {
+              reading.finish(found.chapter.id, today);
+              setView({ name: 'chapter-done', chapterId: found.chapter.id, correct });
+            }}
+            onBack={() => setView({ name: 'reading', level: found.story.level })}
+          />
+        )}
+        {language && view.name === 'chapter-done' && found && (
+          <ChapterDone
+            language={language}
+            story={found.story}
+            chapter={found.chapter}
+            correct={view.correct}
+            week={week}
+            deckCount={deck.length}
+            onNext={() => {
+              const next = found.story.chapters[found.chapter.number];
+              if (next) setView({ name: 'chapter', chapterId: next.id });
+            }}
+            onStories={() => setView({ name: 'reading', level: found.story.level })}
+            onDeck={() => setView({ name: 'words' })}
+          />
+        )}
+        {language && view.name === 'words' && (
+          <WordsPage
+            language={language}
+            progress={words.state.progress}
+            today={today}
+            due={due}
+            week={week}
+            unreadable={words.state.status === 'unreadable'}
+            onReview={() => setView({ name: 'review', start: due })}
+            onReading={() => setView({ name: 'reading' })}
+            onBack={() => setView({ name: 'language' })}
+          />
+        )}
+        {language && view.name === 'review' && (
+          <ReviewPage
+            language={language}
+            progress={words.state.progress}
+            today={today}
+            start={view.start}
+            onAnswer={(id, known) => words.answer(id, known, today)}
+            onDone={() => setView({ name: 'words' })}
+          />
+        )}
+
         <div className="mt-7 empty:hidden">
           <InstallAppButton testId="button-install-app" />
         </div>
@@ -191,7 +295,7 @@ export default function App() {
         <p>AI Kulübü · Hesap yok, reklam yok. Verilerin yalnızca bu cihazda.</p>
         {confirmDelete ? (
           <div className="mx-auto mt-3 max-w-md rounded-[14px] border border-[var(--line)] bg-[var(--card)] p-3 text-[var(--ink)]" data-testid="delete-confirm">
-            <p className="font-semibold">Dil seçimin, seviyelerin, test ve alıştırma sonuçların bu cihazdan silinsin mi? Bu geri alınamaz.</p>
+            <p className="font-semibold">Dil seçimin, seviyelerin, test ve alıştırma sonuçların, okuduğun bölümler ve kelime desten bu cihazdan silinsin mi? Bu geri alınamaz.</p>
             <div className="mt-3 flex flex-wrap justify-center gap-3">
               <Button kind="main" testId="button-delete-yes" onClick={deleteData}>Evet, sil</Button>
               <Button testId="button-delete-no" onClick={() => setConfirmDelete(false)}>Vazgeç</Button>

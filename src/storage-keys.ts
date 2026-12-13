@@ -3,4 +3,8 @@
 export const PROFILE_KEY = 'dil-koprusu:profile:v1';
 /** Stage D3a (teacher approved): finished grammar topics, last practice score and date. */
 export const GRAMMAR_KEY = 'dil-koprusu:grammar:v1';
-export const APP_STORAGE_KEYS = [PROFILE_KEY, GRAMMAR_KEY] as const;
+/** Stage D4a (teacher approved): finished story chapters and the days with reading, for the weekly view. */
+export const READING_KEY = 'dil-koprusu:reading:v1';
+/** Stage D4a (teacher approved): the word deck (cards, next review dates, today's reviews, days with reviews). */
+export const WORDS_KEY = 'dil-koprusu:words:v1';
+export const APP_STORAGE_KEYS = [PROFILE_KEY, GRAMMAR_KEY, READING_KEY, WORDS_KEY] as const;
