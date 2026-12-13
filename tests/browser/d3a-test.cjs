@@ -44,8 +44,8 @@ async function practice(page, topicNumber, rightCount) {
     const tile = tid(page, 'section-grammar');
     assert((await tile.evaluate((el) => el.tagName)) === 'BUTTON', 'tile is a button');
     const text = await tile.innerText();
-    assert(text.includes('açık') && text.includes('A1–B2 · 40 konu'), text); // since D3b
-    assert((await tid(page, 'coming-soon').innerText()).includes('İngilizce dil bilgisi açıldı (A1–B2)'), 'section text');
+    assert(text.includes('açık') && text.includes('A1–C1 · 50 konu'), text); // since D3c
+    assert((await tid(page, 'coming-soon').innerText()).includes('İngilizce dil bilgisi açıldı (A1–C1)'), 'section text');
     for (const id of ['reading', 'listening', 'speaking', 'words']) assert((await tid(page, `section-${id}`).innerText()).includes('yakında'), id);
     await tid(page, 'language-chip').click();
     await tid(page, 'button-language-de').click();
@@ -62,7 +62,7 @@ async function practice(page, topicNumber, rightCount) {
     assert((await page.locator('[data-testid^="topic-en-a1-"]').count()) === 10, '10 A1 topics');
     await tid(page, 'grammar-tab-A2').click();
     assert((await page.locator('[data-testid^="topic-en-a2-"]').count()) === 10, '10 A2 topics');
-    assert((await tid(page, 'grammar-later-note').innerText()) === 'C1 konuları sonraki aşamada eklenecek.', 'later note'); // since D3b
+    assert(!(await tid(page, 'grammar-later-note').count()), 'no "later" note once A1–C1 are all there'); // since D3c
     assert(await saved(page) === null, 'nothing saved by a visit');
     await context.close();
     ({ context, page } = await open(browser, { seed: { [PROFILE]: profile('A2') } }));
