@@ -153,4 +153,4 @@ Reply in the language the teacher writes in (usually Turkish).
 - D4 split by the teacher: D4a English A1–A2 stories + word deck, D4b B1–B2, D4c C1. Plan approved with the two new keys
   (`reading:v1`, `words:v1`), the deck rules (1, 3, 7, 14, 30 days, 20 a day) and the sample stories; the teacher asked for a
   streak and chose the gentle weekly view. D4a (4 stories, 12 chapters, 24 questions, 123 words to tap): built and tested on branch
-  `d4a-okuma`, backup tag `backup/before-stage-d4a` (local only). Not merged yet.
+  `d4a-okuma`, backup tag `backup/before-stage-d4a` (local only); merged (PR #7), deployed. Waiting for the teacher's tablet test.
