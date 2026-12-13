@@ -37,7 +37,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 41/41; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 46/46; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -47,17 +47,19 @@ Reply in the language the teacher writes in (usually Turkish).
 - Pure modules that Node tests import directly use `.ts` in their imports (`src/languages.ts`, `src/profile/profile-model.ts`,
   `src/placement/*`, `src/grammar/*` except `use-grammar.ts`, `src/storage-keys.ts`).
 
-## Grammar (Stage D3a: English A1–A2)
+## Grammar (Stage D3a: English A1–A2, D3b: B1–B2)
 - `src/grammar/en-a1.ts`, `en-a2.ts`: 10 + 10 topics written for the app (ids `en-a1-be` … `en-a2-present-perfect-intro`, saved,
   never rename). Each: title, hint, "Ne zaman?" (Turkish), structure table, 4 examples [English, Turkish], "Dikkat!" box, 5 questions
   (a gap "____" or "Hangi cümle doğru?"; options[0] correct in the source, Turkish explanation; `**bold**` allowed).
-  "to be" and "Past Simple" were the approved samples: keep their text. `grammar.ts`: `GRAMMAR` (answers placed at
+  "to be" and "Past Simple" were the approved samples: keep their text.
+  D3b: `en-b1.ts`, `en-b2.ts`, 10 + 10 topics in the same shape (ids `en-b1-present-perfect` … `en-b2-be-used-to`); approved samples
+  "Present Perfect: for, since, just, already, yet" (B1) and "Tahmin: must, might, can’t (have)" (B2, 7th topic): keep their text. `grammar.ts`: `GRAMMAR` (answers placed at
   (topic index + 3i + 1) mod 4, so A–D are used equally), `topicsOf`, `topicById`, `defaultGrammarLevel` (the learner's level or the
   highest level below it). German grammar (`GRAMMAR.de`) stays empty until a German teacher can check it.
-- `src/pages/grammar-pages.tsx`: list with level tabs (✓ and "5’te N doğru" on finished topics; note that B1–C1 come later),
+- `src/pages/grammar-pages.tsx`: list with level tabs (one row: level, "N konu" under it; ✓ and "5’te N doğru" on finished topics; a note names the levels still to come, now C1),
   topic page, practice (tap = locked; green right answer, red "senin cevabın", explanation, "Sonraki soru"), result with Menti
   (4–5 cheer, 2–3 encourage, 0–1 comfort) and "Sonraki konu" / "Konuyu yeniden çalış" / "Konu listesine dön".
-  The English "Dil bilgisi" tile is a real button ("açık", "A1–A2 · 20 konu · N bitti"); other tiles stay "yakında".
+  The English "Dil bilgisi" tile is a real button ("açık", "A1–B2 · 40 konu · N bitti"); other tiles stay "yakında".
 - Review list for the teacher: `docs/dil-bilgisi-konulari.md` (rebuild with `node scripts/grammar-list.ts`).
 
 ## Placement test (Stage D2)
@@ -113,4 +115,6 @@ Reply in the language the teacher writes in (usually Turkish).
   backup tag `backup/before-stage-d2` (local only); merged (PR #3), deployed, approved by the teacher.
 - D3 split: D3a English A1–A2, D3b B1–B2, D3c C1 (German grammar after a German teacher's check). D3a (20 topics, progress saved
   under the new key; plan and the two sample topics approved): built and tested on branch `d3a-dil-bilgisi`, backup tag
-  `backup/before-stage-d3a` (local only). Not merged yet.
+  `backup/before-stage-d3a` (local only); merged (PR #4), deployed, approved by the teacher.
+- D3b (B1–B2, 20 topics, no new key; topic list and two samples approved): built and tested on branch `d3b-dil-bilgisi`,
+  backup tag `backup/before-stage-d3b` (local only). Not merged yet.

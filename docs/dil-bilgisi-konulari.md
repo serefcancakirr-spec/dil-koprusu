@@ -1,6 +1,6 @@
-# İngilizce dil bilgisi konuları (A1–A2) – kontrol listesi
+# İngilizce dil bilgisi konuları (A1–B2) – kontrol listesi
 
-Dil Köprüsü, D3a. Her konuda: Ne zaman?, yapı tablosu, 4 örnek, Dikkat! kutusu ve 5 alıştırma.
+Dil Köprüsü, D3a (A1–A2) ve D3b (B1–B2). Her konuda: Ne zaman?, yapı tablosu, 4 örnek, Dikkat! kutusu ve 5 alıştırma.
 Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkların yeri karışıktır (A–D).
 
 ## A1
@@ -796,3 +796,796 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 5. “Have you ever been to Erzurum?” “No, I \_\_\_\_.”  
    **haven’t** / didn’t / hasn’t / wasn’t  
    *Kısa cevapta soru fiili tekrarlanır: Have…? → No, I haven’t.*
+
+## B1
+
+### B1.1 · Present Perfect: for, since, just, already, yet
+
+*Beş yıldır burada yaşıyorum.*
+
+**Ne zaman?** Geçmişte başlayıp hâlâ süren durumlar (for / since), az önce olan şeyler (just) ve beklenen bir şeyin olup olmadığı (already / yet) için. A2’de deneyimleri görmüştük; burada şimdiyle bağlantıyı çalışıyoruz.
+
+| Kelime | Anlamı | Örnek |
+| --- | --- | --- |
+| for | süre (… -dır) | for two years, for a long time |
+| since | başlangıç noktası (… -den beri) | since 2020, since Monday |
+| just | az önce (fiilden önce) | I’ve just eaten. |
+| already | çoktan, zaten (fiilden önce) | She’s already left. |
+| yet | henüz / … mı? (cümle sonunda; olumsuz ve soru) | I haven’t finished yet. Have you finished yet? |
+
+**Örnekler**
+
+- I’ve lived in Eskişehir for five years. = Beş yıldır Eskişehir’de yaşıyorum.
+- We’ve known each other since primary school. = İlkokuldan beri birbirimizi tanıyoruz.
+- The film has just started. = Film az önce başladı.
+- Have you done your homework yet? = Ödevini yaptın mı?
+
+**Dikkat!** Türkçede “Beş yıldır burada yaşıyorum” şimdiki zamanla söylenir, İngilizcede Present Perfect gerekir: “I am living here for five years” yanlış, **I have lived here for five years** doğru. **for** + süre, **since** + başlangıç: “since three years” yanlış, **for three years** doğru.
+
+**Alıştırma**
+
+1. My aunt has worked at this hospital \_\_\_\_ 2015.  
+   **since** / for / from / ago  
+   *2015 bir başlangıç noktasıdır: since 2015. “for” bir süreyle kullanılır (for ten years).*
+2. I \_\_\_\_ him for ten years.  
+   **have known** / know / am knowing / knew  
+   *Hâlâ tanıyorum ve bir süre var (for ten years): have known. “know” bir durum fiilidir, -ing almaz.*
+3. “Is Selin here?” “No, she has \_\_\_\_ left. You missed her by a minute.”  
+   **just** / yet / since / ever  
+   *Bir dakika önce gitti, yani az önce: just. “yet” olumlu cümlede bu anlamda kullanılmaz.*
+4. Have you packed your bag \_\_\_\_?  
+   **yet** / already / just / since  
+   *Soru cümlesinin sonunda “… mı, artık?” anlamında yet kullanılır.*
+5. Hangi cümle doğru?  
+   **We have been friends since we were six.** / We are friends since we were six. / We have been friends for we were six. / We were friends since we were six.  
+   *Hâlâ arkadaşlar ve bir başlangıç noktası var (altı yaşımızdan beri): Present Perfect + since.*
+
+### B1.2 · Past Continuous
+
+*Yağmur yağıyordu, ben yürüyordum.*
+
+**Ne zaman?** Geçmişte belli bir anda sürmekte olan olaylar için ve bir olay başka bir olayı kestiğinde (uzun olan Past Continuous, kısa olan Past Simple). Türkçedeki “-iyordu” yapısının karşılığıdır.
+
+|   | Olumlu | Olumsuz | Soru |
+| --- | --- | --- | --- |
+| I, he, she, it | was reading | wasn’t reading | Was she reading…? |
+| you, we, they | were reading | weren’t reading | Were you reading…? |
+
+**Örnekler**
+
+- At 8 o’clock last night I was having dinner. = Dün akşam saat sekizde yemek yiyordum.
+- It was raining when we left school. = Okuldan çıktığımızda yağmur yağıyordu.
+- While I was cooking, my brother was setting the table. = Ben yemek yaparken kardeşim sofrayı kuruyordu.
+- What were you doing at midnight? = Gece yarısı ne yapıyordun?
+
+**Dikkat!** **when** çoğunlukla kısa olayla (Past Simple), **while** uzun olayla (Past Continuous) gelir: **I was sleeping when the phone rang.** “know, like, want” gibi durum fiilleri -ing almaz: “I was knowing” yanlıştır.
+
+**Alıştırma**
+
+1. I \_\_\_\_ a shower when the lights went out.  
+   **was having** / had / am having / were having  
+   *Uzun süren olay (duş) kısa bir olayla (ışıklar söndü) kesildi: was having. “I” ile “was” kullanılır.*
+2. What \_\_\_\_ you doing at 9 p.m. yesterday?  
+   **were** / was / did / are  
+   *Geçmişte belli bir anda süren eylem soruluyor: Past Continuous. “you” ile were kullanılır.*
+3. While we \_\_\_\_ football, it started to snow.  
+   **were playing** / played / are playing / was playing  
+   *“while” uzun süren olayla gelir; “we” ile were playing.*
+4. Hangi cümle doğru?  
+   **She was walking home when she saw the accident.** / She walked home when she was seeing the accident. / She was walk home when she saw the accident. / She were walking home when she saw the accident.  
+   *Uzun olay was walking, araya giren kısa olay saw. “was walk” eksik, “she were” yanlıştır.*
+5. They \_\_\_\_ TV when I arrived, so they didn’t hear the doorbell.  
+   **were watching** / watched / are watching / was watching  
+   *Ben geldiğim anda süren bir eylem: were watching. Bu yüzden zili duymadılar.*
+
+### B1.3 · used to
+
+*Eskiden okula yürürdüm.*
+
+**Ne zaman?** Geçmişte düzenli yapılan ama artık yapılmayan alışkanlıklar ve eskiden doğru olan ama artık doğru olmayan durumlar için. Türkçedeki “eskiden …-ırdım” yapısının karşılığıdır.
+
+|   | Yapı | Örnek |
+| --- | --- | --- |
+| Olumlu | used to + yalın fiil | I used to play the violin. |
+| Olumsuz | didn’t use to + yalın fiil | She didn’t use to like coffee. |
+| Soru | Did + özne + use to…? | Did you use to live here? |
+
+**Örnekler**
+
+- I used to walk to school, but now I take the bus. = Eskiden okula yürürdüm ama şimdi otobüse biniyorum.
+- There used to be a cinema here. = Eskiden burada bir sinema vardı.
+- My father didn’t use to wear glasses. = Babam eskiden gözlük takmazdı.
+- Did you use to have long hair? = Eskiden saçın uzun muydu?
+
+**Dikkat!** Olumsuz ve soruda “d” düşer: **didn’t use to**, **Did you use to…?** “used to” yalnızca geçmiş içindir; bugünkü alışkanlık için Present Simple kullanılır: “I use to get up early” yanlış, **I usually get up early** doğru.
+
+**Alıştırma**
+
+1. When I was little, I \_\_\_\_ afraid of the dark.  
+   **used to be** / use to be / used to being / was used to be  
+   *Eskiden doğruydu, artık değil: used to + yalın fiil (be).*
+2. We \_\_\_\_ use to have a car, but now we have two.  
+   **didn’t** / weren’t / don’t / hadn’t  
+   *Olumsuz yapı didn’t use to + yalın fiildir.*
+3. \_\_\_\_ you use to play with toy cars?  
+   **Did** / Were / Do / Used  
+   *Soru Did ile kurulur: Did you use to…?*
+4. Hangi cümle doğru?  
+   **My grandmother used to tell us stories.** / My grandmother use to tell us stories. / My grandmother used to telling us stories. / My grandmother was used to tell us stories.  
+   *Olumlu cümlede used to (d ile) + yalın fiil: used to tell.*
+5. There \_\_\_\_ a big tree in our garden, but it fell down last winter.  
+   **used to be** / use to be / used to have / was used to  
+   *Eskiden vardı, artık yok: There used to be. “var” için “have” kullanılmaz.*
+
+### B1.4 · Past Perfect
+
+*Vardığımızda film başlamıştı.*
+
+**Ne zaman?** Geçmişteki iki olaydan daha önce olanı göstermek için. Türkçedeki “-mıştı” yapısının karşılığıdır.
+
+|   | Yapı | Örnek |
+| --- | --- | --- |
+| Olumlu | had + fiilin 3. hâli | I had eaten. |
+| Olumsuz | hadn’t + 3. hâl | She hadn’t seen it. |
+| Soru | Had + özne + 3. hâl? | Had they left? |
+
+**Örnekler**
+
+- When we arrived, the film had already started. = Vardığımızda film çoktan başlamıştı.
+- I had never seen snow before I moved to Erzurum. = Erzurum’a taşınmadan önce hiç kar görmemiştim.
+- She was tired because she hadn’t slept well. = Yorgundu çünkü iyi uyumamıştı.
+- Had you finished your homework before dinner? = Akşam yemeğinden önce ödevini bitirmiş miydin?
+
+**Dikkat!** Hangi olayın önce olduğuna bak: **When I got home, my sister had cooked dinner.** (önce yemek pişti, sonra geldim) ama **When I got home, my sister cooked dinner.** (geldim, sonra pişirdi). Bütün kişilerde **had** kullanılır.
+
+**Alıştırma**
+
+1. By the time we got to the station, the train \_\_\_\_.  
+   **had left** / has left / leaves / is leaving  
+   *Biz istasyona varmadan önce tren gitmişti: had left.*
+2. I didn’t go to the cinema with them because I \_\_\_\_ the film before.  
+   **had seen** / have seen / was seeing / had see  
+   *Filmi görmek, sinemaya gitmemekten önce olmuştu: had + 3. hâl → had seen.*
+3. She \_\_\_\_ to Ankara before, so she didn’t know the way.  
+   **hadn’t been** / hasn’t been / didn’t been / wasn’t  
+   *Yolu bilmemesinin nedeni daha önce: hadn’t been (gitmemişti).*
+4. Hangi cümle doğru?  
+   **When I woke up, everyone had gone out.** / When I woke up, everyone has gone out. / When I woke up, everyone had went out. / When I had woken up, everyone goes out.  
+   *Önce herkes çıktı, sonra uyandım: had gone (go → went → gone). “had went” yanlıştır.*
+5. \_\_\_\_ you ever eaten sushi before that trip?  
+   **Had** / Have / Did / Were  
+   *“before that trip” geçmişteki bir noktadan önceyi sorar: Had you ever eaten…?*
+
+### B1.5 · Zero ve First Conditional
+
+*Yağmur yağarsa evde kalırız.*
+
+**Ne zaman?** Zero: her zaman doğru olan sonuçlar (Buz ısıtılırsa erir). First: gelecekte olması mümkün bir durum ve sonucu (Yağmur yağarsa evde kalacağız).
+
+|   | If kısmı | Sonuç kısmı | Örnek |
+| --- | --- | --- | --- |
+| Zero | Present Simple | Present Simple | If you heat ice, it melts. |
+| First | Present Simple | will / can + yalın fiil | If it rains, we’ll stay at home. |
+
+**Örnekler**
+
+- If you mix red and white, you get pink. = Kırmızıyla beyazı karıştırırsan pembe elde edersin.
+- If you study, you’ll pass the exam. = Çalışırsan sınavı geçersin.
+- We won’t go out if it’s too cold. = Hava çok soğuk olursa dışarı çıkmayacağız.
+- What will you do if you miss the bus? = Otobüsü kaçırırsan ne yapacaksın?
+
+**Dikkat!** **if** kısmında “will” kullanılmaz: “If it will rain” yanlış, **If it rains, …** doğru. If kısmı başta ise araya virgül konur. **unless** = if … not: **Unless you hurry, you’ll be late.**
+
+**Alıştırma**
+
+1. If you \_\_\_\_ water to 100°C, it boils.  
+   **heat** / will heat / heated / are heating  
+   *Her zaman doğru olan bir sonuç (Zero Conditional): iki kısımda da Present Simple, heat.*
+2. If she \_\_\_\_ the bus, she’ll be late for school.  
+   **misses** / will miss / missed / miss  
+   *If kısmında “will” kullanılmaz, Present Simple gelir; “she” ile misses.*
+3. I \_\_\_\_ you if I need help.  
+   **will call** / call / called / am calling  
+   *Gelecekte mümkün bir durumun sonucu: will call (First Conditional).*
+4. Hangi cümle doğru?  
+   **If it rains tomorrow, we will stay at home.** / If it will rain tomorrow, we will stay at home. / If it rains tomorrow, we staying at home. / If it rained tomorrow, we will stay at home.  
+   *If kısmında Present Simple (rains), sonuç kısmında will + yalın fiil.*
+5. You won’t get better \_\_\_\_ you take your medicine.  
+   **unless** / if / when / because  
+   *“İlacını içmezsen iyileşmezsin” anlamı gerekiyor: unless = if … not.*
+
+### B1.6 · Second Conditional
+
+*Zengin olsam dünyayı gezerdim.*
+
+**Ne zaman?** Şu an gerçek olmayan ya da olma ihtimali düşük, hayalî durumlar ve sonuçları için (Çok param olsa…). Tavsiye verirken de kullanılır: **If I were you…** (Yerinde olsam…).
+
+|   | If kısmı | Sonuç kısmı | Örnek |
+| --- | --- | --- | --- |
+| Hayal | Past Simple | would / could + yalın fiil | If I had more time, I would learn the guitar. |
+| Tavsiye | If I were you | I would / wouldn’t + yalın fiil | If I were you, I would ask the teacher. |
+
+**Örnekler**
+
+- If I had a lot of money, I would travel around the world. = Çok param olsa dünyayı gezerdim.
+- If she lived closer, we could meet more often. = Daha yakında otursa daha sık görüşebilirdik.
+- I wouldn’t do that if I were you. = Yerinde olsam bunu yapmazdım.
+- What would you do if you found a wallet in the street? = Sokakta bir cüzdan bulsan ne yapardın?
+
+**Dikkat!** Past Simple kullanılır ama anlam geçmiş değil, **şimdi ve hayalî**dir. If kısmında “would” kullanılmaz: “If I would have a car” yanlış, **If I had a car** doğru. Kalıp: **If I were you**.
+
+**Alıştırma**
+
+1. If I \_\_\_\_ a bird, I would fly over the sea.  
+   **were** / am / will be / would be  
+   *Gerçek olmayan, hayalî bir durum: If I were. If kısmında “would” kullanılmaz.*
+2. If we had a garden, we \_\_\_\_ a dog.  
+   **would get** / will get / get / got  
+   *Hayalî durumun sonucu: would + yalın fiil.*
+3. If I were you, I \_\_\_\_ to the doctor.  
+   **would go** / will go / went / go  
+   *Tavsiye kalıbı: If I were you, I would go…*
+4. Hangi cümle doğru?  
+   **If he knew the answer, he would tell us.** / If he would know the answer, he would tell us. / If he knew the answer, he will tell us. / If he knows the answer, he would tell us.  
+   *If kısmında Past Simple (knew), sonuçta would + yalın fiil. Zamanlar karıştırılmaz.*
+5. What would you do if you \_\_\_\_ the lottery?  
+   **won** / win / will win / would win  
+   *Olasılığı düşük, hayalî bir durum: if kısmında Past Simple, won.*
+
+### B1.7 · must / have to / should
+
+*Zorunluluk, yasak ve tavsiye*
+
+**Ne zaman?** Zorunluluk (must, have to), gereksizlik (don’t have to), yasak (mustn’t) ve tavsiye (should) bildirirken.
+
+|   | Anlamı | Örnek |
+| --- | --- | --- |
+| must | zorunlu (konuşan öyle düşünüyor) | I must call my mum. |
+| have to | zorunlu (kural ya da dış etken) | We have to wear a uniform. |
+| mustn’t | yasak | You mustn’t use your phone in the exam. |
+| don’t have to | gerekmez | You don’t have to come. |
+| should / shouldn’t | tavsiye | You should drink more water. |
+
+**Örnekler**
+
+- Students have to be at school by 8:30. = Öğrenciler 8.30’a kadar okulda olmak zorunda.
+- You mustn’t swim here. It’s dangerous. = Burada yüzmemelisin. Tehlikeli.
+- Tomorrow is Saturday, so I don’t have to get up early. = Yarın cumartesi, erken kalkmama gerek yok.
+- You should apologise to her. = Ondan özür dilemelisin.
+
+**Dikkat!** **mustn’t** (yasak) ile **don’t have to** (gerek yok) çok farklıdır: “You mustn’t come” = gelme! ama **You don’t have to come** = gelmen gerekmiyor. Geçmişte “must” yoktur, **had to** kullanılır.
+
+**Alıştırma**
+
+1. It’s a holiday tomorrow, so we \_\_\_\_ go to school.  
+   **don’t have to** / mustn’t / have to / should  
+   *Tatil olduğu için gitmek gerekmiyor: don’t have to. “mustn’t” yasak demektir.*
+2. You \_\_\_\_ smoke in the hospital. It’s forbidden.  
+   **mustn’t** / don’t have to / should / have to  
+   *“It’s forbidden” = yasak: mustn’t.*
+3. You look tired. You \_\_\_\_ go to bed earlier.  
+   **should** / mustn’t / don’t have to / has to  
+   *Bir öneri, tavsiye: should.*
+4. Hangi cümle doğru?  
+   **I had to wait for an hour yesterday.** / I must waited for an hour yesterday. / I musted wait for an hour yesterday. / I have to wait for an hour yesterday.  
+   *“must”ın geçmiş hâli yoktur; geçmişteki zorunluluk had to ile söylenir.*
+5. \_\_\_\_ she have to wear glasses for reading?  
+   **Does** / Must / Has / Is  
+   *“have to” normal bir fiil gibi soru yapar: Does she have to…?*
+
+### B1.8 · -ing mi, to mu?
+
+*enjoy reading, want to read*
+
+**Ne zaman?** Bir fiilden sonra ikinci bir fiil geldiğinde. Bazı fiillerden sonra -ing, bazılarından sonra to + yalın fiil gelir; en sık kullanılanlar öğrenilir.
+
+|   | Ne zaman? | Örnek |
+| --- | --- | --- |
+| -ing | enjoy, finish, mind, avoid, keep, suggest, can’t stand | I enjoy reading. |
+| to + fiil | want, decide, hope, plan, agree, promise, refuse, would like | I want to read. |
+| -ing | edatlardan sonra (in, at, of, about, without…) | She’s good at drawing. |
+| to + fiil | amaç bildirirken (… için) | I went out to buy bread. |
+
+**Örnekler**
+
+- Have you finished cleaning your room? = Odanı temizlemeyi bitirdin mi?
+- We decided to stay at home. = Evde kalmaya karar verdik.
+- I’m interested in learning German. = Almanca öğrenmekle ilgileniyorum.
+- She went to the library to study. = Çalışmak için kütüphaneye gitti.
+
+**Dikkat!** Edattan sonra her zaman **-ing** gelir: “I’m good at swim” yanlış, **I’m good at swimming** doğru. Amaç için “for” kullanılmaz: “I came for to learn” yanlış, **I came to learn** doğru.
+
+**Alıştırma**
+
+1. My brother enjoys \_\_\_\_ computer games.  
+   **playing** / to play / play / played  
+   *“enjoy” fiilinden sonra -ing gelir: enjoys playing.*
+2. They hope \_\_\_\_ to Japan next year.  
+   **to travel** / travelling / travel / travelled  
+   *“hope” fiilinden sonra to + yalın fiil gelir: hope to travel.*
+3. She left without \_\_\_\_ goodbye.  
+   **saying** / to say / say / said  
+   *“without” bir edattır; edattan sonra -ing: without saying.*
+4. Hangi cümle doğru?  
+   **I went to the shop to buy some milk.** / I went to the shop for buy some milk. / I went to the shop for to buy some milk. / I went to the shop to buying some milk.  
+   *Amaç (… almak için) to + yalın fiil ile söylenir: to buy.*
+5. Would you mind \_\_\_\_ the window?  
+   **opening** / to open / open / opened  
+   *“mind” fiilinden sonra -ing gelir: Would you mind opening…?*
+
+### B1.9 · who, which, that, where, whose
+
+*Yanımda oturan kız, aldığım kitap*
+
+**Ne zaman?** Bir isim hakkında bilgi eklerken ya da iki cümleyi birleştirirken. Türkçedeki “-an, -dığı” ekli yapıların karşılığıdır (kitap okuyan kız, aldığım telefon).
+
+| Kelime | Ne için? | Örnek |
+| --- | --- | --- |
+| who | insanlar | the girl who lives next door |
+| which | eşyalar, hayvanlar | the book which I bought |
+| that | insanlar ve eşyalar (who / which yerine) | the film that we watched |
+| where | yerler | the town where I was born |
+| whose | sahiplik (kimin) | the boy whose bike was stolen |
+
+**Örnekler**
+
+- The woman who works in the library is my aunt. = Kütüphanede çalışan kadın benim teyzem.
+- This is the phone which I bought last week. = Bu, geçen hafta aldığım telefon.
+- That’s the café where we first met. = Burası ilk tanıştığımız kafe.
+- I have a friend whose father is a pilot. = Babası pilot olan bir arkadaşım var.
+
+**Dikkat!** who / which / that ismin yerini tutar; zamiri tekrar etme: “the book which I bought it” yanlış, **the book which I bought** doğru. Yerler için **where**: “the city which I was born” yanlış, **the city where I was born** doğru.
+
+**Alıştırma**
+
+1. The man \_\_\_\_ fixed our car was very friendly.  
+   **who** / which / where / whose  
+   *Bir insandan söz ediliyor: who.*
+2. Is this the bus \_\_\_\_ goes to the airport?  
+   **which** / who / where / whose  
+   *Bir araçtan (eşyadan) söz ediliyor: which (that da olabilir).*
+3. This is the school \_\_\_\_ my mother studied.  
+   **where** / which / who / whose  
+   *Bir yer ve “orada okudu” anlamı: where.*
+4. Hangi cümle doğru?  
+   **The cake that you made was delicious.** / The cake that you made it was delicious. / The cake who you made was delicious. / The cake where you made was delicious.  
+   *“that” zaten pastanın yerini tutar, “it” tekrar edilmez. Eşya için “who” ve “where” kullanılmaz.*
+5. I met a girl \_\_\_\_ brother plays for Galatasaray.  
+   **whose** / who / who’s / which  
+   *Kızın ağabeyi, yani sahiplik: whose. “who’s” = who is.*
+
+### B1.10 · Passive: Present ve Past Simple
+
+*Çay Rize’de yetiştirilir.*
+
+**Ne zaman?** İşi kimin yaptığı önemli değilse ya da bilinmiyorsa, asıl önemli olan iş ya da sonuçsa. Türkçedeki edilgen yapının (“yapılır, yapıldı”) karşılığıdır.
+
+|   | Yapı | Örnek |
+| --- | --- | --- |
+| Present Simple | am / is / are + 3. hâl | English is spoken here. |
+| Past Simple | was / were + 3. hâl | The bridge was built in 1973. |
+| Yapanı söylemek | by + kişi | This book was written by Orhan Pamuk. |
+
+**Örnekler**
+
+- Tea is grown in Rize. = Rize’de çay yetiştirilir.
+- These cars are made in Bursa. = Bu arabalar Bursa’da üretiliyor.
+- My bike was stolen yesterday. = Bisikletim dün çalındı.
+- The windows weren’t cleaned last week. = Pencereler geçen hafta temizlenmedi.
+
+**Dikkat!** Fiilin **3. hâli** kullanılır ve “be” unutulmaz: “The bridge built in 1973” yanlış, **The bridge was built in 1973** doğru. Yapan önemsizse “by …” hiç söylenmez.
+
+**Alıştırma**
+
+1. Football \_\_\_\_ all over the world.  
+   **is played** / plays / is playing / played  
+   *Futbol oynamaz, oynanır: edilgen, Present Simple → is played.*
+2. The Mona Lisa \_\_\_\_ by Leonardo da Vinci.  
+   **was painted** / painted / is painting / was paint  
+   *Tablo geçmişte yapıldı ve yapan “by” ile söyleniyor: was painted (3. hâl).*
+3. Our school \_\_\_\_ in 1985.  
+   **was built** / built / is built / was build  
+   *Okul yapılmadı, yapıldı (edilgen) ve 1985 geçmiş: was built.*
+4. Hangi cümle doğru?  
+   **These phones are made in Korea.** / These phones are make in Korea. / These phones made in Korea. / These phones is made in Korea.  
+   *Edilgen: are (çoğul) + 3. hâl (made).*
+5. \_\_\_\_ the letters sent yesterday?  
+   **Were** / Was / Did / Are  
+   *“the letters” çoğul ve “yesterday” geçmiş: edilgen soru Were … sent?*
+
+## B2
+
+### B2.1 · Present Perfect Continuous
+
+*Altı yıldır İngilizce öğreniyorum.*
+
+**Ne zaman?** Geçmişte başlayıp şu ana kadar süren ve süresini vurguladığımız eylemler için (How long…?) ve az önce bitip etkisi hâlâ görülen eylemler için (Nefes nefesesin, koşuyor muydun?).
+
+|   | Olumlu | Olumsuz | Soru |
+| --- | --- | --- | --- |
+| I, you, we, they | have been working | haven’t been working | Have you been working…? |
+| he, she, it | has been working | hasn’t been working | Has she been working…? |
+
+**Örnekler**
+
+- I’ve been learning English for six years. = Altı yıldır İngilizce öğreniyorum.
+- It has been raining since this morning. = Sabahtan beri yağmur yağıyor.
+- Your eyes are red. Have you been crying? = Gözlerin kızarmış. Ağlıyor muydun?
+- How long have you been waiting? = Ne zamandır bekliyorsun?
+
+**Dikkat!** Süreç ve süre için continuous, sonuç ve sayı için simple kullanılır: **I’ve been reading this book for two hours** ama **I’ve read three chapters.** Durum fiilleri (know, like, own) continuous olmaz: “I’ve been knowing her” yanlış, **I’ve known her** doğru.
+
+**Alıştırma**
+
+1. She’s out of breath because she \_\_\_\_.  
+   **has been running** / has run / runs / is running  
+   *Az önce biten ve etkisi hâlâ görülen bir eylem (nefes nefese): has been running.*
+2. We \_\_\_\_ for the bus for 40 minutes and it still hasn’t come.  
+   **have been waiting** / are waiting / waited / were waiting  
+   *Geçmişte başladı, hâlâ sürüyor ve süre vurgulanıyor (for 40 minutes): have been waiting.*
+3. I \_\_\_\_ for my keys all morning, but I still can’t find them.  
+   **have been looking** / look / am looking / was looking  
+   *Sabahtan beri süren ve henüz bitmemiş bir arayış: have been looking.*
+4. Hangi cümle doğru?  
+   **I have known Ayşe since 2019.** / I have been knowing Ayşe since 2019. / I am knowing Ayşe since 2019. / I know Ayşe since 2019.  
+   *“know” bir durum fiilidir, continuous olmaz; süre için Present Perfect Simple: have known.*
+5. How many pages \_\_\_\_ so far?  
+   **have you written** / have you been writing / are you writing / did you write  
+   *Sayı ve sonuç soruluyor (How many…?): Present Perfect Simple, have you written.*
+
+### B2.2 · Future Continuous ve Future Perfect
+
+*Yarın bu saatte uçuyor olacağım.*
+
+**Ne zaman?** Future Continuous: gelecekte belli bir anda sürmekte olacak eylemler (Yarın bu saatte uçuyor olacağım). Future Perfect: gelecekte belli bir zamana kadar bitmiş olacak eylemler (Hazirana kadar okulu bitirmiş olacağım).
+
+|   | Yapı | Örnek |
+| --- | --- | --- |
+| Future Continuous | will be + -ing | This time tomorrow I’ll be flying to Berlin. |
+| Future Perfect | will have + 3. hâl | By June I’ll have finished school. |
+| Olumsuz | won’t be + -ing / won’t have + 3. hâl | She won’t have arrived by 6. |
+
+**Örnekler**
+
+- Don’t call at 8. We’ll be having dinner. = Sekizde arama. Yemek yiyor olacağız.
+- This time next week I’ll be lying on the beach. = Gelecek hafta bu saatte plajda uzanıyor olacağım.
+- By the time you arrive, I’ll have cooked dinner. = Sen gelene kadar yemeği pişirmiş olacağım.
+- Will you have finished the report by Friday? = Raporu cumaya kadar bitirmiş olacak mısın?
+
+**Dikkat!** **by** (… -e kadar) çoğunlukla Future Perfect ile gelir: **by Friday, by the time…** “by the time” kısmında “will” kullanılmaz: “by the time you will arrive” yanlış, **by the time you arrive** doğru.
+
+**Alıştırma**
+
+1. At 10 a.m. tomorrow, I \_\_\_\_ my driving test.  
+   **will be taking** / will have taken / take / am taken  
+   *Yarın saat 10’da sürmekte olacak bir eylem: will be taking.*
+2. By 2030, scientists \_\_\_\_ a cure for this disease.  
+   **will have found** / will be finding / find / have found  
+   *“By 2030” = 2030’a kadar bitmiş olacak: will have found.*
+3. Don’t phone me between 3 and 5. I \_\_\_\_.  
+   **will be working** / will have worked / work / worked  
+   *O saatler arasında sürüyor olacak bir eylem: will be working.*
+4. Hangi cümle doğru?  
+   **By the time we get there, the concert will have started.** / By the time we will get there, the concert will have started. / By the time we get there, the concert will have start. / By the time we get there, the concert will be start.  
+   *“by the time” kısmında Present Simple (get), diğer kısımda will have + 3. hâl (started).*
+5. She \_\_\_\_ her homework by 9, so she can watch the film then.  
+   **will have finished** / will be finishing / finishes / has finished  
+   *Saat 9’a kadar bitmiş olacak: will have finished.*
+
+### B2.3 · Third ve karışık conditional
+
+*Erken çıksaydık treni kaçırmazdık.*
+
+**Ne zaman?** Geçmişte olmamış bir şeyi hayal edip sonucunu söylerken (Daha erken çıksaydık treni kaçırmazdık); pişmanlık ve eleştiri için de kullanılır. Karışık conditional: geçmişteki bir durumun bugünkü sonucu.
+
+|   | If kısmı | Sonuç kısmı | Örnek |
+| --- | --- | --- | --- |
+| Third | had + 3. hâl | would have + 3. hâl | If I had studied, I would have passed. |
+| Karışık | had + 3. hâl | would + yalın fiil (şimdi) | If I had taken the job, I would live in İzmir now. |
+
+**Örnekler**
+
+- If we had left earlier, we wouldn’t have missed the train. = Daha erken çıksaydık treni kaçırmazdık.
+- She would have come if you had invited her. = Onu davet etseydin gelirdi.
+- If I hadn’t eaten so much, I wouldn’t have felt sick. = O kadar çok yemeseydim midem bulanmazdı.
+- If I had learned to swim as a child, I wouldn’t be afraid of the sea now. = Çocukken yüzmeyi öğrenseydim şimdi denizden korkmazdım.
+
+**Dikkat!** If kısmında **would have** kullanılmaz: “If I would have known” yanlış, **If I had known** doğru. Kısaltmada **’d** iki anlama gelir: **If I’d known** (had), **I’d have told you** (would).
+
+**Alıştırma**
+
+1. If you \_\_\_\_ me, I would have helped you.  
+   **had asked** / asked / would have asked / have asked  
+   *Geçmişte olmayan bir durum: If kısmında had + 3. hâl, had asked.*
+2. We would have won the match if our best player \_\_\_\_ injured.  
+   **hadn’t been** / wasn’t / wouldn’t have been / isn’t  
+   *Geçmişte oldu (sakatlandı); tersi hayal ediliyor: hadn’t been.*
+3. If I had saved more money, I \_\_\_\_ a new laptop last year.  
+   **could have bought** / could buy / can buy / bought  
+   *“last year” geçmişteki sonucu gösterir: could have bought (alabilirdim).*
+4. Hangi cümle doğru?  
+   **If she had taken the medicine, she would feel better now.** / If she took the medicine, she would have felt better now. / If she had took the medicine, she would feel better now. / If she would have taken the medicine, she would feel better now.  
+   *Geçmişteki durum (had taken), bugünkü sonuç (would feel … now): karışık conditional. take → took → taken.*
+5. I \_\_\_\_ you if I had known you were in hospital.  
+   **would have visited** / would visit / had visited / visited  
+   *Geçmişte olmayan bir durumun geçmişteki sonucu: would have visited.*
+
+### B2.4 · wish / if only
+
+*Keşke …*
+
+**Ne zaman?** Bir şeyin farklı olmasını istediğimizi, pişmanlığımızı ya da şikâyetimizi söylerken. Türkçedeki “Keşke …” yapısının karşılığıdır.
+
+| Ne hakkında? | Yapı | Örnek |
+| --- | --- | --- |
+| Şimdi | wish + Past Simple | I wish I had a bike. (Keşke bisikletim olsa.) |
+| Geçmiş | wish + Past Perfect | I wish I hadn’t said that. (Keşke söylemeseydim.) |
+| Başkasının davranışı | wish + would + yalın fiil | I wish you would stop talking. |
+
+**Örnekler**
+
+- I wish I lived near the sea. = Keşke denizin yakınında yaşasam.
+- If only it weren’t so cold! = Keşke bu kadar soğuk olmasa!
+- I wish I had studied harder for the test. = Keşke sınava daha çok çalışsaydım.
+- I wish my neighbours would turn the music down. = Keşke komşularım müziğin sesini kıssa.
+
+**Dikkat!** “wish”ten sonra zaman bir adım geriye gider: şimdi için Past, geçmiş için Past Perfect. “I wish I have a dog” yanlış, **I wish I had a dog** doğru. Kendin için “wish … would” kullanılmaz: “I wish I would be taller” yanlış, **I wish I were taller** doğru.
+
+**Alıştırma**
+
+1. I wish I \_\_\_\_ how to play the piano.  
+   **knew** / know / will know / have known  
+   *Şimdiki bir dilek: wish + Past Simple → knew.*
+2. I failed the exam. I wish I \_\_\_\_ more.  
+   **had studied** / studied / study / would study  
+   *Geçmişle ilgili pişmanlık: wish + Past Perfect → had studied.*
+3. It’s been raining for days. I wish it \_\_\_\_ stop.  
+   **would** / will / had / does  
+   *Değişmesini istediğimiz, bizim elimizde olmayan bir durum (şikâyet): wish + would + yalın fiil.*
+4. Hangi cümle doğru?  
+   **If only I hadn’t lost my phone!** / If only I didn’t lose my phone yesterday! / If only I haven’t lost my phone! / If only I wouldn’t have lost my phone!  
+   *Geçmişte olmuş bir şeye pişmanlık: If only + Past Perfect → hadn’t lost.*
+5. My brother wishes he \_\_\_\_ taller so he could play basketball.  
+   **were** / is / will be / has been  
+   *Şimdiki gerçek dışı dilek: wish + Past → were (was da kullanılır).*
+
+### B2.5 · Reported speech
+
+*Acıktığını söyledi, nerede yaşadığımı sordu.*
+
+**Ne zaman?** Birinin söylediğini ya da sorduğunu kendi cümlemizle aktarırken. Türkçedeki “… dediğini söyledi, … diye sordu” yapılarının karşılığıdır. Aktarırken zaman genellikle bir adım geriye gider.
+
+| Doğrudan | Aktarılan |
+| --- | --- |
+| “I am tired.” | She said (that) she was tired. |
+| “I’m watching TV.” | He said he was watching TV. |
+| “We went home.” | They said they had gone home. |
+| “I will help.” | She said she would help. |
+| “Where do you live?” | He asked me where I lived. |
+| “Are you OK?” | She asked if I was OK. |
+
+**Örnekler**
+
+- Can said he was hungry. = Can acıktığını söyledi.
+- She told me she would call later. = Bana daha sonra arayacağını söyledi.
+- My teacher asked me why I was late. = Öğretmenim neden geç kaldığımı sordu.
+- He asked if we had finished the project. = Projeyi bitirip bitirmediğimizi sordu.
+
+**Dikkat!** **tell** kişiyle kullanılır, **say** kişisiz: “He said me” yanlış, **He told me** ya da **He said (to me)** doğru. Aktarılan soruda soru düzeni yoktur: “She asked where did I live” yanlış, **She asked where I lived** doğru.
+
+**Alıştırma**
+
+1. “I missed the bus,” Ali said. → Ali said that he \_\_\_\_ the bus.  
+   **had missed** / has missed / misses / will miss  
+   *Past Simple aktarılırken bir adım geriye gider: had missed.*
+2. “Will you come to my party?” → Elif asked me if I \_\_\_\_ to her party.  
+   **would come** / will come / came / come  
+   *“will” aktarılırken would olur.*
+3. He \_\_\_\_ me that the shop was closed.  
+   **told** / said / spoke / asked  
+   *Ardından kişi (me) geliyor: told me. “said me” yanlıştır.*
+4. Hangi cümle doğru?  
+   **She asked me where I had bought my shoes.** / She asked me where had I bought my shoes. / She asked me where did I buy my shoes. / She said me where I had bought my shoes.  
+   *Aktarılan soruda özne fiilden önce gelir (where I had bought) ve “did” kullanılmaz.*
+5. “Are you ready?” → The teacher asked \_\_\_\_ we were ready.  
+   **if** / that / what / do  
+   *Evet/hayır sorusu aktarılırken if (ya da whether) kullanılır.*
+
+### B2.6 · Passive: bütün zamanlar ve have something done
+
+*Yol onarılıyor, saçımı kestirdim.*
+
+**Ne zaman?** Edilgen yapı her zamanda kurulur: “be” fiili zamana göre değişir, ana fiil hep 3. hâlde kalır. **have something done**: bir işi başkasına yaptırdığımızı söylerken (Saçımı kestirdim).
+
+| Zaman | Edilgen | Örnek |
+| --- | --- | --- |
+| Present Continuous | am / is / are being + 3. hâl | The road is being repaired. |
+| Present Perfect | have / has been + 3. hâl | The tickets have been sold. |
+| will / modal | will be / can be + 3. hâl | It will be finished tomorrow. |
+| Past Perfect | had been + 3. hâl | The car had been stolen. |
+| Yaptırmak | have + nesne + 3. hâl | I had my hair cut. |
+
+**Örnekler**
+
+- A new hospital is being built in our town. = Kasabamızda yeni bir hastane yapılıyor.
+- All the tickets have been sold. = Bütün biletler satıldı.
+- The results will be announced on Monday. = Sonuçlar pazartesi açıklanacak.
+- We’re having our kitchen painted. = Mutfağımızı boyatıyoruz.
+
+**Dikkat!** “have something done” yapısında sıra önemlidir: **I had my hair cut** (kestirdim) ama “I had cut my hair” (kendim kesmiştim). Modaldan sonra **be + 3. hâl**: “It must done” yanlış, **It must be done** doğru.
+
+**Alıştırma**
+
+1. The bridge is closed because it \_\_\_\_ at the moment.  
+   **is being repaired** / is repairing / has repaired / repairs  
+   *Köprü onarmıyor, onarılıyor; “at the moment” şu an: is being repaired.*
+2. My wallet \_\_\_\_! I can’t find it anywhere.  
+   **has been stolen** / has stolen / is stealing / was steal  
+   *Cüzdan çalınmış ve sonucu şimdi görülüyor: Present Perfect edilgen, has been stolen.*
+3. This homework must \_\_\_\_ by Friday.  
+   **be finished** / finished / finish / be finish  
+   *Modaldan sonra edilgen: be + 3. hâl (be finished).*
+4. Hangi cümle doğru?  
+   **I’m going to have my car washed tomorrow.** / I’m going to have washed my car tomorrow. / I’m going to have my car wash tomorrow. / I’m going to have my car washing tomorrow.  
+   *Başkasına yaptırmak: have + nesne (my car) + 3. hâl (washed).*
+5. When we arrived, all the food \_\_\_\_.  
+   **had been eaten** / had eaten / was eating / has been eaten  
+   *Biz varmadan önce yemek yenmişti (yemek yemez, yenir): Past Perfect edilgen, had been eaten.*
+
+### B2.7 · Tahmin: must, might, can’t (have)
+
+*Unutmuş olmalı, evde olabilir*
+
+**Ne zaman?** Kesin bilmediğimiz bir şey hakkında, elimizdeki ipuçlarına göre tahmin yürütürken. Türkçedeki “-iyor olmalı, -mış olabilir, -mış olamaz” yapılarının karşılığıdır.
+
+| Ne kadar emin? | Şimdi | Geçmiş |
+| --- | --- | --- |
+| Neredeyse kesin: evet | must be | must have been |
+| Olabilir | might / may / could be | might / may / could have been |
+| Neredeyse kesin: hayır | can’t / couldn’t be | can’t / couldn’t have been |
+
+**Örnekler**
+
+- The lights are off. They must be asleep. = Işıklar kapalı. Uyuyor olmalılar.
+- She might be at the library. = Kütüphanede olabilir.
+- He can’t have seen us. He didn’t say hello. = Bizi görmüş olamaz. Selam vermedi.
+- I must have left my phone on the bus. = Telefonumu otobüste unutmuş olmalıyım.
+
+**Dikkat!** Emin olduğun olumsuz tahminde **can’t** kullanılır, “mustn’t” değil: “mustn’t” yasak bildirir. Geçmiş için **modal + have + fiilin 3. hâli**: “must went” ya da “must have went” yanlış, **must have gone** doğru.
+
+**Alıştırma**
+
+1. Ahmet got full marks in the exam. He \_\_\_\_ studied very hard.  
+   **must have** / can’t have / must / mustn’t have  
+   *Tam not güçlü bir ipucu; geçmişle ilgili ve neredeyse kesin: must have studied.*
+2. That \_\_\_\_ be Elif’s bag. Hers is blue, and this one is red.  
+   **can’t** / must / mustn’t / should  
+   *İpucu tersini gösteriyor, neredeyse kesin hayır: can’t be. “mustn’t” tahmin değil, yasak bildirir.*
+3. “Why isn’t Mert answering?” “I’m not sure. He \_\_\_\_ be in a lesson.”  
+   **might** / must / can’t / has to  
+   *“Emin değilim” dediği için yalnızca bir olasılık: might be.*
+4. The ground is completely dry. It \_\_\_\_ rained last night.  
+   **can’t have** / must have / mustn’t have / can’t  
+   *Zemin kupkuru, yani yağmur yağmamış olmalı; geçmiş: can’t have rained.*
+5. Hangi cümle doğru?  
+   **She might have forgotten our meeting.** / She might forgot our meeting. / She might have forgot our meeting. / She might has forgotten our meeting.  
+   *Geçmiş tahmin: might + have + 3. hâl (forget → forgot → forgotten). Modaldan sonra “has” gelmez.*
+
+### B2.8 · Virgüllü ve virgülsüz relative clauses
+
+*My brother, who lives in Ankara, …*
+
+**Ne zaman?** Virgülsüz (defining): hangi kişi ya da şeyden söz ettiğimizi belirler; çıkarılırsa cümle eksik kalır. Virgüllü (non-defining): zaten bilinen bir şey hakkında ek bilgi verir; çıkarılsa da cümle anlamlıdır.
+
+|   | Virgülsüz | Virgüllü |
+| --- | --- | --- |
+| Görevi | hangisi olduğunu söyler | ek bilgi verir |
+| that olur mu? | evet | hayır (who / which) |
+| Zamir düşebilir mi? | nesne ise evet: the book (that) I read | hayır |
+| Örnek | Students who study hard pass. | My brother, who lives in Ankara, is a doctor. |
+
+**Örnekler**
+
+- The girl who sits next to me is from Van. = Yanımda oturan kız Vanlı.
+- My grandfather, who is 85, still swims every day. = 85 yaşındaki dedem hâlâ her gün yüzüyor.
+- Ankara, which is the capital of Türkiye, is in Central Anatolia. = Türkiye’nin başkenti Ankara, İç Anadolu’dadır.
+- He passed all his exams, which surprised everyone. = Bütün sınavlarını geçti, bu da herkesi şaşırttı.
+
+**Dikkat!** Virgüllü yapıda **that** kullanılmaz: “My sister, that lives in Paris, …” yanlış, **My sister, who lives in Paris, …** doğru. Virgüllü **which** bütün bir cümleyi de gösterebilir: **…, which was a surprise.**
+
+**Alıştırma**
+
+1. My mother, \_\_\_\_ is a nurse, works at night.  
+   **who** / that / which / whose  
+   *Virgüllü yapı ve bir insan: who. Virgülden sonra “that” kullanılmaz.*
+2. The phone \_\_\_\_ I bought last week has already broken.  
+   **that** / who / where / whose  
+   *Virgülsüz yapı, hangi telefon olduğunu söylüyor; eşya için that (ya da which).*
+3. We missed the last bus, \_\_\_\_ meant we had to walk home.  
+   **which** / that / what / who  
+   *Virgüllü which cümlenin tamamını (otobüsü kaçırmamızı) gösterir.*
+4. Hangi cümle doğru?  
+   **İstanbul, which lies on two continents, is a huge city.** / İstanbul, that lies on two continents, is a huge city. / İstanbul, who lies on two continents, is a huge city. / İstanbul, which it lies on two continents, is a huge city.  
+   *İstanbul zaten bilinen tek bir şehir: ek bilgi virgüllü which ile verilir; “that” ve “who” olmaz, “it” tekrar edilmez.*
+5. The students \_\_\_\_ didn’t do their homework had to stay after class.  
+   **who** / which / whose / where  
+   *Hangi öğrenciler olduğunu belirleyen virgülsüz yapı, insanlar için: who.*
+
+### B2.9 · although, despite, however, whereas
+
+*Zıtlık bildiren bağlaçlar*
+
+**Ne zaman?** Zıt iki fikri bağlarken. Hangi kelimeden sonra cümle (özne + fiil), hangisinden sonra isim ya da -ing geldiği önemlidir.
+
+| Bağlaç | Ardından ne gelir? | Örnek |
+| --- | --- | --- |
+| although / even though | özne + fiil | Although it was cold, we went out. |
+| despite / in spite of | isim ya da -ing | Despite the cold, we went out. |
+| however | yeni cümlenin başında, virgülle | It was cold. However, we went out. |
+| whereas / while | iki şeyi karşılaştırır | I like tea, whereas my sister prefers coffee. |
+
+**Örnekler**
+
+- Although he was ill, he came to school. = Hasta olmasına rağmen okula geldi.
+- Despite the traffic, we arrived on time. = Trafiğe rağmen zamanında vardık.
+- The hotel was expensive. However, the rooms were small. = Otel pahalıydı. Ancak odalar küçüktü.
+- My brother loves football, whereas I prefer basketball. = Ağabeyim futbolu sever, bense basketbolu tercih ederim.
+
+**Dikkat!** **despite** ile “of” ya da cümle kullanılmaz: “despite of the rain” ve “despite it was raining” yanlış; **despite the rain** ya da **despite the fact that it was raining** doğru. **although** ile “but” birlikte kullanılmaz.
+
+**Alıştırma**
+
+1. \_\_\_\_ she studied hard, she didn’t pass the exam.  
+   **Although** / Despite / However / In spite of  
+   *Ardından özne + fiil (she studied) geliyor: Although. Despite / in spite of isimle gelir.*
+2. We enjoyed the trip \_\_\_\_ the bad weather.  
+   **despite** / although / however / even though  
+   *Ardından isim (the bad weather) geliyor: despite.*
+3. The film had great reviews. \_\_\_\_, I found it boring.  
+   **However** / Although / Despite / Whereas  
+   *Yeni cümlenin başında, virgülle: However.*
+4. Hangi cümle doğru?  
+   **In spite of being tired, she finished the race.** / In spite of she was tired, she finished the race. / Despite of being tired, she finished the race. / Although being tired, she finished the race.  
+   *In spite of + -ing (being tired). “Despite of” diye bir kalıp yoktur.*
+5. Some people love winter, \_\_\_\_ others prefer summer.  
+   **whereas** / despite / however / in spite of  
+   *İki grubu karşılaştırıyor ve ardından cümle geliyor: whereas.*
+
+### B2.10 · be used to / get used to
+
+*Erken kalkmaya alışkınım.*
+
+**Ne zaman?** **be used to + -ing / isim**: bir şeye alışkın olmak. **get used to + -ing / isim**: bir şeye alışmak (süreç). B1’deki **used to + yalın fiil** (eskiden …-ırdım) ile karıştırılmamalıdır.
+
+| Yapı | Anlamı | Örnek |
+| --- | --- | --- |
+| used to + yalın fiil | eskiden …-ırdım | I used to live in Sivas. |
+| be used to + -ing | alışkın olmak | I’m used to living in a cold city. |
+| get used to + -ing | alışmak | I’m getting used to driving on the left. |
+
+**Örnekler**
+
+- She’s used to getting up early. = Erken kalkmaya alışkın.
+- I can’t get used to this new phone. = Bu yeni telefona alışamıyorum.
+- It took me a month to get used to the noise. = Gürültüye alışmam bir ay sürdü.
+- We weren’t used to such hot weather. = Böyle sıcak havaya alışkın değildik.
+
+**Dikkat!** be / get used to’daki **to** bir edattır, bu yüzden ardından **-ing** gelir: “I’m used to wake up early” yanlış, **I’m used to waking up early** doğru.
+
+**Alıştırma**
+
+1. I’ve lived here for years, so I \_\_\_\_ the cold winters.  
+   **am used to** / used to / get used to / am use to  
+   *Yıllardır burada, yani alışkın: am used to.*
+2. Don’t worry, you’ll soon \_\_\_\_ used to your new school.  
+   **get** / make / have / do  
+   *Alışma süreci: get used to.*
+3. My father \_\_\_\_ smoke, but he stopped ten years ago.  
+   **used to** / is used to / gets used to / was used to  
+   *Eskiden yapıp artık yapmadığı bir alışkanlık: used to + yalın fiil.*
+4. Hangi cümle doğru?  
+   **He isn’t used to working at night.** / He isn’t used to work at night. / He doesn’t used to working at night. / He isn’t use to working at night.  
+   *be used to + -ing: isn’t used to working.*
+5. It was hard at first, but I got used to \_\_\_\_ in a big city.  
+   **living** / live / lived / be living  
+   *“to” edattır, ardından -ing: got used to living.*
