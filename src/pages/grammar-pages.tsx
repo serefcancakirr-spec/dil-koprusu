@@ -16,9 +16,9 @@ export function Rich({ text }: { text: string }) {
   return <>{parts.map((p, i) => (i % 2 ? <strong key={i}>{p}</strong> : <Fragment key={i}>{p}</Fragment>))}</>;
 }
 
-function BackLink({ onClick, testId, children }: { onClick: () => void; testId: string; children: ReactNode }) {
+export function BackLink({ onClick, testId, children }: { onClick: () => void; testId: string; children: ReactNode }) {
   return (
-    <button type="button" className="min-h-11 px-1 text-sm font-semibold text-[var(--main)] underline" onClick={onClick} data-testid={testId}>
+    <button type="button" className="min-h-11 shrink-0 whitespace-nowrap px-1 text-sm font-semibold text-[var(--main)] underline" onClick={onClick} data-testid={testId}>
       {children}
     </button>
   );

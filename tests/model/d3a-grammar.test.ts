@@ -136,7 +136,7 @@ test('unreadable saved progress is never overwritten (results kept in memory for
 });
 
 test('"verilerimi sil" also removes the grammar key, and only the app keys', () => {
-  assert.deepEqual([...APP_STORAGE_KEYS], ['dil-koprusu:profile:v1', 'dil-koprusu:grammar:v1']);
+  assert.deepEqual([...APP_STORAGE_KEYS].slice(0, 2), ['dil-koprusu:profile:v1', 'dil-koprusu:grammar:v1']); // D4a adds reading and words
   const store = memory({ [GRAMMAR_KEY]: '{}', 'dil-koprusu:profile:v1': '{}', other: 'keep' });
   clearAppData(store);
   assert.deepEqual([...store.data.keys()], ['other']);
