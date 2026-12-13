@@ -3,7 +3,7 @@
 import { Fragment, useState, type ReactNode } from 'react';
 import { Button, Card, Hero } from '../components/ui';
 import type { MentiPose } from '../components/menti';
-import type { Language, Level } from '../languages';
+import { LEVELS, type Language, type Level } from '../languages';
 import { WHICH, GAP_INSTRUCTION, WHICH_INSTRUCTION, type Topic } from '../grammar/grammar-types';
 import { grammarLevels, topicsOf } from '../grammar/grammar';
 import type { GrammarProgress } from '../grammar/grammar-progress';
@@ -22,6 +22,14 @@ function BackLink({ onClick, testId, children }: { onClick: () => void; testId: 
       {children}
     </button>
   );
+}
+
+/** "C1 konuları sonraki aşamada eklenecek." for the levels that have no topics yet. */
+function laterNote(levels: Level[]): string {
+  const later = LEVELS.slice(LEVELS.indexOf(levels[levels.length - 1]) + 1);
+  if (!later.length) return '';
+  const names = later.length > 1 ? `${later.slice(0, -1).join(', ')} ve ${later[later.length - 1]}` : later[0];
+  return `${names} konuları sonraki ${later.length > 1 ? 'aşamalarda' : 'aşamada'} eklenecek.`;
 }
 
 export function GrammarList({ language, level, onLevel, progress, unreadable, onOpen, onBack }: {
@@ -53,10 +61,12 @@ export function GrammarList({ language, level, onLevel, progress, unreadable, on
             role="tab"
             aria-selected={l === level}
             onClick={() => onLevel(l)}
-            className={`min-h-11 rounded-full px-4 text-[15px] font-semibold ${l === level ? 'bg-[var(--main)] text-white' : 'border-[1.5px] border-[var(--line)] bg-[var(--card)] text-[var(--main)] hover:border-[var(--main)]'}`}
+            aria-label={`${l}, ${topicsOf(language.id, l).length} konu`}
+            className={`min-h-12 flex-1 basis-0 rounded-[12px] px-2 py-1 text-center sm:max-w-36 ${l === level ? 'bg-[var(--main)] text-white' : 'border-[1.5px] border-[var(--line)] bg-[var(--card)] text-[var(--main)] hover:border-[var(--main)]'}`}
             data-testid={`grammar-tab-${l}`}
           >
-            {l} · {topicsOf(language.id, l).length} konu
+            <span className="block text-base font-bold leading-tight">{l}</span>
+            <span className="block text-xs leading-tight">{topicsOf(language.id, l).length} konu</span>
           </button>
         ))}
       </div>
@@ -89,7 +99,7 @@ export function GrammarList({ language, level, onLevel, progress, unreadable, on
           );
         })}
       </ol>
-      <p className="mt-4 text-center text-sm text-[var(--muted)]" data-testid="grammar-later-note">B1, B2 ve C1 konuları sonraki aşamalarda eklenecek.</p>
+      {laterNote(levels) && <p className="mt-4 text-center text-sm text-[var(--muted)]" data-testid="grammar-later-note">{laterNote(levels)}</p>}
     </section>
   );
 }

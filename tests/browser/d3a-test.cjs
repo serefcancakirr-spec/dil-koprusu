@@ -44,8 +44,8 @@ async function practice(page, topicNumber, rightCount) {
     const tile = tid(page, 'section-grammar');
     assert((await tile.evaluate((el) => el.tagName)) === 'BUTTON', 'tile is a button');
     const text = await tile.innerText();
-    assert(text.includes('açık') && text.includes('A1–A2 · 20 konu'), text);
-    assert((await tid(page, 'coming-soon').innerText()).includes('İngilizce dil bilgisi açıldı (A1–A2)'), 'section text');
+    assert(text.includes('açık') && text.includes('A1–B2 · 40 konu'), text); // since D3b
+    assert((await tid(page, 'coming-soon').innerText()).includes('İngilizce dil bilgisi açıldı (A1–B2)'), 'section text');
     for (const id of ['reading', 'listening', 'speaking', 'words']) assert((await tid(page, `section-${id}`).innerText()).includes('yakında'), id);
     await tid(page, 'language-chip').click();
     await tid(page, 'button-language-de').click();
@@ -54,20 +54,20 @@ async function practice(page, topicNumber, rightCount) {
     await context.close();
   });
 
-  await check('topic list: tabs A1 · 10 konu / A2 · 10 konu; first tab follows the level (none → A1, B1 → A2); a visit saves nothing', async () => {
+  await check('topic list: tabs A1 · 10 konu / A2 · 10 konu; first tab follows the level (none → A1, A2 → A2); a visit saves nothing', async () => {
     let { context, page } = await open(browser, { seed: { [PROFILE]: profile() } });
     await tid(page, 'section-grammar').click();
     assert((await tid(page, 'grammar-tab-A1').getAttribute('aria-selected')) === 'true', 'A1 selected');
-    assert((await tid(page, 'grammar-tab-A2').innerText()).includes('A2 · 10 konu'), 'A2 tab');
+    assert((await tid(page, 'grammar-tab-A2').getAttribute('aria-label')) === 'A2, 10 konu', 'A2 tab');
     assert((await page.locator('[data-testid^="topic-en-a1-"]').count()) === 10, '10 A1 topics');
     await tid(page, 'grammar-tab-A2').click();
     assert((await page.locator('[data-testid^="topic-en-a2-"]').count()) === 10, '10 A2 topics');
-    assert((await tid(page, 'grammar-later-note').innerText()).includes('B1, B2 ve C1'), 'later note');
+    assert((await tid(page, 'grammar-later-note').innerText()) === 'C1 konuları sonraki aşamada eklenecek.', 'later note'); // since D3b
     assert(await saved(page) === null, 'nothing saved by a visit');
     await context.close();
-    ({ context, page } = await open(browser, { seed: { [PROFILE]: profile('B1') } }));
+    ({ context, page } = await open(browser, { seed: { [PROFILE]: profile('A2') } }));
     await tid(page, 'section-grammar').click();
-    assert((await tid(page, 'grammar-tab-A2').getAttribute('aria-selected')) === 'true', 'A2 for B1');
+    assert((await tid(page, 'grammar-tab-A2').getAttribute('aria-selected')) === 'true', 'A2 for A2');
     await tid(page, 'button-grammar-back').click();
     assert(await tid(page, 'level-actions').isVisible(), 'back to the language page');
     await context.close();

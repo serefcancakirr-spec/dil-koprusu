@@ -31,7 +31,7 @@ test('20 topics in the approved order: 10 A1 + 10 A2 (ids are saved, never renam
     'en-a2-quantifiers', 'en-a2-frequency', 'en-a2-time-prepositions', 'en-a2-object-pronouns', 'en-a2-present-perfect-intro',
   ]);
   assert.ok(EN_A1.every((t) => t.level === 'A1') && EN_A2.every((t) => t.level === 'A2'));
-  assert.deepEqual(grammarLevels('en'), ['A1', 'A2']);
+  assert.deepEqual(grammarLevels('en').slice(0, 2), ['A1', 'A2']);
   assert.equal(GRAMMAR.de.length, 0, 'German grammar waits for a German teacher');
 });
 
@@ -87,7 +87,7 @@ test('the two approved samples are unchanged (to be, Past Simple)', () => {
 
 test('in the app the right answer is the source\'s first option, spread over A–D', () => {
   const counts = [0, 0, 0, 0];
-  GRAMMAR.en.forEach((t, ti) => t.exercises.forEach((ex, i) => {
+  GRAMMAR.en.slice(0, 20).forEach((t, ti) => t.exercises.forEach((ex, i) => {
     const src = SOURCE[ti].exercises[i];
     assert.equal(ex.options[ex.answer], src.options[0]);
     assert.deepEqual([...ex.options].sort(), [...src.options].sort());
@@ -102,7 +102,7 @@ test('topic lookup and the first tab follow the learner\'s level', () => {
   assert.equal(defaultGrammarLevel('en', undefined), 'A1');
   assert.equal(defaultGrammarLevel('en', 'A1'), 'A1');
   assert.equal(defaultGrammarLevel('en', 'A2'), 'A2');
-  assert.equal(defaultGrammarLevel('en', 'C1'), 'A2');
+  assert.equal(defaultGrammarLevel('en', 'C1'), 'B2'); // since D3b
   assert.equal(defaultGrammarLevel('de', 'B1'), undefined);
 });
 
