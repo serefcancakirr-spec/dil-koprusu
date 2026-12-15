@@ -158,4 +158,4 @@ Reply in the language the teacher writes in (usually Turkish).
   streak and chose the gentle weekly view. D4a (4 stories, 12 chapters, 24 questions, 123 words to tap): built and tested on branch
   `d4a-okuma`, backup tag `backup/before-stage-d4a` (local only); merged (PR #7), deployed. Tested on the tablet and approved by the teacher.
 - D4b (B1–B2, 4 stories, 12 chapters, 24 questions, 136 words to tap, no new key; story list and the two samples approved):
-  built and tested on branch `d4b-okuma`, backup tag `backup/before-stage-d4b` (local only). Not merged yet.
+  built and tested on branch `d4b-okuma`, backup tag `backup/before-stage-d4b` (local only); merged (PR #8), deployed. Waiting for the teacher's tablet test.
