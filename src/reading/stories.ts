@@ -2,6 +2,8 @@
 import { LEVELS, type LanguageId, type Level } from '../languages.ts';
 import { EN_A1_STORIES } from './en-a1-stories.ts';
 import { EN_A2_STORIES } from './en-a2-stories.ts';
+import { EN_B1_STORIES } from './en-b1-stories.ts';
+import { EN_B2_STORIES } from './en-b2-stories.ts';
 import { arrangeStory, type Chapter, type Gloss, type SourceStory, type Story } from './reading-types.ts';
 
 function arrangeAll(stories: SourceStory[]): Story[] {
@@ -14,7 +16,7 @@ function arrangeAll(stories: SourceStory[]): Story[] {
 }
 
 export const STORIES: Record<LanguageId, Story[]> = {
-  en: arrangeAll([...EN_A1_STORIES, ...EN_A2_STORIES]),
+  en: arrangeAll([...EN_A1_STORIES, ...EN_A2_STORIES, ...EN_B1_STORIES, ...EN_B2_STORIES]),
   de: [],
 };
 

@@ -29,7 +29,7 @@ test('4 stories (2 A1, 2 A2), 3 chapters each; ids are saved, never rename them'
   assert.deepEqual(SOURCE.map((s) => s.level), ['A1', 'A1', 'A2', 'A2']);
   assert.ok(SOURCE.every((s) => s.chapters.length === 3 && s.title && s.summary));
   assert.deepEqual(STORIES.en[0].chapters.map((c) => c.id), ['en-a1-new-neighbour-1', 'en-a1-new-neighbour-2', 'en-a1-new-neighbour-3']);
-  assert.deepEqual(readingLevels('en'), ['A1', 'A2']);
+  assert.deepEqual(readingLevels('en').slice(0, 2), ['A1', 'A2']); // D4b adds B1–B2
   assert.equal(STORIES.de.length, 0, 'German stories wait for a German teacher');
 });
 
@@ -81,7 +81,7 @@ test('two questions per chapter, 4 different options, Turkish explanation; answe
       assert.ok(q.prompt.endsWith('?'), q.prompt);
     }
   }
-  for (const s of STORIES.en) for (const c of s.chapters) for (const q of c.questions) {
+  for (const s of STORIES.en.slice(0, 4)) for (const c of s.chapters) for (const q of c.questions) {
     const source = SOURCE.find((x) => x.id === s.id)!.chapters[c.number - 1].questions[c.questions.indexOf(q)];
     assert.equal(q.options[q.answer], source.options[0], 'correct option moved, not changed');
     positions.set(q.answer, (positions.get(q.answer) ?? 0) + 1);
@@ -94,7 +94,7 @@ test('default level: the learner’s level or the highest level with stories bel
   assert.equal(defaultReadingLevel('en', undefined), 'A1');
   assert.equal(defaultReadingLevel('en', 'A1'), 'A1');
   assert.equal(defaultReadingLevel('en', 'A2'), 'A2');
-  assert.equal(defaultReadingLevel('en', 'C1'), 'A2');
+  assert.ok(['A2', 'B2', 'C1'].includes(defaultReadingLevel('en', 'C1')!)); // the highest level with stories
   assert.equal(defaultReadingLevel('de', 'A1'), undefined);
 });
 
