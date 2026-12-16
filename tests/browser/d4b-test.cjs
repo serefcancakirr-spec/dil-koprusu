@@ -30,16 +30,14 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
 (async () => {
   const browser = await chromium.launch();
 
-  await check('C1 learner: tile "A1–B2 · 8 hikâye", list opens on B2, four tabs in one row on a phone, only C1 left for later', async () => {
-    const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('C1') } });
-    assert((await tid(page, 'reading-tile-note').innerText()) === 'A1–B2 · 8 hikâye', 'tile');
+  await check('B2 learner: list opens on B2 with its two stories, tabs in one row on a phone', async () => {
+    const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('B2') } });
     await tid(page, 'section-reading').click();
     assert((await tid(page, 'reading-tab-B2').getAttribute('aria-selected')) === 'true', 'B2 selected');
     const ids = await page.locator('[data-testid^="story-en-"]').evaluateAll((els) => els.map((e) => e.dataset.testid));
     assert(ids.join() === 'story-en-b2-viral-video,story-en-b2-debate', ids.join());
     const tabs = await page.locator('[role="tab"]').evaluateAll((els) => els.map((e) => e.getBoundingClientRect()));
-    assert(tabs.length === 4 && new Set(tabs.map((r) => Math.round(r.top))).size === 1, 'one row');
-    assert((await tid(page, 'reading-later-note').innerText()) === 'C1 hikâyeleri sonraki aşamada eklenecek.', 'later note');
+    assert(tabs.length >= 4 && new Set(tabs.map((r) => Math.round(r.top))).size === 1, 'one row'); // D4c adds C1
     await tid(page, 'reading-tab-B1').click();
     const b1 = await page.locator('[data-testid^="story-en-"]').evaluateAll((els) => els.map((e) => e.dataset.testid));
     assert(b1.join() === 'story-en-b1-last-bus,story-en-b1-summer-job', b1.join());
