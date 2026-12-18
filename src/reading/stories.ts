@@ -5,7 +5,9 @@ import { EN_A2_STORIES } from './en-a2-stories.ts';
 import { EN_B1_STORIES } from './en-b1-stories.ts';
 import { EN_B2_STORIES } from './en-b2-stories.ts';
 import { EN_C1_STORIES } from './en-c1-stories.ts';
-import { arrangeStory, type Chapter, type Gloss, type SourceStory, type Story } from './reading-types.ts';
+import { arrangeStory, sentenceOf, type Chapter, type Gloss, type SourceStory, type Story } from './reading-types.ts';
+import { trackById } from '../listening/listening.ts';
+import { lineSentences } from '../listening/listening-types.ts';
 
 function arrangeAll(stories: SourceStory[]): Story[] {
   let seed = 0;
@@ -52,11 +54,16 @@ export interface CardInfo {
   id: string;
   key: string;
   gloss: Gloss;
-  story: Story;
-  chapter: Chapter;
+  /** Where the word comes from: "The New Neighbour · Bölüm 1" or "Lunch at the Canteen · Dinleme". */
+  source: string;
+  /** The sentence (with marks) where the word first appears. */
+  sentence: string;
+  /** Story cards only. */
+  story?: Story;
+  chapter?: Chapter;
 }
 
-/** A deck card id is `<chapter id>:<gloss key>`. */
+/** A deck card id is `<chapter id>:<gloss key>` (Stage D5a: or `<listening track id>:<gloss key>`). */
 export function cardId(chapterId: string, key: string): string {
   return `${chapterId}:${key}`;
 }
@@ -64,8 +71,16 @@ export function cardId(chapterId: string, key: string): string {
 export function cardInfo(id: string): CardInfo | undefined {
   const at = id.indexOf(':');
   if (at < 0) return undefined;
-  const found = chapterById(id.slice(0, at));
   const key = id.slice(at + 1);
-  const gloss = found?.chapter.glosses[key];
-  return found && gloss ? { id, key, gloss, ...found } : undefined;
+  const found = chapterById(id.slice(0, at));
+  if (found) {
+    const gloss = found.chapter.glosses[key];
+    const source = `${found.story.title} · Bölüm ${found.chapter.number}`;
+    return gloss ? { id, key, gloss, source, sentence: sentenceOf(found.chapter, key), ...found } : undefined;
+  }
+  const track = trackById(id.slice(0, at));
+  const gloss = track?.glosses[key];
+  if (!track || !gloss) return undefined;
+  const sentence = track.lines.flatMap((l) => lineSentences(l.text)).find((s) => s.includes(`[[${key}]]`)) ?? '';
+  return { id, key, gloss, source: `${track.title} · Dinleme`, sentence };
 }

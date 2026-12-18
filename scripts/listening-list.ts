@@ -1,0 +1,27 @@
+// Writes docs/dinleme-metinleri.md: every listening track with its text, speakers, glossed words and questions,
+// for the teacher's check. Usage: node scripts/listening-list.ts
+import { writeFileSync } from 'node:fs';
+import { EN_A1_LISTENING } from '../src/listening/en-a1-listening.ts';
+import { EN_A2_LISTENING } from '../src/listening/en-a2-listening.ts';
+import { SPEEDS } from '../src/listening/listening.ts';
+import { TIMINGS } from '../src/listening/timings.ts';
+import { headword, plain } from '../src/reading/reading-types.ts';
+
+const lines = ['# İngilizce dinleme metinleri (A1–A2) – kontrol listesi', '',
+  'Dil Köprüsü, D5a. Uygulama için yazılmış özgün metinler: seviye başına 6 dinleme, her birinde 3 soru. Kayıtlar Kokoro ile bir kez yapıldı (Yavaş ve Doğal).',
+  'Doğru cevap burada hep ilk sırada (kalın); uygulamada yeri karışık.', ''];
+const time = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+for (const t of [...EN_A1_LISTENING, ...EN_A2_LISTENING]) {
+  const len = (speed: 'slow' | 'natural') => time(TIMINGS[t.id][speed].at(-1)![1]);
+  lines.push(`## ${t.level} · ${t.title} (${t.kind})`, '', `Durum: ${t.situation}`,
+    `Sesler: ${Object.entries(t.voices).map(([name, voice]) => `${name} (${voice})`).join(', ')}. Yavaş ${len('slow')} (hız ${SPEEDS[t.level].slow}), Doğal ${len('natural')} (hız ${SPEEDS[t.level].natural}).`, '');
+  const dialogue = Object.keys(t.voices).length > 1;
+  for (const l of t.lines) lines.push(dialogue ? `**${l.speaker}:** ${plain(l.text)}` : plain(l.text), '');
+  lines.push(`Kelimeler: ${Object.entries(t.glosses).map(([k, g]) => `${headword(k, g)} (${g.tr})`).join(', ')}.`, '');
+  t.questions.forEach((q, i) => {
+    lines.push(`${i + 1}. ${q.prompt}`, `   - **${q.options[0]}** · ${q.options.slice(1).join(' · ')}`, `   - Açıklama: ${q.explanation}`);
+  });
+  lines.push('');
+}
+writeFileSync(new URL('../docs/dinleme-metinleri.md', import.meta.url), `${lines.join('\n').replace(/\n+$/, '')}\n`);
+console.log('docs/dinleme-metinleri.md written');

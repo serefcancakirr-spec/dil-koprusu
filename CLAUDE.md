@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 75/75; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 86/86; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -91,6 +91,27 @@ Reply in the language the teacher writes in (usually Turkish).
   A day counts with a finished chapter (reading `days`) or at least one deck answer (words `days`).
 - Review list for the teacher: `node scripts/story-list.ts` writes `docs/okuma-hikayeleri.md`.
 
+## Listening (Stage D5a: English A1–A2; D5b B1–B2 and D5c C1 to come, each with its own approval)
+- Teacher approved (Dec 2026): split like D4; 6 tracks per level, 3 questions each; mixed kinds (Konuşma, Mesaj, Duyuru, Anlatım);
+  two recordings per track ("Yavaş" / "Doğal"); the new key `dil-koprusu:listening:v1`. Approved samples, keep word for word:
+  A1 track 1 "Lunch at the Canteen" and A2 track 1 "The School Trip".
+- Data: `src/listening/en-a1-listening.ts`, `en-a2-listening.ts` (`SourceTrack`: id `<lang>-<level>-listen-<n>` (saved, never rename),
+  title, kind, Turkish situation, `voices` speaker → Kokoro voice, `lines` with `[[key]]` glosses, 3 questions options[0] correct).
+  Types and helpers in `listening-types.ts` (`arrangeTrack` puts answers at (g + 3i + 1) % 4 over all English tracks,
+  `lineSentences`/`spokenSentences` split after . ! ? before a capital or `[[`; write "Mr", "Mrs" without a full stop).
+  `listening.ts`: `LISTENING` ({en, de: []}), `SPEEDS` per level (A1 0.75/0.92, A2 0.8/0.97, B1 0.85/1, B2 0.9/1, C1 0.9/1.05),
+  `defaultSpeed` (Yavaş at A1–A2, Doğal from B1; not saved), `listeningLevels`, `defaultListeningLevel`, `trackById`.
+- Recordings: `public/audio/en/<id>-slow.mp3` and `-natural.mp3` (24 files, 5.6 MB, mono 40 kbit/s) and `src/listening/timings.ts`
+  (start and end of every sentence), made once offline with Kokoro and the AI Exam Survival voices: `scripts/listening-audio/README.md`.
+  Record again after changing a text. Check names with the phonemizer first ("Can" sounded like the verb, so A1 track 6 uses "Arda").
+  The service worker saves a recording the first time it is played (audio is not precached).
+- Page `src/pages/listening-pages.tsx`: list with level tabs; track page = situation and speakers, tip, sticky player (▶/❚❚,
+  seek bar, "↺ 5 sn geri", Yavaş/Doğal keeps the same sentence), questions (`QuestionList`, shared with reading), then
+  "Metni göster" (only after all answers): speaker names, ▶ before every sentence plays just that sentence (highlighted),
+  glossed words open `WordPanel` (shared) with "Desteme ekle". Deck cards `<track id>:<key>`; `cardInfo` gives `source`
+  ("<title> · Dinleme") and `sentence`. "Dinlemeyi bitir" saves; done screen with the real score, weekly view, next track.
+- `docs/dinleme-metinleri.md` (made by `node scripts/listening-list.ts`): every track for the teacher's check.
+
 ## Placement test (Stage D2)
 - `src/placement/placement-en.ts` and `placement-de.ts`: 20 original questions each, 4 per level A1–C1 (grammar, vocabulary,
   reading), prompts in the language, instructions and explanations in Turkish, `options[0]` correct (moved to A–D by `arrange`,
@@ -134,6 +155,9 @@ Reply in the language the teacher writes in (usually Turkish).
 - `dil-koprusu:reading:v1` (Stage D4a, teacher approved): `{version: 1, chapters: {<chapter id>: 'YYYY-MM-DD'}, days: ['YYYY-MM-DD'…]}`
   (finished chapters with the last finish date; `days` = dates with a finished chapter, newest 14). Written only when "Bölümü bitir"
   is tapped (both questions answered). Code: `src/reading/reading-progress.ts`, `use-reading.ts` (same unreadable rule).
+- `dil-koprusu:listening:v1` (Stage D5a, teacher approved): `{version: 1, tracks: {<track id>: 'YYYY-MM-DD'}, days: [...]}` (finished
+  tracks, days with a finished track, newest 14; counted in the weekly view). Written only when "Dinlemeyi bitir" is tapped.
+  Code: `src/listening/listening-progress.ts`, `use-listening.ts` (same unreadable rule).
 - `dil-koprusu:words:v1` (Stage D4a, teacher approved): `{version: 1, cards: {<chapter id>:<gloss key>: {added, due, step}},
   reviews: {date, count}, days: [...]}`. Written only on "Desteme ekle", "Tekrar göster" and "Biliyorum". Code:
   `src/words/words-model.ts`, `use-words.ts` (same unreadable rule).
@@ -163,4 +187,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - D4b (B1–B2, 4 stories, 12 chapters, 24 questions, 136 words to tap, no new key; story list and the two samples approved):
   built and tested on branch `d4b-okuma`, backup tag `backup/before-stage-d4b` (local only); merged (PR #8), deployed. Tested on the tablet and approved by the teacher.
 - D4c (C1, 4 stories, 12 chapters, 24 questions, 145 words to tap, no new key; plan and the two samples approved, teacher chose 4 stories):
-  built and tested on branch `d4c-okuma`, backup tag `backup/before-stage-d4c` (local only); merged (PR #9), deployed. Waiting for the teacher's tablet test.
+  built and tested on branch `d4c-okuma`, backup tag `backup/before-stage-d4c` (local only); merged (PR #9), deployed. Tested on the tablet and approved by the teacher.
+- D5 (listening): plan and two recorded samples approved with the new key `listening:v1`, split D5a A1–A2, D5b B1–B2, D5c C1.
+  D5a (12 tracks, 36 questions, 24 recordings, 101 words to tap): built and tested on branch `d5a-dinleme`, backup tag
+  `backup/before-stage-d5a` (local only). Not merged yet.

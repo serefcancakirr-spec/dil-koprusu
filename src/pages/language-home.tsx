@@ -4,6 +4,7 @@ import { GRAMMAR, grammarLevels } from '../grammar/grammar';
 import { PLACEMENT_PUBLISHED, SECTIONS, comingSoonText, type Language } from '../languages';
 import { turkishDate, type LanguageProgress } from '../profile/profile-model';
 import { STORIES, readingLevels } from '../reading/stories';
+import { LISTENING, listeningLevels } from '../listening/listening';
 import type { Week } from '../words/week';
 import { WeekCard } from './week-card';
 
@@ -25,6 +26,8 @@ interface Props {
   deckCount: number;
   dueCount: number;
   week: Week;
+  onListening: () => void;
+  tracksDone: number;
 }
 
 function OpenTile({ id, icon, name, note, onClick }: { id: string; icon: string; name: string; note: string; onClick: () => void }) {
@@ -47,7 +50,7 @@ function OpenTile({ id, icon, name, note, onClick }: { id: string; icon: string;
 
 const SOURCE_TEXT = { test: 'seviye testine göre', self: 'kendi seçimin', start: 'baştan başladın' } as const;
 
-export function LanguageHome({ language, progress, onTest, onPick, onStartA1, onRoadmap, onGrammar, grammarDone, onReading, onWords, chaptersDone, deckCount, dueCount, week }: Props) {
+export function LanguageHome({ language, progress, onTest, onPick, onStartA1, onRoadmap, onGrammar, grammarDone, onReading, onWords, chaptersDone, deckCount, dueCount, week, onListening, tracksDone }: Props) {
   const testOpen = PLACEMENT_PUBLISHED[language.id];
   const grammarCount = GRAMMAR[language.id].length;
   const grammarRange = grammarLevels(language.id);
@@ -55,7 +58,12 @@ export function LanguageHome({ language, progress, onTest, onPick, onStartA1, on
   const stories = STORIES[language.id];
   const readingRange = readingLevels(language.id);
   const readingRangeText = readingRange.length > 1 ? `${readingRange[0]}–${readingRange[readingRange.length - 1]}` : readingRange[0];
-  const openNow = (id: string) => (id === 'grammar' ? grammarCount > 0 : id === 'reading' || id === 'words' ? stories.length > 0 : false);
+  const tracks = LISTENING[language.id];
+  const listeningRange = listeningLevels(language.id);
+  const listeningRangeText = listeningRange.length > 1 ? `${listeningRange[0]}–${listeningRange[listeningRange.length - 1]}` : listeningRange[0];
+  const openNow = (id: string) =>
+    id === 'grammar' ? grammarCount > 0 : id === 'reading' || id === 'words' ? stories.length > 0 : id === 'listening' ? tracks.length > 0 : false;
+  const openParts = [stories.length ? `Okuma (${readingRangeText})` : '', tracks.length ? `dinleme (${listeningRangeText})` : ''].filter(Boolean);
   return (
     <>
       {progress ? (
@@ -97,7 +105,7 @@ export function LanguageHome({ language, progress, onTest, onPick, onStartA1, on
         <h2 className="text-xl font-bold">Bölümler</h2>
         <p className="mt-1 text-[15px] text-[var(--muted)]">
           {grammarCount
-            ? `${language.name} dil bilgisi açıldı (${grammarRangeText}).${stories.length ? ` Okuma (${readingRangeText}) ve kelime destesi de açık.` : ''} Diğer bölümler yakında, her biri kendi aşamasında açılacak.`
+            ? `${language.name} dil bilgisi açıldı (${grammarRangeText}).${stories.length ? ` ${openParts.join(', ')} ve kelime destesi de açık.` : ''} Diğer bölümler yakında, her biri kendi aşamasında açılacak.`
             : comingSoonText(language)}
         </p>
         <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -108,14 +116,16 @@ export function LanguageHome({ language, progress, onTest, onPick, onStartA1, on
                 id={section.id}
                 icon={section.icon}
                 name={section.name}
-                onClick={section.id === 'grammar' ? onGrammar : section.id === 'reading' ? onReading : onWords}
+                onClick={section.id === 'grammar' ? onGrammar : section.id === 'reading' ? onReading : section.id === 'listening' ? onListening : onWords}
                 note={section.id === 'grammar'
                   ? `${grammarRangeText} · ${grammarCount} konu${grammarDone ? ` · ${grammarDone} bitti` : ''}`
                   : section.id === 'reading'
                     ? `${readingRangeText} · ${stories.length} hikâye${chaptersDone ? ` · ${chaptersDone} bölüm bitti` : ''}`
+                    : section.id === 'listening'
+                      ? `${listeningRangeText} · ${tracks.length} dinleme${tracksDone ? ` · ${tracksDone} bitti` : ''}`
                     : deckCount
                       ? `${deckCount} kelime · bugün ${dueCount} tekrar sırada`
-                      : 'Hikâyelerden kelime ekle'}
+                      : 'Hikâye ve dinlemelerden kelime ekle'}
               />
             ) : (
               <Card key={section.id} className="p-3.5" testId={`section-${section.id}`}>

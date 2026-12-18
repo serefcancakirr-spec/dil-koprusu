@@ -4,7 +4,8 @@ import { Fragment, useState } from 'react';
 import { Button, Card, Hero } from '../components/ui';
 import type { MentiPose } from '../components/menti';
 import { LEVELS, type Language, type Level } from '../languages';
-import { GLOSS_MARK, glossNote, headword, type Chapter, type Story } from '../reading/reading-types';
+import type { Exercise } from '../grammar/grammar-types';
+import { GLOSS_MARK, glossNote, headword, type Chapter, type Gloss, type Story } from '../reading/reading-types';
 import { readingLevels, storiesOf } from '../reading/stories';
 import { finishedCount, nextChapterIndex, type ReadingProgress } from '../reading/reading-progress';
 import { BackLink } from './grammar-pages';
@@ -108,6 +109,63 @@ export function ReadingList({ language, level, onLevel, progress, unreadable, on
   );
 }
 
+/** Multiple-choice questions with instant feedback (story chapters and listening tracks). */
+export function QuestionList({ questions, answers, language, onChoose }: {
+  questions: Exercise[];
+  answers: (number | null)[];
+  language: Language;
+  onChoose: (question: number, option: number) => void;
+}) {
+  return (
+    <>
+      {questions.map((q, qi) => {
+        const chosen = answers[qi];
+        const answered = chosen !== null;
+        return (
+          <div key={qi} className="mt-3" data-testid={`question-${qi}`}>
+            <Card>
+              <p className="text-sm text-[var(--muted)]">Soru {qi + 1} / {questions.length}</p>
+              <p id={`question-prompt-${qi}`} className="mt-1 text-[18px] font-semibold leading-snug" lang={language.id} data-testid={`question-prompt-${qi}`}>{q.prompt}</p>
+            </Card>
+            <div className="mt-2 grid gap-2" role="radiogroup" aria-labelledby={`question-prompt-${qi}`}>
+              {q.options.map((option, i) => {
+                const right = answered && i === q.answer;
+                const wrong = answered && i === chosen && i !== q.answer;
+                const style = right ? 'border-[#1d6b42] bg-[#e7f4ec]' : wrong ? 'border-[#b3261e] bg-[#fbeaea]' : 'border-[var(--line)] bg-[var(--card)]';
+                const badge = right ? 'bg-[#1d6b42] text-white' : wrong ? 'bg-[#b3261e] text-white' : 'bg-[var(--soft)] text-[var(--main)]';
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    role="radio"
+                    aria-checked={chosen === i}
+                    aria-disabled={answered}
+                    onClick={() => onChoose(qi, i)}
+                    className={`flex min-h-12 items-center gap-3 rounded-[12px] border-[1.5px] p-3 text-left text-base ${style} ${answered ? 'cursor-default' : 'hover:border-[var(--main)]'}`}
+                    data-testid={`question-${qi}-option-${i}`}
+                    data-state={right ? 'right' : wrong ? 'wrong' : 'plain'}
+                  >
+                    <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-bold ${badge}`}>{LETTERS[i]}</span>
+                    <span lang={language.id} className="flex-1">{option}</span>
+                    {right && <span className="shrink-0 text-[13px] font-bold text-[#1d6b42]">doğru cevap</span>}
+                    {wrong && <span className="shrink-0 text-[13px] font-bold text-[#b3261e]">senin cevabın</span>}
+                  </button>
+                );
+              })}
+            </div>
+            {answered && (
+              <Card className="mt-2" testId={`question-${qi}-feedback`}>
+                <p className={`font-bold ${chosen === q.answer ? 'text-[#1d6b42]' : 'text-[#b3261e]'}`} aria-live="polite">{chosen === q.answer ? 'Doğru!' : 'Bu sefer olmadı.'}</p>
+                <p className="mt-1 text-[16px] leading-relaxed" data-testid={`question-${qi}-explanation`}>{q.explanation}</p>
+              </Card>
+            )}
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
 function Paragraph({ text, language, selected, onWord }: { text: string; language: Language; selected: string | null; onWord: (key: string) => void }) {
   const parts = text.split(GLOSS_MARK);
   return (
@@ -130,6 +188,37 @@ function Paragraph({ text, language, selected, onWord }: { text: string; languag
         ),
       )}
     </p>
+  );
+}
+
+/** The bottom panel of a tapped word: meaning, note and "Desteme ekle" (stories and listening transcripts). */
+export function WordPanel({ language, wordKey, gloss, inDeck, onAdd, onClose }: {
+  language: Language;
+  wordKey: string;
+  gloss: Gloss;
+  inDeck: boolean;
+  onAdd: () => void;
+  onClose: () => void;
+}) {
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-20 px-3 pb-3" data-testid="word-panel">
+      <div className="mx-auto max-w-3xl rounded-[16px] border border-[var(--line)] bg-[var(--card)] p-4 shadow-[0_-6px_30px_rgba(27,36,56,.18)]" role="dialog" aria-label={`${headword(wordKey, gloss)} kelimesi`}>
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-2xl font-bold text-[var(--main)]" lang={language.id} data-testid="word-panel-word">{headword(wordKey, gloss)}</p>
+            <p className="text-sm font-semibold text-[var(--muted)]">{gloss.pos}</p>
+          </div>
+          <button type="button" onClick={onClose} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--soft)] text-lg font-bold text-[var(--main)]" aria-label="Kapat" data-testid="button-close-word">✕</button>
+        </div>
+        <p className="mt-1 text-lg" data-testid="word-panel-meaning">{gloss.tr}</p>
+        {glossNote(wordKey, gloss) && <p className="text-[15px] text-[var(--muted)]" data-testid="word-panel-note">{glossNote(wordKey, gloss)}</p>}
+        {inDeck ? (
+          <p className="mt-3 flex min-h-12 items-center justify-center rounded-[10px] bg-[#e7f4ec] font-bold text-[#1d6b42]" data-testid="word-in-deck">Destende ✓</p>
+        ) : (
+          <Button kind="main" className="mt-3 w-full" testId="button-add-word" onClick={onAdd}>Desteme ekle</Button>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -170,76 +259,14 @@ export function ChapterView({ language, story, chapter, inDeck, onAdd, onFinish,
 
       <h2 className="mt-6 text-lg font-bold">Sorular</h2>
       <p className="text-[15px] text-[var(--muted)]">Hikâyeye göre doğru seçeneğe dokun.</p>
-      {chapter.questions.map((q, qi) => {
-        const chosen = answers[qi];
-        const answered = chosen !== null;
-        return (
-          <div key={qi} className="mt-3" data-testid={`question-${qi}`}>
-            <Card>
-              <p className="text-sm text-[var(--muted)]">Soru {qi + 1} / {chapter.questions.length}</p>
-              <p id={`question-prompt-${qi}`} className="mt-1 text-[18px] font-semibold leading-snug" lang={language.id} data-testid={`question-prompt-${qi}`}>{q.prompt}</p>
-            </Card>
-            <div className="mt-2 grid gap-2" role="radiogroup" aria-labelledby={`question-prompt-${qi}`}>
-              {q.options.map((option, i) => {
-                const right = answered && i === q.answer;
-                const wrong = answered && i === chosen && i !== q.answer;
-                const style = right ? 'border-[#1d6b42] bg-[#e7f4ec]' : wrong ? 'border-[#b3261e] bg-[#fbeaea]' : 'border-[var(--line)] bg-[var(--card)]';
-                const badge = right ? 'bg-[#1d6b42] text-white' : wrong ? 'bg-[#b3261e] text-white' : 'bg-[var(--soft)] text-[var(--main)]';
-                return (
-                  <button
-                    key={option}
-                    type="button"
-                    role="radio"
-                    aria-checked={chosen === i}
-                    aria-disabled={answered}
-                    onClick={() => choose(qi, i)}
-                    className={`flex min-h-12 items-center gap-3 rounded-[12px] border-[1.5px] p-3 text-left text-base ${style} ${answered ? 'cursor-default' : 'hover:border-[var(--main)]'}`}
-                    data-testid={`question-${qi}-option-${i}`}
-                    data-state={right ? 'right' : wrong ? 'wrong' : 'plain'}
-                  >
-                    <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-bold ${badge}`}>{LETTERS[i]}</span>
-                    <span lang={language.id} className="flex-1">{option}</span>
-                    {right && <span className="shrink-0 text-[13px] font-bold text-[#1d6b42]">doğru cevap</span>}
-                    {wrong && <span className="shrink-0 text-[13px] font-bold text-[#b3261e]">senin cevabın</span>}
-                  </button>
-                );
-              })}
-            </div>
-            {answered && (
-              <Card className="mt-2" testId={`question-${qi}-feedback`}>
-                <p className={`font-bold ${chosen === q.answer ? 'text-[#1d6b42]' : 'text-[#b3261e]'}`} aria-live="polite">{chosen === q.answer ? 'Doğru!' : 'Bu sefer olmadı.'}</p>
-                <p className="mt-1 text-[16px] leading-relaxed" data-testid={`question-${qi}-explanation`}>{q.explanation}</p>
-              </Card>
-            )}
-          </div>
-        );
-      })}
+      <QuestionList questions={chapter.questions} answers={answers} language={language} onChoose={choose} />
       {allAnswered ? (
         <Button kind="cta" className="mt-5 w-full" testId="button-finish-chapter" onClick={() => onFinish(correct)}>Bölümü bitir</Button>
       ) : (
         <p className="mt-4 text-center text-sm text-[var(--muted)]" data-testid="finish-hint">İki soruyu da cevaplayınca “Bölümü bitir” düğmesi çıkar.</p>
       )}
 
-      {gloss && selected && (
-        <div className="fixed inset-x-0 bottom-0 z-20 px-3 pb-3" data-testid="word-panel">
-          <div className="mx-auto max-w-3xl rounded-[16px] border border-[var(--line)] bg-[var(--card)] p-4 shadow-[0_-6px_30px_rgba(27,36,56,.18)]" role="dialog" aria-label={`${headword(selected, gloss)} kelimesi`}>
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <p className="text-2xl font-bold text-[var(--main)]" lang={language.id} data-testid="word-panel-word">{headword(selected, gloss)}</p>
-                <p className="text-sm font-semibold text-[var(--muted)]">{gloss.pos}</p>
-              </div>
-              <button type="button" onClick={() => setSelected(null)} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--soft)] text-lg font-bold text-[var(--main)]" aria-label="Kapat" data-testid="button-close-word">✕</button>
-            </div>
-            <p className="mt-1 text-lg" data-testid="word-panel-meaning">{gloss.tr}</p>
-            {glossNote(selected, gloss) && <p className="text-[15px] text-[var(--muted)]" data-testid="word-panel-note">{glossNote(selected, gloss)}</p>}
-            {inDeck(selected) ? (
-              <p className="mt-3 flex min-h-12 items-center justify-center rounded-[10px] bg-[#e7f4ec] font-bold text-[#1d6b42]" data-testid="word-in-deck">Destende ✓</p>
-            ) : (
-              <Button kind="main" className="mt-3 w-full" testId="button-add-word" onClick={() => onAdd(selected)}>Desteme ekle</Button>
-            )}
-          </div>
-        </div>
-      )}
+      {gloss && selected && <WordPanel language={language} wordKey={selected} gloss={gloss} inDeck={inDeck(selected)} onAdd={() => onAdd(selected)} onClose={() => setSelected(null)} />}
     </section>
   );
 }
