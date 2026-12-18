@@ -163,4 +163,4 @@ Reply in the language the teacher writes in (usually Turkish).
 - D4b (B1–B2, 4 stories, 12 chapters, 24 questions, 136 words to tap, no new key; story list and the two samples approved):
   built and tested on branch `d4b-okuma`, backup tag `backup/before-stage-d4b` (local only); merged (PR #8), deployed. Tested on the tablet and approved by the teacher.
 - D4c (C1, 4 stories, 12 chapters, 24 questions, 145 words to tap, no new key; plan and the two samples approved, teacher chose 4 stories):
-  built and tested on branch `d4c-okuma`, backup tag `backup/before-stage-d4c` (local only). Not merged yet.
+  built and tested on branch `d4c-okuma`, backup tag `backup/before-stage-d4c` (local only); merged (PR #9), deployed. Waiting for the teacher's tablet test.
