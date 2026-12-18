@@ -5,7 +5,7 @@ import { Fragment, useState } from 'react';
 import { Button, Card } from '../components/ui';
 import { Menti } from '../components/menti';
 import type { Language } from '../languages';
-import { GLOSS_MARK, glossNote, headword, sentenceOf } from '../reading/reading-types';
+import { GLOSS_MARK, glossNote, headword } from '../reading/reading-types';
 import { cardInfo, type CardInfo } from '../reading/stories';
 import { DAILY_LIMIT, INTERVALS, type WordsProgress } from '../words/words-model';
 import { plusDays, type Week } from '../words/week';
@@ -40,7 +40,7 @@ function Sentence({ text, language }: { text: string; language: Language }) {
 
 /** Only the key of this card is bold in its sentence. */
 function cardSentence(card: CardInfo): string {
-  return sentenceOf(card.chapter, card.key).replace(GLOSS_MARK, (m, k: string) => (k === card.key ? m : k));
+  return card.sentence.replace(GLOSS_MARK, (m, k: string) => (k === card.key ? m : k));
 }
 
 export function WordsPage({ language, progress, today, due, week, unreadable, onReview, onReading, onBack }: {
@@ -64,7 +64,7 @@ export function WordsPage({ language, progress, today, due, week, unreadable, on
       <BackLink onClick={onBack} testId="button-words-back">← {language.name} sayfası</BackLink>
       <h1 className="mt-1 text-2xl font-bold">Kelime destem</h1>
       <p className="mt-1 text-[15px] text-[var(--muted)]">
-        Hikâyelerden eklediğin kelimeler. “Biliyorum” dediğin kelime {INTERVALS.slice(0, -1).join(', ')} ve {INTERVALS[INTERVALS.length - 1]} gün sonra yeniden sorulur. Günde en fazla {DAILY_LIMIT} tekrar.
+        Hikâyelerden ve dinlemelerden eklediğin kelimeler. “Biliyorum” dediğin kelime {INTERVALS.slice(0, -1).join(', ')} ve {INTERVALS[INTERVALS.length - 1]} gün sonra yeniden sorulur. Günde en fazla {DAILY_LIMIT} tekrar.
       </p>
       {unreadable && (
         <Card className="mt-3 border-[#b3261e]" testId="words-unreadable-note">
@@ -167,7 +167,7 @@ export function ReviewPage({ language, progress, today, start, onAnswer, onDone 
       <Card className="mt-3 text-center sm:p-6" testId="review-card">
         <p className="text-3xl font-bold text-[var(--main)]" lang={language.id} data-testid="review-word">{headword(card.key, card.gloss)}</p>
         <p className="mx-auto mt-3 max-w-xl border-l-4 border-[var(--cta)] pl-3 text-left text-[18px] leading-relaxed" data-testid="review-sentence"><Sentence text={cardSentence(card)} language={language} /></p>
-        <p className="mt-2 text-sm text-[var(--muted)]" data-testid="review-source"><span lang={language.id}>{card.story.title}</span> · Bölüm {card.chapter.number}</p>
+        <p className="mt-2 text-sm text-[var(--muted)]" data-testid="review-source"><span lang={language.id}>{card.source.slice(0, card.source.lastIndexOf(' · '))}</span>{card.source.slice(card.source.lastIndexOf(' · '))}</p>
         {shown && (
           <div className="mt-4 border-t border-[var(--line)] pt-4" data-testid="review-meaning">
             <p className="text-xl font-bold">{card.gloss.tr}</p>

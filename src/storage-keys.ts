@@ -7,4 +7,6 @@ export const GRAMMAR_KEY = 'dil-koprusu:grammar:v1';
 export const READING_KEY = 'dil-koprusu:reading:v1';
 /** Stage D4a (teacher approved): the word deck (cards, next review dates, today's reviews, days with reviews). */
 export const WORDS_KEY = 'dil-koprusu:words:v1';
-export const APP_STORAGE_KEYS = [PROFILE_KEY, GRAMMAR_KEY, READING_KEY, WORDS_KEY] as const;
+/** Stage D5a (teacher approved): finished listening tracks and the days with listening, for the weekly view. */
+export const LISTENING_KEY = 'dil-koprusu:listening:v1';
+export const APP_STORAGE_KEYS = [PROFILE_KEY, GRAMMAR_KEY, READING_KEY, WORDS_KEY, LISTENING_KEY] as const;
