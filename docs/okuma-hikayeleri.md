@@ -1,6 +1,6 @@
-# İngilizce okuma hikâyeleri (A1–B2) – kontrol listesi
+# İngilizce okuma hikâyeleri (A1–C1) – kontrol listesi
 
-Dil Köprüsü, D4a (A1–A2) ve D4b (B1–B2). Uygulama için yazılmış özgün metinler: seviye başına 2 hikâye, her biri 3 bölüm.
+Dil Köprüsü, D4a (A1–A2), D4b (B1–B2) ve D4c (C1). Uygulama için yazılmış özgün metinler: A1–B2 seviye başına 2 hikâye, C1 4 hikâye; her biri 3 bölüm.
 Metinde **kalın** kelimelere uygulamada dokunulur; Türkçe anlamı çıkar ve “Desteme ekle” ile kelime destesine eklenir.
 Sorularda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkların yeri karışıktır (A–D).
 
@@ -758,3 +758,418 @@ Ece’s team lost **by one point**. She was disappointed for a moment, but then 
 2. Why did the judge praise Ece?
    **She was honest about changing her mind.** · Her team won the debate. · She spoke louder than Ozan. · Her speech was the longest.
    *Jüri üyesi “Your speech was the most honest one today” diyor ve yeni kanıt görünce fikir değiştirmenin zayıflık olmadığını söylüyor. Ece’nin takımı kazanmadı: bir puan farkla kaybetti.*
+
+## C1 · The Interpreter
+
+*Defne son dakikada büyük bir tıp kongresinde sözlü çevirmenlik yapmak zorunda kalıyor.*
+
+### Bölüm 1: A Last-Minute Call (205 kelime)
+
+The call came at half past six on a Sunday morning. Defne, still **half asleep**, **fumbled** for her phone and heard the **frantic** voice of the agency manager. The interpreter booked for a two-day medical conference in Istanbul had **come down with** flu, and the opening session started at nine. Would Defne be able to **step in**?
+
+Never before had she interpreted at an event of that size. She had spent three years translating documents and had worked at a few small business meetings, but a hall full of **cardiologists** was **another matter entirely**. Still, saying no would have meant admitting that she was not ready, and that was something she **refused** to do.
+
+What she **lacked** in experience, she tried to **make up for** in preparation. Having downloaded the speakers’ slides on the train, she spent the journey building a **glossary** of terms she half remembered from a course years earlier. By the time she reached the conference centre, her notebook was full and her coffee was cold.
+
+In the interpreting **booth**, her colleague, a calm, grey-haired man called Selim, looked at her notes and smiled. “You’ll be fine,” he said. “The trick isn’t to understand every word. It’s to never **lose the thread**.”
+
+**Kelimeler**
+
+- half asleep (kalıp): yarı uykulu
+- fumble (fiil): el yordamıyla aramak, beceriksizce yoklamak — fumble for something
+- frantic (sıfat): telaşlı, panik içinde
+- come down with (kalıp): (bir hastalığa) yakalanmak
+- step in (kalıp): devreye girmek, birinin yerine geçmek
+- cardiologist (isim): kardiyolog, kalp doktoru — çoğulu: cardiologists
+- another matter entirely (kalıp): bambaşka bir mesele
+- refuse (fiil): reddetmek, -meyi kabul etmemek — hikâyede: refused
+- lack (fiil): -den yoksun olmak, eksiği olmak — hikâyede: lacked
+- make up for (kalıp): telafi etmek, açığını kapatmak
+- glossary (isim): terim listesi, küçük sözlük
+- booth (isim): kabin (çevirmen kabini)
+- lose the thread (kalıp): konunun ipini kaçırmak
+
+**Sorular**
+
+1. Why was Defne asked to interpret at the conference?
+   **The interpreter who had been booked was ill.** · She was the agency’s most experienced interpreter. · She had asked the manager for the job. · The conference needed a cardiology expert.
+   *Ayarlanan çevirmen grip olmuştu (had come down with flu). Defne en deneyimli çevirmen değildi: “Never before had she interpreted at an event of that size.”*
+2. What does Selim’s advice suggest?
+   **Following the overall meaning matters more than knowing every word.** · Defne should learn more medical terms before she starts. · A good interpreter translates word for word. · She should stop taking notes in the booth.
+   *“The trick isn’t to understand every word. It’s to never lose the thread.” Selim’e göre önemli olan her kelimeyi bilmek değil, konunun ipini kaçırmamak.*
+
+### Bölüm 2: Lost in Translation (202 kelime)
+
+By the afternoon of the first day, Defne had found her rhythm. She and Selim **took turns** every thirty minutes, as is normal in **simultaneous interpreting**, and most of the speakers, **seasoned** professors with decades of experience, spoke slowly enough for her to **keep up**.
+
+Then came a young researcher from Rotterdam who spoke at **breakneck** speed. Halfway through her talk, she presented the results of a clinical **trial**. Defne heard “the risk was reduced by fifteen percent” and said so in Turkish without a moment’s **hesitation**. Only when the next slide appeared did she realise her error: the speaker had said “fifty”, not “fifteen”. In her headphones, the two words had sounded almost **identical**.
+
+Her heart **sank**. In front of her, two hundred doctors were writing in their notebooks. Some of them, she knew, would **pass on** these figures to colleagues, perhaps even to patients. The speaker had already moved on, and correcting the mistake now would mean **interrupting** the flow and admitting to the whole hall that she had got it wrong. Selim, who had been listening on the second channel, **raised an eyebrow** and pointed silently at the number on the screen.
+
+Defne had perhaps three seconds to decide.
+
+**Kelimeler**
+
+- take turns (kalıp): sırayla yapmak, nöbetleşe çalışmak — hikâyede: took turns
+- simultaneous interpreting (kalıp): simültane (eşzamanlı) çeviri
+- seasoned (sıfat): deneyimli, pişmiş
+- keep up (kalıp): yetişmek, ayak uydurmak
+- breakneck (sıfat): baş döndürücü, çok yüksek (hız)
+- trial (isim): (klinik) deneme, araştırma — başka anlamı: duruşma, dava
+- hesitation (isim): tereddüt, duraksama
+- identical (sıfat): tıpatıp aynı
+- sink (fiil): (kalbi, içi) cız etmek; batmak — düzensiz: sink – sank – sunk
+- pass on (kalıp): aktarmak, iletmek
+- interrupt (fiil): bölmek, sözünü kesmek — hikâyede: interrupting
+- raise an eyebrow (kalıp): kaşını kaldırmak (şaşkınlık, uyarı) — hikâyede: raised an eyebrow
+
+**Sorular**
+
+1. What mistake did Defne make?
+   **She said fifteen percent instead of fifty.** · She interpreted the wrong slide. · She stopped interpreting for three seconds. · She mixed up two speakers’ names.
+   *Konuşmacı “fifty” (elli) demişti, Defne ise “fifteen” (on beş) olarak çevirdi. Kulaklıkta iki kelime neredeyse aynı duyulmuştu (almost identical).*
+2. Why was the mistake a serious one?
+   **The doctors might pass the wrong figure on to others.** · The speaker heard it and complained. · Selim would have to report it to the agency. · The conference was being shown on television.
+   *“Some of them … would pass on these figures to colleagues, perhaps even to patients.” Yanlış sayı meslektaşlara, hatta hastalara aktarılabilirdi.*
+
+### Bölüm 3: Owning the Error (204 kelime)
+
+She pressed the microphone button. “A **correction** from the interpreter,” she said, as calmly as she could. “The reduction in risk mentioned a moment ago was fifty percent, not fifteen.” Then, without pausing, she went back to the speaker’s sentence and **carried on**.
+
+For the rest of the session she worked with an **intensity** she had not known she **possessed**. When it was finally over, she took off her headphones and **braced herself** for Selim’s **verdict**. “That,” he said, “was the most professional thing I’ve seen a new interpreter do.” Early in his career, he told her, he had kept quiet about a mistake during a **legal hearing** and had **regretted** it for years. “Nobody notices a good interpreter. But everyone remembers one who hides a mistake.”
+
+At the coffee break, a cardiologist from Ankara came over to the booth. Defne tensed again, but the woman only wanted to thank her. “I’d written down fifteen,” she said, showing a page where the number had been **crossed out** and corrected. “You saved me from a rather embarrassing **lecture** next month.”
+
+That evening, the agency manager called with an offer: a **permanent** **contract**. Defne accepted, though not before asking whether Selim would be working with her.
+
+**Kelimeler**
+
+- correction (isim): düzeltme
+- carry on (kalıp): devam etmek — hikâyede: carried on
+- intensity (isim): yoğunluk, şiddet
+- possess (fiil): -e sahip olmak — hikâyede: possessed
+- brace yourself (kalıp): (kötü bir şeye) kendini hazırlamak — hikâyede: braced herself
+- verdict (isim): karar, hüküm, değerlendirme
+- legal hearing (kalıp): mahkeme duruşması
+- regret (fiil): pişman olmak — hikâyede: regretted
+- cross out (kalıp): üstünü çizmek — hikâyede: crossed out
+- lecture (isim): (üniversitede) ders, konferans
+- permanent (sıfat): kalıcı, sürekli (kadrolu)
+- contract (isim): sözleşme
+
+**Sorular**
+
+1. What did Defne do after realising her mistake?
+   **She corrected it in front of everyone and carried on.** · She waited until the break to tell the speaker. · She asked Selim to take over. · She said nothing and hoped nobody had noticed.
+   *Mikrofona basıp “A correction from the interpreter” dedi, doğru sayıyı söyledi ve çeviriye devam etti (carried on). Molayı beklemedi, Selim’e de devretmedi.*
+2. Why did the cardiologist from Ankara come to the booth?
+   **To thank Defne for the correction** · To complain about the interpreting · To ask for a copy of the slides · To offer Defne a job
+   *Kadın sadece teşekkür etmek istiyordu (only wanted to thank her): on beş yazmıştı, düzeltme sayesinde gelecek ayki dersinde mahcup olmaktan kurtuldu. İş teklifini ajans yöneticisi yaptı.*
+
+## C1 · The Algorithm
+
+*Stajyer Tolga, bankanın kredi programında bazı semtlere haksızlık edildiğini fark ediyor.*
+
+### Bölüm 1: The Internship (215 kelime)
+
+Tolga had expected his summer internship at one of the country’s largest banks to involve little more than making coffee and **formatting** spreadsheets. Instead, on his second day, he was given access to the data behind the bank’s new loan system: an algorithm that decided, in less than a second, whether an applicant was **creditworthy**.
+
+His supervisor, Nihan, was **unmistakably** proud of it. “It’s faster, cheaper and, above all, fairer than any human officer,” she told him. “Machines don’t have **prejudices**.” Tolga’s task seemed simple enough: check that the system’s decisions matched the bank’s past records and write a short report.
+
+It was only at the end of his third week that he noticed something odd. Applicants with almost identical incomes and repayment histories were being treated differently, and the only thing **setting them apart** seemed to be their **postcode**. People living in two districts on the edge of the city were **rejected** nearly twice as often as everyone else.
+
+At first he **assumed** he had made a mistake. He **ran the numbers** again, then a third time, checking every filter. The pattern did not go away. Had he been working with a small **sample**, he might have **dismissed** it as a **coincidence**. With two hundred thousand applications in front of him, he could not.
+
+**Kelimeler**
+
+- format (fiil): biçimlendirmek — hikâyede: formatting
+- creditworthy (sıfat): kredi verilebilir, kredi açısından güvenilir
+- unmistakably (zarf): açıkça, apaçık
+- prejudice (isim): önyargı — çoğulu: prejudices
+- set apart (kalıp): ayırmak, farklı kılmak — hikâyede: setting them apart (onları ayıran)
+- postcode (isim): posta kodu — Amerikan İngilizcesinde zip code
+- reject (fiil): reddetmek — hikâyede: rejected
+- assume (fiil): varsaymak, sanmak — hikâyede: assumed
+- run the numbers (kalıp): hesapları (yeniden) yapmak — hikâyede: ran the numbers
+- sample (isim): örneklem, örnek grup
+- dismiss (fiil): önemsememek, geçiştirmek — hikâyede: dismissed
+- coincidence (isim): tesadüf
+
+**Sorular**
+
+1. What did Tolga notice in the data?
+   **Applicants from two districts were rejected more often.** · The algorithm was slower than human officers. · Some applicants had lied about their incomes. · The bank’s past records were missing.
+   *İki semtte oturanlar diğerlerine göre neredeyse iki kat daha sık reddediliyordu (rejected nearly twice as often). Gelirleri ve geri ödeme geçmişleri ise hemen hemen aynıydı.*
+2. Why couldn’t Tolga dismiss the pattern as a coincidence?
+   **He was working with a very large number of applications.** · Nihan had already told him about it. · He had checked only one filter. · The applicants had complained to the bank.
+   *“Had he been working with a small sample…” – küçük bir örneklem olsaydı tesadüf diyebilirdi; ama önünde iki yüz bin başvuru vardı. Nihan bundan hiç söz etmemişti.*
+
+### Bölüm 2: A Pattern in the Data (222 kelime)
+
+Tolga spent the next few days trying to understand where the pattern came from. The algorithm did not use addresses directly; Nihan had been right about that. What it did use was a long list of other **variables**: the type of phone an applicant had applied from, the time of day the form was filled in, the distance to the nearest branch. On their own, none of them looked **suspicious**.
+
+But **taken together**, they **painted a picture**. The two districts were among the poorest in the city, home to many families who had moved there from the countryside. People there were more likely to apply late at night, after long **shifts**, on older phones, far from any **branch**. The algorithm had never been told to treat them differently. It had simply learned, from years of decisions made by human officers, that people like them were refused more often, and it had **faithfully** copied the habit.
+
+Tolga realised that the machine was not **biased** in the way a person is. It had no opinions at all. It was, **in a sense**, a mirror, **reflecting** the unfairness of the past back at the present with perfect **accuracy** and at enormous speed. The more he thought about it, the more **unsettling** he found it. He wrote a two-page summary, deleted it, and wrote it again.
+
+**Kelimeler**
+
+- variable (isim): değişken — çoğulu: variables
+- suspicious (sıfat): şüpheli
+- taken together (kalıp): bir arada ele alınınca
+- paint a picture (kalıp): bir tablo ortaya koymak, bir durumu gözler önüne sermek — hikâyede: painted a picture
+- shift (isim): vardiya — çoğulu: shifts
+- branch (isim): (banka) şube — başka anlamı: dal
+- faithfully (zarf): harfiyen, sadakatle
+- biased (sıfat): taraflı, önyargılı
+- in a sense (kalıp): bir bakıma
+- reflect (fiil): yansıtmak — hikâyede: reflecting
+- accuracy (isim): doğruluk, kesinlik
+- unsettling (sıfat): huzursuz edici, tedirgin edici
+
+**Sorular**
+
+1. How did the algorithm come to treat the two districts differently?
+   **It learned from past decisions made by human officers.** · It was programmed to use applicants’ addresses. · Nihan had changed its settings. · People in those districts gave false information.
+   *Algoritma adresleri doğrudan kullanmıyordu; insan memurların yıllarca verdiği kararlardan öğrenmiş ve bu alışkanlığı harfiyen kopyalamıştı (faithfully copied the habit).*
+2. Why does Tolga think of the algorithm as a mirror?
+   **It reflects the unfairness of the past.** · It shows applicants their own data. · It has strong opinions of its own. · It copies other banks’ systems.
+   *“A mirror, reflecting the unfairness of the past back at the present”: geçmişin haksızlığını bugüne aynen yansıtıyor. Makinenin kendi görüşü yok (It had no opinions at all).*
+
+### Bölüm 3: Speaking Up (233 kelime)
+
+On Monday morning, Tolga asked Nihan for ten minutes. He had rehearsed what he wanted to say, but as soon as he started, his carefully prepared sentences **fell apart**. He showed her the charts instead. Nihan studied them in silence for a long time. “You realise,” she said **eventually**, “that this system has already been **approved** by the **board**.”
+
+For a moment, Tolga thought that was the end of it. Then she **leaned back** and sighed. “Two years ago, I would have told you to **drop it**. But if **the press** found this before we did, it would be far worse for everyone, including the families who’ve been rejected.” Then she asked him to write up his summary as a formal report and promised to present it to the risk committee herself, with his name on it.
+
+The **outcome** was neither as quick nor as dramatic as Tolga had imagined. There was no public apology and no headline. Instead, the algorithm was quietly **suspended** for those two districts, every rejected application from the past year was checked again **by hand**, and an independent team was hired to **audit** the system every six months. Several hundred families were offered the loans they had been refused.
+
+On his last day, Nihan handed him a **letter of recommendation**. “Most interns learn how a bank works,” she had written. “This one taught the bank something about itself.”
+
+**Kelimeler**
+
+- fall apart (kalıp): dağılmak, darmadağın olmak — hikâyede: fell apart
+- eventually (zarf): sonunda, en sonunda — Türkçedeki “eventüel” (olası) anlamına gelmez
+- approve (fiil): onaylamak — hikâyede: approved
+- board (isim): yönetim kurulu — başka anlamı: tahta
+- lean back (kalıp): arkasına yaslanmak — hikâyede: leaned back
+- drop it (kalıp): (konuyu) bırakmak, üstelememek
+- the press (kalıp): basın
+- outcome (isim): sonuç
+- suspend (fiil): askıya almak, geçici olarak durdurmak — hikâyede: suspended
+- by hand (kalıp): elle, tek tek (makine olmadan)
+- audit (fiil): denetlemek
+- letter of recommendation (kalıp): tavsiye mektubu
+
+**Sorular**
+
+1. Why did Nihan decide to take the report seriously?
+   **It would be worse if the press found the problem first.** · The board had asked her to check the system. · Tolga threatened to go to the newspapers. · She had built the algorithm and felt guilty.
+   *“If the press found this before we did, it would be far worse for everyone.” Sorunu önce basın bulursa herkes için çok daha kötü olacaktı. Tolga kimseyi tehdit etmedi.*
+2. What happened as a result of Tolga’s report?
+   **Rejected applications were checked again by hand.** · The bank published a public apology. · The algorithm was switched off everywhere. · Nihan lost her job.
+   *Geçen yılın reddedilen başvuruları tek tek yeniden incelendi (checked again by hand) ve algoritma yalnızca o iki semt için durduruldu. Kamuya açık bir özür olmadı (no public apology).*
+
+## C1 · The Restoration
+
+*Restoratör Aylin, eski bir portrenin arkasında 1923 tarihli bir mektup buluyor.*
+
+### Bölüm 1: Behind the Canvas (218 kelime)
+
+Aylin had been restoring paintings for eleven years, and she had long since stopped expecting surprises. Most of her work was slow and **meticulous**: removing **layers** of yellowed **varnish** with cotton swabs, filling tiny cracks, matching colours that had faded over a century. So when the **portrait** of an unknown woman arrived from a small museum in Bursa, she treated it like any other.
+
+The painting itself was **unremarkable**: a young woman in a dark dress, painted around 1920 by an artist nobody had heard of. What caught Aylin’s attention was the back. The **canvas** had been **reinforced** at some point with a second layer of fabric, and in one corner the two layers had begun to separate. Looking into the gap with a torch, she could **make out** the edge of something pale and folded.
+
+**Under normal circumstances**, she would have **consulted** the museum before going any further. But it was late on a Friday, the director was abroad, and the gap was widening on its own; left alone, the object might easily tear. With a pair of long, thin tweezers, she gently pulled it out. It was a letter, written in Ottoman Turkish and dated 1923. The first line, once she had managed to **decipher** it, read: “If you are reading this, then my portrait has **outlived** me.”
+
+**Kelimeler**
+
+- meticulous (sıfat): titiz, çok dikkatli
+- layer (isim): katman, tabaka — çoğulu: layers
+- varnish (isim): vernik, cila
+- portrait (isim): portre
+- unremarkable (sıfat): sıradan, dikkat çekmeyen
+- canvas (isim): tuval
+- reinforce (fiil): güçlendirmek, takviye etmek — hikâyede: reinforced
+- make out (kalıp): (zorlukla) seçebilmek, görebilmek
+- under normal circumstances (kalıp): normal şartlarda — hikâyede: Under normal circumstances
+- consult (fiil): danışmak — hikâyede: consulted
+- decipher (fiil): (okunması zor bir yazıyı) çözmek, sökmek
+- outlive (fiil): -den daha uzun yaşamak — hikâyede: outlived
+
+**Sorular**
+
+1. What made this portrait different from Aylin’s usual work?
+   **Something was hidden behind the canvas.** · It was painted by a famous artist. · It was much older than she had expected. · The museum wanted it finished quickly.
+   *Tablonun kendisi sıradandı (unremarkable) ve ressamı tanınmıyordu. Aylin’in dikkatini çeken, tuvalin arkasındaki iki kat kumaşın arasında saklı katlanmış bir şeydi.*
+2. Why did Aylin take the letter out without asking the museum?
+   **She was afraid it would be damaged if she waited.** · The director had told her to open it. · She wanted to keep it for herself. · She thought it was a modern piece of paper.
+   *Müdür yurt dışındaydı ve aralık kendiliğinden büyüyordu; beklerse kâğıt yırtılabilirdi (might easily tear). Normal şartlarda önce müzeye danışırdı.*
+
+### Bölüm 2: A Letter from 1923 (230 kelime)
+
+It took Aylin most of the weekend, a dictionary and two phone calls to a **retired** history teacher to read the whole letter. It had been written by the woman in the portrait, a schoolteacher named Hayriye. In careful, **elegant** handwriting, she described how she had **sat for** the painting in the months after the war, while her husband was still **missing** and the town was **rebuilding** itself.
+
+But the letter was not simply a private memory. Hayriye wrote that the painter, whom the museum’s records described only as “unknown”, was in fact her younger brother, Nuri. He had been a gifted artist, but their father had **forbidden** him to sign his work, as painting was not then considered a **respectable** **profession**. “He gave his whole life to his pictures,” she wrote, “and the world will never know his name unless someone finds this.”
+
+On Monday morning, Aylin called the museum. The director, back from his trip, listened politely at first and then with growing excitement. If the letter was **genuine**, it would not only give the portrait an artist; it might allow other “unknown” paintings in the region to be **attributed** to Nuri as well. Within days, experts were comparing **brushstrokes**, and a journalist had somehow heard about the discovery. Aylin, who had spent her whole career **behind the scenes**, suddenly found herself at the centre of a story.
+
+**Kelimeler**
+
+- retired (sıfat): emekli
+- elegant (sıfat): zarif, şık
+- sit for (kalıp): (bir ressama, fotoğrafa) poz vermek — hikâyede: sat for
+- missing (sıfat): kayıp, kayıp olan
+- rebuild (fiil): yeniden inşa etmek, yeniden kurmak — hikâyede: rebuilding
+- forbid (fiil): yasaklamak — düzensiz: forbid – forbade – forbidden
+- respectable (sıfat): saygın, itibarlı
+- profession (isim): meslek
+- genuine (sıfat): gerçek, sahte olmayan
+- attribute (fiil): (bir eseri birine) mal etmek, -e ait saymak — hikâyede: attributed
+- brushstroke (isim): fırça darbesi — çoğulu: brushstrokes
+- behind the scenes (kalıp): perde arkasında
+
+**Sorular**
+
+1. Who had painted the portrait?
+   **Hayriye’s younger brother, Nuri** · Hayriye’s husband · Hayriye herself · A well-known painter from Istanbul
+   *Mektupta ressamın aslında Hayriye’nin küçük kardeşi Nuri olduğu yazıyor (was in fact her younger brother, Nuri). Kocası ise o sırada kayıptı.*
+2. Why had Nuri never signed his paintings?
+   **His father would not allow him to.** · He wanted to stay unknown. · He was away at war. · Signing paintings was against the law.
+   *“Their father had forbidden him to sign his work”: babası, ressamlık saygın bir meslek sayılmadığı için imza atmasını yasaklamıştı.*
+
+### Bölüm 3: Whose Story Is It? (215 kelime)
+
+The newspaper article appeared the following Sunday under the **headline** “Restorer **Uncovers** Forgotten Artist”. It was **flattering**, but it was also **misleading**: it made Aylin sound like a detective and **barely** mentioned Hayriye at all. Reading it, Aylin felt **uneasy**. She had not discovered Nuri. His sister had made sure he would be found, a hundred years earlier, with nothing more than a pen and a hiding place.
+
+A week later, the museum asked her to speak at the opening of a small **exhibition** of Nuri’s work. Her first **instinct** was to **decline**. Then she remembered the last line of the letter, which she had not shown the journalist: “And if my brother is ever remembered, let it be said that I was the one who **insisted** on remembering.”
+
+So when Aylin stood up in front of the audience, she did not talk about varnish, tweezers or her own skill. Instead, she read Hayriye’s letter aloud **in full** and asked the museum to hang it next to the portrait. The director hesitated, since letters were not usually displayed as works of art, but eventually he agreed.
+
+Today, visitors to the museum in Bursa see the young woman in the dark dress and, beside her, a single folded page. The label beneath them **bears** two names.
+
+**Kelimeler**
+
+- headline (isim): manşet, başlık
+- uncover (fiil): ortaya çıkarmak, gün yüzüne çıkarmak — hikâyede: Uncovers
+- flattering (sıfat): gururu okşayan, övücü
+- misleading (sıfat): yanıltıcı
+- barely (zarf): zar zor, neredeyse hiç
+- uneasy (sıfat): huzursuz, tedirgin
+- exhibition (isim): sergi
+- instinct (isim): içgüdü
+- decline (fiil): (kibarca) reddetmek
+- insist (fiil): ısrar etmek — insist on doing something
+- in full (kalıp): eksiksiz, baştan sona
+- bear (fiil): (isim, yazı, imza) taşımak — başka anlamı: katlanmak; isim olarak ayı
+
+**Sorular**
+
+1. Why did the newspaper article make Aylin feel uneasy?
+   **It gave her credit that really belonged to Hayriye.** · It got Nuri’s age wrong. · It revealed where the letter had been hidden. · It criticised her restoration work.
+   *Haber Aylin’i bir dedektif gibi gösterip Hayriye’den neredeyse hiç söz etmiyordu (barely mentioned Hayriye). Oysa Nuri’nin bulunmasını sağlayan, mektubu saklayan kız kardeşiydi.*
+2. What do visitors see on the label in the museum today?
+   **Two names: Nuri’s and Hayriye’s** · Aylin’s name as the restorer · Only the word “unknown” · The date of the newspaper article
+   *Portre ile mektubun altındaki etikette iki isim var (bears two names): ressam Nuri ve onu hatırlatan kız kardeşi Hayriye. Aylin konuşmasında da öne Hayriye’yi çıkarmıştı.*
+
+## C1 · Off the Grid
+
+*Ela’nın ailesi bir ay boyunca köyde akıllı telefonsuz yaşamaya karar veriyor.*
+
+### Bölüm 1: The Deal (211 kelime)
+
+It was Ela’s mother who **came up with** the idea, and Ela’s father who, to everyone’s surprise, agreed to it. For the whole of August, the family would stay in her grandmother’s stone house in a village near Datça, and nobody, not even her parents, would use a smartphone. There would be one simple phone for **emergencies**, kept in a kitchen drawer.
+
+Ela, who was seventeen, considered this a **violation** of her basic rights. She **negotiated** for days. She argued that she needed her phone for university applications, for her music and for **staying in touch** with friends who would otherwise forget she existed. Her mother listened to every argument with **infuriating** patience and then made a single **concession**: Ela could check her messages on the family laptop for thirty minutes every Sunday.
+
+On the drive south, Ela’s younger brother, Kuzey, **sulked** in the back seat, while she **scrolled** through her phone with a kind of **desperate** intensity, as though trying to **store up** enough of the world to last a month. At the last petrol station before the village, her father collected all four phones in a cloth bag and **sealed** it with a knot. “Thirty-one days,” he said, looking rather nervous himself. “How hard can it be?”
+
+Nobody answered.
+
+**Kelimeler**
+
+- come up with (kalıp): (bir fikir) bulmak, ortaya atmak — hikâyede: came up with
+- emergency (isim): acil durum — çoğulu: emergencies
+- violation (isim): ihlal, çiğnenme
+- negotiate (fiil): pazarlık etmek, müzakere etmek — hikâyede: negotiated
+- stay in touch (kalıp): iletişimde kalmak, bağı koparmamak — hikâyede: staying in touch
+- infuriating (sıfat): çileden çıkaran, sinir bozucu
+- concession (isim): taviz, ödün
+- sulk (fiil): surat asmak, küsmek — hikâyede: sulked
+- scroll (fiil): (ekranı) kaydırmak — hikâyede: scrolled
+- desperate (sıfat): çaresiz, umutsuzca bir şeye sarılan
+- store up (kalıp): biriktirmek, depolamak
+- seal (fiil): kapatmak, mühürlemek — hikâyede: sealed
+
+**Sorular**
+
+1. Which exception did Ela’s mother agree to?
+   **Ela could check her messages on the laptop once a week.** · Ela could keep her phone for music. · The family could use the simple phone every day. · Ela could go home early for her applications.
+   *Annesi tek bir taviz verdi (a single concession): Ela her pazar 30 dakika aile dizüstü bilgisayarından mesajlarına bakabilecekti. Basit telefon yalnızca acil durumlar içindi.*
+2. How did Ela’s father seem to feel at the petrol station?
+   **A little worried himself** · Completely relaxed · Angry with Ela · Excited and proud
+   *“Looking rather nervous himself”: babası telefonları toplarken kendisi de biraz gergin görünüyordu.*
+
+### Bölüm 2: Withdrawal (230 kelime)
+
+The first week was, in Ela’s words, **unbearable**. Her hand kept reaching for a phone that was not in her pocket. Whenever something funny happened, she **instinctively** began **composing** a message in her head to friends who would never receive it. Without a screen to fill them, the evenings seemed endless, and the silence of the village, broken only by **cicadas** and the occasional donkey, kept her awake.
+
+Her parents were struggling too, though they tried not to show it. Her father, who usually checked the news **compulsively**, **wandered** around the garden looking lost. Her mother, the **mastermind** of the whole project, was caught on the fourth day trying to **sneak** the emergency phone out of the kitchen drawer “just to check the weather”. Only Kuzey, who was eleven, seemed to **adapt** within days, disappearing every morning with a group of village children and coming back at sunset, **sunburnt** and full of stories.
+
+On the first Sunday, Ela spent her thirty minutes on the laptop and came away strangely **deflated**. Her friends had sent jokes, holiday photos and a long argument about a TV series she had not seen. Nobody had really noticed she was gone. She was not sure whether that made her feel relieved or **hurt**. She told no one, but that evening, for the first time, she took one of the old books from her grandmother’s shelf.
+
+**Kelimeler**
+
+- unbearable (sıfat): dayanılmaz
+- instinctively (zarf): içgüdüsel olarak, farkında olmadan
+- compose (fiil): (mesaj, mektup) yazmak, oluşturmak — hikâyede: composing
+- cicada (isim): ağustos böceği — çoğulu: cicadas
+- compulsively (zarf): takıntılı bir şekilde, kendini tutamadan
+- wander (fiil): amaçsızca dolaşmak — hikâyede: wandered
+- mastermind (isim): bir planın beyni, planlayan kişi
+- sneak (fiil): gizlice almak, gizlice götürmek — hikâyede: sneak something out of (gizlice çıkarmak)
+- adapt (fiil): uyum sağlamak, alışmak
+- sunburnt (sıfat): güneşten yanmış
+- deflated (sıfat): hevesi kaçmış, morali bozulmuş
+- hurt (sıfat): kırgın, incinmiş — fiil olarak: incitmek, acıtmak
+
+**Sorular**
+
+1. Who got used to life without phones most quickly?
+   **Kuzey** · Ela · Ela’s mother · Ela’s father
+   *“Only Kuzey … seemed to adapt within days”: birkaç günde alışan yalnızca Kuzey’di. Annesi bile acil durum telefonunu gizlice almaya çalışırken yakalandı.*
+2. How did Ela feel after reading her messages on the first Sunday?
+   **Disappointed, because nobody had really missed her** · Happy to see her friends’ holiday photos · Angry with her mother for the rules · Glad that the month was half over
+   *Ela “strangely deflated” hissetti: kimse onun yokluğunu pek fark etmemişti (Nobody had really noticed she was gone). Üstelik ayın yarısı daha dolmamıştı.*
+
+### Bölüm 3: What We Noticed (225 kelime)
+
+Somewhere in the second week, without anyone deciding it, the family’s days began to **take on a different shape**. Breakfast, once **gulped** down in front of four separate screens, **stretched** to an hour. Ela’s father started cooking dinners with **ingredients** from the village market, following his mother-in-law’s handwritten recipes. In the evenings, they played cards on the terrace and argued, loudly and happily, about the rules.
+
+Ela finished six novels. She started a **sketchbook**, filling it with drawings of the stone walls, the old olive trees and Kuzey asleep in a **hammock**. More surprisingly, she found herself having long conversations with her grandmother, who **turned out** to have strong opinions on everything from politics to poetry and a **wicked** sense of humour that Ela had somehow never noticed.
+
+On the last morning, her father untied the cloth bag at the petrol station. The phones **lit up** one after another, buzzing with a month’s worth of **notifications**. Ela looked at hers for a long moment and then put it in her pocket without unlocking it. Back home, she did not give up her phone; she was not, she told her friends, “some kind of **monk**”. But she turned off most of her notifications, kept her sketchbook on her desk, and called her grandmother every Sunday, at the time she used to spend **catching up on** messages.
+
+**Kelimeler**
+
+- take on a different shape (kalıp): farklı bir biçim almak, değişmek
+- gulp (fiil): aceleyle yutmak — gulp something down
+- stretch (fiil): uzamak, uzayıp gitmek — hikâyede: stretched
+- ingredient (isim): (yemek) malzeme — çoğulu: ingredients
+- sketchbook (isim): eskiz defteri, çizim defteri
+- hammock (isim): hamak
+- turn out (kalıp): (sonradan) … olduğu ortaya çıkmak — hikâyede: turned out
+- wicked (sıfat): (mizah için) muzip, çok iyi — temel anlamı: kötü, şeytani
+- light up (kalıp): ışıldamak, yanmak (ekran) — hikâyede: lit up
+- notification (isim): bildirim — çoğulu: notifications
+- monk (isim): keşiş
+- catch up on (kalıp): (geride kalan şeyi) yetiştirmek, açığı kapatmak — hikâyede: catching up on
+
+**Sorular**
+
+1. What did Ela discover about her grandmother?
+   **She had strong opinions and a great sense of humour.** · She had written several novels. · She did not like playing cards. · She had grown up in a big city.
+   *Babaannesinin politikadan şiire her konuda güçlü görüşleri ve Ela’nın o güne kadar fark etmediği muzip bir mizah anlayışı olduğu ortaya çıktı (turned out to have…).*
+2. How did Ela change her phone habits after the holiday?
+   **She turned off most notifications and called her grandmother on Sundays.** · She stopped using a phone completely. · She deleted all her social media accounts. · She only used the family laptop from then on.
+   *Telefonunu bırakmadı (“some kind of monk” değildi), ama bildirimlerin çoğunu kapattı ve her pazar babaannesini aradı.*

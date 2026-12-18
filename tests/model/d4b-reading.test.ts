@@ -13,10 +13,10 @@ test('4 stories (2 B1, 2 B2), 3 chapters each, after A1–A2; ids are saved, nev
   assert.deepEqual(SOURCE.map((s) => s.id), ['en-b1-last-bus', 'en-b1-summer-job', 'en-b2-viral-video', 'en-b2-debate']);
   assert.deepEqual(SOURCE.map((s) => s.level), ['B1', 'B1', 'B2', 'B2']);
   assert.ok(SOURCE.every((s) => s.chapters.length === 3 && s.title && s.summary));
-  assert.deepEqual(readingLevels('en'), ['A1', 'A2', 'B1', 'B2']);
-  assert.equal(STORIES.en.length, 8);
+  assert.deepEqual(readingLevels('en').slice(0, 4), ['A1', 'A2', 'B1', 'B2']); // D4c adds C1
+  assert.deepEqual(STORIES.en.slice(4, 8).map((s) => s.id), SOURCE.map((s) => s.id));
   assert.deepEqual(storiesOf('en', 'B2').map((s) => s.chapters[2].id), ['en-b2-viral-video-3', 'en-b2-debate-3']);
-  assert.equal(defaultReadingLevel('en', 'C1'), 'B2');
+  assert.equal(defaultReadingLevel('en', 'B2'), 'B2');
   assert.equal(defaultReadingLevel('en', 'B1'), 'B1');
   assert.equal(APP_STORAGE_KEYS.length, 4, 'no new key');
 });
@@ -70,7 +70,7 @@ test('two questions per chapter, 4 different options, Turkish explanation; answe
       assert.ok(q.prompt.endsWith('?'), q.prompt);
     }
   }
-  for (const s of STORIES.en.slice(4)) for (const c of s.chapters) c.questions.forEach((q, i) => {
+  for (const s of STORIES.en.slice(4, 8)) for (const c of s.chapters) c.questions.forEach((q, i) => {
     const source = SOURCE.find((x) => x.id === s.id)!.chapters[c.number - 1].questions[i];
     assert.equal(q.options[q.answer], source.options[0], 'correct option moved, not changed');
     positions.set(q.answer, (positions.get(q.answer) ?? 0) + 1);

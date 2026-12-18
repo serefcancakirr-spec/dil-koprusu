@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 70/70; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 75/75; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -66,7 +66,7 @@ Reply in the language the teacher writes in (usually Turkish).
   The English "Dil bilgisi" tile is a real button ("açık", "A1–C1 · 50 konu · N bitti"); other tiles stay "yakında".
 - Review list for the teacher: `docs/dil-bilgisi-konulari.md` (rebuild with `node scripts/grammar-list.ts`).
 
-## Reading and word deck (Stage D4a: English A1–A2; D4b: B1–B2; D4c C1 to come)
+## Reading and word deck (Stage D4a: English A1–A2; D4b: B1–B2; D4c: C1 – English reading complete)
 - Stories: `src/reading/en-a1-stories.ts`, `en-a2-stories.ts` (original texts written for the app; 2 stories per level × 3 chapters;
   A1 about 80–105 words per chapter, A2 about 110–140). "The New Neighbour", chapter 1 "A Truck Next Door" is the teacher's approved
   sample: keep it word for word. Ids `en-a1-new-neighbour`, `en-a1-grandpa-village`, `en-a2-lost-phone`, `en-a2-cooking-contest`;
@@ -74,6 +74,9 @@ Reply in the language the teacher writes in (usually Turkish).
 - D4b: `en-b1-stories.ts` (`en-b1-last-bus`, `en-b1-summer-job`; 110–170 words per chapter) and `en-b2-stories.ts`
   (`en-b2-viral-video`, `en-b2-debate`; 155–210 words), 10–12 glossed words per chapter. Approved samples, keep word for word:
   "The Last Bus" chapter 1 "The Missed Bus" and "The Viral Video" chapter 1 "Forty Thousand Views". No new storage key.
+- D4c: `en-c1-stories.ts`, 4 stories (teacher asked for 4 at C1): `en-c1-interpreter`, `en-c1-algorithm`, `en-c1-restoration`,
+  `en-c1-off-the-grid`; 195–240 words and 12–13 glossed words per chapter. Approved samples, keep word for word: "The Interpreter"
+  chapter 1 "A Last-Minute Call" and "The Algorithm" chapter 1 "The Internship". No new storage key. English: 12 stories, 36 chapters.
 - Text marks glossed words as `[[key]]`; `glosses[key]` = `{word? (card headword), tr, pos, note?}` (8–12 per chapter, each marked
   once). Two questions per chapter, options[0] correct, then moved to `(g + 3i + 1) % 4` (g = chapter number over all English
   chapters), Turkish explanations. Types and helpers (`sentences`, `sentenceOf`, `glossNote`) in `reading-types.ts`; `stories.ts`
@@ -158,4 +161,6 @@ Reply in the language the teacher writes in (usually Turkish).
   streak and chose the gentle weekly view. D4a (4 stories, 12 chapters, 24 questions, 123 words to tap): built and tested on branch
   `d4a-okuma`, backup tag `backup/before-stage-d4a` (local only); merged (PR #7), deployed. Tested on the tablet and approved by the teacher.
 - D4b (B1–B2, 4 stories, 12 chapters, 24 questions, 136 words to tap, no new key; story list and the two samples approved):
-  built and tested on branch `d4b-okuma`, backup tag `backup/before-stage-d4b` (local only). Not merged yet.
+  built and tested on branch `d4b-okuma`, backup tag `backup/before-stage-d4b` (local only); merged (PR #8), deployed. Tested on the tablet and approved by the teacher.
+- D4c (C1, 4 stories, 12 chapters, 24 questions, 145 words to tap, no new key; plan and the two samples approved, teacher chose 4 stories):
+  built and tested on branch `d4c-okuma`, backup tag `backup/before-stage-d4c` (local only). Not merged yet.
