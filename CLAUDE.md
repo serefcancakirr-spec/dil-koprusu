@@ -190,4 +190,4 @@ Reply in the language the teacher writes in (usually Turkish).
   built and tested on branch `d4c-okuma`, backup tag `backup/before-stage-d4c` (local only); merged (PR #9), deployed. Tested on the tablet and approved by the teacher.
 - D5 (listening): plan and two recorded samples approved with the new key `listening:v1`, split D5a A1–A2, D5b B1–B2, D5c C1.
   D5a (12 tracks, 36 questions, 24 recordings, 101 words to tap): built and tested on branch `d5a-dinleme`, backup tag
-  `backup/before-stage-d5a` (local only). Not merged yet.
+  `backup/before-stage-d5a` (local only); merged (PR #10), deployed. Waiting for the teacher's tablet test.
