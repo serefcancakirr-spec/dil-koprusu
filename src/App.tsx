@@ -1,7 +1,8 @@
 // Dil Köprüsü. D0: language choice. D1: look B + Menti. D2: the choice and level are remembered on this device
 // (`dil-koprusu:profile:v1`), placement test, level picker and road map. D3a: English A1–A2 grammar with progress
 // (`dil-koprusu:grammar:v1`). D4a: English A1–A2 stories (`dil-koprusu:reading:v1`), the word deck
-// (`dil-koprusu:words:v1`) and the weekly view. No account, no server, no live AI.
+// (`dil-koprusu:words:v1`) and the weekly view. D5a: English A1–A2 listening (`dil-koprusu:listening:v1`).
+// No account, no server, no live AI.
 import { useEffect, useState } from 'react';
 import { MentiArt } from './components/menti';
 import { Button, Card } from './components/ui';
@@ -27,6 +28,9 @@ import { headword } from './reading/reading-types';
 import { useWords } from './words/use-words';
 import { dueCards } from './words/words-model';
 import { weekOf } from './words/week';
+import { ListeningList, TrackDone, TrackView } from './pages/listening-pages';
+import { LISTENING, defaultListeningLevel, trackById, tracksOf } from './listening/listening';
+import { useListening } from './listening/use-listening';
 
 type View =
   | { name: 'choose' }
@@ -43,6 +47,9 @@ type View =
   | { name: 'chapter'; chapterId: string }
   | { name: 'chapter-done'; chapterId: string; correct: number }
   | { name: 'words' }
+  | { name: 'listening'; level?: Level }
+  | { name: 'track'; trackId: string }
+  | { name: 'track-done'; trackId: string; correct: number }
   | { name: 'review'; start: string[] };
 
 export default function App() {
@@ -50,6 +57,7 @@ export default function App() {
   const grammar = useGrammar();
   const reading = useReading();
   const words = useWords();
+  const listening = useListening();
   // A saved language opens its page at once; otherwise the language choice.
   const [view, setView] = useState<View>(profile ? { name: 'language' } : { name: 'choose' });
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -67,7 +75,10 @@ export default function App() {
   const deck = language ? deckOf(words.state.progress, language) : [];
   const deckIds = new Set(deck.map((c) => c.id));
   const due = dueCards(words.state.progress, today, (id) => deckIds.has(id));
-  const week = weekOf(today, reading.state.progress.days, words.state.progress.days);
+  const week = weekOf(today, reading.state.progress.days, words.state.progress.days, listening.state.progress.days);
+  const track = 'trackId' in view ? trackById(view.trackId) : undefined;
+  const levelTracks = track ? tracksOf(track.id.slice(0, 2) as LanguageId, track.level) : [];
+  const inDeckWord = (word: string) => deck.some((c) => headword(c.key, c.gloss) === word);
 
   const choose = (id: LanguageId) => {
     save(chooseLanguage(profile, id));
@@ -89,6 +100,7 @@ export default function App() {
     grammar.reset();
     reading.reset();
     words.reset();
+    listening.reset();
     setConfirmDelete(false);
     setDeleted(true);
     setView({ name: 'choose' });
@@ -150,6 +162,8 @@ export default function App() {
             deckCount={deck.length}
             dueCount={due.length}
             week={week}
+            onListening={() => setView({ name: 'listening' })}
+            tracksDone={LISTENING[language.id].filter((t) => listening.state.progress.tracks[t.id]).length}
           />
         )}
         {language && view.name === 'test' && <PlacementTest language={language} onDone={testDone} onQuit={() => setView({ name: 'language' })} />}
@@ -262,6 +276,52 @@ export default function App() {
             onDeck={() => setView({ name: 'words' })}
           />
         )}
+        {language && view.name === 'listening' && (() => {
+          const level = view.level ?? defaultListeningLevel(language.id, progress?.level);
+          if (!level) return null;
+          return (
+            <ListeningList
+              language={language}
+              level={level}
+              onLevel={(l) => setView({ name: 'listening', level: l })}
+              progress={listening.state.progress}
+              unreadable={listening.state.status === 'unreadable'}
+              onOpen={(trackId) => setView({ name: 'track', trackId })}
+              onBack={() => setView({ name: 'language' })}
+            />
+          );
+        })()}
+        {language && view.name === 'track' && track && (
+          <TrackView
+            key={track.id}
+            language={language}
+            track={track}
+            total={levelTracks.length}
+            inDeck={(key) => inDeckWord(headword(key, track.glosses[key]))}
+            onAdd={(key) => words.add(`${track.id}:${key}`, today)}
+            onFinish={(correct) => {
+              listening.finish(track.id, today);
+              setView({ name: 'track-done', trackId: track.id, correct });
+            }}
+            onBack={() => setView({ name: 'listening', level: track.level })}
+          />
+        )}
+        {language && view.name === 'track-done' && track && (
+          <TrackDone
+            language={language}
+            track={track}
+            next={levelTracks[track.number]}
+            correct={view.correct}
+            week={week}
+            deckCount={deck.length}
+            onNext={() => {
+              const next = levelTracks[track.number];
+              if (next) setView({ name: 'track', trackId: next.id });
+            }}
+            onList={() => setView({ name: 'listening', level: track.level })}
+            onDeck={() => setView({ name: 'words' })}
+          />
+        )}
         {language && view.name === 'words' && (
           <WordsPage
             language={language}
@@ -295,7 +355,7 @@ export default function App() {
         <p>AI Kulübü · Hesap yok, reklam yok. Verilerin yalnızca bu cihazda.</p>
         {confirmDelete ? (
           <div className="mx-auto mt-3 max-w-md rounded-[14px] border border-[var(--line)] bg-[var(--card)] p-3 text-[var(--ink)]" data-testid="delete-confirm">
-            <p className="font-semibold">Dil seçimin, seviyelerin, test ve alıştırma sonuçların, okuduğun bölümler ve kelime desten bu cihazdan silinsin mi? Bu geri alınamaz.</p>
+            <p className="font-semibold">Dil seçimin, seviyelerin, test ve alıştırma sonuçların, okuduğun bölümler, dinlediklerin ve kelime desten bu cihazdan silinsin mi? Bu geri alınamaz.</p>
             <div className="mt-3 flex flex-wrap justify-center gap-3">
               <Button kind="main" testId="button-delete-yes" onClick={deleteData}>Evet, sil</Button>
               <Button testId="button-delete-no" onClick={() => setConfirmDelete(false)}>Vazgeç</Button>

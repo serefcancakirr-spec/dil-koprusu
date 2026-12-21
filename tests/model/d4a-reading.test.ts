@@ -221,7 +221,7 @@ test('weekly view: Monday–Sunday, days from reading and the deck together, Men
 });
 
 test('"Verilerimi sil" removes the two new keys too', () => {
-  assert.deepEqual([...APP_STORAGE_KEYS], ['dil-koprusu:profile:v1', 'dil-koprusu:grammar:v1', 'dil-koprusu:reading:v1', 'dil-koprusu:words:v1']);
+  assert.deepEqual([...APP_STORAGE_KEYS].slice(0, 4), ['dil-koprusu:profile:v1', 'dil-koprusu:grammar:v1', 'dil-koprusu:reading:v1', 'dil-koprusu:words:v1']); // D5a adds listening
   const store = memory({ [READING_KEY]: '{}', [WORDS_KEY]: '{}', other: 'keep' });
   clearAppData(store);
   assert.equal(store.getItem(READING_KEY), null);

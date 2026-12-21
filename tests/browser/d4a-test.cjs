@@ -39,9 +39,9 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
       assert((await tid(page, `section-${id}`).innerText()).includes('açık'), id);
     }
     assert((await tid(page, 'reading-tile-note').innerText()) === 'A1–C1 · 12 hikâye', 'reading tile');
-    assert((await tid(page, 'words-tile-note').innerText()) === 'Hikâyelerden kelime ekle', 'words tile');
-    for (const id of ['listening', 'speaking']) assert((await tid(page, `section-${id}`).innerText()).includes('yakında'), id);
-    assert((await tid(page, 'coming-soon').innerText()).includes('Okuma (A1–C1) ve kelime destesi de açık'), 'section text');
+    assert((await tid(page, 'words-tile-note').innerText()) === 'Hikâye ve dinlemelerden kelime ekle', 'words tile');
+    for (const id of ['speaking']) assert((await tid(page, `section-${id}`).innerText()).includes('yakında'), id); // listening open since D5a
+    assert((await tid(page, 'coming-soon').innerText()).includes('Okuma (A1–C1), dinleme (A1–A2) ve kelime destesi de açık'), 'section text');
     assert((await tid(page, 'week-title').innerText()) === 'Bu hafta 0 gün çalıştın', 'week');
     assert((await page.locator('[data-testid^="week-day-"][data-studied="yes"]').count()) === 0, 'no days');
     assert(!(await page.locator('[data-studied="no"] .bg-\\[\\#b3261e\\]').count()), 'missed days are never red');
@@ -222,14 +222,14 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
     const cards = { 'en-a1-new-neighbour-1:truck': { added: '2026-12-10', due: '2026-12-12', step: 0 } };
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A1'), [READING]: JSON.stringify({ version: 1, chapters: { 'en-a1-new-neighbour-1': '2026-12-11' }, days: ['2026-12-11'] }), [WORDS]: deckOf(cards), other: 'keep' } });
     await tid(page, 'button-delete-data').click();
-    assert((await tid(page, 'delete-confirm').innerText()).includes('okuduğun bölümler ve kelime desten'), 'confirm text');
+    assert((await tid(page, 'delete-confirm').innerText()).includes('okuduğun bölümler, dinlediklerin ve kelime desten'), 'confirm text');
     await tid(page, 'button-delete-yes').click();
     assert(await saved(page, READING) === null && await saved(page, WORDS) === null, 'removed');
     assert(await saved(page, 'other') === 'keep', 'other key kept');
     await tid(page, 'button-language-en').click();
     await tid(page, 'button-start-a1').click();
     assert((await tid(page, 'reading-tile-note').innerText()) === 'A1–C1 · 12 hikâye', 'reading cleared');
-    assert((await tid(page, 'words-tile-note').innerText()) === 'Hikâyelerden kelime ekle', 'deck cleared');
+    assert((await tid(page, 'words-tile-note').innerText()) === 'Hikâye ve dinlemelerden kelime ekle', 'deck cleared');
     assert((await tid(page, 'week-title').innerText()) === 'Bu hafta 0 gün çalıştın', 'week cleared');
     await context.close();
   });

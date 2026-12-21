@@ -1,13 +1,13 @@
 // "Bu hafta N gün çalıştın" (Stage D4a, teacher's choice "Haftalık görünüm"): 7 dots Monday–Sunday. Nothing resets,
-// missed days are plain (never red). On Sunday, Menti congratulates. A day counts with a finished story chapter or
-// at least one word-deck review. Shows only real saved days.
+// missed days are plain (never red). On Sunday, Menti congratulates. A day counts with a finished story chapter, a
+// finished listening track (D5a) or at least one word-deck review. Shows only real saved days.
 import { Menti } from '../components/menti';
 import { WEEKDAYS, WEEKDAY_NAMES, type Week } from '../words/week';
 
 export function WeekCard({ week }: { week: Week }) {
   const hint = week.count
-    ? 'Bir hikâye bölümü bitirmek ya da bir kelime tekrar etmek o günü işaretler.'
-    : 'Bu hafta henüz işaretli gün yok. Bir hikâye bölümü ya da bir kelime tekrarı yeter.';
+    ? 'Bir hikâye bölümü ya da bir dinleme bitirmek, ya da bir kelime tekrar etmek o günü işaretler.'
+    : 'Bu hafta henüz işaretli gün yok. Bir hikâye bölümü, bir dinleme ya da bir kelime tekrarı yeter.';
   return (
     <div className="rounded-[14px] border border-[var(--line)] bg-[var(--card)] p-4" data-testid="week-card" data-count={week.count}>
       <p className="text-lg font-bold" data-testid="week-title">Bu hafta {week.count} gün çalıştın</p>

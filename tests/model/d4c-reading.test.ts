@@ -16,7 +16,7 @@ test('4 C1 stories, 3 chapters each, after B2; English reading is complete; ids 
   assert.equal(STORIES.en.reduce((n, s) => n + s.chapters.length, 0), 36);
   assert.deepEqual(storiesOf('en', 'C1').map((s) => s.chapters[0].id), ['en-c1-interpreter-1', 'en-c1-algorithm-1', 'en-c1-restoration-1', 'en-c1-off-the-grid-1']);
   assert.equal(defaultReadingLevel('en', 'C1'), 'C1');
-  assert.equal(APP_STORAGE_KEYS.length, 4, 'no new key');
+  assert.equal(APP_STORAGE_KEYS.indexOf('dil-koprusu:listening:v1'), 4, 'no new key in this stage (D5a adds listening as the 5th)');
 });
 
 test('the approved samples are kept word for word', () => {
