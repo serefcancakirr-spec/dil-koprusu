@@ -1,7 +1,7 @@
 // Dil Köprüsü. D0: language choice. D1: look B + Menti. D2: the choice and level are remembered on this device
 // (`dil-koprusu:profile:v1`), placement test, level picker and road map. D3a: English A1–A2 grammar with progress
 // (`dil-koprusu:grammar:v1`). D4a: English A1–A2 stories (`dil-koprusu:reading:v1`), the word deck
-// (`dil-koprusu:words:v1`) and the weekly view. D5a: English A1–A2 listening (`dil-koprusu:listening:v1`).
+// (`dil-koprusu:words:v1`) and the weekly view. D5a: English A1–A2 listening (`dil-koprusu:listening:v1`), D5b: B1–B2.
 // No account, no server, no live AI.
 import { useEffect, useState } from 'react';
 import { MentiArt } from './components/menti';

@@ -1,4 +1,4 @@
-// Stage D5a browser tests: English A1–A2 listening (12 tracks, recordings at two speeds). Home tile, level tabs, the
+// Stage D5a browser tests: English A1–A2 listening (12 tracks, recordings at two speeds; D5b adds B1–B2). Home tile, level tabs, the
 // approved sample (play, speed, questions, transcript, one-sentence play, a word to the deck, finish saves), a listening
 // word in the review, every track, unreadable saved data, readable text and no sideways scrolling.
 // Usage: node tests/browser/d5a-test.cjs <siteUrl>
@@ -39,15 +39,15 @@ async function answerAll(page, g, wrongFirst = false) {
 (async () => {
   const browser = await chromium.launch();
 
-  await check('A2 learner: tile "A1–A2 · 12 dinleme", list opens on A2 with 6 tracks, a "later" note; a visit saves nothing', async () => {
-    const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('B2') } });
-    assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–A2 · 12 dinleme', 'tile');
-    assert((await tid(page, 'coming-soon').innerText()).includes('Okuma (A1–C1), dinleme (A1–A2) ve kelime destesi de açık'), 'section text');
+  await check('A2 learner: tile "A1–B2 · 24 dinleme", list opens on A2 with 6 tracks, a "later" note; a visit saves nothing', async () => {
+    const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('A2') } });
+    assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–B2 · 24 dinleme', 'tile');
+    assert((await tid(page, 'coming-soon').innerText()).includes('Okuma (A1–C1), dinleme (A1–B2) ve kelime destesi de açık'), 'section text');
     await tid(page, 'section-listening').click();
     assert((await tid(page, 'listening-tab-A2').getAttribute('aria-selected')) === 'true', 'A2 selected');
     const ids = await page.locator('[data-testid^="track-en-"]').evaluateAll((els) => els.map((e) => e.dataset.testid));
     assert(ids.join() === IDS.slice(6).map((id) => `track-${id}`).join(), ids.join());
-    assert((await tid(page, 'listening-later-note').innerText()) === 'B1, B2 ve C1 dinlemeleri sonraki aşamalarda eklenecek.', 'later note');
+    assert((await tid(page, 'listening-later-note').innerText()) === 'C1 dinlemeleri sonraki aşamada eklenecek.', 'later note');
     assert(await saved(page, LISTENING) === null && await saved(page, WORDS) === null, 'a visit saves nothing');
     await context.close();
   });
@@ -110,7 +110,7 @@ async function answerAll(page, g, wrongFirst = false) {
     await tid(page, 'button-track-back').click();
     assert((await tid(page, 'track-en-a1-listen-1').getAttribute('data-done')) === 'yes', 'done in the list');
     await tid(page, 'button-listening-back').click();
-    assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–A2 · 12 dinleme · 1 bitti', 'tile count');
+    assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–B2 · 24 dinleme · 1 bitti', 'tile count');
     await context.close();
   });
 

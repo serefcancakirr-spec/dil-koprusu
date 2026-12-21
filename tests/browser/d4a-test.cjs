@@ -41,7 +41,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
     assert((await tid(page, 'reading-tile-note').innerText()) === 'A1–C1 · 12 hikâye', 'reading tile');
     assert((await tid(page, 'words-tile-note').innerText()) === 'Hikâye ve dinlemelerden kelime ekle', 'words tile');
     for (const id of ['speaking']) assert((await tid(page, `section-${id}`).innerText()).includes('yakında'), id); // listening open since D5a
-    assert((await tid(page, 'coming-soon').innerText()).includes('Okuma (A1–C1), dinleme (A1–A2) ve kelime destesi de açık'), 'section text');
+    assert((await tid(page, 'coming-soon').innerText()).includes('Okuma (A1–C1), dinleme (A1–B2) ve kelime destesi de açık'), 'section text');
     assert((await tid(page, 'week-title').innerText()) === 'Bu hafta 0 gün çalıştın', 'week');
     assert((await page.locator('[data-testid^="week-day-"][data-studied="yes"]').count()) === 0, 'no days');
     assert(!(await page.locator('[data-studied="no"] .bg-\\[\\#b3261e\\]').count()), 'missed days are never red');
