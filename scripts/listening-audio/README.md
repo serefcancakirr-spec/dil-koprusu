@@ -14,7 +14,7 @@ curl -L -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases
 curl -L -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
 python3 -m venv venv && ./venv/bin/pip install kokoro-onnx soundfile   # ffmpeg must be installed too
 
-# from the repository root (add a track id after export.ts to record only that track)
+# from the repository root (add a track id, or a start such as en-b1, after export.ts to record only those)
 node scripts/listening-audio/export.ts > /tmp/tracks.json
 ./venv/bin/python scripts/listening-audio/generate.py /tmp/tracks.json kokoro-v1.0.onnx voices-v1.0.bin public/audio/en src/listening/timings.ts
 ```
