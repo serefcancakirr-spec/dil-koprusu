@@ -1,9 +1,10 @@
-// Stages D5a–D5b: every listening track by language (English A1–B2 so far). German comes only after a German teacher's check.
+// Stages D5a–D5c: every listening track by language (English A1–C1). German comes only after a German teacher's check.
 import { LEVELS, type LanguageId, type Level } from '../languages.ts';
 import { EN_A1_LISTENING } from './en-a1-listening.ts';
 import { EN_A2_LISTENING } from './en-a2-listening.ts';
 import { EN_B1_LISTENING } from './en-b1-listening.ts';
 import { EN_B2_LISTENING } from './en-b2-listening.ts';
+import { EN_C1_LISTENING } from './en-c1-listening.ts';
 import { arrangeTrack, type SourceTrack, type Speed, type Track } from './listening-types.ts';
 
 function arrangeAll(tracks: SourceTrack[]): Track[] {
@@ -15,7 +16,7 @@ function arrangeAll(tracks: SourceTrack[]): Track[] {
 }
 
 export const LISTENING: Record<LanguageId, Track[]> = {
-  en: arrangeAll([...EN_A1_LISTENING, ...EN_A2_LISTENING, ...EN_B1_LISTENING, ...EN_B2_LISTENING]),
+  en: arrangeAll([...EN_A1_LISTENING, ...EN_A2_LISTENING, ...EN_B1_LISTENING, ...EN_B2_LISTENING, ...EN_C1_LISTENING]),
   de: [],
 };
 

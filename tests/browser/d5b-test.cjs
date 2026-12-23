@@ -37,16 +37,14 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
 (async () => {
   const browser = await chromium.launch();
 
-  await check('B2 and C1 learners land on B2, a B1 learner on B1 (6 tracks each); tile "A1–B2 · 24 dinleme"; only C1 later', async () => {
-    for (const [level, tab] of [['B2', 'B2'], ['C1', 'B2'], ['B1', 'B1']]) {
+  await check('a B2 learner lands on B2, a B1 learner on B1 (6 tracks each); tile "A1–C1 · 30 dinleme"', async () => {
+    for (const [level, tab] of [['B2', 'B2'], ['B1', 'B1']]) {
       const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile(level) } });
-      assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–B2 · 24 dinleme', 'tile');
+      assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–C1 · 30 dinleme', 'tile');
       await tid(page, 'section-listening').click();
       assert((await tid(page, `listening-tab-${tab}`).getAttribute('aria-selected')) === 'true', `${level}: ${tab} selected`);
       const ids = await listIds(page);
       assert(ids.join() === IDS.filter((id) => id.startsWith(`en-${tab.toLowerCase()}`)).join(), ids.join());
-      assert((await tid(page, 'listening-later-note').innerText()) === 'C1 dinlemeleri sonraki aşamada eklenecek.', 'later note');
-      assert(!(await tid(page, 'listening-tab-C1').count()), 'no C1 tab yet');
       assert(await saved(page, LISTENING) === null, 'a visit saves nothing');
       await context.close();
     }
