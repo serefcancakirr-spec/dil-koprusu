@@ -227,5 +227,5 @@ Reply in the language the teacher writes in (usually Turkish).
   D6b (B1–B2, 12 tasks, 24 model recordings, no new key; the B2 sample and the task list approved): built and tested on branch
   `d6b-konusma`, backup tag `backup/before-stage-d6b` (local only); merged (PR #14), deployed. Tested on the tablet and approved by the teacher.
   D6c (C1, 6 tasks, 12 model recordings, no new key; the two samples and the task list approved): built and tested on branch
-  `d6c-konusma`, backup tag `backup/before-stage-d6c` (local only); merged (PR #15), deployed. Waiting for the teacher's tablet test.
+  `d6c-konusma`, backup tag `backup/before-stage-d6c` (local only); merged (PR #15), deployed. Tested on the tablet and approved by the teacher.
   Every speaking level has tasks (30).
