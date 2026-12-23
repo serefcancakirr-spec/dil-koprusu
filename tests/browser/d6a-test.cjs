@@ -40,11 +40,11 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(30
 (async () => {
   const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'] });
 
-  await check('tile "Konuşma" is open; page opens on the learner’s level: privacy line, 5 level tabs, 6 shadowing tracks, 6 tasks; B1 says tasks come later; a visit saves nothing', async () => {
+  await check('tile "Konuşma" is open; page opens on the learner’s level: privacy line, 5 level tabs, 6 shadowing tracks, 6 tasks; C1 says tasks come later; a visit saves nothing', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A2') } });
     const tile = tid(page, 'section-speaking');
     assert((await tile.evaluate((el) => el.tagName)) === 'BUTTON', 'button');
-    assert((await tid(page, 'speaking-tile-note').innerText()) === 'Gölge konuşma · 12 görev', await tid(page, 'speaking-tile-note').innerText());
+    assert((await tid(page, 'speaking-tile-note').innerText()) === 'Gölge konuşma · 24 görev', await tid(page, 'speaking-tile-note').innerText()); // 24 since D6b
     assert(!(await tid(page, 'coming-soon').innerText()).includes('yakında'), 'nothing "yakında" for English');
     await tile.click();
     assert((await tid(page, 'speaking-privacy').innerText()).includes('hiçbir yere gönderilmez ve kaydedilmez'), 'privacy');
@@ -52,9 +52,9 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(30
     assert((await tid(page, 'speaking-tab-A2').getAttribute('aria-selected')) === 'true', 'A2 selected');
     assert((await ids(page, 'shadow-en-')).join() === [1, 2, 3, 4, 5, 6].map((n) => `en-a2-listen-${n}`).join(), 'shadow list');
     assert((await ids(page, 'task-en-')).join() === [1, 2, 3, 4, 5, 6].map((n) => `en-a2-speak-${n}`).join(), 'task list');
-    await tid(page, 'speaking-tab-B1').click();
-    assert((await ids(page, 'shadow-en-')).length === 6, 'B1 shadowing');
-    assert((await tid(page, 'speaking-later-note').innerText()).startsWith('B1 için 30 saniye görevleri sonraki aşamada eklenecek.'), 'later note');
+    await tid(page, 'speaking-tab-C1').click(); // B1–B2 tasks since D6b
+    assert((await ids(page, 'shadow-en-')).length === 6, 'C1 shadowing');
+    assert((await tid(page, 'speaking-later-note').innerText()).startsWith('C1 için 30 saniye görevleri sonraki aşamada eklenecek.'), 'later note');
     assert(await saved(page, SPEAKING) === null, 'a visit saves nothing');
     await context.close();
   });
@@ -152,7 +152,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(30
     await tid(page, 'button-task-back').click();
     assert((await tid(page, 'task-en-a1-speak-1-status').innerText()) === 'Bitti ✓ · tekrar konuş', 'tick');
     await tid(page, 'button-speaking-back').click();
-    assert((await tid(page, 'speaking-tile-note').innerText()) === 'Gölge konuşma · 12 görev · 1 bitti', 'tile count');
+    assert((await tid(page, 'speaking-tile-note').innerText()) === 'Gölge konuşma · 24 görev · 1 bitti', 'tile count');
     await context.close();
   });
 

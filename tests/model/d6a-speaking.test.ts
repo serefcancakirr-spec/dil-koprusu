@@ -22,12 +22,12 @@ function memoryStore(init: Record<string, string> = {}) {
 }
 
 test('12 tasks: 6 for A1 and 6 for A2, ids saved (never rename); German waits for a German teacher', () => {
-  assert.deepEqual(SPEAKING.en.map((t) => t.id), [
+  assert.deepEqual(SPEAKING.en.slice(0, 12).map((t) => t.id), [
     ...[1, 2, 3, 4, 5, 6].map((n) => `en-a1-speak-${n}`),
     ...[1, 2, 3, 4, 5, 6].map((n) => `en-a2-speak-${n}`),
   ]);
-  assert.deepEqual(taskLevels('en'), ['A1', 'A2']);
-  assert.equal(tasksOf('en', 'B1').length, 0, 'B1–B2 come in D6b, C1 in D6c');
+  assert.deepEqual(taskLevels('en').slice(0, 2), ['A1', 'A2']); // D6b adds B1–B2
+  assert.equal(tasksOf('en', 'A1').length + tasksOf('en', 'A2').length, 12);
   assert.equal(SPEAKING.de.length, 0);
   assert.equal(taskById('en-a2-speak-5')?.title, 'Yol tarifi');
 });
@@ -42,7 +42,8 @@ test('the approved sample is kept word for word', () => {
 });
 
 test('every task: Turkish task text, 4–5 helper phrases, a short model answer; titles and texts not repeated', () => {
-  for (const t of SPEAKING.en) {
+  const A = SPEAKING.en.filter((t) => t.level === 'A1' || t.level === 'A2');
+  for (const t of A) {
     assert.ok(t.title && t.icon && /[çğıöşüÇĞİÖŞÜ]|[a-z]/.test(t.task), t.id);
     assert.ok(t.task.endsWith('.') || t.task.endsWith('?'), `${t.id} task ends a sentence`);
     assert.ok(t.phrases.length >= 4 && t.phrases.length <= 5, t.id);
@@ -51,13 +52,13 @@ test('every task: Turkish task text, 4–5 helper phrases, a short model answer;
     assert.ok(!/\b(Ms|Dr|Mr|Mrs)\b|p\.m\.|a\.m\./.test(t.model.text), `${t.id}: words the voice reads letter by letter`);
     assert.ok(!t.model.text.includes("'"), `${t.id}: use ’`);
   }
-  assert.equal(new Set(SPEAKING.en.map((t) => t.title)).size, 12);
-  assert.equal(new Set(SPEAKING.en.map((t) => t.model.text)).size, 12);
+  assert.equal(new Set(A.map((t) => t.title)).size, 12);
+  assert.equal(new Set(A.map((t) => t.model.text)).size, 12);
   assert.equal(new Set(SPEAKING.en.filter((t) => t.level === 'A1').map((t) => t.model.voice)).size, 6, 'six voices per level');
 });
 
 test('every model answer has both recordings, each under 30 seconds at the natural speed (MP3 40 kbit/s)', () => {
-  for (const t of SPEAKING.en) {
+  for (const t of SPEAKING.en.filter((x) => x.level === 'A1' || x.level === 'A2')) {
     for (const speed of ['slow', 'natural'] as const) {
       const file = `public/${audioPath(t.id, speed)}`;
       assert.ok(existsSync(file), file);
@@ -65,7 +66,7 @@ test('every model answer has both recordings, each under 30 seconds at the natur
       assert.ok(seconds > 10 && seconds < (speed === 'natural' ? TASK_SECONDS : 32), `${file}: about ${seconds.toFixed(1)} s`);
     }
   }
-  const files = readdirSync('public/audio/en').filter((f) => f.includes('-speak-'));
+  const files = readdirSync('public/audio/en').filter((f) => /-a[12]-speak-/.test(f));
   assert.equal(files.length, 24, 'no stray recordings');
 });
 
