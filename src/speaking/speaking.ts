@@ -1,13 +1,15 @@
-// Stage D6a: every "30 saniye konuş" task by language (English A1–A2; B1–B2 in D6b, C1 in D6c). German comes only after
+// Stage D6a: every "30 saniye konuş" task by language (English A1–A2 in D6a, B1–B2 in D6b; C1 in D6c). German comes only after
 // a German teacher's check. Shadowing uses the listening tracks (src/listening/listening.ts), so it covers every level.
 import { LEVELS, type LanguageId, type Level } from '../languages.ts';
 import { listeningLevels } from '../listening/listening.ts';
 import { EN_A1_SPEAKING } from './en-a1-speaking.ts';
 import { EN_A2_SPEAKING } from './en-a2-speaking.ts';
+import { EN_B1_SPEAKING } from './en-b1-speaking.ts';
+import { EN_B2_SPEAKING } from './en-b2-speaking.ts';
 import type { SpeakingTask } from './speaking-types.ts';
 
 export const SPEAKING: Record<LanguageId, SpeakingTask[]> = {
-  en: [...EN_A1_SPEAKING, ...EN_A2_SPEAKING],
+  en: [...EN_A1_SPEAKING, ...EN_A2_SPEAKING, ...EN_B1_SPEAKING, ...EN_B2_SPEAKING],
   de: [],
 };
 
