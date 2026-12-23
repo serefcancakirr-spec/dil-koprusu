@@ -11,14 +11,13 @@ const B = SPEAKING.en.filter((t) => t.level === 'B1' || t.level === 'B2');
 const APPROVED_B1_1 = 'I’ll never forget the day I went camping with my cousins last summer. At first, everything went wrong. It started raining as soon as we arrived, and we had put our tent in the wrong place. But then the family next to us invited us into their big tent, and we played card games until midnight. The best part was waking up to a clear blue sky. Looking back, the rain actually made it more fun.';
 const APPROVED_B2_1 = 'Some people think homework should be banned, but I don’t completely agree. On the one hand, too much homework can be stressful, and it leaves students with little time for sport or rest. On the other hand, a small amount of homework helps us remember what we learned in class. In my opinion, the real problem is not homework itself, but how much we get. If teachers gave shorter, more useful tasks, most students would be happy to do them.';
 
-test('6 B1 and 6 B2 tasks after A1–A2; ids saved (never rename); C1 comes in D6c; no new key', () => {
+test('6 B1 and 6 B2 tasks after A1–A2; ids saved (never rename); no new key', () => {
   assert.deepEqual(B.map((t) => t.id), [
     ...[1, 2, 3, 4, 5, 6].map((n) => `en-b1-speak-${n}`),
     ...[1, 2, 3, 4, 5, 6].map((n) => `en-b2-speak-${n}`),
   ]);
-  assert.deepEqual(SPEAKING.en.slice(12).map((t) => t.id), B.map((t) => t.id));
-  assert.deepEqual(taskLevels('en'), ['A1', 'A2', 'B1', 'B2']);
-  assert.equal(tasksOf('en', 'C1').length, 0);
+  assert.deepEqual(SPEAKING.en.slice(12, 24).map((t) => t.id), B.map((t) => t.id));
+  assert.deepEqual(taskLevels('en').slice(0, 4), ['A1', 'A2', 'B1', 'B2']); // D6c adds C1
   assert.equal(SPEAKING.de.length, 0);
   assert.equal(APP_STORAGE_KEYS.length, 6, 'speaking:v1 from D6a, nothing new');
   assert.equal(taskById('en-b2-speak-5')?.title, 'Bir günlüğüne belediye başkanı');
@@ -65,5 +64,4 @@ test('both recordings of every B1–B2 task, the natural one under 30 seconds', 
     }
   }
   assert.equal(readdirSync('public/audio/en').filter((f) => /-b[12]-speak-/.test(f)).length, 24);
-  assert.equal(readdirSync('public/audio/en').filter((f) => f.includes('-speak-')).length, 48);
 });
