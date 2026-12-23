@@ -46,7 +46,6 @@ async function practice(page, topicNumber, rightCount) {
     const text = await tile.innerText();
     assert(text.includes('açık') && text.includes('A1–C1 · 50 konu'), text); // since D3c
     assert((await tid(page, 'coming-soon').innerText()).includes('İngilizce dil bilgisi açıldı (A1–C1)'), 'section text');
-    for (const id of ['speaking']) assert((await tid(page, `section-${id}`).innerText()).includes('yakında'), id); // reading and words open since D4a, listening since D5a
     await tid(page, 'language-chip').click();
     await tid(page, 'button-language-de').click();
     assert((await tid(page, 'section-grammar').innerText()).includes('yakında'), 'German');

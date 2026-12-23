@@ -50,7 +50,8 @@ async function open(browser, { viewport = { width: 800, height: 1280 }, at = '/'
     for (const [id, name] of [['en', 'İngilizce'], ['de', 'Almanca']]) {
       await tid(page, `button-language-${id}`).click();
       const text = await tid(page, 'coming-soon').innerText();
-      assert(text.includes(name) && text.includes('yakında'), `${id}: ${text}`);
+      // Since Stage D6a every English part is open, so only German still says "yakında".
+      assert(text.includes(name) && text.includes(id === 'en' ? 'açık' : 'yakında'), `${id}: ${text}`);
       await tid(page, 'language-chip').click();
       assert(await tid(page, 'button-language-en').isVisible(), 'back');
     }

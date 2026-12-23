@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 102/102; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 111/111; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -115,6 +115,23 @@ Reply in the language the teacher writes in (usually Turkish).
   ("<title> · Dinleme") and `sentence`. "Dinlemeyi bitir" saves; done screen with the real score, weekly view, next track.
 - `docs/dinleme-metinleri.md` (made by `node scripts/listening-list.ts`): every track for the teacher's check.
 
+## Speaking (Stage D6a: shadowing + tasks A1–A2; D6b tasks B1–B2, D6c C1)
+- No live AI, no speech recognition (the browser's sends sound to a server), no scores. The learner's recordings
+  (`src/speaking/use-recorder.ts`, MediaRecorder) are in-memory blob URLs only: never uploaded, never saved, gone when the page closes;
+  the microphone is released when a recording stops. Refused / missing microphone or no MediaRecorder: Turkish note (`mic-note`) and a
+  silent 30-second timer ("Süreyi başlat (kayıtsız)") so the task still works. the D6a model test checks the recorder never stores sound.
+- Page `src/pages/speaking-pages.tsx` (tile "Konuşma", opens on the learner's level): privacy line, level tabs A1–C1, "1. Gölge konuşma"
+  = every listening track of the level, sentence by sentence with the existing recordings and `TIMINGS` (Dinle plays one sentence,
+  Yavaş/Doğal, record max 10 s, "Benim sesim", "Önce örnek, sonra ben", "Tekrar kaydet", "Gölge konuşmayı bitir" on the last sentence);
+  "2. 30 saniye konuş" = the level's tasks (or a "later" note): Turkish task, helper phrases, timer that stops the recording at 30 s,
+  "Kendimi dinle", "Yeniden dene", "Kendine sor" (3 ticks, not saved), model answer only after a try (Yavaş/Doğal, "Metni göster"),
+  "Görevi bitir". Done screen with the weekly view and the next task/track.
+- Tasks: `src/speaking/en-a1-speaking.ts`, `en-a2-speaking.ts` (6 per level; id `<lang>-<level>-speak-<n>`, saved, never rename;
+  `speaking.ts`: `SPEAKING` {en, de: []}, `tasksOf`, `speakingLevels` = listening levels). A1 task 1 "Kendini tanıt" is the approved
+  sample (keep word for word). Model answers 40–70 words, under 30 s at the natural speed, one Kokoro voice each:
+  `public/audio/en/<id>-slow.mp3` / `-natural.mp3` (SPEEDS of the level), recorded with `node scripts/speaking-audio/export.ts` and
+  `scripts/listening-audio/generate.py` (its timings file goes to the scratchpad, not used).
+
 ## Placement test (Stage D2)
 - `src/placement/placement-en.ts` and `placement-de.ts`: 20 original questions each, 4 per level A1–C1 (grammar, vocabulary,
   reading), prompts in the language, instructions and explanations in Turkish, `options[0]` correct (moved to A–D by `arrange`,
@@ -161,6 +178,9 @@ Reply in the language the teacher writes in (usually Turkish).
 - `dil-koprusu:listening:v1` (Stage D5a, teacher approved): `{version: 1, tracks: {<track id>: 'YYYY-MM-DD'}, days: [...]}` (finished
   tracks, days with a finished track, newest 14; counted in the weekly view). Written only when "Dinlemeyi bitir" is tapped.
   Code: `src/listening/listening-progress.ts`, `use-listening.ts` (same unreadable rule).
+- `dil-koprusu:speaking:v1` (Stage D6a, teacher approved, option A): `{version: 1, shadow: {<track id>: 'YYYY-MM-DD'}, tasks: {<task id>:
+  'YYYY-MM-DD'}, days: [...]}` (finished shadowing tracks and "30 saniye konuş" tasks, days counted in the weekly view). NEVER audio.
+  Written only on "Gölge konuşmayı bitir" / "Görevi bitir". Code: `src/speaking/speaking-progress.ts`, `use-speaking.ts` (same unreadable rule).
 - `dil-koprusu:words:v1` (Stage D4a, teacher approved): `{version: 1, cards: {<chapter id>:<gloss key>: {added, due, step}},
   reviews: {date, count}, days: [...]}`. Written only on "Desteme ekle", "Tekrar göster" and "Biliyorum". Code:
   `src/words/words-model.ts`, `use-words.ts` (same unreadable rule).
@@ -197,4 +217,9 @@ Reply in the language the teacher writes in (usually Turkish).
   D5b (B1–B2, 12 tracks, 36 questions, 24 recordings, 119 words to tap, no new key; samples and track list approved):
   built and tested on branch `d5b-dinleme`, backup tag `backup/before-stage-d5b` (local only); merged (PR #11), deployed. Tested on the tablet and approved by the teacher.
   D5c (C1, 6 tracks, 18 questions, 12 recordings, 67 words to tap, no new key; the two samples and the track list approved):
-  built and tested on branch `d5c-dinleme`, backup tag `backup/before-stage-d5c` (local only). Not merged yet. Every listening level is open.
+  built and tested on branch `d5c-dinleme`, backup tag `backup/before-stage-d5c` (local only); merged (PR #12), deployed. Tested on the tablet and approved by the teacher.
+  Every listening level is open.
+- D6 (speaking without AI): plan and samples approved (A1 "Kendini tanıt", B1 "Unutamadığın bir gün"), teacher chose option A = the new
+  key `speaking:v1`; split D6a shadowing (all levels) + tasks A1–A2, D6b tasks B1–B2, D6c tasks C1.
+  D6a (12 tasks, 24 model recordings, shadowing over the 30 listening tracks): built and tested on branch `d6a-konusma`,
+  backup tag `backup/before-stage-d6a` (local only). Waiting for the PR, deploy and the teacher's tablet test.
