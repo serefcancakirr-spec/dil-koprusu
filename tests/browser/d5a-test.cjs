@@ -42,7 +42,7 @@ async function answerAll(page, g, wrongFirst = false) {
   await check('A2 learner: tile "A1–C1 · 30 dinleme", list opens on A2 with 6 tracks, no "later" note; a visit saves nothing', async () => {
     const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('A2') } });
     assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–C1 · 30 dinleme', 'tile');
-    assert((await tid(page, 'coming-soon').innerText()).includes('Okuma (A1–C1), dinleme (A1–C1) ve kelime destesi de açık'), 'section text');
+    assert((await tid(page, 'coming-soon').innerText()).includes('Okuma (A1–C1), dinleme (A1–C1), konuşma ve kelime destesi de açık'), 'section text');
     await tid(page, 'section-listening').click();
     assert((await tid(page, 'listening-tab-A2').getAttribute('aria-selected')) === 'true', 'A2 selected');
     const ids = await page.locator('[data-testid^="track-en-"]').evaluateAll((els) => els.map((e) => e.dataset.testid));

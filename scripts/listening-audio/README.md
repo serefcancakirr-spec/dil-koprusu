@@ -20,3 +20,15 @@ node scripts/listening-audio/export.ts > /tmp/tracks.json
 ```
 
 Then run `bash tests/run-tests.sh`: the D5a model test checks that every track has both recordings and one timing per sentence.
+
+## Speaking model answers (Stage D6a)
+
+The "30 saniye konuş" model answers use the same recorder and speeds. Their sentence timings are not used by the app, so write
+them outside the repository:
+
+```
+node scripts/speaking-audio/export.ts > /tmp/tasks.json        # or: export.ts en-a2  /  export.ts en-a1-speak-3
+./venv/bin/python scripts/listening-audio/generate.py /tmp/tasks.json kokoro-v1.0.onnx voices-v1.0.bin public/audio/en /tmp/speaking-timings.ts
+```
+
+The D6a model test checks both recordings of every task and that each natural one is under 30 seconds.

@@ -1,7 +1,8 @@
 // Dil Köprüsü. D0: language choice. D1: look B + Menti. D2: the choice and level are remembered on this device
 // (`dil-koprusu:profile:v1`), placement test, level picker and road map. D3a: English A1–A2 grammar with progress
 // (`dil-koprusu:grammar:v1`). D4a: English A1–A2 stories (`dil-koprusu:reading:v1`), the word deck
-// (`dil-koprusu:words:v1`) and the weekly view. D5a: English A1–A2 listening (`dil-koprusu:listening:v1`), D5b: B1–B2.
+// (`dil-koprusu:words:v1`) and the weekly view. D5a–D5c: English A1–C1 listening (`dil-koprusu:listening:v1`).
+// D6a: speaking without AI (shadowing, "30 saniye konuş"; `dil-koprusu:speaking:v1`, never audio).
 // No account, no server, no live AI.
 import { useEffect, useState } from 'react';
 import { MentiArt } from './components/menti';
@@ -31,6 +32,9 @@ import { weekOf } from './words/week';
 import { ListeningList, TrackDone, TrackView } from './pages/listening-pages';
 import { LISTENING, defaultListeningLevel, trackById, tracksOf } from './listening/listening';
 import { useListening } from './listening/use-listening';
+import { ShadowView, SpeakingDone, SpeakingList, TaskView } from './pages/speaking-pages';
+import { SPEAKING, defaultSpeakingLevel, taskById, tasksOf } from './speaking/speaking';
+import { useSpeaking } from './speaking/use-speaking';
 
 type View =
   | { name: 'choose' }
@@ -50,6 +54,10 @@ type View =
   | { name: 'listening'; level?: Level }
   | { name: 'track'; trackId: string }
   | { name: 'track-done'; trackId: string; correct: number }
+  | { name: 'speaking'; level?: Level }
+  | { name: 'shadow'; shadowId: string }
+  | { name: 'task'; taskId: string }
+  | { name: 'speaking-done'; kind: 'shadow' | 'tasks'; doneId: string }
   | { name: 'review'; start: string[] };
 
 export default function App() {
@@ -58,6 +66,7 @@ export default function App() {
   const reading = useReading();
   const words = useWords();
   const listening = useListening();
+  const speaking = useSpeaking();
   // A saved language opens its page at once; otherwise the language choice.
   const [view, setView] = useState<View>(profile ? { name: 'language' } : { name: 'choose' });
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -75,7 +84,7 @@ export default function App() {
   const deck = language ? deckOf(words.state.progress, language) : [];
   const deckIds = new Set(deck.map((c) => c.id));
   const due = dueCards(words.state.progress, today, (id) => deckIds.has(id));
-  const week = weekOf(today, reading.state.progress.days, words.state.progress.days, listening.state.progress.days);
+  const week = weekOf(today, reading.state.progress.days, words.state.progress.days, listening.state.progress.days, speaking.state.progress.days);
   const track = 'trackId' in view ? trackById(view.trackId) : undefined;
   const levelTracks = track ? tracksOf(track.id.slice(0, 2) as LanguageId, track.level) : [];
   const inDeckWord = (word: string) => deck.some((c) => headword(c.key, c.gloss) === word);
@@ -101,6 +110,7 @@ export default function App() {
     reading.reset();
     words.reset();
     listening.reset();
+    speaking.reset();
     setConfirmDelete(false);
     setDeleted(true);
     setView({ name: 'choose' });
@@ -164,6 +174,11 @@ export default function App() {
             week={week}
             onListening={() => setView({ name: 'listening' })}
             tracksDone={LISTENING[language.id].filter((t) => listening.state.progress.tracks[t.id]).length}
+            onSpeaking={() => setView({ name: 'speaking' })}
+            speakingDone={
+              SPEAKING[language.id].filter((t) => speaking.state.progress.tasks[t.id]).length
+              + LISTENING[language.id].filter((t) => speaking.state.progress.shadow[t.id]).length
+            }
           />
         )}
         {language && view.name === 'test' && <PlacementTest language={language} onDone={testDone} onQuit={() => setView({ name: 'language' })} />}
@@ -322,6 +337,92 @@ export default function App() {
             onDeck={() => setView({ name: 'words' })}
           />
         )}
+        {language && view.name === 'speaking' && (() => {
+          const level = view.level ?? defaultSpeakingLevel(language.id, progress?.level);
+          if (!level) return null;
+          return (
+            <SpeakingList
+              language={language}
+              level={level}
+              onLevel={(l) => setView({ name: 'speaking', level: l })}
+              progress={speaking.state.progress}
+              unreadable={speaking.state.status === 'unreadable'}
+              onShadow={(shadowId) => setView({ name: 'shadow', shadowId })}
+              onTask={(taskId) => setView({ name: 'task', taskId })}
+              onBack={() => setView({ name: 'language' })}
+            />
+          );
+        })()}
+        {language && view.name === 'shadow' && (() => {
+          const shadowTrack = trackById(view.shadowId);
+          if (!shadowTrack) return null;
+          return (
+            <ShadowView
+              key={shadowTrack.id}
+              language={language}
+              track={shadowTrack}
+              onFinish={() => {
+                speaking.finish('shadow', shadowTrack.id, today);
+                setView({ name: 'speaking-done', kind: 'shadow', doneId: shadowTrack.id });
+              }}
+              onBack={() => setView({ name: 'speaking', level: shadowTrack.level })}
+            />
+          );
+        })()}
+        {language && view.name === 'task' && (() => {
+          const task = taskById(view.taskId);
+          if (!task) return null;
+          const list = tasksOf(language.id, task.level);
+          return (
+            <TaskView
+              key={task.id}
+              language={language}
+              task={task}
+              number={list.indexOf(task) + 1}
+              total={list.length}
+              onFinish={() => {
+                speaking.finish('tasks', task.id, today);
+                setView({ name: 'speaking-done', kind: 'tasks', doneId: task.id });
+              }}
+              onBack={() => setView({ name: 'speaking', level: task.level })}
+            />
+          );
+        })()}
+        {language && view.name === 'speaking-done' && (() => {
+          if (view.kind === 'shadow') {
+            const done = trackById(view.doneId);
+            if (!done) return null;
+            const next = tracksOf(language.id, done.level)[done.number];
+            return (
+              <SpeakingDone
+                language={language}
+                title="Gölge konuşmayı bitirdin!"
+                saved={done.title}
+                savedLang
+                nextLabel={next ? 'Sonraki dinlemeyle devam et' : undefined}
+                week={week}
+                onNext={() => next && setView({ name: 'shadow', shadowId: next.id })}
+                onList={() => setView({ name: 'speaking', level: done.level })}
+              />
+            );
+          }
+          const done = taskById(view.doneId);
+          if (!done) return null;
+          const list = tasksOf(language.id, done.level);
+          const next = list[list.indexOf(done) + 1];
+          return (
+            <SpeakingDone
+              language={language}
+              title="Görevi bitirdin!"
+              saved={`30 saniye konuş · ${done.title}`}
+              savedLang={false}
+              nextLabel={next ? `Sonraki görev: ${next.title}` : undefined}
+              week={week}
+              onNext={() => next && setView({ name: 'task', taskId: next.id })}
+              onList={() => setView({ name: 'speaking', level: done.level })}
+            />
+          );
+        })()}
         {language && view.name === 'words' && (
           <WordsPage
             language={language}
@@ -355,7 +456,7 @@ export default function App() {
         <p>AI Kulübü · Hesap yok, reklam yok. Verilerin yalnızca bu cihazda.</p>
         {confirmDelete ? (
           <div className="mx-auto mt-3 max-w-md rounded-[14px] border border-[var(--line)] bg-[var(--card)] p-3 text-[var(--ink)]" data-testid="delete-confirm">
-            <p className="font-semibold">Dil seçimin, seviyelerin, test ve alıştırma sonuçların, okuduğun bölümler, dinlediklerin ve kelime desten bu cihazdan silinsin mi? Bu geri alınamaz.</p>
+            <p className="font-semibold">Dil seçimin, seviyelerin, test ve alıştırma sonuçların, okuduğun bölümler, dinlediklerin, bitirdiğin konuşma görevleri ve kelime desten bu cihazdan silinsin mi? Bu geri alınamaz.</p>
             <div className="mt-3 flex flex-wrap justify-center gap-3">
               <Button kind="main" testId="button-delete-yes" onClick={deleteData}>Evet, sil</Button>
               <Button testId="button-delete-no" onClick={() => setConfirmDelete(false)}>Vazgeç</Button>

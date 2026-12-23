@@ -139,7 +139,7 @@ test('sentences: split after . ! ? before a capital or a marked word; the senten
 
 test('dil-koprusu:listening:v1: written only by finishing, unreadable data never overwritten, removed by "Verilerimi sil"', () => {
   assert.equal(LISTENING_KEY, 'dil-koprusu:listening:v1');
-  assert.deepEqual([...APP_STORAGE_KEYS], ['dil-koprusu:profile:v1', 'dil-koprusu:grammar:v1', 'dil-koprusu:reading:v1', 'dil-koprusu:words:v1', 'dil-koprusu:listening:v1']);
+  assert.deepEqual([...APP_STORAGE_KEYS].slice(0, 5), ['dil-koprusu:profile:v1', 'dil-koprusu:grammar:v1', 'dil-koprusu:reading:v1', 'dil-koprusu:words:v1', 'dil-koprusu:listening:v1']); // D6a adds speaking
   const store = memory();
   const empty = loadListening(store);
   assert.equal(empty.status, 'empty');

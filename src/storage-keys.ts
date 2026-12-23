@@ -9,4 +9,6 @@ export const READING_KEY = 'dil-koprusu:reading:v1';
 export const WORDS_KEY = 'dil-koprusu:words:v1';
 /** Stage D5a (teacher approved): finished listening tracks and the days with listening, for the weekly view. */
 export const LISTENING_KEY = 'dil-koprusu:listening:v1';
-export const APP_STORAGE_KEYS = [PROFILE_KEY, GRAMMAR_KEY, READING_KEY, WORDS_KEY, LISTENING_KEY] as const;
+/** Stage D6a (teacher approved, option A): finished shadowing tracks and speaking tasks and their days; never audio. */
+export const SPEAKING_KEY = 'dil-koprusu:speaking:v1';
+export const APP_STORAGE_KEYS = [PROFILE_KEY, GRAMMAR_KEY, READING_KEY, WORDS_KEY, LISTENING_KEY, SPEAKING_KEY] as const;
