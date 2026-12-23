@@ -197,4 +197,5 @@ Reply in the language the teacher writes in (usually Turkish).
   D5b (B1–B2, 12 tracks, 36 questions, 24 recordings, 119 words to tap, no new key; samples and track list approved):
   built and tested on branch `d5b-dinleme`, backup tag `backup/before-stage-d5b` (local only); merged (PR #11), deployed. Tested on the tablet and approved by the teacher.
   D5c (C1, 6 tracks, 18 questions, 12 recordings, 67 words to tap, no new key; the two samples and the track list approved):
-  built and tested on branch `d5c-dinleme`, backup tag `backup/before-stage-d5c` (local only). Not merged yet. Every listening level is open.
+  built and tested on branch `d5c-dinleme`, backup tag `backup/before-stage-d5c` (local only); merged (PR #12), deployed. Waiting for the teacher's tablet test.
+  Every listening level is open.
