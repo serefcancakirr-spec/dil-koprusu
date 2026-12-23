@@ -1,6 +1,6 @@
-# İngilizce dinleme metinleri (A1–B2) – kontrol listesi
+# İngilizce dinleme metinleri (A1–C1) – kontrol listesi
 
-Dil Köprüsü, D5a (A1–A2) ve D5b (B1–B2). Uygulama için yazılmış özgün metinler: seviye başına 6 dinleme, her birinde 3 soru. Kayıtlar Kokoro ile bir kez yapıldı (Yavaş ve Doğal).
+Dil Köprüsü, D5a (A1–A2), D5b (B1–B2) ve D5c (C1). Uygulama için yazılmış özgün metinler: seviye başına 6 dinleme, her birinde 3 soru. Kayıtlar Kokoro ile bir kez yapıldı (Yavaş ve Doğal).
 Doğru cevap burada hep ilk sırada (kalın); uygulamada yeri karışık.
 
 ## A1 · Lunch at the Canteen (Konuşma)
@@ -738,3 +738,185 @@ Kelimeler: limit (sınırlamak), exhausted (çok yorgun, bitkin), complain (şik
 3. What do Gary and Zoe agree on in the end?
    - **Teenagers should learn to manage screen time themselves.** · Parents should set strict time limits. · Phones should be banned at school. · Screen time is always a waste of time.
    - Açıklama: Gary sonunda “the ultimate goal is for them not to need our rules” diyor: ikisi de gençlerin bunu kendilerinin yönetmesi gerektiğinde buluşuyor.
+
+## C1 · The Four-Day Week (Konuşma)
+
+Durum: Bir radyo programında sunucu, dört günlük çalışma haftası denemelerini inceleyen Profesör Clarke ile konuşuyor.
+Sesler: Host (bm_daniel), Professor Clarke (bf_alice). Yavaş 1:48 (hız 0.9), Doğal 1:38 (hız 1.05).
+
+**Host:** Welcome back to Work in Progress. Several companies have recently tested a four-day working week, with staff paid the same for fewer hours. Professor Clarke, you’ve studied these trials. Is this a fad, or the future?
+
+**Professor Clarke:** Well, I’d be wary of calling it either. What the trials show fairly consistently is that productivity didn’t fall, and in some firms it actually rose. People were less exhausted, took fewer sick days and were noticeably less likely to resign.
+
+**Host:** But surely that can’t apply everywhere. A hospital can’t simply close on Fridays.
+
+**Professor Clarke:** Absolutely not, and that’s a common misconception. In most trials, the business stayed open five days, and staff simply took turns. The real change wasn’t the calendar. It was how the work was organised. Companies cut pointless meetings, reduced interruptions and asked hard questions about which tasks actually mattered.
+
+**Host:** So couldn’t they have done all that without shortening the week?
+
+**Professor Clarke:** In theory, yes. In practice, the pressure of a shorter week seems to force those changes. Without it, old habits tend to creep back.
+
+**Host:** And the drawbacks?
+
+**Professor Clarke:** They’re real. Some employees found the four days more intense, and a few missed the informal chats that happen when nobody’s in a hurry. Also, most of the evidence comes from office jobs in wealthy countries, so we should be careful about generalising.
+
+**Host:** If a listener’s boss is considering it, what would you advise?
+
+**Professor Clarke:** Run a pilot for six months, measure what matters before you begin, and be prepared to drop it if it doesn’t work. Treat it as an experiment rather than a reward.
+
+Kelimeler: fad (geçici heves, kısa süren moda), be wary of (…e karşı temkinli olmak), consistently (tutarlı biçimde, her seferinde), resign (istifa etmek), misconception (yanlış kanı), interruption (bölünme, kesinti), creep back (sinsice geri dönmek, yavaş yavaş geri gelmek), drawback (sakınca, dezavantaj), intense (yoğun, yorucu), generalise (genellemek, genelleme yapmak), pilot (deneme uygulaması, pilot çalışma).
+
+1. What did the trials show, according to Professor Clarke?
+   - **Productivity stayed the same or improved.** · Most staff wanted to go back to five days. · Staff were happier, but companies lost money. · Productivity fell in most firms.
+   - Açıklama: “productivity didn’t fall, and in some firms it actually rose”: verim düşmedi, bazı şirketlerde arttı. Para kaybından ya da beş güne dönme isteğinden söz edilmiyor.
+2. What does she say about workplaces such as hospitals?
+   - **They can stay open all week if staff take turns.** · They cannot take part in such trials. · They should close on Fridays. · They had the best results.
+   - Açıklama: Hastanelerin cuma kapanamayacağı düşüncesini “a common misconception” diye düzeltiyor: işyeri beş gün açık kaldı, çalışanlar sırayla izin yaptı.
+3. What is Professor Clarke’s overall view of the four-day week?
+   - **It is promising, but it should be tested carefully.** · It should become the law everywhere. · It is a fad that will soon disappear. · It only works in hospitals.
+   - Açıklama: Sonuçların iyi olduğunu ama sakıncaları da olduğunu söylüyor ve altı aylık bir deneme öneriyor: “Treat it as an experiment rather than a reward.” Yani umut verici ama dikkatle denenmeli.
+
+## C1 · The Myth of Multitasking (Anlatım)
+
+Durum: Bir podcastte Nadia, aynı anda birden çok iş yapmanın neden sandığımız kadar verimli olmadığını anlatıyor.
+Sesler: Nadia (af_nova). Yavaş 1:45 (hız 0.9), Doğal 1:36 (hız 1.05).
+
+Most of us are rather proud of our ability to multitask. We answer messages during lessons, listen to podcasts while we study and switch between tabs as if our brains were computers. The uncomfortable truth, however, is that for tasks that need our attention, genuine multitasking barely exists. What we are actually doing is switching rapidly from one task to another, and every switch has a cost.
+
+Each time you move your attention, your brain has to drop one set of rules and load another. It only takes a fraction of a second, which sounds trivial. But over an afternoon of constant interruptions, those fractions add up. Studies suggest that heavy switching makes us not only slower but also more error-prone. And, ironically, the people who multitask the most often overestimate how good they are at it.
+
+There is one exception worth mentioning. When one of the activities is automatic, such as walking or folding clothes, we can combine it with something more demanding without losing much. The trouble starts when both tasks need the same kind of thinking, for instance reading an essay while following a conversation. Both rely on language, so they collide.
+
+So what does this mean for students? Instead of trying to do everything at once, try batching similar tasks: answer all your messages in one go, then put your phone in another room and work on a single task for twenty-five minutes. It may feel less productive at first, precisely because you are no longer getting the small reward of constant novelty. But the work you finish will probably be better, and you may well finish sooner.
+
+Kelimeler: genuine (gerçek, sahici), barely (neredeyse hiç, ancak), trivial (önemsiz, küçük), add up (birikmek, toplanınca büyümek), error prone (hata yapmaya yatkın), overestimate (gözünde büyütmek, olduğundan fazla sanmak), demanding (emek isteyen, zorlayıcı), collide (çarpışmak, çakışmak), batch (gruplamak, toplu hâlde yapmak), in one go (tek seferde), precisely (tam da, tam olarak), novelty (yenilik, yeni olanın çekiciliği).
+
+1. What really happens when we “multitask” on tasks that need attention?
+   - **We switch quickly between tasks, and each switch costs time.** · Our brain does both tasks at exactly the same time. · We become faster with enough practice. · We completely forget the first task.
+   - Açıklama: “What we are actually doing is switching rapidly from one task to another, and every switch has a cost”: aslında iki iş arasında hızla gidip geliyoruz ve her geçişin bir bedeli var.
+2. Which two activities would be the easiest to combine?
+   - **Walking and listening to a podcast** · Reading an essay and following a conversation · Writing an email and talking on the phone · Answering messages and listening to a lesson
+   - Açıklama: Biri otomatik olan işler (yürümek, çamaşır katlamak) zor bir işle birleşebilir. Diğer seçeneklerin ikisi de dil kullanıyor, bu yüzden “they collide”.
+3. Why might working on one task feel less productive at first?
+   - **We miss the small reward of constant novelty.** · It takes much longer to finish the work. · The quality of our work gets worse. · We have more messages to answer later.
+   - Açıklama: “precisely because you are no longer getting the small reward of constant novelty”: sürekli yeni bir şeyin verdiği küçük ödülü artık almıyoruz. Konuşmacıya göre iş aslında daha iyi ve daha erken bitebilir.
+
+## C1 · A Change to Your Manuscript (Mesaj)
+
+Durum: Yayınevinden editör Fiona, romanının düzeltilmiş hâlini okuduktan sonra yazar Selin’e sesli mesaj bırakıyor.
+Sesler: Fiona (bf_emma). Yavaş 1:25 (hız 0.9), Doğal 1:18 (hız 1.05).
+
+Hi Selin, it’s Fiona from Harbour Press. I’ve just finished reading the revised manuscript, and I wanted to call rather than send another long email. First of all, congratulations. The new opening chapter is far stronger, and the way you’ve tightened the middle section really pays off. The pace no longer drags, and the relationship between the two sisters feels much more convincing.
+
+That said, there are a couple of things I’d like you to look at before we send it to the copy editor. The ending still feels slightly rushed. Readers spend three hundred pages with these characters, and then the final conflict is resolved in about two pages. I’m not asking for a happy ending, just a little more space for it to sink in. The other point is smaller. The chapter set in the hospital relies on some medical details that our legal team would like to double-check, so could you send me the sources you used?
+
+Now, the slightly awkward part. The printer has brought the schedule forward, so we’d need the final version by the fifteenth of February rather than the end of the month. I realise that’s a tight turnaround, and if it’s genuinely not feasible, please tell me. I’d much rather push publication back to the autumn than have you rush the ending a second time.
+
+Have a think about it, and give me a ring when you’ve had a chance to digest all this. I’m in the office every day this week apart from Thursday. Speak soon.
+
+Kelimeler: tighten (sıkılaştırmak, gereksiz yerleri atıp toparlamak), pay off (karşılığını vermek, işe yaramak), drag ((zaman, hikâye) uzayıp gitmek, sarkmak), convincing (inandırıcı), rushed (aceleye getirilmiş), resolve (çözmek, çözüme kavuşturmak), sink in ((bir şeyin anlamı) yavaş yavaş oturmak, kafaya dank etmek), double check (iki kez kontrol etmek), tight turnaround (çok kısa teslim süresi), feasible (yapılabilir, uygulanabilir), digest ((bilgiyi) sindirmek, iyice düşünmek).
+
+1. What does Fiona think of the revised manuscript overall?
+   - **It has improved a lot, but a few changes are still needed.** · It needs to be completely rewritten. · It is ready to be printed as it is. · The middle section is now too short.
+   - Açıklama: Yeni ilk bölümü “far stronger” buluyor ve tebrik ediyor; ama sonu ve hastane bölümü için iki isteği var. Yani çok gelişmiş ama birkaç değişiklik gerekiyor.
+2. What is Fiona’s main concern about the ending?
+   - **The conflict is resolved too quickly.** · It is too sad for readers. · It is much longer than the other chapters. · The medical details in it are wrong.
+   - Açıklama: “the final conflict is resolved in about two pages”: son çatışma iki sayfada çözülüyor, yani son aceleye gelmiş. Mutlu son istemediğini açıkça söylüyor.
+3. What will Fiona do if Selin cannot meet the new deadline?
+   - **Publish the book later, in the autumn** · Ask another writer to finish the ending · Publish it without changing the ending · Send it to the printer at the end of the month
+   - Açıklama: “I’d much rather push publication back to the autumn than have you rush the ending a second time”: sonu yine aceleye getirmektense kitabı sonbahara ertelemeyi tercih ediyor.
+
+## C1 · Welcome to the Conference (Duyuru)
+
+Durum: Bir eğitim konferansının açılışında düzenleyici, programdaki değişiklikleri ve kuralları duyuruyor.
+Sesler: Organiser (am_michael). Yavaş 1:49 (hız 0.9), Doğal 1:38 (hız 1.05).
+
+Good morning, everyone, and welcome to the third International Conference on Education and Technology. Before we begin, I’d like to run through a few practical matters, so please bear with me for a couple of minutes.
+
+First, a change to the programme. Professor Okafor’s keynote on artificial intelligence in schools, which was planned for this afternoon, has been moved to tomorrow morning at nine, as her flight was cancelled. In its place, we’ve brought forward the panel discussion on teacher wellbeing, so that will now take place at two o’clock in the main hall. The printed programme in your welcome pack is therefore slightly out of date, but the conference app has been updated.
+
+Second, the workshops. These have proved far more popular than we anticipated, and several are already fully booked. If you haven’t registered for one yet, please do so at the desk in the entrance hall during the morning break, rather than simply turning up, as the rooms have a strict capacity limit for safety reasons.
+
+Third, a word about recording. Some speakers have kindly agreed to share their slides afterwards, but please don’t film or photograph any session without the speaker’s consent. Several of them are presenting research that hasn’t been published yet.
+
+Finally, coffee and lunch will be served on the first floor. If you have any dietary requirements and haven’t let us know, have a word with one of the volunteers in green T-shirts, who will be happy to help. That’s all from me. Please make sure your phones are on silent, and enjoy the conference.
+
+Kelimeler: bear with me (biraz sabredin, bana biraz izin verin), keynote (açılış konuşması, ana konuşma), bring forward (öne almak (daha erken bir zamana)), wellbeing (iyi oluş, esenlik), out of date (güncelliğini yitirmiş, eskimiş), anticipate (öngörmek, beklemek), fully booked (tamamen dolu (yer kalmamış)), turn up ((habersiz) gelmek, çıkagelmek), capacity (kapasite, alabileceği en fazla kişi), consent (izin, onay), dietary requirement (beslenmeyle ilgili özel ihtiyaç (diyet, alerji vb.)).
+
+1. Why has Professor Okafor’s talk been moved?
+   - **Her flight was cancelled.** · The main hall is not available. · She is ill. · Too many people wanted to attend.
+   - Açıklama: “has been moved to tomorrow morning at nine, as her flight was cancelled”: uçuşu iptal olduğu için konuşması yarın sabaha alındı.
+2. What should people who haven’t registered for a workshop do?
+   - **Register at the desk during the morning break** · Go to the workshop room and wait outside · Register in the conference app · Ask one of the volunteers in green T-shirts
+   - Açıklama: “please do so at the desk in the entrance hall during the morning break, rather than simply turning up”: sabah arasında girişteki masada kayıt olmalılar. Yeşil tişörtlü gönüllüler beslenme ihtiyaçları için.
+3. Why are people asked not to film the sessions?
+   - **Some of the research has not been published yet.** · The rooms are too small. · The slides will be sold afterwards. · It disturbs the other listeners.
+   - Açıklama: Konuşmacının izni olmadan çekim yapılmamalı, çünkü “Several of them are presenting research that hasn’t been published yet”: bazı araştırmalar henüz yayımlanmadı.
+
+## C1 · Should the City Centre Be Car-Free? (Konuşma)
+
+Durum: Bir mahalle toplantısında şehir merkezini özel araçlara kapatma önerisi tartışılıyor.
+Sesler: Chair (bf_isabella), Mr Hughes (bm_daniel), Priya (af_sarah). Yavaş 1:44 (hız 0.9), Doğal 1:36 (hız 1.05).
+
+**Chair:** Good evening. The council is consulting residents on a proposal to close the city centre to private cars from next spring. We’ll hear two views, then take questions. Mr Hughes, you run a hardware shop on Market Street.
+
+**Mr Hughes:** Thank you. Let me be clear: I’m not against cleaner air. But a lot of my customers are elderly or are buying heavy items, and they simply can’t carry a bag of cement onto a bus. If they can’t park nearby, they’ll drive to the big shopping centre outside town instead. I’ve seen it happen in other cities. Small shops like mine operate on very thin margins, and losing even a fifth of our customers could finish us off.
+
+**Chair:** Thank you. Priya, you’re representing the Cleaner Streets group.
+
+**Priya:** I understand Mr Hughes’s worries, and I don’t think they should be dismissed. But the evidence from cities that have done this is actually quite encouraging. When streets become pleasant places to walk, people tend to linger, and many shops see more visitors, not fewer. And at the moment, children at the primary school on Market Street are breathing some of the worst air in the region.
+
+**Mr Hughes:** With respect, those cities invested heavily in public transport first. Our buses stop at seven in the evening.
+
+**Priya:** That’s a fair point, and frankly, it’s the strongest argument against rushing this. I’d support a gradual approach: better buses, delivery areas and permits for disabled drivers before any full ban.
+
+**Mr Hughes:** Well, if it were phased in like that, with proper loading areas, I could probably live with it.
+
+**Chair:** It sounds as if there’s more agreement here than we expected. Let’s open it up to questions from the floor.
+
+Kelimeler: consult (danışmak, görüşünü almak), proposal (öneri, teklif), thin margin (düşük kâr payı), finish someone off (birinin işini bitirmek, batırmak), dismiss (önemsememek, bir kenara itmek), linger (oyalanmak, daha uzun kalmak), with respect (Saygısızlık etmek istemem ama… (kibarca karşı çıkma)), frankly (açıkçası), gradual (aşamalı, kademeli), phase in (aşama aşama uygulamaya koymak), live with something ((pek istemese de) bir şeye katlanabilmek, kabul edebilmek).
+
+1. Why is Mr Hughes worried about the plan?
+   - **Customers who need a car may shop somewhere else.** · He thinks the air in the centre is already clean. · His shop is too far from the bus stops. · He wants to move his shop out of town.
+   - Açıklama: Yaşlı ya da ağır şey alan müşteriler yakına park edemezse “they’ll drive to the big shopping centre outside town instead”: şehir dışındaki büyük alışveriş merkezine gidecekler.
+2. What does Priya admit?
+   - **Public transport should improve before the change.** · Shops usually lose customers when streets close to cars. · The air near the school is not a real problem. · The plan must start next spring.
+   - Açıklama: Otobüslerin akşam yedide bittiği itirazına “That’s a fair point” diyor ve önce daha iyi otobüsler, sonra yasak olmasını öneriyor.
+3. How does the discussion end?
+   - **Mr Hughes says he could accept a slow, well-planned change.** · Mr Hughes and Priya disagree completely. · The council decides to cancel the plan. · Priya stops supporting the plan.
+   - Açıklama: “if it were phased in like that, with proper loading areas, I could probably live with it”: aşama aşama yapılırsa kabul edebileceğini söylüyor. Başkan da beklenenden fazla uzlaşma olduğunu belirtiyor.
+
+## C1 · Learning a Language as an Adult (Konuşma)
+
+Durum: Bir söyleşi programında araştırmacı Elena, yetişkinlikte dil öğrenmeyle ilgili yanlış inançları anlatıyor.
+Sesler: Interviewer (am_eric), Elena (af_heart). Yavaş 1:43 (hız 0.9), Doğal 1:34 (hız 1.05).
+
+**Interviewer:** My guest today is Elena Martin, who researches how adults learn languages. Elena, many listeners say they’d love to learn a language but believe it’s too late. Is it?
+
+**Elena:** That’s one of the most persistent myths in my field. Children do have an advantage with accent. If you start as an adult, you’ll probably always sound a little foreign, and that’s perfectly fine. But in the early stages, adults often learn faster than children, because they can use strategies, notice patterns and draw on what they already know.
+
+**Interviewer:** So why do so many adults give up?
+
+**Elena:** Mostly because of unrealistic expectations. People expect steady progress, but learning tends to happen in plateaus. You work hard for weeks and feel that nothing has changed, and then suddenly something clicks. If you see that flat period as failure, you quit just before the breakthrough.
+
+**Interviewer:** What about the idea that you need a talent for languages?
+
+**Elena:** Aptitude does vary, but it’s overrated. Far more important is how much meaningful contact you have with the language. Twenty minutes a day of listening to or reading something you genuinely enjoy beats a three-hour lesson once a week that you dread.
+
+**Interviewer:** And making mistakes? A lot of adults find that embarrassing.
+
+**Elena:** That’s the real obstacle, I think. Children don’t mind sounding silly, but adults have a reputation to protect. Yet you can’t become fluent without being imperfect in public for a while. My advice is to find a place where mistakes are expected, like a conversation group, and to treat every error as information rather than a judgement.
+
+**Interviewer:** Elena Martin, thank you.
+
+Kelimeler: persistent (inatçı, bir türlü ortadan kalkmayan), draw on ((bilgi, deneyimden) yararlanmak), plateau (duraklama dönemi (ilerlemenin durur gibi göründüğü dönem)), click ((bir şey) birden anlaşılmak, yerine oturmak), breakthrough (büyük ilerleme, atılım), aptitude (yatkınlık, yetenek), overrated (olduğundan fazla önemsenen), dread (…den çok korkmak, gözü korkmak), obstacle (engel), reputation (itibar, ün), judgement (yargı, hüküm).
+
+1. What advantage do children have, according to Elena?
+   - **They usually develop a more native-like accent.** · They learn faster in the early stages. · They use better learning strategies. · They can draw on more knowledge.
+   - Açıklama: “Children do have an advantage with accent”: çocukların avantajı aksan. İlk aşamalarda hızlı öğrenme, strateji ve önceki bilgiden yararlanma ise yetişkinlerin avantajı.
+2. Why do many adults give up, according to Elena?
+   - **They see a period without visible progress as failure.** · They have no talent for languages. · Their lessons are too long. · They make too many mistakes in public.
+   - Açıklama: İlerleme duraklarmış gibi görünen dönemleri başarısızlık sanıyorlar: “If you see that flat period as failure, you quit just before the breakthrough.”
+3. What does Elena recommend?
+   - **Practising in a place where mistakes are normal** · Taking one long lesson every week · Not speaking until you are fluent · Working mainly on your accent
+   - Açıklama: “find a place where mistakes are expected, like a conversation group”: hataların doğal karşılandığı bir ortam, örneğin bir sohbet grubu öneriyor.

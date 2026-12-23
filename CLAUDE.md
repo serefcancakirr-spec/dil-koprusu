@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 94/94; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 102/102; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -91,20 +91,22 @@ Reply in the language the teacher writes in (usually Turkish).
   A day counts with a finished chapter (reading `days`) or at least one deck answer (words `days`).
 - Review list for the teacher: `node scripts/story-list.ts` writes `docs/okuma-hikayeleri.md`.
 
-## Listening (Stages D5a: English A1–A2, D5b: B1–B2; D5c C1 to come, with its own approval)
+## Listening (Stages D5a: English A1–A2, D5b: B1–B2, D5c: C1)
 - Teacher approved (Dec 2026): split like D4; 6 tracks per level, 3 questions each; mixed kinds (Konuşma, Mesaj, Duyuru, Anlatım);
   two recordings per track ("Yavaş" / "Doğal"); the new key `dil-koprusu:listening:v1`. Approved samples, keep word for word:
-  A1 track 1 "Lunch at the Canteen", A2 track 1 "The School Trip", B1 track 1 "A Summer Decision", B2 track 1 "Why We Forget".
-- Data: `src/listening/en-a1-listening.ts`, `en-a2-…`, `en-b1-…`, `en-b2-listening.ts` (A1 60–140, A2 100–200, B1 150–230, B2 200–280 words; `SourceTrack`: id `<lang>-<level>-listen-<n>` (saved, never rename),
+  A1 track 1 "Lunch at the Canteen", A2 track 1 "The School Trip", B1 track 1 "A Summer Decision", B2 track 1 "Why We Forget",
+  C1 tracks 1 "The Four-Day Week" and 2 "The Myth of Multitasking".
+- Data: `src/listening/en-a1-listening.ts`, `en-a2-…`, `en-b1-…`, `en-b2-…`, `en-c1-listening.ts` (A1 60–140, A2 100–200, B1 150–230, B2 200–280, C1 250–350 words; `SourceTrack`: id `<lang>-<level>-listen-<n>` (saved, never rename),
   title, kind, Turkish situation, `voices` speaker → Kokoro voice, `lines` with `[[key]]` glosses, 3 questions options[0] correct).
   Types and helpers in `listening-types.ts` (`arrangeTrack` puts answers at (g + 3i + 1) % 4 over all English tracks,
   `lineSentences`/`spokenSentences` split after . ! ? before a capital or `[[`; write "Mr", "Mrs" without a full stop).
   `listening.ts`: `LISTENING` ({en, de: []}), `SPEEDS` per level (A1 0.75/0.92, A2 0.8/0.97, B1 0.85/1, B2 0.9/1, C1 0.9/1.05),
   `defaultSpeed` (Yavaş at A1–A2, Doğal from B1; not saved), `listeningLevels`, `defaultListeningLevel`, `trackById`.
-- Recordings: `public/audio/en/<id>-slow.mp3` and `-natural.mp3` (48 files, 14 MB, mono 40 kbit/s) and `src/listening/timings.ts`
+- Recordings: `public/audio/en/<id>-slow.mp3` and `-natural.mp3` (60 files, 20 MB, mono 40 kbit/s) and `src/listening/timings.ts`
   (start and end of every sentence), made once offline with Kokoro and the AI Exam Survival voices: `scripts/listening-audio/README.md`.
   Record again after changing a text. Check names with the phonemizer first ("Can" sounded like the verb, so A1 track 6 uses "Arda";
-  "Burak" became "byurak"; "Ms" and "p.m." are spelt letter by letter, so write "Mrs" and "six in the evening").
+  "Burak" became "byurak"; "Ms", "Dr" and "p.m." are spelt letter by letter, so write "Mrs", "Professor" and "six in the evening";
+  "Elena Ruiz" got a linking r ("Eleener"), so C1 track 6 uses "Elena Martin").
   The service worker saves a recording the first time it is played (audio is not precached).
 - Page `src/pages/listening-pages.tsx`: list with level tabs; track page = situation and speakers, tip, sticky player (▶/❚❚,
   seek bar, "↺ 5 sn geri", Yavaş/Doğal keeps the same sentence), questions (`QuestionList`, shared with reading), then
@@ -193,4 +195,6 @@ Reply in the language the teacher writes in (usually Turkish).
   D5a (12 tracks, 36 questions, 24 recordings, 101 words to tap): built and tested on branch `d5a-dinleme`, backup tag
   `backup/before-stage-d5a` (local only); merged (PR #10), deployed. Tested on the tablet and approved by the teacher.
   D5b (B1–B2, 12 tracks, 36 questions, 24 recordings, 119 words to tap, no new key; samples and track list approved):
-  built and tested on branch `d5b-dinleme`, backup tag `backup/before-stage-d5b` (local only). Not merged yet.
+  built and tested on branch `d5b-dinleme`, backup tag `backup/before-stage-d5b` (local only); merged (PR #11), deployed. Tested on the tablet and approved by the teacher.
+  D5c (C1, 6 tracks, 18 questions, 12 recordings, 67 words to tap, no new key; the two samples and the track list approved):
+  built and tested on branch `d5c-dinleme`, backup tag `backup/before-stage-d5c` (local only). Not merged yet. Every listening level is open.
