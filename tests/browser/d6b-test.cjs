@@ -32,9 +32,9 @@ const taskIds = (page) => page.locator('[data-testid^="task-en-"]:not([data-test
 (async () => {
   const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'] });
 
-  await check('B2 learner: tile "24 görev", page opens on B2 with 6 tasks, B1 has 6, C1 still "later"; a visit saves nothing', async () => {
+  await check('B2 learner: tile "30 görev", page opens on B2 with 6 tasks, B1 has 6, C1 has tasks too (D6c); a visit saves nothing', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('B2') } });
-    assert((await tid(page, 'speaking-tile-note').innerText()) === 'Gölge konuşma · 24 görev', 'tile');
+    assert((await tid(page, 'speaking-tile-note').innerText()) === 'Gölge konuşma · 30 görev', 'tile');
     await tid(page, 'section-speaking').click();
     assert((await tid(page, 'speaking-tab-B2').getAttribute('aria-selected')) === 'true', 'B2');
     assert((await tid(page, 'speaking-tab-B2').innerText()).includes('6 görev'), 'tab count');
@@ -43,7 +43,7 @@ const taskIds = (page) => page.locator('[data-testid^="task-en-"]:not([data-test
     await tid(page, 'speaking-tab-B1').click();
     assert((await taskIds(page)).join() === [1, 2, 3, 4, 5, 6].map((n) => `en-b1-speak-${n}`).join(), 'B1 tasks');
     await tid(page, 'speaking-tab-C1').click();
-    assert(await tid(page, 'speaking-later-note').isVisible(), 'C1 later');
+    assert(!(await tid(page, 'speaking-later-note').count()), 'C1 tasks since D6c');
     assert(await saved(page, SPEAKING) === null, 'nothing saved');
     await context.close();
   });
