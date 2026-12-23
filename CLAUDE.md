@@ -222,4 +222,4 @@ Reply in the language the teacher writes in (usually Turkish).
 - D6 (speaking without AI): plan and samples approved (A1 "Kendini tanıt", B1 "Unutamadığın bir gün"), teacher chose option A = the new
   key `speaking:v1`; split D6a shadowing (all levels) + tasks A1–A2, D6b tasks B1–B2, D6c tasks C1.
   D6a (12 tasks, 24 model recordings, shadowing over the 30 listening tracks): built and tested on branch `d6a-konusma`,
-  backup tag `backup/before-stage-d6a` (local only). Waiting for the PR, deploy and the teacher's tablet test.
+  backup tag `backup/before-stage-d6a` (local only); merged (PR #13), deployed. Waiting for the teacher's tablet test.
