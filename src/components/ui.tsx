@@ -30,14 +30,22 @@ export function Card({ children, className = '', testId }: { children: ReactNode
 }
 
 /** The navy block with Menti and a title. */
-export function Hero({ pose, title, text, testId = 'hero' }: { pose: MentiPose; title: ReactNode; text?: ReactNode; testId?: string }) {
+export function Hero({ pose, title, text, testId = 'hero', heading = 'h1' }: {
+  pose: MentiPose;
+  title: ReactNode;
+  text?: ReactNode;
+  testId?: string;
+  /** D7b: 'h2' when the page already has its own main heading. */
+  heading?: 'h1' | 'h2';
+}) {
+  const Heading = heading;
   return (
     <section className="flex items-center gap-4 rounded-[18px] bg-[var(--main)] p-5 text-white" data-testid={testId}>
       <div className="menti-figure w-24 shrink-0 sm:w-32" data-testid="menti" data-pose={pose}>
         <MentiArt pose={pose} title="Menti, Dil Köprüsü’nün maskotu" />
       </div>
       <div className="min-w-0">
-        <h1 className="text-2xl font-bold leading-tight sm:text-3xl">{title}</h1>
+        <Heading className="text-2xl font-bold leading-tight sm:text-3xl">{title}</Heading>
         {text && <p className="mt-2 text-[15px] leading-relaxed text-[var(--hero-muted)]">{text}</p>}
       </div>
     </section>

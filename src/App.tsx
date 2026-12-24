@@ -10,6 +10,7 @@ import { Button, Card } from './components/ui';
 import { LANGUAGE_PUBLISHED, languageById, type LanguageId, type Level } from './languages';
 import { hashOf, replacesPrevious, viewOf, type View } from './routing/routes';
 import { NotFound } from './pages/not-found';
+import { AboutPage } from './pages/about-page';
 import { GRAMMAR, defaultGrammarLevel, topicById, topicsOf } from './grammar/grammar';
 import { doneCount } from './grammar/grammar-progress';
 import { useGrammar } from './grammar/use-grammar';
@@ -54,7 +55,11 @@ export default function App() {
   // D7a: the screen comes from the address (#/…), so "back" and a refresh work. Without a saved language (or with a
   // language that is not published, e.g. German until a German teacher's check) the language choice opens.
   const hasLanguage = Boolean(profile && LANGUAGE_PUBLISHED[profile.current]);
-  const [view, setViewState] = useState<View>(() => (hasLanguage ? viewOf(window.location.hash, Date.now()) : { name: 'choose' }));
+  const [view, setViewState] = useState<View>(() => {
+    const fromAddress = viewOf(window.location.hash, Date.now());
+    // D7b: the About and Privacy page opens with or without a chosen language.
+    return hasLanguage || fromAddress.name === 'about' ? fromAddress : { name: 'choose' };
+  });
   const [quitRequest, setQuitRequest] = useState(0);
   const viewRef = useRef(view);
   viewRef.current = view;
@@ -203,7 +208,13 @@ export default function App() {
           <Card className="mb-4" testId="deleted-note"><p className="text-[15px]">Bu cihazdaki verilerin silindi.</p></Card>
         )}
 
-        {(view.name === 'choose' || !language) && <ChooseLanguage profile={profile} onChoose={choose} />}
+        {(view.name === 'choose' || (!language && view.name !== 'about')) && <ChooseLanguage profile={profile} onChoose={choose} />}
+        {view.name === 'about' && (
+          <AboutPage
+            backLabel={language ? `${language.name} sayfasına dön` : 'Dil seçimine dön'}
+            onBack={() => setView(language ? { name: 'language' } : { name: 'choose' })}
+          />
+        )}
         {language && view.name === 'not-found' && <NotFound language={language} onHome={() => setView({ name: 'language' })} />}
         {language && (view.name === 'language' || (view.name === 'roadmap' && !progress)) && (
           <LanguageHome
@@ -519,9 +530,15 @@ export default function App() {
             </div>
           </div>
         ) : (
-          <button type="button" className="mt-2 min-h-11 px-2 font-semibold text-[var(--main)] underline" onClick={() => setConfirmDelete(true)} data-testid="button-delete-data">
-            Bu cihazdaki verilerimi sil
-          </button>
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2">
+            <button type="button" className="min-h-11 px-2 font-semibold text-[var(--main)] underline" onClick={() => setView({ name: 'about' })} data-testid="link-footer-about">
+              Hakkında · Gizlilik
+            </button>
+            <span aria-hidden="true">·</span>
+            <button type="button" className="min-h-11 px-2 font-semibold text-[var(--main)] underline" onClick={() => setConfirmDelete(true)} data-testid="button-delete-data">
+              Bu cihazdaki verilerimi sil
+            </button>
+          </div>
         )}
       </footer>
       <UpdateNotice />
