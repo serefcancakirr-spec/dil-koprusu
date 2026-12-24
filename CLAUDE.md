@@ -277,4 +277,4 @@ Reply in the language the teacher writes in (usually Turkish).
   D7b (About and Privacy + speaking docs; plan and samples approved, contact dilkoprusu.ai@gmail.com): built and tested on branch
   `d7b-hakkinda`, backup tag `backup/before-stage-d7b` (local only); merged (PR #17), deployed. Tested on the tablet and approved by the teacher.
   D7c (persistent storage, back up / restore, level audio download; plan and samples approved): built and tested on branch `d7c-kayitlar`,
-  backup tag `backup/before-stage-d7c` (local only).
+  backup tag `backup/before-stage-d7c` (local only); merged (PR #18), deployed. Tablet test by the teacher pending.
