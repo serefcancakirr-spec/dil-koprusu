@@ -4,7 +4,7 @@ import { Fragment, useState, type ReactNode } from 'react';
 import { Button, Card, Hero } from '../components/ui';
 import type { MentiPose } from '../components/menti';
 import { LEVELS, type Language, type Level } from '../languages';
-import { WHICH, GAP_INSTRUCTION, WHICH_INSTRUCTION, type Topic } from '../grammar/grammar-types';
+import { WHICH, GAP_INSTRUCTION, WHICH_INSTRUCTION, type Part, type Topic } from '../grammar/grammar-types';
 import { grammarLevels, topicsOf } from '../grammar/grammar';
 import type { GrammarProgress } from '../grammar/grammar-progress';
 
@@ -47,7 +47,7 @@ export function GrammarList({ language, level, onLevel, progress, unreadable, on
     <section data-testid="grammar-list">
       <BackLink onClick={onBack} testId="button-grammar-back">← {language.name} sayfası</BackLink>
       <h1 className="mt-1 text-2xl font-bold">Dil bilgisi</h1>
-      <p className="mt-1 text-[15px] text-[var(--muted)]">Kısa Türkçe anlatım + 5 alıştırma. İstediğin konudan başla.</p>
+      <p className="mt-1 text-[15px] text-[var(--muted)]">Kısa Türkçe anlatım + iki alıştırma (5’er soru). İstediğin konudan başla.</p>
       {unreadable && (
         <Card className="mt-3 border-[#b3261e]" testId="grammar-unreadable-note">
           <p className="text-[15px] leading-relaxed">Bu cihazda okunamayan eski bir dil bilgisi kaydı var. Ona dokunmadık; bu ziyaretteki sonuçların kaydedilmeyecek.</p>
@@ -109,7 +109,7 @@ export function GrammarTopic({ language, topic, number, count, onPractice, onBac
   topic: Topic;
   number: number;
   count: number;
-  onPractice: () => void;
+  onPractice: (part: Part) => void;
   onBack: () => void;
 }) {
   return (
@@ -153,16 +153,29 @@ export function GrammarTopic({ language, topic, number, count, onPractice, onBac
       <div className="mt-4 rounded-[14px] border border-[#e8cf8f] bg-[#fdf4dc] p-4" data-testid="topic-warning">
         <p className="text-[16px] leading-relaxed text-[var(--ink)]"><strong>Dikkat!</strong> <Rich text={topic.warning} /></p>
       </div>
-      <Button kind="cta" className="mt-5 w-full" testId="button-start-practice" onClick={onPractice}>
-        Alıştırmaya başla ({topic.exercises.length} soru)
-      </Button>
+      <h2 className="mt-5 text-lg font-bold">Alıştırmalar</h2>
+      <div className="mt-2 grid gap-3 sm:grid-cols-2" data-testid="topic-practices">
+        <Button kind="cta" className="w-full" testId="button-start-practice" onClick={() => onPractice(1)}>
+          Alıştırma 1 ({topic.exercises.length} soru)
+        </Button>
+        {topic.more.length > 0 && (
+          <Button kind="cta" className="w-full" testId="button-start-practice-2" onClick={() => onPractice(2)}>
+            Alıştırma 2 ({topic.more.length} yeni soru)
+          </Button>
+        )}
+      </div>
+      {topic.more.length > 0 && (
+        <p className="mt-2 text-center text-sm text-[var(--muted)]" data-testid="topic-practices-note">İkisi de konuyu çalışır; tekrar ederken diğerini dene.</p>
+      )}
     </article>
   );
 }
 
-export function GrammarPractice({ language, topic, onDone, onQuit }: {
+export function GrammarPractice({ language, topic, part = 1, onDone, onQuit }: {
   language: Language;
+  /** The topic as this practice sees it (`practiceOf`). */
   topic: Topic;
+  part?: Part;
   onDone: (correct: number) => void;
   onQuit: () => void;
 }) {
@@ -192,7 +205,7 @@ export function GrammarPractice({ language, topic, onDone, onQuit }: {
   return (
     <section data-testid="grammar-practice" aria-labelledby="practice-prompt">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-[var(--muted)]" data-testid="practice-counter">{topic.title} · Soru {index + 1} / {topic.exercises.length}</p>
+        <p className="text-sm font-semibold text-[var(--muted)]" data-testid="practice-counter">{topic.title} · Alıştırma {part} · Soru {index + 1} / {topic.exercises.length}</p>
         <BackLink onClick={onQuit} testId="button-quit-practice">Konuya dön</BackLink>
       </div>
       <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[var(--line)]" aria-hidden="true">
@@ -246,13 +259,17 @@ export function GrammarPractice({ language, topic, onDone, onQuit }: {
   );
 }
 
-export function GrammarResult({ topic, correct, nextTopic, onTopics, onRetry, onNext }: {
+export function GrammarResult({ topic, correct, part = 1, nextTopic, onTopics, onRetry, onNext, onOther }: {
+  /** The topic as the finished practice saw it (`practiceOf`). */
   topic: Topic;
   correct: number;
+  part?: Part;
   nextTopic: Topic | undefined;
   onTopics: () => void;
   onRetry: () => void;
   onNext: () => void;
+  /** Opens the topic's other practice; absent when the topic has only one. */
+  onOther?: () => void;
 }) {
   const total = topic.exercises.length;
   const pose: MentiPose = correct >= 4 ? 'cheer' : correct >= 2 ? 'encourage' : 'comfort';
@@ -269,6 +286,9 @@ export function GrammarResult({ topic, correct, nextTopic, onTopics, onRetry, on
       <p className="mt-3 text-center text-sm text-[var(--muted)]">{topic.title}: sonucun kaydedildi.</p>
       {nextTopic && (
         <Button kind="cta" className="mt-4 w-full" testId="button-next-topic" onClick={onNext}>Sonraki konu: {nextTopic.title}</Button>
+      )}
+      {onOther && (
+        <Button className="mt-3 w-full" testId="button-other-practice" onClick={onOther}>{part === 1 ? 'Alıştırma 2’yi çöz (yeni sorular)' : 'Alıştırma 1’i çöz'}</Button>
       )}
       <Button className="mt-3 w-full" testId="button-retry-topic" onClick={onRetry}>Konuyu yeniden çalış</Button>
       <Button className="mt-3 w-full" testId="button-result-topics" onClick={onTopics}>Konu listesine dön</Button>

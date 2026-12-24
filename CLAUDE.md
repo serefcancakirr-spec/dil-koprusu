@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 142/142; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 149/149; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -66,6 +66,14 @@ Reply in the language the teacher writes in (usually Turkish).
   The English "Dil bilgisi" tile is a real button ("açık", "A1–C1 · 50 konu · N bitti"); other tiles stay "yakında".
 - Review list for the teacher: `docs/dil-bilgisi-konulari.md` (rebuild with `node scripts/grammar-list.ts`).
 
+- Stage E1 (teacher chose B = two short practices): 5 more questions per topic (250) in `src/grammar/en-<level>-more.ts`
+  (`EN_A1_MORE` … by topic id, joined as `MORE` in `grammar.ts`); same shape, options[0] correct, Turkish explanations, at least one
+  "Hangi cümle doğru?" per topic. The first five per topic are unchanged (old files untouched). `Topic.more` = "Alıştırma 2", arranged
+  by counting on (i = 5…9) so the first five keep their places; `practiceOf(topic, part)`. Approved samples: the new questions of
+  `en-a1-be`, `en-b1-present-perfect`, `en-c1-inversion` (keep their text). Topic page: `button-start-practice` "Alıştırma 1 (5 soru)"
+  and `button-start-practice-2` "Alıştırma 2 (5 yeni soru)"; address `#/alistirma/<id>/2` (`part: 2`); counter "Alıştırma 2 · Soru 1 / 5";
+  result `button-other-practice`. Saved data unchanged: either practice writes the topic's last result (total 5). `e1-grammar-more`
+  checks counts, look-alikes (shared words ≥ 0.7) and that explanations never name a letter.
 ## Reading and word deck (Stage D4a: English A1–A2; D4b: B1–B2; D4c: C1 – English reading complete)
 - Stories: `src/reading/en-a1-stories.ts`, `en-a2-stories.ts` (original texts written for the app; 2 stories per level × 3 chapters;
   A1 about 80–105 words per chapter, A2 about 110–140). "The New Neighbour", chapter 1 "A Truck Next Door" is the teacher's approved
@@ -184,8 +192,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Printed sheet (`button-install-print`): `install-print` portaled into `<body>`, hidden on screen; `window.print()` with `install-printing` on
   `<html>` (`@media print` in `index.css`: only the sheet, black on white). QR code of the site's own address made on the device with
   `qrcode` 1.5.4 (MIT, loaded only for printing). No school or student names. No new storage key.
-- Domain (asked by the teacher, Dec 2026): dilkoprusu.com.tr is taken; only needed for Google Play. Cheapest: a sub-address of the teacher's
-  own aiexamsurvival.com.tr (e.g. dil.aiexamsurvival.com.tr, a CNAME at METUnic); not decided.
+- Domain: see "Website" (dil-koprusu.com.tr since 24 Dec 2026); the QR code follows the address by itself.
 
 ## Placement test (Stage D2)
 - `src/placement/placement-en.ts` and `placement-de.ts`: 20 original questions each, 4 per level A1–C1 (grammar, vocabulary,
@@ -203,6 +210,10 @@ Reply in the language the teacher writes in (usually Turkish).
   `public/manifest.webmanifest`, icons in `public/icons` (temporary bridge icon, rebuild with `node scripts/make-icons.cjs`).
 - Website: `.github/workflows/deploy-pages.yml` deploys `dist` on every push to `main`; BASE_PATH from
   `actions/configure-pages`. `404.html` is a copy of `index.html`. Use `%BASE_URL%` in `index.html`; never hard-code `/` for files.
+- Address (24 Dec 2026): https://dil-koprusu.com.tr/ (bought by the teacher at METUnic, bireysel, 1 year to 24 Dec 2027; dilkoprusu.com.tr was
+  taken; no SSL or e-mail extras). DNS at METUnic: 4 GitHub A records (185.199.108–111.153) + `www` CNAME serefcancakirr-spec.github.io.
+  Custom domain saved in Settings → Pages, workflow re-run (built with BASE_PATH=/). The old github.io address redirects there. Saved data is
+  per address: no student had used the site before the move (teacher confirmed). After changing the custom domain, run the workflow again.
 
 ## Look: "Lacivert ve Hardal" (Stage D1, teacher's choice B of three samples A Sıcak Mercan / B / C Ada Yeşili)
 - Colours as tokens in `src/index.css`: page #f4f6fa, white cards, borders #dde3ee, text #1b2438, muted #55607a, navy #1f3a68
@@ -292,4 +303,7 @@ Reply in the language the teacher writes in (usually Turkish).
   D7c (persistent storage, back up / restore, level audio download; plan and samples approved): built and tested on branch `d7c-kayitlar`,
   backup tag `backup/before-stage-d7c` (local only); merged (PR #18), deployed. Tested on the tablet and approved by the teacher.
 - D8 install guide (teacher chose it over Google Play for now; plan and samples approved): built and tested on branch `d8-kurulum`,
-  backup tag `backup/before-stage-d8` (local only).
+  backup tag `backup/before-stage-d8` (local only); merged (PR #19), deployed. Tested on the tablet and approved by the teacher.
+- E1 grammar Alıştırma 2 (250 questions; plan and samples approved, teacher chose two short practices): built and tested on branch
+  `e1-dilbilgisi`, backup tag `backup/before-stage-e1` (local only). Site opened to students (Dec 2026).
+- Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.

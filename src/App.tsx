@@ -15,6 +15,7 @@ import { askToKeep } from './backup/keep';
 import { InstallGuide, InstallGuideLink } from './install/install-guide';
 import { usePwa } from './pwa/pwa';
 import { GRAMMAR, defaultGrammarLevel, topicById, topicsOf } from './grammar/grammar';
+import { practiceOf } from './grammar/grammar-types';
 import { doneCount } from './grammar/grammar-progress';
 import { useGrammar } from './grammar/use-grammar';
 import { ChooseLanguage } from './pages/choose-language';
@@ -295,7 +296,7 @@ export default function App() {
             topic={topic}
             number={topicsOf(language.id, topic.level).indexOf(topic) + 1}
             count={topicsOf(language.id, topic.level).length}
-            onPractice={() => setView({ name: 'practice', id: topic.id, run: Date.now() })}
+            onPractice={(part) => setView({ name: 'practice', id: topic.id, run: Date.now(), ...(part === 2 ? { part: 2 as const } : {}) })}
             onBack={() => setView({ name: 'grammar', level: topic.level })}
           />
         )}
@@ -303,11 +304,13 @@ export default function App() {
           <GrammarPractice
             key={view.run}
             language={language}
-            topic={topic}
+            topic={practiceOf(topic, view.part ?? 1)}
+            part={view.part ?? 1}
             onQuit={() => setView({ name: 'topic', id: topic.id })}
             onDone={(correct) => {
-              grammar.record(topic.id, { correct, total: topic.exercises.length, date: localDate(new Date()) });
-              setView({ name: 'grammar-result', id: topic.id, correct });
+              const total = practiceOf(topic, view.part ?? 1).exercises.length;
+              grammar.record(topic.id, { correct, total, date: localDate(new Date()) });
+              setView({ name: 'grammar-result', id: topic.id, correct, ...(view.part === 2 ? { part: 2 as const } : {}) });
             }}
           />
         )}
@@ -316,8 +319,10 @@ export default function App() {
           const nextTopic = list[list.indexOf(topic) + 1];
           return (
             <GrammarResult
-              topic={topic}
+              topic={practiceOf(topic, view.part ?? 1)}
               correct={view.correct}
+              part={view.part ?? 1}
+              onOther={topic.more.length ? () => setView({ name: 'practice', id: topic.id, run: Date.now(), ...(view.part === 2 ? {} : { part: 2 as const }) }) : undefined}
               nextTopic={nextTopic}
               onTopics={() => setView({ name: 'grammar', level: topic.level })}
               onRetry={() => setView({ name: 'topic', id: topic.id })}
