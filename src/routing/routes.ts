@@ -20,8 +20,8 @@ export type View =
   | { name: 'roadmap' }
   | { name: 'grammar'; level?: Level }
   | { name: 'topic'; id: string }
-  | { name: 'practice'; id: string; run: number }
-  | { name: 'grammar-result'; id: string; correct: number }
+  | { name: 'practice'; id: string; run: number; part?: 2 }
+  | { name: 'grammar-result'; id: string; correct: number; part?: 2 }
   | { name: 'reading'; level?: Level }
   | { name: 'chapter'; chapterId: string }
   | { name: 'chapter-done'; chapterId: string; correct: number }
@@ -51,7 +51,7 @@ export function hashOf(view: View): string {
     case 'roadmap': return '#/yol-haritasi';
     case 'grammar': return withLevel('#/dil-bilgisi', view.level);
     case 'topic': return `#/konu/${view.id}`;
-    case 'practice': return `#/alistirma/${view.id}`;
+    case 'practice': return `#/alistirma/${view.id}${view.part === 2 ? '/2' : ''}`;
     case 'grammar-result': return `#/alistirma-sonucu/${view.id}`;
     case 'reading': return withLevel('#/okuma', view.level);
     case 'chapter': return `#/bolum/${view.chapterId}`;
@@ -93,7 +93,12 @@ export function viewOf(hash: string, now = 0): View {
     case 'dinleme': return list('listening');
     case 'konusma': return list('speaking');
     case 'konu': return one && topicById(a) ? { name: 'topic', id: a } : { name: 'not-found' };
-    case 'alistirma': return one && topicById(a) ? { name: 'practice', id: a, run: now } : { name: 'not-found' };
+    case 'alistirma': {
+      const topic = parts.length <= 3 ? topicById(a) : undefined;
+      if (topic && one) return { name: 'practice', id: a, run: now };
+      if (topic && parts.length === 3 && b === '2' && topic.more.length) return { name: 'practice', id: a, run: now, part: 2 };
+      return { name: 'not-found' };
+    }
     case 'alistirma-sonucu': return one && topicById(a) ? { name: 'topic', id: a } : { name: 'not-found' };
     case 'bolum': return one && chapterById(a) ? { name: 'chapter', chapterId: a } : { name: 'not-found' };
     case 'bolum-bitti': {

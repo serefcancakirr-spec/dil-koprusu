@@ -37,20 +37,32 @@ export interface SourceTopic {
 
 export interface Topic extends Omit<SourceTopic, 'exercises'> {
   exercises: Exercise[];
+  /** Stage E1: "Alıştırma 2", five more questions (empty for a topic without them). */
+  more: Exercise[];
 }
+
+/** Which practice of a topic: 1 = the first five questions, 2 = the five added in Stage E1. */
+export type Part = 1 | 2;
 
 export const GAP_INSTRUCTION = 'Boşluğa en uygun seçeneği seç.';
 export const WHICH_INSTRUCTION = 'Dört cümleden doğru olanı seç.';
 
-/** Puts the correct option of question i at position (seed + 3i + 1) mod 4; the wrong ones keep their order. */
-export function arrangeTopic(topic: SourceTopic, seed: number): Topic {
-  return {
-    ...topic,
-    exercises: topic.exercises.map((ex, i) => {
-      const answer = (seed + i * 3 + 1) % 4;
-      const wrong = ex.options.slice(1);
-      const options = [...wrong.slice(0, answer), ex.options[0], ...wrong.slice(answer)] as SourceExercise['options'];
-      return { ...ex, options, answer };
-    }),
-  };
+/** Puts the correct option of question i at position (seed + 3i + 1) mod 4; the wrong ones keep their order.
+ *  Questions of "Alıştırma 2" go on counting (i = 5…9), so the first five keep their places. */
+function arrange(list: SourceExercise[], seed: number, from: number): Exercise[] {
+  return list.map((ex, k) => {
+    const answer = (seed + (from + k) * 3 + 1) % 4;
+    const wrong = ex.options.slice(1);
+    const options = [...wrong.slice(0, answer), ex.options[0], ...wrong.slice(answer)] as SourceExercise['options'];
+    return { ...ex, options, answer };
+  });
+}
+
+export function arrangeTopic(topic: SourceTopic, seed: number, more: SourceExercise[] = []): Topic {
+  return { ...topic, exercises: arrange(topic.exercises, seed, 0), more: arrange(more, seed, topic.exercises.length) };
+}
+
+/** The topic as one practice sees it: only that practice's questions. */
+export function practiceOf(topic: Topic, part: Part): Topic {
+  return part === 2 && topic.more.length ? { ...topic, exercises: topic.more } : topic;
 }
