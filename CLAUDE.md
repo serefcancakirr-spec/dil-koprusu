@@ -246,4 +246,4 @@ Reply in the language the teacher writes in (usually Turkish).
 - Readiness review (Dec 2026, teacher asked how to make it an app): plan D7a app behaviour → D7b About and Privacy + speaking docs →
   D7c keeping data (persistent storage, backup/restore, download a level's recordings) → D7d Google Play (only if the teacher decides;
   needs a domain and a developer account). D7a (plan and samples approved, German B): built and tested on branch `d7a-uygulama`,
-  backup tag `backup/before-stage-d7a` (local only).
+  backup tag `backup/before-stage-d7a` (local only); merged (PR #16), deployed. Tablet test by the teacher pending.
