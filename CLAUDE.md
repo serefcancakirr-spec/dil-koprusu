@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 137/137; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 142/142; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -174,6 +174,19 @@ Reply in the language the teacher writes in (usually Turkish).
   `src/audio/audio-sizes.ts` (`node scripts/audio-sizes.ts` after any new recording; `d7c-keep` fails while it is out of date).
 - No new storage key. `about.privacy` point 5 names downloaded recordings and the backup file.
 
+## Install guide "Uygulamayı nasıl kurarım?" (Stage D8; teacher chose the guide instead of Google Play for now)
+- `src/install/install-model.ts` (pure, tested: `guessDevice`, `stepsFor`, `STORAGE_NOTE`, `siteAddress`, `shortAddress`) and
+  `install-guide.tsx` (`InstallGuide` at `#/kurulum`, opens with or without a language; `InstallGuideLink`). Tabs Android (Chrome),
+  iPhone / iPad (Safari), Bilgisayar (Chrome / Edge); the device's tab opens first (iPadOS = Mac with touch), not saved. True storage note:
+  Android and computers share the browser's data with the installed app; iPhone / iPad home-screen apps do not (move with the D7c backup).
+  No real browser screenshots: keys drawn as `{key:⋮}`. Links: under the language choice and the language page next to the install button
+  (`link-install-guide`), About "Telefona kurmak" (`link-about-install`); all hidden inside the installed app (`usePwa().standalone`).
+- Printed sheet (`button-install-print`): `install-print` portaled into `<body>`, hidden on screen; `window.print()` with `install-printing` on
+  `<html>` (`@media print` in `index.css`: only the sheet, black on white). QR code of the site's own address made on the device with
+  `qrcode` 1.5.4 (MIT, loaded only for printing). No school or student names. No new storage key.
+- Domain (asked by the teacher, Dec 2026): dilkoprusu.com.tr is taken; only needed for Google Play. Cheapest: a sub-address of the teacher's
+  own aiexamsurvival.com.tr (e.g. dil.aiexamsurvival.com.tr, a CNAME at METUnic); not decided.
+
 ## Placement test (Stage D2)
 - `src/placement/placement-en.ts` and `placement-de.ts`: 20 original questions each, 4 per level A1–C1 (grammar, vocabulary,
   reading), prompts in the language, instructions and explanations in Turkish, `options[0]` correct (moved to A–D by `arrange`,
@@ -278,3 +291,5 @@ Reply in the language the teacher writes in (usually Turkish).
   `d7b-hakkinda`, backup tag `backup/before-stage-d7b` (local only); merged (PR #17), deployed. Tested on the tablet and approved by the teacher.
   D7c (persistent storage, back up / restore, level audio download; plan and samples approved): built and tested on branch `d7c-kayitlar`,
   backup tag `backup/before-stage-d7c` (local only); merged (PR #18), deployed. Tested on the tablet and approved by the teacher.
+- D8 install guide (teacher chose it over Google Play for now; plan and samples approved): built and tested on branch `d8-kurulum`,
+  backup tag `backup/before-stage-d8` (local only).
