@@ -40,9 +40,11 @@ test('privacy stays true: no request to another site, no cookies, no analytics, 
       ['IndexedDB', /indexedDB/],
     ] as const) assert.ok(!re.test(c), `${p}: ${what}`);
   }
-  // fetch() is used only by the service worker for the site's own files.
-  const fetchers = APP_CODE.filter((p) => /\bfetch\(/.test(code(p)));
-  assert.deepEqual(fetchers, ['pwa/service-worker.js'], fetchers.join());
+  // fetch() is used only for the site's own files: the service worker, and (D7c) the level audio download.
+  const fetchers = APP_CODE.filter((p) => /\bfetch\(/.test(code(p))).sort();
+  assert.deepEqual(fetchers, ['pwa/service-worker.js', 'src/audio/level-audio-box.tsx'], fetchers.join());
+  const box = code('src/audio/level-audio-box.tsx');
+  assert.ok(/fetch\(url\)/.test(box) && /new URL\(`\$\{import\.meta\.env\.BASE_URL\}\$\{file\}`, window\.location\.origin\)/.test(box), 'own files only');
 });
 
 test('privacy stays true: the same six storage keys, microphone only from the recorder', () => {

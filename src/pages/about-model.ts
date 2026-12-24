@@ -23,5 +23,5 @@ export const PRIVACY_POINTS = [
   'Reklam yok, çerez yok, ziyaretçi sayacı yok.',
   'Seviyen, sonuçların ve kelime desten yalnızca bu cihazda, bu tarayıcıda durur. Bize gönderilmez; bizim bir sunucumuz yok.',
   'Konuşma kaydın yalnızca o anda cihazının belleğinde durur. Hiçbir yere gönderilmez, kaydedilmez; ekrandan çıkınca silinir. Mikrofon yalnızca kayıt düğmesine dokununca açılır.',
-  'Uygulama dosyaları ve dinlediğin ses kayıtları, internetsiz de çalışsın diye tarayıcının önbelleğinde tutulur.',
+  'Uygulama dosyaları ile dinlediğin ya da indirdiğin ses kayıtları, internetsiz de çalışsın diye tarayıcının önbelleğinde tutulur. Yedek dosyası yalnızca sen indirince oluşur ve cihazında kalır.',
 ];

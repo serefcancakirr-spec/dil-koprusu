@@ -1,6 +1,7 @@
 // Stage D5a: listening. Track list (level tabs), a track with its recording (Yavaş / Doğal, 5 sn geri), three
 // questions, then the transcript (tap ▶ to hear one sentence, tap a word for its meaning and "Desteme ekle"), and the
 // "finished" screen. Saved only when "Dinlemeyi bitir" is tapped. The recordings are files made once offline (Kokoro).
+import { LevelAudioBox } from '../audio/level-audio-box';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Button, Card, Hero } from '../components/ui';
 import type { MentiPose } from '../components/menti';
@@ -68,6 +69,7 @@ export function ListeningList({ language, level, onLevel, progress, unreadable, 
           </button>
         ))}
       </div>
+      <LevelAudioBox language={language.id} level={level} testId="listening-audio" />
       <ul className="mt-3 grid gap-3" data-testid="listening-tracks">
         {tracks.map((track) => {
           const done = Boolean(progress.tracks[track.id]);

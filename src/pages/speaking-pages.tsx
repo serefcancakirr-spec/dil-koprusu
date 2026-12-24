@@ -2,6 +2,7 @@
 // and "30 saniye konuş"), shadowing a listening track sentence by sentence (listen, record yourself, compare), a
 // 30-second task (helper phrases, timer, listen to yourself, self-check, then the model answer), and the "finished"
 // screen. The learner's recordings stay in memory on this device only; progress is saved only when "bitir" is tapped.
+import { LevelAudioBox } from '../audio/level-audio-box';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Button, Card, Hero } from '../components/ui';
 import type { Language, Level } from '../languages';
@@ -97,6 +98,7 @@ export function SpeakingList({ language, level, onLevel, progress, unreadable, o
           );
         })}
       </div>
+      <LevelAudioBox language={language.id} level={level} testId="speaking-audio" />
 
       <h2 className="mt-6 text-xl font-bold">1. Gölge konuşma (dinle ve tekrar et)</h2>
       <p className="text-[15px] text-[var(--muted)]">Bir dinlemeyi seç; cümle cümle dinle, aynısını söyle, kendi sesinle karşılaştır.</p>
