@@ -184,8 +184,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Printed sheet (`button-install-print`): `install-print` portaled into `<body>`, hidden on screen; `window.print()` with `install-printing` on
   `<html>` (`@media print` in `index.css`: only the sheet, black on white). QR code of the site's own address made on the device with
   `qrcode` 1.5.4 (MIT, loaded only for printing). No school or student names. No new storage key.
-- Domain (asked by the teacher, Dec 2026): dilkoprusu.com.tr is taken; only needed for Google Play. Cheapest: a sub-address of the teacher's
-  own aiexamsurvival.com.tr (e.g. dil.aiexamsurvival.com.tr, a CNAME at METUnic); not decided.
+- Domain: see "Website" (dil-koprusu.com.tr since 24 Dec 2026); the QR code follows the address by itself.
 
 ## Placement test (Stage D2)
 - `src/placement/placement-en.ts` and `placement-de.ts`: 20 original questions each, 4 per level A1–C1 (grammar, vocabulary,
@@ -203,6 +202,10 @@ Reply in the language the teacher writes in (usually Turkish).
   `public/manifest.webmanifest`, icons in `public/icons` (temporary bridge icon, rebuild with `node scripts/make-icons.cjs`).
 - Website: `.github/workflows/deploy-pages.yml` deploys `dist` on every push to `main`; BASE_PATH from
   `actions/configure-pages`. `404.html` is a copy of `index.html`. Use `%BASE_URL%` in `index.html`; never hard-code `/` for files.
+- Address (24 Dec 2026): https://dil-koprusu.com.tr/ (bought by the teacher at METUnic, bireysel, 1 year to 24 Dec 2027; dilkoprusu.com.tr was
+  taken; no SSL or e-mail extras). DNS at METUnic: 4 GitHub A records (185.199.108–111.153) + `www` CNAME serefcancakirr-spec.github.io.
+  Custom domain saved in Settings → Pages, workflow re-run (built with BASE_PATH=/). The old github.io address redirects there. Saved data is
+  per address: no student had used the site before the move (teacher confirmed). After changing the custom domain, run the workflow again.
 
 ## Look: "Lacivert ve Hardal" (Stage D1, teacher's choice B of three samples A Sıcak Mercan / B / C Ada Yeşili)
 - Colours as tokens in `src/index.css`: page #f4f6fa, white cards, borders #dde3ee, text #1b2438, muted #55607a, navy #1f3a68
@@ -293,3 +296,4 @@ Reply in the language the teacher writes in (usually Turkish).
   backup tag `backup/before-stage-d7c` (local only); merged (PR #18), deployed. Tested on the tablet and approved by the teacher.
 - D8 install guide (teacher chose it over Google Play for now; plan and samples approved): built and tested on branch `d8-kurulum`,
   backup tag `backup/before-stage-d8` (local only); merged (PR #19), deployed. Tablet test by the teacher pending.
+- Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026).
