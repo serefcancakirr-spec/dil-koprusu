@@ -305,5 +305,6 @@ Reply in the language the teacher writes in (usually Turkish).
 - D8 install guide (teacher chose it over Google Play for now; plan and samples approved): built and tested on branch `d8-kurulum`,
   backup tag `backup/before-stage-d8` (local only); merged (PR #19), deployed. Tested on the tablet and approved by the teacher.
 - E1 grammar Alıştırma 2 (250 questions; plan and samples approved, teacher chose two short practices): built and tested on branch
-  `e1-dilbilgisi`, backup tag `backup/before-stage-e1` (local only). Site opened to students (Dec 2026).
+  `e1-dilbilgisi`, backup tag `backup/before-stage-e1` (local only); merged (PR #20), deployed. Tablet test by the teacher pending.
+  Site opened to students (Dec 2026).
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
