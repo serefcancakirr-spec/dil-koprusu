@@ -292,4 +292,4 @@ Reply in the language the teacher writes in (usually Turkish).
   D7c (persistent storage, back up / restore, level audio download; plan and samples approved): built and tested on branch `d7c-kayitlar`,
   backup tag `backup/before-stage-d7c` (local only); merged (PR #18), deployed. Tested on the tablet and approved by the teacher.
 - D8 install guide (teacher chose it over Google Play for now; plan and samples approved): built and tested on branch `d8-kurulum`,
-  backup tag `backup/before-stage-d8` (local only).
+  backup tag `backup/before-stage-d8` (local only); merged (PR #19), deployed. Tablet test by the teacher pending.
