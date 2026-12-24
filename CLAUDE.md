@@ -259,4 +259,4 @@ Reply in the language the teacher writes in (usually Turkish).
   needs a domain and a developer account). D7a (plan and samples approved, German B): built and tested on branch `d7a-uygulama`,
   backup tag `backup/before-stage-d7a` (local only); merged (PR #16), deployed. Tested on the tablet and approved by the teacher.
   D7b (About and Privacy + speaking docs; plan and samples approved, contact dilkoprusu.ai@gmail.com): built and tested on branch
-  `d7b-hakkinda`, backup tag `backup/before-stage-d7b` (local only).
+  `d7b-hakkinda`, backup tag `backup/before-stage-d7b` (local only); merged (PR #17), deployed. Tablet test by the teacher pending.
