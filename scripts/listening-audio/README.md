@@ -32,3 +32,12 @@ node scripts/speaking-audio/export.ts > /tmp/tasks.json        # or: export.ts e
 ```
 
 The D6a model test checks both recordings of every task and that each natural one is under 30 seconds.
+
+## After any new or re-recorded file (Stage D7c)
+
+```
+node scripts/audio-sizes.ts             # sizes for the "seslerini internetsiz dinle" box
+node scripts/speaking-audio/make-docs.ts  # only after changing a speaking task (durations in docs/konusma-gorevleri.md)
+```
+
+The D7c and D7b model tests fail while either file is out of date.

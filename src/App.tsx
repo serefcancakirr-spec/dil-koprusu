@@ -11,6 +11,7 @@ import { LANGUAGE_PUBLISHED, languageById, type LanguageId, type Level } from '.
 import { hashOf, replacesPrevious, viewOf, type View } from './routing/routes';
 import { NotFound } from './pages/not-found';
 import { AboutPage } from './pages/about-page';
+import { askToKeep } from './backup/keep';
 import { GRAMMAR, defaultGrammarLevel, topicById, topicsOf } from './grammar/grammar';
 import { doneCount } from './grammar/grammar-progress';
 import { useGrammar } from './grammar/use-grammar';
@@ -55,6 +56,11 @@ export default function App() {
   // D7a: the screen comes from the address (#/…), so "back" and a refresh work. Without a saved language (or with a
   // language that is not published, e.g. German until a German teacher's check) the language choice opens.
   const hasLanguage = Boolean(profile && LANGUAGE_PUBLISHED[profile.current]);
+  // D7c: once something is saved (the language choice is always first), ask the browser to keep the data.
+  const hasSaved = Boolean(profile);
+  useEffect(() => {
+    if (hasSaved) void askToKeep();
+  }, [hasSaved]);
   const [view, setViewState] = useState<View>(() => {
     const fromAddress = viewOf(window.location.hash, Date.now());
     // D7b: the About and Privacy page opens with or without a chosen language.

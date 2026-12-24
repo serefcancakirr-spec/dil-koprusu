@@ -3,6 +3,7 @@
 // site is contacted, no cookies, the same storage keys). Update the text and "Son güncelleme" if any of it changes.
 import type { ReactNode } from 'react';
 import { Button, Card, Hero } from '../components/ui';
+import { BackupPanel } from '../backup/backup-ui';
 import { ABOUT_UPDATED, CONTACT_EMAIL, PRIVACY_POINTS, contentSummary } from './about-model';
 
 function Part({ title, testId, children }: { title: string; testId: string; children: ReactNode }) {
@@ -38,6 +39,8 @@ export function AboutPage({ backLabel, onBack }: { backLabel: string; onBack: ()
         Yanlış bir cevap, yazım hatası ya da çalışmayan bir şey gördüysen bize yaz:{' '}
         <a className="font-semibold text-[var(--main)] underline" href={`mailto:${CONTACT_EMAIL}`} data-testid="about-email">{CONTACT_EMAIL}</a>
       </Part>
+
+      <BackupPanel />
 
       <section className="mt-8" data-testid="about-privacy">
         <h2 className="text-xl font-bold">Gizlilik: kısaca</h2>
