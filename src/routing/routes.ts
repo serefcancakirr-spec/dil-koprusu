@@ -13,6 +13,7 @@ export type View =
   | { name: 'language' }
   | { name: 'not-found' }
   | { name: 'about' }
+  | { name: 'install' }
   | { name: 'test' }
   | { name: 'result'; level: Level; counts: (number | null)[] }
   | { name: 'pick' }
@@ -43,6 +44,7 @@ export function hashOf(view: View): string {
     case 'language': return '#/';
     case 'not-found': return '#/bulunamadi';
     case 'about': return '#/hakkinda';
+    case 'install': return '#/kurulum';
     case 'test': return '#/seviye-testi';
     case 'result': return '#/seviye-sonucu';
     case 'pick': return '#/seviye-sec';
@@ -77,6 +79,7 @@ export function viewOf(hash: string, now = 0): View {
   const one = parts.length === 2;
   switch (head) {
     case undefined: return { name: 'language' };
+    case 'kurulum': return parts.length === 1 ? { name: 'install' } : { name: 'not-found' };
     case 'hakkinda': return parts.length === 1 ? { name: 'about' } : { name: 'not-found' };
     case 'diller': return parts.length === 1 ? { name: 'choose' } : { name: 'not-found' };
     case 'seviye-testi': return parts.length === 1 ? { name: 'test' } : { name: 'not-found' };

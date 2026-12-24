@@ -62,3 +62,22 @@ body {
 
 .menti-heart { animation: menti-heart 1.6s ease-in-out infinite; }
 @keyframes menti-heart { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.12); } 30% { transform: scale(1); } }
+
+/* Stage D8: the printed install sheet is only on paper; while printing only the sheet shows (black on white). */
+.install-print-sheet { display: none; }
+@media print {
+  html.install-printing, html.install-printing body { background: #fff !important; }
+  html.install-printing body > *:not(.install-print-sheet) { display: none !important; }
+  html.install-printing .install-print-sheet { display: block; color: #000; background: #fff; font-family: Outfit, system-ui, sans-serif; padding: 8mm 6mm; }
+  .install-print-sheet h1 { font-size: 26pt; font-weight: 700; margin: 0 0 6pt; }
+  .install-print-sheet .lead { font-size: 13pt; margin: 0 0 14pt; }
+  .install-print-sheet .qr-box { display: flex; gap: 18pt; align-items: center; border: 1.5pt solid #000; border-radius: 10pt; padding: 12pt; }
+  .install-print-sheet .qr { width: 55mm; flex: none; }
+  .install-print-sheet .qr svg { width: 100%; height: auto; display: block; }
+  .install-print-sheet .big { font-size: 15pt; font-weight: 700; margin: 0 0 6pt; }
+  .install-print-sheet p { font-size: 12pt; }
+  .install-print-sheet .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; margin-top: 14pt; }
+  .install-print-sheet .col { border: 1pt solid #000; border-radius: 8pt; padding: 10pt; }
+  .install-print-sheet ol { margin: 0; padding-left: 18pt; font-size: 12pt; line-height: 1.6; list-style: decimal; }
+  .install-print-sheet .small { font-size: 10pt; margin-top: 16pt; }
+}

@@ -12,6 +12,8 @@ import { hashOf, replacesPrevious, viewOf, type View } from './routing/routes';
 import { NotFound } from './pages/not-found';
 import { AboutPage } from './pages/about-page';
 import { askToKeep } from './backup/keep';
+import { InstallGuide, InstallGuideLink } from './install/install-guide';
+import { usePwa } from './pwa/pwa';
 import { GRAMMAR, defaultGrammarLevel, topicById, topicsOf } from './grammar/grammar';
 import { doneCount } from './grammar/grammar-progress';
 import { useGrammar } from './grammar/use-grammar';
@@ -48,6 +50,7 @@ function sameList(a: View, b: View): boolean {
 
 export default function App() {
   const { state, profile, save, clear } = useProfile();
+  const pwa = usePwa();
   const grammar = useGrammar();
   const reading = useReading();
   const words = useWords();
@@ -63,8 +66,8 @@ export default function App() {
   }, [hasSaved]);
   const [view, setViewState] = useState<View>(() => {
     const fromAddress = viewOf(window.location.hash, Date.now());
-    // D7b: the About and Privacy page opens with or without a chosen language.
-    return hasLanguage || fromAddress.name === 'about' ? fromAddress : { name: 'choose' };
+    // D7b / D8: the About and Privacy page and the install guide open with or without a chosen language.
+    return hasLanguage || fromAddress.name === 'about' || fromAddress.name === 'install' ? fromAddress : { name: 'choose' };
   });
   const [quitRequest, setQuitRequest] = useState(0);
   const viewRef = useRef(view);
@@ -214,11 +217,19 @@ export default function App() {
           <Card className="mb-4" testId="deleted-note"><p className="text-[15px]">Bu cihazdaki verilerin silindi.</p></Card>
         )}
 
-        {(view.name === 'choose' || (!language && view.name !== 'about')) && <ChooseLanguage profile={profile} onChoose={choose} />}
+        {(view.name === 'choose' || (!language && view.name !== 'about' && view.name !== 'install')) && <ChooseLanguage profile={profile} onChoose={choose} />}
+        {view.name === 'install' && (
+          <InstallGuide
+            backLabel={language ? `${language.name} sayfasına dön` : 'Dil seçimine dön'}
+            onBack={() => setView(language ? { name: 'language' } : { name: 'choose' })}
+          />
+        )}
         {view.name === 'about' && (
           <AboutPage
             backLabel={language ? `${language.name} sayfasına dön` : 'Dil seçimine dön'}
             onBack={() => setView(language ? { name: 'language' } : { name: 'choose' })}
+            onInstallGuide={() => setView({ name: 'install' })}
+            standalone={pwa.standalone}
           />
         )}
         {language && view.name === 'not-found' && <NotFound language={language} onHome={() => setView({ name: 'language' })} />}
@@ -520,8 +531,11 @@ export default function App() {
           />
         )}
 
-        <div className="mt-7 empty:hidden">
+        <div className="mt-7 flex flex-wrap items-center gap-3 empty:hidden">
           <InstallAppButton testId="button-install-app" />
+          {(view.name === 'choose' || (view.name === 'language' && language)) && (
+            <InstallGuideLink standalone={pwa.standalone} onOpen={() => setView({ name: 'install' })} testId="link-install-guide" />
+          )}
         </div>
       </main>
 

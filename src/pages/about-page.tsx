@@ -15,7 +15,7 @@ function Part({ title, testId, children }: { title: string; testId: string; chil
   );
 }
 
-export function AboutPage({ backLabel, onBack }: { backLabel: string; onBack: () => void }) {
+export function AboutPage({ backLabel, onBack, onInstallGuide, standalone }: { backLabel: string; onBack: () => void; onInstallGuide: () => void; standalone: boolean }) {
   return (
     <article data-testid="about-page">
       <h1 className="text-3xl font-bold">Hakkında ve Gizlilik</h1>
@@ -39,6 +39,13 @@ export function AboutPage({ backLabel, onBack }: { backLabel: string; onBack: ()
         Yanlış bir cevap, yazım hatası ya da çalışmayan bir şey gördüysen bize yaz:{' '}
         <a className="font-semibold text-[var(--main)] underline" href={`mailto:${CONTACT_EMAIL}`} data-testid="about-email">{CONTACT_EMAIL}</a>
       </Part>
+
+      {!standalone && (
+        <Part title="Telefona kurmak" testId="about-install">
+          Dil Köprüsü’nü ana ekrana bir uygulama gibi kurabilirsin; internetsiz de çalışır.{' '}
+          <button type="button" className="font-semibold text-[var(--main)] underline" onClick={onInstallGuide} data-testid="link-about-install">Uygulamayı nasıl kurarım?</button>
+        </Part>
+      )}
 
       <BackupPanel />
 
