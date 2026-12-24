@@ -38,16 +38,18 @@ async function open(browser, { viewport = { width: 800, height: 1280 }, at = '/'
     await context.close();
   });
 
-  await check('two language buttons: İngilizce and Almanca', async () => {
+  // Since Stage D7a (teacher's choice B) German is hidden until a German teacher's check; a note says so.
+  await check('language buttons: İngilizce; Almanca hidden with a note', async () => {
     const { context, page } = await open(browser);
     assert((await tid(page, 'button-language-en').innerText()).includes('İngilizce'), 'en');
-    assert((await tid(page, 'button-language-de').innerText()).includes('Almanca'), 'de');
+    assert(!(await tid(page, 'button-language-de').count()), 'de hidden');
+    assert((await tid(page, 'german-note').innerText()).includes('Almanca öğretmeni içeriği kontrol ettikten sonra'), 'note');
     await context.close();
   });
 
   await check('choosing a language opens its page ("yakında" parts); the language chip goes back to the choice', async () => {
     const { context, page } = await open(browser);
-    for (const [id, name] of [['en', 'İngilizce'], ['de', 'Almanca']]) {
+    for (const [id, name] of [['en', 'İngilizce']]) {
       await tid(page, `button-language-${id}`).click();
       const text = await tid(page, 'coming-soon').innerText();
       // Since Stage D6a every English part is open, so only German still says "yakında".
@@ -103,7 +105,7 @@ async function open(browser, { viewport = { width: 800, height: 1280 }, at = '/'
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
     await context.setOffline(true);
     await page.reload();
-    await page.waitForSelector('[data-testid="button-language-de"]');
+    await page.waitForSelector('[data-testid="button-language-en"]');
     const keys = await page.evaluate(() => caches.keys());
     assert(keys.length > 0 && keys.every((k) => k.startsWith('dil-koprusu-')), `caches ${keys}`);
     await context.close();

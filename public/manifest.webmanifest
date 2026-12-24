@@ -1,7 +1,7 @@
 {
   "name": "Dil Köprüsü",
   "short_name": "Dil Köprüsü",
-  "description": "İngilizce ve Almanca, A1'den ileri seviyelere, Türkçe açıklamalarla.",
+  "description": "İngilizce A1'den C1'e, Türkçe açıklamalarla. Ücretsiz ve reklamsız.",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",

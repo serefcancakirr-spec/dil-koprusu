@@ -68,16 +68,17 @@ const contrast = () => {
 
   // Since Stage D2 the language page shows five "yakında" parts (the road map became a real button) and the mustard
   // call-to-action is "Seviye testine başla" (English) or "Seviyemi kendim seçeyim" (German, test hidden).
-  await check('after choosing a language: chip, five "yakında" tiles, mustard call-to-action', async () => {
+  // German is hidden since D7a, so this checks the English page.
+  await check('after choosing a language: chip, five open tiles, mustard call-to-action', async () => {
     const { context, page } = await open(browser);
-    await tid(page, 'button-language-de').click();
-    assert((await tid(page, 'language-chip').innerText()).includes('Almanca'), 'chip');
+    await tid(page, 'button-language-en').click();
+    assert((await tid(page, 'language-chip').innerText()).includes('İngilizce'), 'chip');
     for (const id of ['grammar', 'reading', 'listening', 'speaking', 'words']) {
-      assert((await tid(page, `section-${id}`).innerText()).includes('yakında'), id);
+      assert(!(await tid(page, `section-${id}`).innerText()).includes('yakında'), id);
     }
-    const bg = await tid(page, 'button-pick-level').evaluate((el) => getComputedStyle(el).backgroundColor);
+    const bg = await tid(page, 'button-start-test').evaluate((el) => getComputedStyle(el).backgroundColor);
     assert(bg === 'rgb(242, 182, 50)', bg);
-    assert((await tid(page, 'hero').innerText()).includes('Hallo!'), 'hero greets in German');
+    assert((await tid(page, 'hero').innerText()).includes('Hello!'), 'hero greets in English');
     await context.close();
   });
 

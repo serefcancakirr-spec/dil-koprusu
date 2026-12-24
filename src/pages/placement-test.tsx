@@ -1,6 +1,6 @@
 // The placement test (20 questions, stops early when a level is too hard) and its result screen.
 // Answers live in memory until the test ends; then the result is saved (level, date, correct answers per level).
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button, Card, Hero } from '../components/ui';
 import { LEVELS, type Language, type Level } from '../languages';
 import { PLACEMENT } from '../placement/placement';
@@ -10,15 +10,21 @@ interface Props {
   language: Language;
   onDone: (level: Level, counts: (number | null)[]) => void;
   onQuit: () => void;
+  /** Grows by one each time the phone's back button is pressed during the test (D7a). */
+  quitRequest?: number;
 }
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
-export function PlacementTest({ language, onDone, onQuit }: Props) {
+export function PlacementTest({ language, onDone, onQuit, quitRequest = 0 }: Props) {
   const questions = PLACEMENT[language.id];
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
   const [confirmQuit, setConfirmQuit] = useState(false);
+  // D7a: the phone's back button asks the same question as "Testten çık".
+  useEffect(() => {
+    if (quitRequest) setConfirmQuit(true);
+  }, [quitRequest]);
 
   const index = answers.length;
   const question = questions[index];
