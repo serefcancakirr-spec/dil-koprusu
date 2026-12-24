@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 119/119; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 125/125; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -132,6 +132,20 @@ Reply in the language the teacher writes in (usually Turkish).
   C1 tasks 1 "Yapay zekâ ve öğrenme" and 2 "Başarı nedir?". Model answers A1–A2 40–70, B1–B2 60–85, C1 70–90 words, under 30 s at the natural speed, one Kokoro voice each:
   `public/audio/en/<id>-slow.mp3` / `-natural.mp3` (SPEEDS of the level), recorded with `node scripts/speaking-audio/export.ts` and
   `scripts/listening-audio/generate.py` (its timings file goes to the scratchpad, not used).
+
+## Behaving like an app (Stage D7a, after the readiness review of Dec 2026; German: teacher's choice B)
+- Every screen has an address after `#` (`src/routing/routes.ts`, pure, tested: `hashOf`, `viewOf`, `replacesPrevious`), e.g.
+  `#/dinle/en-b1-listen-2`, `#/dil-bilgisi/A2`, `#/gorev/en-a1-speak-1`. The phone's back button goes to the screen before; on the
+  language page (`#/`) it leaves the app. On-screen "Geri" buttons step back in the history (`App.tsx` keeps the visit's addresses in
+  memory; a list counts as the same screen with or without a level). A refresh or a shared link opens the same screen; half-done practice
+  starts again, results and "bitti" screens go back to their list (nothing is saved twice). Back during the placement test opens the
+  test's own "Testten çık" card (`quitRequest`). Unknown addresses or ids: `NotFound` (`not-found.tsx`, Menti surprised).
+  Addresses are never saved (no new storage key).
+- `ErrorScreen` (`components/error-screen.tsx`, in `main.tsx`): an unexpected error shows Menti and "Bir şey ters gitti. Kayıtların
+  yerinde"; it never touches saved data.
+- German is hidden (`LANGUAGE_PUBLISHED` in `languages.ts`, `de: false`) with the note `german-note` on the language choice until a German
+  teacher has checked its content; a saved German choice is kept (the language choice opens). The "deneme sürümü" badge is gone; the road
+  map card shows the level's real counts and buttons to the four parts; index.html and the manifest describe only English A1–C1.
 
 ## Placement test (Stage D2)
 - `src/placement/placement-en.ts` and `placement-de.ts`: 20 original questions each, 4 per level A1–C1 (grammar, vocabulary,
@@ -227,5 +241,9 @@ Reply in the language the teacher writes in (usually Turkish).
   D6b (B1–B2, 12 tasks, 24 model recordings, no new key; the B2 sample and the task list approved): built and tested on branch
   `d6b-konusma`, backup tag `backup/before-stage-d6b` (local only); merged (PR #14), deployed. Tested on the tablet and approved by the teacher.
   D6c (C1, 6 tasks, 12 model recordings, no new key; the two samples and the task list approved): built and tested on branch
-  `d6c-konusma`, backup tag `backup/before-stage-d6c` (local only). Waiting for the PR, deploy and the teacher's tablet test.
+  `d6c-konusma`, backup tag `backup/before-stage-d6c` (local only); merged (PR #15), deployed. Tested on the tablet and approved by the teacher.
   Every speaking level has tasks (30).
+- Readiness review (Dec 2026, teacher asked how to make it an app): plan D7a app behaviour → D7b About and Privacy + speaking docs →
+  D7c keeping data (persistent storage, backup/restore, download a level's recordings) → D7d Google Play (only if the teacher decides;
+  needs a domain and a developer account). D7a (plan and samples approved, German B): built and tested on branch `d7a-uygulama`,
+  backup tag `backup/before-stage-d7a` (local only).

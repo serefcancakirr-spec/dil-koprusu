@@ -32,7 +32,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
 (async () => {
   const browser = await chromium.launch();
 
-  await check('English page: "Okuma" and "Kelime destem" open, weekly view with 0 days; German stays "yakında"; a visit saves nothing', async () => {
+  await check('English page: "Okuma" and "Kelime destem" open, weekly view with 0 days; a visit saves nothing', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A2') } });
     for (const id of ['reading', 'words']) {
       assert((await tid(page, `section-${id}`).evaluate((el) => el.tagName)) === 'BUTTON', `${id} is a button`);
@@ -44,10 +44,6 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
     assert((await tid(page, 'week-title').innerText()) === 'Bu hafta 0 gün çalıştın', 'week');
     assert((await page.locator('[data-testid^="week-day-"][data-studied="yes"]').count()) === 0, 'no days');
     assert(!(await page.locator('[data-studied="no"] .bg-\\[\\#b3261e\\]').count()), 'missed days are never red');
-    await tid(page, 'language-chip').click();
-    await tid(page, 'button-language-de').click();
-    for (const id of ['reading', 'words']) assert((await tid(page, `section-${id}`).innerText()).includes('yakında'), `German ${id}`);
-    assert(!(await tid(page, 'week-card').count()), 'no weekly view for German yet');
     assert(await saved(page, READING) === null && await saved(page, WORDS) === null, 'nothing saved');
     await context.close();
   });
@@ -111,7 +107,10 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
     await tid(page, 'button-next-chapter').click();
     assert((await tid(page, 'chapter-title').innerText()) === 'Where Is Toffee?', 'next chapter');
     await page.reload();
-    await page.waitForSelector('[data-testid="app-name"]');
+    // Since D7a a refresh keeps the screen (the next chapter); the chapter's back button leads to the list.
+    assert((await tid(page, 'chapter-title').innerText()) === 'Where Is Toffee?', 'same chapter after refresh');
+    await tid(page, 'button-chapter-back').click();
+    await tid(page, 'button-reading-back').click();
     assert((await tid(page, 'reading-tile-note').innerText()).includes('1 bölüm bitti'), 'kept after refresh');
     assert((await tid(page, 'words-tile-note').innerText()) === '1 kelime · bugün 1 tekrar sırada', 'deck tile');
     await context.close();

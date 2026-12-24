@@ -1,6 +1,7 @@
-// Home for a first visit (or "Dili değiştir"): pick English or German. Shows each language's saved level.
+// Home for a first visit (or "Dili değiştir"): pick a language. Shows each language's saved level. Only published
+// languages are shown (D7a: German waits for a German teacher's check; a note says so).
 import { Hero } from '../components/ui';
-import { LANGUAGES, LEVELS, type LanguageId } from '../languages';
+import { LANGUAGES, LANGUAGE_PUBLISHED, LEVELS, type LanguageId } from '../languages';
 import type { Profile } from '../profile/profile-model';
 
 export function ChooseLanguage({ profile, onChoose }: { profile: Profile | null; onChoose: (id: LanguageId) => void }) {
@@ -10,7 +11,7 @@ export function ChooseLanguage({ profile, onChoose }: { profile: Profile | null;
       <section className="mt-7" aria-labelledby="choose-title">
         <h2 id="choose-title" className="text-xl font-bold">Hangi dili öğrenmek istiyorsun?</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          {LANGUAGES.map((language) => {
+          {LANGUAGES.filter((language) => LANGUAGE_PUBLISHED[language.id]).map((language) => {
             const level = profile?.languages[language.id]?.level;
             return (
               <button
@@ -30,6 +31,9 @@ export function ChooseLanguage({ profile, onChoose }: { profile: Profile | null;
             );
           })}
         </div>
+        {!LANGUAGE_PUBLISHED.de && (
+          <p className="mt-3 text-[15px] text-[var(--muted)]" data-testid="german-note">Almanca, bir Almanca öğretmeni içeriği kontrol ettikten sonra eklenecek.</p>
+        )}
       </section>
     </>
   );

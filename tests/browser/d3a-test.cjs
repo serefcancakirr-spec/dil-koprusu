@@ -39,17 +39,13 @@ async function practice(page, topicNumber, rightCount) {
 (async () => {
   const browser = await chromium.launch();
 
-  await check('English page: "Dil bilgisi" is open (A1–A2 · 20 konu); German grammar still "yakında"', async () => {
+  await check('English page: "Dil bilgisi" is open (A1–A2 · 20 konu)', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile() } });
     const tile = tid(page, 'section-grammar');
     assert((await tile.evaluate((el) => el.tagName)) === 'BUTTON', 'tile is a button');
     const text = await tile.innerText();
     assert(text.includes('açık') && text.includes('A1–C1 · 50 konu'), text); // since D3c
     assert((await tid(page, 'coming-soon').innerText()).includes('İngilizce dil bilgisi açıldı (A1–C1)'), 'section text');
-    await tid(page, 'language-chip').click();
-    await tid(page, 'button-language-de').click();
-    assert((await tid(page, 'section-grammar').innerText()).includes('yakında'), 'German');
-    assert((await tid(page, 'section-grammar').evaluate((el) => el.tagName)) !== 'BUTTON', 'German tile not a button');
     await context.close();
   });
 
@@ -126,7 +122,9 @@ async function practice(page, topicNumber, rightCount) {
     await tid(page, 'button-next-topic').click();
     assert((await tid(page, 'topic-title').innerText()) === 'have got / has got', 'next topic');
     await page.reload();
-    await tid(page, 'section-grammar').click();
+    // Since D7a a refresh keeps the screen.
+    assert((await tid(page, 'topic-title').innerText()) === 'have got / has got', 'same topic after refresh');
+    await tid(page, 'button-topic-back').click();
     assert((await tid(page, 'topic-en-a1-be').getAttribute('data-done')) === 'yes', 'done');
     assert((await tid(page, 'topic-result-en-a1-be').innerText()) === '5’te 4 doğru', 'list result');
     assert((await tid(page, 'topic-en-a1-have-got').getAttribute('data-done')) === 'no', 'second not done');

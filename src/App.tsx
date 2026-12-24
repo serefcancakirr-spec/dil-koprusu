@@ -4,10 +4,12 @@
 // (`dil-koprusu:words:v1`) and the weekly view. D5a–D5c: English A1–C1 listening (`dil-koprusu:listening:v1`).
 // D6a: speaking without AI (shadowing, "30 saniye konuş"; `dil-koprusu:speaking:v1`, never audio).
 // No account, no server, no live AI.
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { MentiArt } from './components/menti';
 import { Button, Card } from './components/ui';
-import { languageById, type LanguageId, type Level } from './languages';
+import { LANGUAGE_PUBLISHED, languageById, type LanguageId, type Level } from './languages';
+import { hashOf, replacesPrevious, viewOf, type View } from './routing/routes';
+import { NotFound } from './pages/not-found';
 import { GRAMMAR, defaultGrammarLevel, topicById, topicsOf } from './grammar/grammar';
 import { doneCount } from './grammar/grammar-progress';
 import { useGrammar } from './grammar/use-grammar';
@@ -36,29 +38,11 @@ import { ShadowView, SpeakingDone, SpeakingList, TaskView } from './pages/speaki
 import { SPEAKING, defaultSpeakingLevel, taskById, tasksOf } from './speaking/speaking';
 import { useSpeaking } from './speaking/use-speaking';
 
-type View =
-  | { name: 'choose' }
-  | { name: 'language' }
-  | { name: 'test' }
-  | { name: 'result'; level: Level; counts: (number | null)[] }
-  | { name: 'pick' }
-  | { name: 'roadmap' }
-  | { name: 'grammar'; level?: Level }
-  | { name: 'topic'; id: string }
-  | { name: 'practice'; id: string; run: number }
-  | { name: 'grammar-result'; id: string; correct: number }
-  | { name: 'reading'; level?: Level }
-  | { name: 'chapter'; chapterId: string }
-  | { name: 'chapter-done'; chapterId: string; correct: number }
-  | { name: 'words' }
-  | { name: 'listening'; level?: Level }
-  | { name: 'track'; trackId: string }
-  | { name: 'track-done'; trackId: string; correct: number }
-  | { name: 'speaking'; level?: Level }
-  | { name: 'shadow'; shadowId: string }
-  | { name: 'task'; taskId: string }
-  | { name: 'speaking-done'; kind: 'shadow' | 'tasks'; doneId: string }
-  | { name: 'review'; start: string[] };
+const LISTS = ['grammar', 'reading', 'listening', 'speaking'];
+/** Two addresses of the same part's list (with or without a level). */
+function sameList(a: View, b: View): boolean {
+  return a.name === b.name && LISTS.includes(a.name);
+}
 
 export default function App() {
   const { state, profile, save, clear } = useProfile();
@@ -67,8 +51,74 @@ export default function App() {
   const words = useWords();
   const listening = useListening();
   const speaking = useSpeaking();
-  // A saved language opens its page at once; otherwise the language choice.
-  const [view, setView] = useState<View>(profile ? { name: 'language' } : { name: 'choose' });
+  // D7a: the screen comes from the address (#/…), so "back" and a refresh work. Without a saved language (or with a
+  // language that is not published, e.g. German until a German teacher's check) the language choice opens.
+  const hasLanguage = Boolean(profile && LANGUAGE_PUBLISHED[profile.current]);
+  const [view, setViewState] = useState<View>(() => (hasLanguage ? viewOf(window.location.hash, Date.now()) : { name: 'choose' }));
+  const [quitRequest, setQuitRequest] = useState(0);
+  const viewRef = useRef(view);
+  viewRef.current = view;
+  // The addresses of this visit's history steps (in memory only), so an on-screen "Geri" to the screen before is the
+  // same as the phone's back button, and the history does not grow when going back and forth.
+  const stackRef = useRef<string[]>([]);
+  const leavingRef = useRef(false);
+  const backToRef = useRef<View | null>(null);
+  /** Shows a screen and writes its address: one step back, a new history step, or in place of the current one. */
+  const setView = useCallback((next: View, replace = false) => {
+    const hash = hashOf(next);
+    const stack = stackRef.current;
+    const before = stack.length >= 2 ? stack[stack.length - 2] : undefined;
+    // Going back to the screen before (a list counts as the same screen whichever level tab its address names).
+    if (!replace && before && (before === hash || sameList(viewOf(before), next))) {
+      leavingRef.current = true;
+      backToRef.current = next;
+      window.history.back(); // popstate shows the screen
+      return;
+    }
+    if (replace || replacesPrevious(next) || (stack.length === 1 && next.name === 'language')) {
+      window.history.replaceState(null, '', hash);
+      stack[stack.length - 1] = hash;
+    } else if (window.location.hash !== hash) {
+      window.history.pushState(null, '', hash);
+      stack.push(hash);
+    }
+    setViewState(next);
+  }, []);
+
+  useEffect(() => {
+    // The first screen's address, written in place (a shared link keeps its address).
+    const first = hashOf(viewRef.current);
+    window.history.replaceState(null, '', first);
+    stackRef.current = [first];
+    const onPop = () => {
+      const current = viewRef.current;
+      const hash = window.location.hash || '#/';
+      const stack = stackRef.current;
+      if (stack.length >= 2 && stack[stack.length - 2] === hash) stack.pop();
+      else stack.push(hash);
+      const next = viewOf(hash, Date.now());
+      if (current.name === 'test' && next.name !== 'test' && !leavingRef.current) {
+        // Leaving the placement test with "back": stay and ask first ("Testten çık" card); "Evet, çık" leaves.
+        window.history.pushState(null, '', hashOf(current));
+        stack.push(hashOf(current));
+        setQuitRequest((n) => n + 1);
+        return;
+      }
+      leavingRef.current = false;
+      const target = backToRef.current;
+      backToRef.current = null;
+      if (target && hashOf(target) !== hash) {
+        // An on-screen "Geri" to a list: the list opens on the level the button asked for.
+        window.history.replaceState(null, '', hashOf(target));
+        stack[stack.length - 1] = hashOf(target);
+        setViewState(target);
+        return;
+      }
+      setViewState(next);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleted, setDeleted] = useState(false);
 
@@ -76,7 +126,7 @@ export default function App() {
     window.scrollTo(0, 0);
   }, [view]);
 
-  const language = profile && view.name !== 'choose' ? languageById(profile.current) ?? null : null;
+  const language = profile && view.name !== 'choose' && LANGUAGE_PUBLISHED[profile.current] ? languageById(profile.current) ?? null : null;
   const progress = language ? profile?.languages[language.id] : undefined;
   const topic = 'id' in view ? topicById(view.id) : undefined;
   const today = localDate(new Date());
@@ -113,7 +163,7 @@ export default function App() {
     speaking.reset();
     setConfirmDelete(false);
     setDeleted(true);
-    setView({ name: 'choose' });
+    setView({ name: 'choose' }, true);
   };
 
   return (
@@ -136,9 +186,7 @@ export default function App() {
             >
               {language.flag} {language.name}{progress ? ` · ${progress.level}` : ''} <span aria-hidden="true">⇄</span>
             </button>
-          ) : (
-            <span className="rounded-full bg-[var(--soft)] px-3 py-1.5 text-sm font-semibold text-[var(--main)]" data-testid="trial-badge">deneme sürümü</span>
-          )}
+          ) : null}
         </div>
       </header>
 
@@ -156,7 +204,8 @@ export default function App() {
         )}
 
         {(view.name === 'choose' || !language) && <ChooseLanguage profile={profile} onChoose={choose} />}
-        {language && view.name === 'language' && (
+        {language && view.name === 'not-found' && <NotFound language={language} onHome={() => setView({ name: 'language' })} />}
+        {language && (view.name === 'language' || (view.name === 'roadmap' && !progress)) && (
           <LanguageHome
             language={language}
             progress={progress}
@@ -181,14 +230,21 @@ export default function App() {
             }
           />
         )}
-        {language && view.name === 'test' && <PlacementTest language={language} onDone={testDone} onQuit={() => setView({ name: 'language' })} />}
+        {language && view.name === 'test' && <PlacementTest language={language} onDone={testDone} onQuit={() => setView({ name: 'language' })} quitRequest={quitRequest} />}
         {language && view.name === 'result' && (
           <PlacementResult level={view.level} counts={view.counts} onStart={() => setView({ name: 'roadmap' })} onPick={() => setView({ name: 'pick' })} />
         )}
         {language && view.name === 'pick' && (
           <LevelPicker language={language} current={progress?.level} onPick={(level) => setLevel(level, 'self')} onCancel={() => setView({ name: 'language' })} />
         )}
-        {language && progress && view.name === 'roadmap' && <Roadmap language={language} progress={progress} onBack={() => setView({ name: 'language' })} />}
+        {language && progress && view.name === 'roadmap' && (
+          <Roadmap
+            language={language}
+            progress={progress}
+            onSection={(section, level) => setView({ name: section, level })}
+            onBack={() => setView({ name: 'language' })}
+          />
+        )}
 
         {language && view.name === 'grammar' && (() => {
           const level = view.level ?? defaultGrammarLevel(language.id, progress?.level);

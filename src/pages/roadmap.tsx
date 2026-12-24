@@ -1,9 +1,29 @@
 // Road map A1 → C1 for the chosen language, with the learner's level marked. No percentages: only the saved level.
+// D7a: the card under the map shows what the level has (real counts) with buttons to the four parts.
 import { Button, Card } from '../components/ui';
-import { CAN_DO, LEVELS, type Language } from '../languages';
+import { CAN_DO, LEVELS, type Language, type Level } from '../languages';
+import { topicsOf } from '../grammar/grammar';
+import { STORIES } from '../reading/stories';
+import { tracksOf } from '../listening/listening';
+import { tasksOf } from '../speaking/speaking';
 import { turkishDate, type LanguageProgress } from '../profile/profile-model';
 
-export function Roadmap({ language, progress, onBack }: { language: Language; progress: LanguageProgress; onBack: () => void }) {
+type Section = 'grammar' | 'reading' | 'listening' | 'speaking';
+
+export function Roadmap({ language, progress, onSection, onBack }: {
+  language: Language;
+  progress: LanguageProgress;
+  onSection: (section: Section, level: Level) => void;
+  onBack: () => void;
+}) {
+  const level = progress.level;
+  const parts: { id: Section; icon: string; name: string; count: number; unit: string }[] = [
+    { id: 'grammar', icon: '📘', name: 'Dil bilgisi', count: topicsOf(language.id, level).length, unit: 'dil bilgisi konusu' },
+    { id: 'reading', icon: '📖', name: 'Okuma', count: STORIES[language.id].filter((s) => s.level === level).length, unit: 'hikâye' },
+    { id: 'listening', icon: '🎧', name: 'Dinleme', count: tracksOf(language.id, level).length, unit: 'dinleme' },
+    { id: 'speaking', icon: '🗣️', name: 'Konuşma', count: tasksOf(language.id, level).length, unit: 'konuşma görevi' },
+  ];
+  const open = parts.filter((p) => p.count > 0);
   const now = LEVELS.indexOf(progress.level);
   const basis = progress.source === 'test' && progress.testedAt ? `Seviye testine göre (${turkishDate(progress.testedAt)}).` : progress.source === 'self' ? 'Seviyeni kendin seçtin.' : 'A1’den başladın.';
   return (
@@ -28,12 +48,20 @@ export function Roadmap({ language, progress, onBack }: { language: Language; pr
           );
         })}
       </ol>
-      <Card className="mt-5 flex items-center gap-3">
-        <span className="text-2xl" aria-hidden="true">📘</span>
-        <div>
-          <p className="font-bold">{progress.level} dersleri</p>
-          <p className="text-[15px] text-[var(--muted)]">Dil bilgisi, okuma, dinleme ve konuşma: yakında</p>
-        </div>
+      <Card className="mt-5" testId="roadmap-level-card">
+        <p className="font-bold"><span aria-hidden="true">📘</span> {level} dersleri</p>
+        <p className="text-[15px] text-[var(--muted)]" data-testid="roadmap-level-counts">
+          {open.length ? `Bu seviyede seni bekleyenler: ${open.map((p) => `${p.count} ${p.unit}`).join(' · ')}` : 'Bu seviyenin dersleri hazırlanıyor.'}
+        </p>
+        {open.length > 0 && (
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            {open.map((p) => (
+              <Button key={p.id} testId={`button-roadmap-${p.id}`} onClick={() => onSection(p.id, level)}>
+                <span aria-hidden="true">{p.icon}</span> {p.name}
+              </Button>
+            ))}
+          </div>
+        )}
       </Card>
       <Button className="mt-4 w-full sm:w-auto" testId="button-roadmap-back" onClick={onBack}>← {language.name} sayfasına dön</Button>
     </section>

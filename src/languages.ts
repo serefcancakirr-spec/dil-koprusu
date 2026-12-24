@@ -52,6 +52,12 @@ export const CAN_DO: Record<Level, string> = {
 };
 
 /**
+ * Which languages learners can choose (Stage D7a, teacher's choice B): German stays hidden until a German teacher has
+ * checked its content. A German level saved before is kept, only its card is not shown. Set `de: true` after the check.
+ */
+export const LANGUAGE_PUBLISHED: Record<LanguageId, boolean> = { en: true, de: false };
+
+/**
  * Which placement tests learners can take. German stays hidden until a German teacher has checked it
  * (teacher's decision, Stage D2). Set `de: true` only after that check.
  */

@@ -87,28 +87,25 @@ const saved = (page) => page.evaluate((k) => localStorage.getItem(k), KEY);
     await context.close();
   });
 
-  await check('German: test hidden with a note; pick level B2 → saved as own choice; English level kept', async () => {
+  await check('German hidden with a note (D7a); English level kept', async () => {
     const seed = JSON.stringify({ version: 1, current: 'en', languages: { en: { level: 'A2', source: 'self' } } });
     const { context, page } = await open(browser, { seed });
     await page.waitForSelector('[data-testid="level-actions"]');
     await tid(page, 'language-chip').click();
     assert((await tid(page, 'button-language-en').innerText()).includes('A2'), 'level shown on English button');
-    await tid(page, 'button-language-de').click();
-    assert(await tid(page, 'button-start-test').count() === 0, 'no German test button');
-    assert((await tid(page, 'test-hidden-note').innerText()).includes('Almanca öğretmeni kontrol ettikten sonra'), 'note');
-    await tid(page, 'button-pick-level').click();
-    await tid(page, 'button-level-B2').click();
+    // Since D7a German is hidden: only the note; the saved English level stays.
+    assert(!(await tid(page, 'button-language-de').count()), 'no German button');
+    assert(await tid(page, 'german-note').isVisible(), 'note');
     const p = JSON.parse(await saved(page));
-    assert(p.current === 'de' && p.languages.de.level === 'B2' && p.languages.de.source === 'self' && p.languages.en.level === 'A2', JSON.stringify(p));
-    assert((await tid(page, 'language-chip').innerText()).includes('Almanca · B2'), 'chip');
+    assert(p.current === 'en' && p.languages.en.level === 'A2' && !p.languages.de, JSON.stringify(p));
     await context.close();
   });
 
   await check('"A1’den başla" saves A1; road map says so', async () => {
     const { context, page } = await open(browser);
-    await tid(page, 'button-language-de').click();
+    await tid(page, 'button-language-en').click();
     await tid(page, 'button-start-a1').click();
-    assert(JSON.parse(await saved(page)).languages.de.source === 'start', 'start');
+    assert(JSON.parse(await saved(page)).languages.en.source === 'start', 'start');
     await tid(page, 'button-roadmap').click();
     assert((await tid(page, 'roadmap-basis').innerText()).includes('A1’den başladın'), 'basis');
     assert((await tid(page, 'roadmap-step-A1').getAttribute('data-state')) === 'now', 'A1 now');
