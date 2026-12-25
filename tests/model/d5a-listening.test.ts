@@ -34,7 +34,7 @@ test('6 tracks per level (A1, A2); ids are saved, never rename them; German wait
   assert.deepEqual(SOURCE.map((t) => t.id), [...ids('a1'), ...ids('a2')]);
   assert.deepEqual(listeningLevels('en').slice(0, 2), ['A1', 'A2']);
   assert.equal(LISTENING.de.length, 0);
-  assert.deepEqual(tracksOf('en', 'A2').map((t) => t.number), [1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(tracksOf('en', 'A2').slice(0, 6).map((t) => t.number), [1, 2, 3, 4, 5, 6]); // E3a adds 7–10
   assert.equal(defaultListeningLevel('en', 'A2'), 'A2');
   assert.equal(defaultListeningLevel('en', 'A1'), 'A1');
   assert.equal(defaultListeningLevel('en', undefined), 'A1');

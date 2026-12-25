@@ -25,8 +25,8 @@ const APPROVED_C1_2_END = 'But the work you finish will probably be better, and 
 
 test('6 C1 tracks after A1–B2; ids are saved, never rename them; every level is open', () => {
   assert.deepEqual(SOURCE.map((t) => t.id), [1, 2, 3, 4, 5, 6].map((n) => `en-c1-listen-${n}`));
-  assert.deepEqual(LISTENING.en.map((t) => t.id), ALL.map((t) => t.id));
-  assert.equal(LISTENING.en.length, 30);
+  // Stage E3 adds tracks after these 30 (checked in e3a-listening-more.test.ts).
+  assert.deepEqual(LISTENING.en.slice(0, 30).map((t) => t.id), ALL.map((t) => t.id));
   assert.deepEqual(listeningLevels('en'), [...LEVELS]);
   assert.deepEqual(tracksOf('en', 'C1').map((t) => t.number), [1, 2, 3, 4, 5, 6]);
   assert.equal(defaultListeningLevel('en', 'C1'), 'C1');
@@ -95,7 +95,7 @@ test('three questions per track: four different options, Turkish explanations th
 
 test('answers are spread over A–D and the correct option is the first source option', () => {
   const positions = new Map<number, number>();
-  LISTENING.en.slice(FIRST).forEach((t, i) => {
+  LISTENING.en.slice(FIRST, 30).forEach((t, i) => {
     t.questions.forEach((q, qi) => {
       assert.equal(q.answer, (FIRST + i + 3 * qi + 1) % 4, `${t.id} ${qi}: position`);
       assert.equal(q.options[q.answer], SOURCE[i].questions[qi].options[0], `${t.id} ${qi}`);
@@ -122,7 +122,7 @@ test('every track has both recordings and one timing per sentence, in order; no 
     }
     assert.ok(TIMINGS[t.id].slow.at(-1)![1] > TIMINGS[t.id].natural.at(-1)![1], `${t.id}: slow is longer`);
   }
-  assert.deepEqual(Object.keys(TIMINGS).sort(), ALL.map((t) => t.id).sort());
+  assert.deepEqual(Object.keys(TIMINGS).sort(), LISTENING.en.map((t) => t.id).sort()); // every current track (E3 adds more)
 });
 
 test('deck cards from a C1 listening word: sentence and source come from the track', () => {
