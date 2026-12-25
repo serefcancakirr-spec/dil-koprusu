@@ -327,6 +327,6 @@ Reply in the language the teacher writes in (usually Turkish).
   24 recordings, about 5 MB): built and tested on branch `e3a-dinleme`, backup tag `backup/before-stage-e3a` (local only);
   merged (PR #22), deployed. Tested on the tablet and approved by the teacher.
   E3b (8 tracks B2–C1, 16 recordings; 2 recorded samples approved): built and tested, backup tag `backup/before-stage-e3b`
-  (local only); merged (PR #23), deployed.
+  (local only); merged (PR #23), deployed. Tested on the tablet and approved by the teacher.
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
