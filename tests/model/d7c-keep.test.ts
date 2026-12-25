@@ -76,8 +76,8 @@ test('readAll reads only the six keys; no new storage key', () => {
 });
 
 test('level audio: every listening track and speaking task of the level (slow and natural), real sizes, every file exists', () => {
-  // Stage E3a: A1–B1 have 10 listening tracks (32 files); B2 and C1 still 6 (24 files).
-  const expected = { A1: [10, '5,6 MB'], A2: [10, '6,5 MB'], B1: [10, '7,8 MB'], B2: [6, '6,6 MB'], C1: [6, '7,6 MB'] } as const;
+  // Stage E3: every level has 10 listening tracks (32 files).
+  const expected = { A1: [10, '5,6 MB'], A2: [10, '6,5 MB'], B1: [10, '7,8 MB'], B2: [10, '9,8 MB'], C1: [10, '11,4 MB'] } as const;
   let all = 0;
   for (const level of LEVELS) {
     const [tracks, size] = expected[level];
@@ -90,7 +90,7 @@ test('level audio: every listening track and speaking task of the level (slow an
     assert.equal(levelAudioText(a), `${tracks} dinleme ve 6 konuşma görevinin sesleri · ${files} dosya · ${size}`);
     all += a.files.length;
   }
-  assert.equal(all, 144);
+  assert.equal(all, 160);
   assert.equal(levelAudio('de', 'A1').files.length, 0);
 });
 

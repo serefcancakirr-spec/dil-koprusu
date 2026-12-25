@@ -24,7 +24,7 @@ test('About page address', () => {
 
 test('real counts and the approved contact address', async () => {
   const { contentSummary, CONTACT_EMAIL, PRIVACY_POINTS } = await import('../../src/pages/about-model.ts');
-  assert.equal(contentSummary(), '50 dil bilgisi konusu · 20 hikâye · 42 dinleme · 30 konuşma görevi · seviye testi');
+  assert.equal(contentSummary(), '50 dil bilgisi konusu · 20 hikâye · 50 dinleme · 30 konuşma görevi · seviye testi');
   assert.equal(CONTACT_EMAIL, 'dilkoprusu.ai@gmail.com');
   assert.equal(PRIVACY_POINTS.length, 5);
 });

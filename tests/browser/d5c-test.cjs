@@ -37,14 +37,14 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
 (async () => {
   const browser = await chromium.launch();
 
-  await check('C1 learner: tile "A1–C1 · 42 dinleme", every level open, list opens on C1 with 6 tracks, no "later" note; a visit saves nothing', async () => {
+  await check('C1 learner: tile "A1–C1 · 50 dinleme", every level open, list opens on C1 (the 6 D5c tracks first), no "later" note; a visit saves nothing', async () => {
     const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('C1') } });
-    assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–C1 · 42 dinleme', 'tile');
+    assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–C1 · 50 dinleme', 'tile');
     assert((await tid(page, 'coming-soon').innerText()).includes('dinleme (A1–C1)'), 'section text');
     await tid(page, 'section-listening').click();
     for (const level of ['A1', 'A2', 'B1', 'B2', 'C1']) assert(await tid(page, `listening-tab-${level}`).count(), `${level} tab`);
     assert((await tid(page, 'listening-tab-C1').getAttribute('aria-selected')) === 'true', 'C1 selected');
-    assert((await listIds(page)).join() === IDS.join(), (await listIds(page)).join());
+    assert((await listIds(page)).slice(0, 6).join() === IDS.join(), (await listIds(page)).join()); // C1 has 10 since E3b
     assert(!(await tid(page, 'listening-later-note').count()), 'no later note');
     assert(await saved(page, LISTENING) === null, 'a visit saves nothing');
     await context.close();
@@ -54,7 +54,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('C1') } });
     await tid(page, 'section-listening').click();
     await tid(page, 'track-en-c1-listen-1').click();
-    assert((await tid(page, 'track-counter').innerText()) === 'C1 · Dinleme 1 / 6', 'counter');
+    assert((await tid(page, 'track-counter').innerText()) === 'C1 · Dinleme 1 / 10', 'counter');
     assert((await tid(page, 'track-situation').innerText()).includes('Konuşanlar: Host, Professor Clarke.'), 'speakers');
     assert((await tid(page, 'button-speed-natural').getAttribute('aria-pressed')) === 'true', 'natural first');
     await page.waitForFunction(() => document.querySelector('[data-testid="audio"]').duration > 80);

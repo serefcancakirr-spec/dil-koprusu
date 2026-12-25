@@ -26,7 +26,7 @@ test('6 tracks per level (B1, B2) after A1–A2; ids are saved, never rename the
   assert.deepEqual(SOURCE.map((t) => t.id), [...ids('b1'), ...ids('b2')]);
   assert.deepEqual(LISTENING.en.slice(0, ALL.length).map((t) => t.id), ALL.map((t) => t.id));
   assert.deepEqual(listeningLevels('en').slice(0, 4), ['A1', 'A2', 'B1', 'B2']);
-  assert.deepEqual(tracksOf('en', 'B2').map((t) => t.number), [1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(tracksOf('en', 'B2').slice(0, 6).map((t) => t.number), [1, 2, 3, 4, 5, 6]); // E3b adds 7–10
   assert.equal(defaultListeningLevel('en', 'B1'), 'B1');
   assert.equal(defaultListeningLevel('en', 'B2'), 'B2');
   assert.equal(defaultSpeed('B1'), 'natural');

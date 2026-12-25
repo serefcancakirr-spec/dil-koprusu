@@ -40,7 +40,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(30
 (async () => {
   const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'] });
 
-  await check('tile "Konuşma" is open; page opens on the learner’s level: privacy line, 5 level tabs, 6 shadowing tracks, 6 tasks; no level says tasks come later; a visit saves nothing', async () => {
+  await check('tile "Konuşma" is open; page opens on the learner’s level: privacy line, 5 level tabs, 10 shadowing tracks (E3), 6 tasks; no level says tasks come later; a visit saves nothing', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A2') } });
     const tile = tid(page, 'section-speaking');
     assert((await tile.evaluate((el) => el.tagName)) === 'BUTTON', 'button');
@@ -53,7 +53,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(30
     assert((await ids(page, 'shadow-en-')).join() === [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `en-a2-listen-${n}`).join(), 'shadow list (E3a: 10 tracks)');
     assert((await ids(page, 'task-en-')).join() === [1, 2, 3, 4, 5, 6].map((n) => `en-a2-speak-${n}`).join(), 'task list');
     await tid(page, 'speaking-tab-C1').click(); // B1–B2 tasks since D6b, C1 since D6c: no "later" note any more
-    assert((await ids(page, 'shadow-en-')).length === 6, 'C1 shadowing');
+    assert((await ids(page, 'shadow-en-')).length === 10, 'C1 shadowing (10 tracks since E3b)');
     assert(!(await tid(page, 'speaking-later-note').count()), 'no later note');
     assert(await saved(page, SPEAKING) === null, 'a visit saves nothing');
     await context.close();

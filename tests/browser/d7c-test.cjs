@@ -129,19 +129,19 @@ const audioCached = (page, level) => page.evaluate(async (l) => (await (await ca
     await context.close();
   });
 
-  await check('a cut connection keeps the files that came: "Bağlantı kesildi; N / 24", "Yeniden dene" finishes (no service worker)', async () => {
+  await check('a cut connection keeps the files that came: "Bağlantı kesildi; N / 32", "Yeniden dene" finishes (no service worker)', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('C1') }, serviceWorkers: 'block' });
     let served = 0;
     await context.route('**/audio/en/en-c1-*', (route) => (served++ < 5 ? route.continue() : route.abort()));
     await tid(page, 'section-listening').click();
     await tid(page, 'listening-audio-button').click();
     await page.waitForSelector('[data-testid="listening-audio-state"][data-state="failed"]');
-    assert((await tid(page, 'listening-audio-text').innerText()) === 'Bağlantı kesildi; 5 / 24 dosya indi.', await tid(page, 'listening-audio-text').innerText());
+    assert((await tid(page, 'listening-audio-text').innerText()) === 'Bağlantı kesildi; 5 / 32 dosya indi.', await tid(page, 'listening-audio-text').innerText());
     assert(await audioCached(page, 'c1') === 5, 'five kept');
     await context.unroute('**/audio/en/en-c1-*');
     await tid(page, 'listening-audio-button').click();
     await page.waitForSelector('[data-testid="listening-audio-state"][data-state="done"]', { timeout: 60000 });
-    assert(await audioCached(page, 'c1') === 24, 'all');
+    assert(await audioCached(page, 'c1') === 32, 'all'); // 10 tracks since E3b
     await context.close();
   });
 
