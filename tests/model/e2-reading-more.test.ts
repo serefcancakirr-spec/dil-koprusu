@@ -30,7 +30,7 @@ test('8 new stories (2 per level A1–B2), 3 chapters each, after the 12 older o
   assert.equal(storiesOf('en', 'C1').length, 4);
   assert.equal(chapterById('en-b2-lighthouse-3')?.chapter.title, 'What the Island Remembered');
   assert.equal(STORIES.de.length, 0, 'German stories wait for a German teacher');
-  assert.equal(contentSummary(), '50 dil bilgisi konusu · 20 hikâye · 30 dinleme · 30 konuşma görevi · seviye testi');
+  assert.equal(contentSummary(), '50 dil bilgisi konusu · 20 hikâye · 42 dinleme · 30 konuşma görevi · seviye testi');
 });
 
 test('the approved samples are kept word for word', () => {

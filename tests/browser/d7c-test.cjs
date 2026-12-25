@@ -106,14 +106,14 @@ const audioCached = (page, level) => page.evaluate(async (l) => (await (await ca
     await page.reload();
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
     await tid(page, 'section-listening').click();
-    assert((await tid(page, 'listening-audio-text').innerText()) === '6 dinleme ve 6 konuşma görevinin sesleri · 24 dosya · 4,5 MB. Wi-Fi’deyken indirmeni öneririz.', await tid(page, 'listening-audio-text').innerText());
+    assert((await tid(page, 'listening-audio-text').innerText()) === '10 dinleme ve 6 konuşma görevinin sesleri · 32 dosya · 6,5 MB. Wi-Fi’deyken indirmeni öneririz.', await tid(page, 'listening-audio-text').innerText());
     let bad = await page.evaluate(contrast);
     assert(!bad.length, bad.join(' | '));
     const before = await appData(page);
     await tid(page, 'listening-audio-button').click();
     await page.waitForSelector('[data-testid="listening-audio-state"][data-state="done"]', { timeout: 60000 });
     assert((await tid(page, 'listening-audio').innerText()).includes('A2 sesleri bu cihazda.'), 'done');
-    assert(await audioCached(page, 'a2') === 24, `cached ${await audioCached(page, 'a2')}`);
+    assert(await audioCached(page, 'a2') === 32, `cached ${await audioCached(page, 'a2')}`); // 10 tracks since E3a
     assert(await appData(page) === before, 'nothing in localStorage');
     await tid(page, 'listening-tab-B1').click();
     await page.waitForSelector('[data-testid="listening-audio-state"][data-state="idle"]');

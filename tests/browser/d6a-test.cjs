@@ -50,7 +50,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(30
     assert((await tid(page, 'speaking-privacy').innerText()).includes('hiçbir yere gönderilmez ve kaydedilmez'), 'privacy');
     for (const level of ['A1', 'A2', 'B1', 'B2', 'C1']) assert(await tid(page, `speaking-tab-${level}`).count(), level);
     assert((await tid(page, 'speaking-tab-A2').getAttribute('aria-selected')) === 'true', 'A2 selected');
-    assert((await ids(page, 'shadow-en-')).join() === [1, 2, 3, 4, 5, 6].map((n) => `en-a2-listen-${n}`).join(), 'shadow list');
+    assert((await ids(page, 'shadow-en-')).join() === [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `en-a2-listen-${n}`).join(), 'shadow list (E3a: 10 tracks)');
     assert((await ids(page, 'task-en-')).join() === [1, 2, 3, 4, 5, 6].map((n) => `en-a2-speak-${n}`).join(), 'task list');
     await tid(page, 'speaking-tab-C1').click(); // B1–B2 tasks since D6b, C1 since D6c: no "later" note any more
     assert((await ids(page, 'shadow-en-')).length === 6, 'C1 shadowing');

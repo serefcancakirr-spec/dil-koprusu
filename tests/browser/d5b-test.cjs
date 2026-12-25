@@ -37,14 +37,14 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
 (async () => {
   const browser = await chromium.launch();
 
-  await check('a B2 learner lands on B2, a B1 learner on B1 (6 tracks each); tile "A1–C1 · 30 dinleme"', async () => {
+  await check('a B2 learner lands on B2, a B1 learner on B1 (6 tracks each); tile "A1–C1 · 42 dinleme"', async () => {
     for (const [level, tab] of [['B2', 'B2'], ['B1', 'B1']]) {
       const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile(level) } });
-      assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–C1 · 30 dinleme', 'tile');
+      assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–C1 · 42 dinleme', 'tile');
       await tid(page, 'section-listening').click();
       assert((await tid(page, `listening-tab-${tab}`).getAttribute('aria-selected')) === 'true', `${level}: ${tab} selected`);
       const ids = await listIds(page);
-      assert(ids.join() === IDS.filter((id) => id.startsWith(`en-${tab.toLowerCase()}`)).join(), ids.join());
+      assert(ids.slice(0, 6).join() === IDS.filter((id) => id.startsWith(`en-${tab.toLowerCase()}`)).join(), ids.join()); // B1 has 10 since E3a
       assert(await saved(page, LISTENING) === null, 'a visit saves nothing');
       await context.close();
     }
@@ -54,7 +54,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('B1') } });
     await tid(page, 'section-listening').click();
     await tid(page, 'track-en-b1-listen-1').click();
-    assert((await tid(page, 'track-counter').innerText()) === 'B1 · Dinleme 1 / 6', 'counter');
+    assert((await tid(page, 'track-counter').innerText()) === 'B1 · Dinleme 1 / 10', 'counter');
     assert((await tid(page, 'track-situation').innerText()).includes('Konuşanlar: Mum, Kaan.'), 'speakers');
     assert((await tid(page, 'button-speed-natural').getAttribute('aria-pressed')) === 'true', 'natural first');
     await page.waitForFunction(() => document.querySelector('[data-testid="audio"]').duration > 50);

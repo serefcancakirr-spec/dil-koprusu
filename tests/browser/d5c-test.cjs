@@ -37,9 +37,9 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
 (async () => {
   const browser = await chromium.launch();
 
-  await check('C1 learner: tile "A1–C1 · 30 dinleme", every level open, list opens on C1 with 6 tracks, no "later" note; a visit saves nothing', async () => {
+  await check('C1 learner: tile "A1–C1 · 42 dinleme", every level open, list opens on C1 with 6 tracks, no "later" note; a visit saves nothing', async () => {
     const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('C1') } });
-    assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–C1 · 30 dinleme', 'tile');
+    assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–C1 · 42 dinleme', 'tile');
     assert((await tid(page, 'coming-soon').innerText()).includes('dinleme (A1–C1)'), 'section text');
     await tid(page, 'section-listening').click();
     for (const level of ['A1', 'A2', 'B1', 'B2', 'C1']) assert(await tid(page, `listening-tab-${level}`).count(), `${level} tab`);

@@ -1,6 +1,6 @@
 # İngilizce dinleme metinleri (A1–C1) – kontrol listesi
 
-Dil Köprüsü, D5a (A1–A2), D5b (B1–B2) ve D5c (C1). Uygulama için yazılmış özgün metinler: seviye başına 6 dinleme, her birinde 3 soru. Kayıtlar Kokoro ile bir kez yapıldı (Yavaş ve Doğal).
+Dil Köprüsü, D5a (A1–A2), D5b (B1–B2), D5c (C1) ve E3a (A1–B1’e 4’er dinleme daha). Uygulama için yazılmış özgün metinler: A1–B1 seviye başına 10, B2–C1 6 dinleme, her birinde 3 soru. Kayıtlar Kokoro ile bir kez yapıldı (Yavaş ve Doğal).
 Doğru cevap burada hep ilk sırada (kalın); uygulamada yeri karışık.
 
 ## A1 · Lunch at the Canteen (Konuşma)
@@ -176,6 +176,128 @@ Kelimeler: nice to meet you (Tanıştığımıza memnun oldum.), move (taşınma
 3. Why can’t Lily play basketball today?
    - **She has got a piano lesson.** · She doesn’t like basketball. · She has got art homework. · She isn’t good at sport.
    - Açıklama: Lily “I can’t today. I’ve got a piano lesson” diyor: bugün piyano dersi var.
+
+## A1 · A Birthday Present (Konuşma)
+
+Durum: Ece, kardeşinin doğum günü için bir kitapçıda hediye arıyor.
+Sesler: Shop assistant (bf_emma), Ece (af_sky). Yavaş 1:02 (hız 0.75), Doğal 0:50 (hız 0.92).
+
+**Shop assistant:** Good afternoon. Can I help you?
+
+**Ece:** Yes, please. It’s my brother’s birthday on Saturday. I want to buy him a book.
+
+**Shop assistant:** How old is he?
+
+**Ece:** He’s eight. He loves animals, especially dogs.
+
+**Shop assistant:** What about this one? It’s about a dog and a little boy. It’s got lots of pictures.
+
+**Ece:** Oh, it’s nice! How much is it?
+
+**Shop assistant:** It’s twelve pounds.
+
+**Ece:** Hmm, I’ve only got ten pounds. Have you got a cheaper one?
+
+**Shop assistant:** Yes. This one is about a clever cat. It’s eight pounds.
+
+**Ece:** Great, I’ll take it. Can you wrap it, please?
+
+**Shop assistant:** Of course. Red paper or blue paper?
+
+**Ece:** Blue, please. It’s his favourite colour.
+
+Kelimeler: birthday (doğum günü), especially (özellikle), picture (resim), cheap (ucuz), clever (akıllı, zeki), take (almak (alışverişte: “bunu alıyorum”)), wrap (paketlemek, sarmak), paper (kâğıt).
+
+1. Why doesn’t Ece buy the dog book?
+   - **It costs more than she has.** · Her brother doesn’t like dogs. · It hasn’t got any pictures. · It is for older children.
+   - Açıklama: Köpek kitabı on iki pound ama Ece’nin yalnızca on poundu var: “I’ve only got ten pounds.”
+2. What is the book she buys about?
+   - **A clever cat** · A dog and a little boy · A birthday party · A blue bird
+   - Açıklama: Satıcı daha ucuz kitabı gösteriyor: “This one is about a clever cat.” Köpek ve küçük çocuk, pahalı olan kitabın konusu.
+3. Why does Ece choose blue paper?
+   - **It is her brother’s favourite colour.** · There isn’t any red paper. · It is cheaper. · It is her favourite colour.
+   - Açıklama: Ece “It’s his favourite colour” diyor: mavi, kardeşinin en sevdiği renk.
+
+## A1 · My Morning (Anlatım)
+
+Durum: Emir, okul günlerinde sabahlarını anlatıyor.
+Sesler: Emir (am_puck). Yavaş 0:38 (hız 0.75), Doğal 0:30 (hız 0.92).
+
+Hi, I’m Emir. On school days I get up at seven o’clock. I don’t like getting up early! First, I have a shower and brush my teeth. Then I put on my school uniform.
+
+I have breakfast with my mum and my sister. I usually eat bread, cheese and an egg, and I drink a glass of milk. My sister drinks tea.
+
+At half past seven I pack my schoolbag. My school isn’t far, so I walk there with my friend Ali. It takes fifteen minutes. Lessons start at eight o’clock.
+
+Kelimeler: get up (kalkmak (yataktan)), early (erken), have a shower (duş almak), brush (fırçalamak), uniform (üniforma, okul forması), usually (genellikle), pack ((çanta) hazırlamak, toplamak), schoolbag (okul çantası), far (uzak).
+
+1. What time does Emir get up on school days?
+   - **At seven o’clock** · At half past seven · At eight o’clock · At six o’clock
+   - Açıklama: Emir “I get up at seven o’clock” diyor. Yedi buçukta çantasını hazırlıyor, dersler sekizde başlıyor.
+2. What does Emir drink at breakfast?
+   - **Milk** · Tea · Orange juice · Water
+   - Açıklama: Emir “I drink a glass of milk” diyor: bir bardak süt. Çay içen kız kardeşi.
+3. How does Emir go to school?
+   - **He walks with his friend.** · His mum drives him. · He takes the bus. · He rides his bike.
+   - Açıklama: Okul uzak değil; Emir arkadaşı Ali ile yürüyerek gidiyor: “I walk there with my friend Ali.”
+
+## A1 · The Library Is Closed (Duyuru)
+
+Durum: Okul kütüphanesinin görevlisi bu haftaki değişikliği anons ediyor.
+Sesler: Librarian (af_nova). Yavaş 0:43 (hız 0.75), Doğal 0:34 (hız 0.92).
+
+Hello, everyone. This is a message from the school library. This week the library is closed on Tuesday and Wednesday. We are painting the walls.
+
+On Thursday and Friday the library is open from nine o’clock to four o’clock. Do you have a library book at home? Please bring it back on Thursday.
+
+And there is some good news. We have got fifty new books for you, and there is a reading corner with comfortable chairs. See you on Thursday!
+
+Kelimeler: library (kütüphane), paint (boyamak), closed (kapalı), open (açık), bring back (geri getirmek), reading corner (okuma köşesi), comfortable (rahat).
+
+1. Why is the library closed?
+   - **They are painting the walls.** · The librarian is ill. · There is a school trip. · There are no books.
+   - Açıklama: Görevli “We are painting the walls” diyor: duvarları boyuyorlar.
+2. When is the library open this week?
+   - **On Thursday and Friday** · On Tuesday and Wednesday · Every day · Only on Friday
+   - Açıklama: Salı ve çarşamba kapalı; perşembe ve cuma dokuzdan dörde kadar açık.
+3. What is new in the library?
+   - **Fifty books and a reading corner** · New computers · A new librarian · A café
+   - Açıklama: İyi haber: elli yeni kitap ve rahat sandalyeli bir okuma köşesi var.
+
+## A1 · Where Is the Museum? (Konuşma)
+
+Durum: Bir turist, Lily’ye şehirdeki müzenin yolunu soruyor.
+Sesler: Tourist (am_michael), Lily (bf_lily). Yavaş 0:55 (hız 0.75), Doğal 0:44 (hız 0.92).
+
+**Tourist:** Excuse me. Where is the Science Museum, please?
+
+**Lily:** The Science Museum? It’s not far. Go straight on and turn left at the traffic lights.
+
+**Tourist:** Straight on, then left at the traffic lights. OK.
+
+**Lily:** Yes. Then walk past the park. The museum is on the right, opposite a big hotel.
+
+**Tourist:** Is it far? Can I walk?
+
+**Lily:** Yes, it’s about ten minutes on foot.
+
+**Tourist:** And is it open today? It’s Monday.
+
+**Lily:** Hmm, I’m not sure. I think it’s closed on Mondays. You can check on its website.
+
+**Tourist:** Good idea. Thank you very much!
+
+Kelimeler: not far (uzak değil), straight on (dümdüz (ileri)), turn left (sola dönmek), traffic lights (trafik ışıkları), opposite (karşısında), foot (ayak), sure (emin), check (kontrol etmek, bakmak).
+
+1. Where does the tourist turn left?
+   - **At the traffic lights** · At the park · At the big hotel · At the museum
+   - Açıklama: Lily “turn left at the traffic lights” diyor: trafik ışıklarında sola dönecek.
+2. What is opposite the museum?
+   - **A big hotel** · A park · A bus stop · A school
+   - Açıklama: Müze sağda, büyük bir otelin karşısında: “opposite a big hotel”. Parkın yanından geçiliyor.
+3. Why isn’t Lily sure about today?
+   - **She thinks the museum is closed on Mondays.** · She doesn’t know the way. · She has never been to the museum. · The museum is very far.
+   - Açıklama: Bugün pazartesi; Lily “I think it’s closed on Mondays” diyor ve internet sitesine bakmasını öneriyor.
 
 ## A2 · The School Trip (Duyuru)
 
@@ -362,6 +484,114 @@ Kelimeler: plan (plan), adventure (macera), pirate (korsan), prefer (tercih etme
 3. Where will they meet?
    - **In front of the library** · In front of the cinema · At the park · At Selim’s house
    - Açıklama: “Shall we meet in front of the library at two?”: kütüphanenin önünde buluşacaklar.
+
+## A2 · At the Doctor’s (Konuşma)
+
+Durum: Kerem futbol oynarken bileğini incitiyor ve doktora gidiyor.
+Sesler: Doctor (bf_emma), Kerem (am_puck). Yavaş 0:57 (hız 0.8), Doğal 0:48 (hız 0.97).
+
+**Doctor:** Hello, Kerem. Come in and sit down. What’s the problem?
+
+**Kerem:** I hurt my ankle yesterday. I was playing football and I fell over.
+
+**Doctor:** I see. Can you show me? Does it hurt when I touch it here?
+
+**Kerem:** Ow! Yes, a little. And it hurts when I walk.
+
+**Doctor:** It’s a bit swollen, but I don’t think it’s broken. You can move your toes, and that’s a good sign.
+
+**Kerem:** Oh, good. Can I play in the match on Saturday?
+
+**Doctor:** I’m afraid not. You need to rest for a week. Put some ice on it three times a day, and keep your foot up on a pillow when you sit.
+
+**Kerem:** A whole week? That’s terrible.
+
+**Doctor:** I know, but it’s better than missing a month. If it still hurts next Friday, come back and we can take an X-ray.
+
+**Kerem:** OK. Thank you, doctor.
+
+Kelimeler: hurt (incitmek; acımak), ankle (ayak bileği), fall over (düşmek, yere kapaklanmak), swollen (şişmiş), broken (kırık), rest (dinlenmek), pillow (yastık), x ray (röntgen).
+
+1. How did Kerem hurt his ankle?
+   - **He fell over while playing football.** · He fell down the stairs. · He was running to the bus. · A ball hit his foot at school.
+   - Açıklama: Kerem “I was playing football and I fell over” diyor: futbol oynarken düştü.
+2. Why does the doctor think the ankle isn’t broken?
+   - **Kerem can move his toes.** · It isn’t swollen. · It doesn’t hurt at all. · She took an X-ray.
+   - Açıklama: Doktor, Kerem’in ayak parmaklarını oynatabilmesini iyi bir işaret sayıyor. Bilek biraz şiş ve röntgen henüz çekilmedi.
+3. When should Kerem come back?
+   - **If it still hurts next Friday** · After the match on Saturday · Tomorrow morning · In a month
+   - Açıklama: Doktor “If it still hurts next Friday, come back” diyor; o zaman röntgen çekecekler.
+
+## A2 · Cinema Tonight? (Mesaj)
+
+Durum: Zoe, arkadaşı Selin’e sinema planı için sesli mesaj bırakıyor.
+Sesler: Zoe (af_sky). Yavaş 0:55 (hız 0.8), Doğal 0:45 (hız 0.97).
+
+Hi Selin, it’s Zoe. Are you free tonight? There’s a new animated film at the cinema in the shopping centre. Everyone says it’s really funny.
+
+There are two showings, one at six and one at a quarter past eight. The eight o’clock one finishes too late for me, because I have a maths test tomorrow. So shall we go to the six o’clock one?
+
+Tickets are cheaper online, only five pounds, so I can buy them now if you want. My mum can give us a lift there, but we need to take the bus home. Don’t forget your student card, because you need it for the cheap ticket.
+
+Oh, and let’s meet outside the cinema at a quarter to six, so we can buy some popcorn first. Text me when you get this message. Bye!
+
+Kelimeler: animated (animasyon, çizgi (film)), showing (seans, gösterim), too late (çok geç), buy (satın almak), give someone a lift (birini arabayla bırakmak), student card (öğrenci kartı), outside (… in dışında, önünde), popcorn (patlamış mısır), text (mesaj atmak).
+
+1. Why doesn’t Zoe want to go at a quarter past eight?
+   - **She has a maths test tomorrow.** · The tickets are more expensive. · Her mum can’t drive then. · The film isn’t funny.
+   - Açıklama: Sekizi çeyrek geçe seansı onun için çok geç bitiyor, çünkü yarın matematik sınavı var.
+2. How will the girls get home?
+   - **By bus** · Zoe’s mum will drive them. · On foot · By taxi
+   - Açıklama: Zoe’nin annesi onları sinemaya bırakabiliyor ama eve otobüsle dönecekler: “we need to take the bus home”.
+3. Why should Selin bring her student card?
+   - **She needs it for the cheap ticket.** · The cinema doesn’t take cash. · She needs it on the bus. · It is a film for students only.
+   - Açıklama: Zoe “you need it for the cheap ticket” diyor: indirimli bilet için öğrenci kartı gerekiyor.
+
+## A2 · A Day Without Phones (Anlatım)
+
+Durum: Lily, sınıfının telefonsuz geçirdiği bir günü anlatıyor.
+Sesler: Lily (bf_lily). Yavaş 1:00 (hız 0.8), Doğal 0:48 (hız 0.97).
+
+Last month our teacher had an idea: a day without phones. Everyone in our class left their phone at home for one whole day, even at the weekend. I was really worried. I use my phone for everything: music, photos, messages and the bus timetable.
+
+In the morning it was strange. I didn’t know the time, so I borrowed my grandad’s old watch. On the bus I didn’t look at a screen. I looked out of the window and saw a lot of things for the first time, like a little bakery near our school.
+
+After school I played a board game with my brother. We laughed a lot. In the evening I read a book and went to bed early. I slept really well. Now I switch off my phone every evening at nine. It isn’t easy, but I feel more relaxed.
+
+Kelimeler: worried (endişeli), timetable (tarife, ders programı), strange (tuhaf, garip), borrow (ödünç almak), switch off (kapatmak (cihaz)), relaxed (rahatlamış, sakin), board game (kutu oyunu).
+
+1. Why did Lily borrow her grandad’s watch?
+   - **She didn’t know the time without her phone.** · Her watch was broken. · It was a present for her. · Her teacher asked her to.
+   - Açıklama: Telefonu yanında olmadığı için saati bilmiyordu, bu yüzden dedesinin eski saatini ödünç aldı.
+2. What did Lily notice on the bus?
+   - **A little bakery near her school** · A friend from her class · A new bus stop · Her teacher in the street
+   - Açıklama: Ekrana bakmadığı için pencereden dışarı baktı ve okulun yakınındaki küçük fırını ilk kez gördü.
+3. What does Lily do now?
+   - **She switches off her phone at nine every evening.** · She never uses her phone. · She leaves her phone at home every weekend. · She plays board games every day.
+   - Açıklama: Lily “Now I switch off my phone every evening at nine” diyor: artık her akşam dokuzda telefonunu kapatıyor.
+
+## A2 · Platform Change (Duyuru)
+
+Durum: Tren istasyonunda bir peron değişikliği anons ediliyor.
+Sesler: Announcer (bm_lewis). Yavaş 0:50 (hız 0.8), Doğal 0:40 (hız 0.97).
+
+Good afternoon. This is an important announcement for passengers on the ten past four train to Oxford. This train will now leave from platform six, not platform two. I repeat: the ten past four train to Oxford will leave from platform six.
+
+Please use the bridge to cross to platform six. If you need help with heavy bags or a pushchair, there is a lift next to the ticket office.
+
+The train is running about five minutes late. The first class carriage will be at the front of the train. Please stand back from the edge of the platform when the train arrives. Thank you, and we’re sorry for the change.
+
+Kelimeler: platform (peron), bridge (köprü (üst geçit)), cross (karşıya geçmek), pushchair (bebek arabası), lift (asansör), first class (birinci sınıf (vagon)), stand back (geri durmak, uzak durmak), sorry for (… için üzgün olmak, özür dilemek).
+
+1. Which platform does the Oxford train leave from now?
+   - **Platform six** · Platform two · Platform ten · Platform four
+   - Açıklama: Anons iki kez söylüyor: Oxford treni artık iki numaradan değil, altı numaralı perondan kalkıyor.
+2. Where is the lift?
+   - **Next to the ticket office** · On platform six · At the front of the train · Under the bridge
+   - Açıklama: Ağır çantası ya da bebek arabası olanlar için asansör “next to the ticket office”: bilet gişesinin yanında.
+3. What else is happening with the train?
+   - **It is about five minutes late.** · It is cancelled. · It has no first class carriage. · It leaves ten minutes early.
+   - Açıklama: Anonsta “The train is running about five minutes late” deniyor: tren yaklaşık beş dakika rötarlı.
 
 ## B1 · A Summer Decision (Konuşma)
 
@@ -550,6 +780,118 @@ Kelimeler: expect (beklemek, ummak), upstairs (üst katta, yukarıda), hire (kir
 3. What present do they choose?
    - **A lamp** · A cake · A playlist of songs · A new phone
    - Açıklama: Tolga odasının çok karanlık olduğundan şikâyet ediyor; bu yüzden “a nice lamp” alacaklar. Pasta ve şarkı listesi partinin parçası.
+
+## B1 · Volunteers Wanted (Duyuru)
+
+Durum: Okul müdür yardımcısı sabah anonsunda sahil temizliği için gönüllü arıyor.
+Sesler: Mr Hughes (bm_daniel). Yavaş 0:60 (hız 0.85), Doğal 0:53 (hız 1).
+
+Good morning, everyone. This is Mr Hughes with a quick announcement before your first lesson.
+
+On Saturday the twelfth, our school is taking part in the city’s beach clean-up, and we need about forty volunteers. Last year our students collected more than two hundred kilos of rubbish in one morning, mostly plastic bottles and bags. This year we’d like to beat that.
+
+The bus will leave from the main gate at half past eight and bring you back by one o’clock. Gloves, bags and a packed lunch will be provided, but please bring a hat, sun cream and a bottle of water. Wear old clothes, because it can get quite messy.
+
+If you’d like to join us, please put your name on the list outside the library by Wednesday. Students under fourteen will also need a form signed by a parent. And here’s a bit of good news: every volunteer will get a certificate, which you can add to your school record. Thank you!
+
+Kelimeler: announcement (duyuru, anons), take part in (… e katılmak), rubbish (çöp), beat ((rekoru) geçmek, yenmek), packed lunch (beslenme, paket öğle yemeği), sun cream (güneş kremi), messy (pis, dağınık), certificate (belge, sertifika).
+
+1. What does the school want to do this year?
+   - **Collect more rubbish than last year** · Clean the school garden · Buy new gloves and bags · Take students to a new beach
+   - Açıklama: Geçen yıl iki yüz kilodan fazla çöp toplanmış; Mr Hughes “This year we’d like to beat that” diyor: bu yıl daha fazlasını toplamak istiyorlar.
+2. What do students need to bring?
+   - **A hat, sun cream and water** · Gloves and bags · A packed lunch · Their school uniform
+   - Açıklama: Eldiven, torba ve öğle yemeği okuldan; öğrenciler şapka, güneş kremi ve bir şişe su getirmeli.
+3. What must a thirteen-year-old volunteer do?
+   - **Bring a form signed by a parent** · Ask the library for permission · Pay for the bus · Come with a parent
+   - Açıklama: On dört yaşından küçük öğrenciler için “a form signed by a parent” gerekiyor: velinin imzaladığı bir form.
+
+## B1 · Choosing a Club (Konuşma)
+
+Durum: Maya ve Arda okul sonrası kulüp seçimi hakkında konuşuyor.
+Sesler: Maya (af_sky), Arda (am_puck). Yavaş 1:13 (hız 0.85), Doğal 1:06 (hız 1).
+
+**Maya:** Have you chosen a club yet? The deadline is Friday.
+
+**Arda:** Not yet. I can’t decide between the robotics club and the drama club. What about you?
+
+**Maya:** I’m going to join the photography club. My aunt gave me her old camera, and I want to learn how to use it properly. But why those two? They’re completely different.
+
+**Arda:** I know. Robotics would be useful because I want to study engineering one day. But everyone says the drama club is really fun, and I’m quite shy. My mum thinks it would help my confidence.
+
+**Maya:** When do they meet?
+
+**Arda:** Robotics is on Tuesdays and drama is on Thursdays, both after school.
+
+**Maya:** So they don’t clash. Why don’t you do both?
+
+**Arda:** I thought about that, but I have basketball practice on Thursdays.
+
+**Maya:** Hmm. Well, the drama club is putting on a play in March, and they always need people to build the set and do the lights. You could ask if you can help on Saturdays instead.
+
+**Arda:** That’s a great idea. I’ll sign up for robotics and talk to the drama teacher tomorrow.
+
+Kelimeler: deadline (son tarih), useful (yararlı, işe yarar), confidence (özgüven), meet (toplanmak, buluşmak), clash ((saatleri) çakışmak), practice (antrenman, alıştırma), set ((tiyatro) dekor), sign up (kaydolmak), tomorrow (yarın).
+
+1. Why is Arda interested in the robotics club?
+   - **He wants to study engineering.** · His mum told him to join it. · His friends are all in it. · It meets on Saturdays.
+   - Açıklama: Arda robotiğin yararlı olacağını söylüyor, çünkü ileride mühendislik okumak istiyor.
+2. Why can’t Arda go to the drama club?
+   - **He has basketball practice on Thursdays.** · It meets at the same time as robotics. · It is full. · He is too shy to act.
+   - Açıklama: İki kulüp çakışmıyor ama Arda’nın perşembeleri basketbol antrenmanı var; drama kulübü de perşembe toplanıyor.
+3. What does Maya suggest?
+   - **Helping the drama club on Saturdays** · Joining the photography club · Leaving the basketball team · Waiting until March
+   - Açıklama: Maya, drama kulübünün dekor ve ışık için yardıma ihtiyaç duyduğunu, Arda’nın cumartesileri yardım edip edemeyeceğini sorabileceğini söylüyor.
+
+## B1 · My First Concert (Anlatım)
+
+Durum: Lily, büyük bir konsere ilk kez gittiği günü anlatıyor.
+Sesler: Lily (bf_lily). Yavaş 1:07 (hız 0.85), Doğal 1:00 (hız 1).
+
+I’ll never forget my first real concert. It was my fifteenth birthday, and my older cousin had bought tickets to see my favourite band. I’d listened to their songs thousands of times, but I’d never seen them live.
+
+The concert was in a huge stadium in the city, and we had to queue for nearly two hours to get in. It was cold and it started to rain, but nobody seemed to care. People were singing in the queue and sharing umbrellas with strangers.
+
+When the lights finally went down and the band came on stage, the crowd screamed so loudly that I couldn’t hear my cousin next to me. For two hours I sang every word, and by the end I’d almost lost my voice.
+
+The best moment came near the end. The singer asked everyone to turn on their phone torches, and suddenly the whole stadium was full of tiny lights. It looked like a sky full of stars. I didn’t take a photo, because I wanted to remember it with my own eyes. On the way home my ears were ringing, but I couldn’t stop smiling.
+
+Kelimeler: thousands of times (binlerce kez), live (canlı (konser, yayın)), stadium (stadyum), queue (sırada beklemek, kuyruk olmak), stage (sahne), crowd (kalabalık), torch (el feneri), ring ((kulak) çınlamak).
+
+1. Who bought the concert tickets?
+   - **Lily’s older cousin** · Lily’s parents · Lily herself · A friend from school
+   - Açıklama: Lily “my older cousin had bought tickets” diyor: biletleri büyük kuzeni almıştı.
+2. How did people feel while they were waiting in the rain?
+   - **They didn’t seem to mind.** · They were angry. · They wanted to go home. · They were bored and quiet.
+   - Açıklama: Yağmur başladı ama “nobody seemed to care”: kimse aldırmıyordu; sırada şarkı söyleyip şemsiyelerini paylaşıyorlardı.
+3. Why didn’t Lily take a photo of the lights?
+   - **She wanted to remember it with her own eyes.** · Her phone battery was dead. · Photos weren’t allowed. · She was singing too much.
+   - Açıklama: Lily “I wanted to remember it with my own eyes” diyor: o anı fotoğrafla değil kendi gözleriyle hatırlamak istedi.
+
+## B1 · A Problem with an Online Order (Mesaj)
+
+Durum: Bir internet mağazası, Deniz’in siparişindeki sorun için sesli mesaj bırakıyor.
+Sesler: Customer service (am_michael). Yavaş 1:10 (hız 0.85), Doğal 1:02 (hız 1).
+
+Hello, this is Tom from Bright Sports customer service. I’m calling about your order for a pair of running shoes, order number four, five, eight, two. I’m afraid there’s a problem.
+
+You ordered the shoes in blue, size thirty-nine, but unfortunately that size is now out of stock in blue. We’re very sorry. We don’t expect to get any more until next month.
+
+There are two options. We can send you the same shoes in black, which we have in your size, and they’d arrive on Thursday. As a thank-you for your patience, we’d give you a ten percent discount on your next order. Or, if you’d prefer, we can cancel the order and give you a full refund. The money would be back in your account within five working days.
+
+Please call us back on the number in your order email, or simply reply to that email, and let us know which you’d like. If we don’t hear from you by Friday, we’ll cancel the order automatically. Thanks, and have a good day.
+
+Kelimeler: order number (sipariş numarası), out of stock (stokta yok, tükenmiş), option (seçenek), arrive (gelmek, ulaşmak), patience (sabır), discount (indirim), cancel (iptal etmek), automatically (otomatik olarak, kendiliğinden).
+
+1. What is the problem with the order?
+   - **The blue shoes aren’t available in size thirty-nine.** · The shoes arrived damaged. · The payment didn’t work. · The shoes were sent to the wrong address.
+   - Açıklama: Mavi, otuz dokuz numara stokta kalmamış: “that size is now out of stock in blue”.
+2. What will Deniz get if she chooses the black shoes?
+   - **A discount on her next order** · A full refund · A free pair of socks · Free delivery for a year
+   - Açıklama: Siyah ayakkabıyı seçerse sabrı için bir sonraki siparişte yüzde on indirim alacak.
+3. What happens if Deniz doesn’t reply by Friday?
+   - **The order will be cancelled.** · They will send the black shoes. · They will call her again. · She will lose her money.
+   - Açıklama: Mesajın sonunda “If we don’t hear from you by Friday, we’ll cancel the order automatically” deniyor.
 
 ## B2 · Why We Forget (Anlatım)
 
