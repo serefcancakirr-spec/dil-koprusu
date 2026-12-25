@@ -7,7 +7,7 @@ import { SPEAKING } from '../speaking/speaking.ts';
 export const CONTACT_EMAIL = 'dilkoprusu.ai@gmail.com';
 export const ABOUT_UPDATED = 'Aralık 2026';
 
-/** The real counts of the English content ("50 dil bilgisi konusu · 12 hikâye · …"). */
+/** The real counts of the English content ("50 dil bilgisi konusu · 20 hikâye · …"). */
 export function contentSummary(): string {
   return [
     `${GRAMMAR.en.length} dil bilgisi konusu`,

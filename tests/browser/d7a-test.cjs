@@ -146,7 +146,7 @@ const allData = (page) => page.evaluate(() => JSON.stringify(Object.entries(loca
   await check('road map: the level’s real counts and buttons to the four parts (no "yakında")', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A2') } });
     await tid(page, 'button-roadmap').click();
-    assert((await tid(page, 'roadmap-level-counts').innerText()) === 'Bu seviyede seni bekleyenler: 10 dil bilgisi konusu · 2 hikâye · 6 dinleme · 6 konuşma görevi', await tid(page, 'roadmap-level-counts').innerText());
+    assert((await tid(page, 'roadmap-level-counts').innerText()) === 'Bu seviyede seni bekleyenler: 10 dil bilgisi konusu · 4 hikâye · 6 dinleme · 6 konuşma görevi', await tid(page, 'roadmap-level-counts').innerText());
     assert(!(await page.locator('main').innerText()).includes('yakında'), 'no yakında');
     const bad = await page.evaluate(contrast);
     assert(!bad.length, bad.join(' | '));

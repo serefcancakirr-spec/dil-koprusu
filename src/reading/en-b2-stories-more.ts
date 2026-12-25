@@ -1,0 +1,176 @@
+// Stage E2: two more English B2 stories (original texts written for Dil Köprüsü). No word glossed in an earlier B2 story
+// is glossed again.
+import type { SourceStory } from './reading-types.ts';
+
+export const EN_B2_STORIES_MORE: SourceStory[] = [
+  {
+    id: 'en-b2-the-app',
+    level: 'B2',
+    title: 'The App',
+    summary: 'İki arkadaş kantin kuyruğu için bir uygulama yapıyor ve büyük bir hata çıkıyor.',
+    chapters: [
+      {
+        title: 'The Idea',
+        paragraphs: [
+          'Every day at lunchtime the queue at the school canteen stretched [[all the way]] down the corridor. By the time Mira and Onur reached the front, half of the break was over and the cheese pastries had usually [[sold out]]. “Somebody should fix this,” Onur [[grumbled]] one Tuesday, staring at the twenty people in front of them. Mira, who had spent the summer learning to code, looked at him. “Why not us?”',
+          'Their plan was simple: students would order their food on their phones during the morning, pay at the counter and [[collect]] it at lunchtime without queuing. The canteen owner, Mr Selim, was [[doubtful]] at first. “I’ve run this canteen for twenty years with a pen and paper,” he said. But when Mira showed him a [[prototype]] on her laptop, he [[stroked]] his moustache and agreed to a two-week [[trial]].',
+          'For three weeks they worked every evening. Mira wrote the code; Onur designed the screens and tested everything on his old phone. When they finally [[launched]] the app on a Monday morning, ninety students [[signed up]] before the first lesson had even started.',
+        ],
+        glosses: {
+          'all the way': { tr: 'ta …e kadar, boydan boya', pos: 'kalıp' },
+          'sold out': { word: 'sell out', tr: '(ürün) tükenmek', pos: 'kalıp' },
+          grumbled: { word: 'grumble', tr: 'söylenmek, homurdanmak', pos: 'fiil' },
+          collect: { tr: 'gidip almak, teslim almak', pos: 'fiil' },
+          doubtful: { tr: 'şüpheli, emin olmayan', pos: 'sıfat' },
+          prototype: { tr: 'ilk örnek, prototip', pos: 'isim' },
+          stroked: { word: 'stroke', tr: 'sıvazlamak, okşamak', pos: 'fiil' },
+          trial: { tr: 'deneme (süresi)', pos: 'isim' },
+          launched: { word: 'launch', tr: '(ürün) piyasaya sürmek, başlatmak', pos: 'fiil' },
+          'signed up': { word: 'sign up', tr: 'kaydolmak, üye olmak', pos: 'kalıp' },
+        },
+        questions: [
+          { prompt: 'What problem did Mira and Onur want to solve?', options: ['Students lost half of their break waiting in the canteen queue.', 'The canteen food was too expensive.', 'The canteen closed too early.', 'Students couldn’t pay with their phones.'],
+            explanation: 'Kuyruk koridor boyunca uzuyor, öne gelene kadar teneffüsün yarısı geçiyordu; uygulama bu bekleme sorununu çözmek için yapıldı.' },
+          { prompt: 'Why did Mr Selim agree to try the app?', options: ['Mira showed him a working prototype.', 'The principal told him to use it.', 'He had used a similar app before.', 'Students signed a petition.'],
+            explanation: 'Mr Selim önce şüpheliydi ama Mira dizüstü bilgisayarında bir prototip gösterince iki haftalık denemeye razı oldu.' },
+        ],
+      },
+      {
+        title: 'The Bug',
+        paragraphs: [
+          'For the first two days everything went [[smoothly]]. The queue was half as long, and Mr Selim even started to [[enjoy]] reading the orders on his tablet. Then, on Wednesday, [[chaos]].',
+          'At lunchtime forty students arrived at the counter to collect cheese pastries, but there were only fifteen. Mr Selim checked his tablet: according to the app, there were still sixty pastries [[in stock]]. Students who had paid in the morning were sent away hungry, and some of them were furious. By the afternoon, someone had written “WORST APP EVER” on the class group chat, and dozens of people had [[liked]] it.',
+          'That evening Mira went through the code line by line. At midnight she found the problem. When two students ordered at [[exactly]] the same second, the app [[subtracted]] only one pastry from the stock, not two. On a quiet day it hardly mattered, but on Wednesday the whole class had ordered during the same five-minute break. It was a tiny [[mistake]] with big [[consequences]]. Mira felt sick. “Everyone’s going to say we’re [[useless]],” she messaged Onur. His reply came a minute later: “Then let’s show them we can fix it.”',
+        ],
+        glosses: {
+          smoothly: { tr: 'sorunsuz, pürüzsüzce', pos: 'zarf' },
+          enjoy: { tr: '… den keyif almak', pos: 'fiil' },
+          chaos: { tr: 'kargaşa, kaos', pos: 'isim' },
+          'in stock': { tr: 'stokta, elde mevcut', pos: 'kalıp' },
+          liked: { word: 'like', tr: '(sosyal medyada) beğenmek', pos: 'fiil' },
+          exactly: { tr: 'tam olarak, tam', pos: 'zarf' },
+          subtracted: { word: 'subtract', tr: 'çıkarmak (sayı)', pos: 'fiil' },
+          mistake: { tr: 'hata, yanlış', pos: 'isim' },
+          consequences: { word: 'consequence', tr: 'sonuç (genelde kötü)', pos: 'isim' },
+          useless: { tr: 'işe yaramaz', pos: 'sıfat' },
+        },
+        questions: [
+          { prompt: 'What was wrong with the app?', options: ['When two students ordered at the same second, only one pastry was taken from the stock.', 'It charged students twice for the same pastry.', 'It stopped working on old phones.', 'It sent all the orders to the wrong school.'],
+            explanation: 'Mira hatayı buluyor: iki öğrenci aynı saniyede sipariş verince uygulama stoktan iki değil, yalnızca bir poğaça düşüyordu.' },
+          { prompt: 'Why did the problem appear on Wednesday and not before?', options: ['The whole class ordered during the same short break.', 'Mr Selim changed the prices on Wednesday.', 'Onur had changed the design that morning.', 'The school internet was very slow.'],
+            explanation: 'Sakin günlerde sorun fark edilmiyordu; çarşamba bütün sınıf aynı beş dakikalık teneffüste sipariş verince ortaya çıktı.' },
+        ],
+      },
+      {
+        title: 'Presenting to the Principal',
+        paragraphs: [
+          'The next morning the principal, Mrs Akın, called them to her office. Mr Selim was already there, his arms [[folded]]. “I’ve had complaints from parents,” she said. “Tell me why I shouldn’t stop this app today.”',
+          'Mira had prepared [[a few]] sentences, but she [[abandoned]] them. Instead she told the truth: what had gone wrong, why it had happened and what they had done about it. She had [[rewritten]] the order system so that every pastry was [[reserved]] the moment a student paid, and Onur had added a [[warning]] that appeared when fewer than ten were left. Then Onur took out a list. “And we’ve already [[refunded]] all thirty-one students who didn’t get their food,” he said. “From our own [[pocket money]].”',
+          'There was a long pause. Mr Selim was the first to speak. “Do you know what I did when I made my first big mistake here?” he asked. “I [[blamed]] the supplier.” He shook his head and smiled. “You two did better than me.” Mrs Akın agreed to [[extend]] the trial until the end of the term on one condition: a weekly report on any problems. The app has been running ever since, and the warning has appeared many times. The queue has never come back.',
+        ],
+        glosses: {
+          folded: { word: 'fold your arms', tr: 'kollarını kavuşturmak', pos: 'kalıp' },
+          'a few': { tr: 'birkaç', pos: 'kalıp' },
+          abandoned: { word: 'abandon', tr: 'vazgeçmek, bırakmak', pos: 'fiil' },
+          rewritten: { word: 'rewrite', tr: 'yeniden yazmak', pos: 'fiil', note: 'düzensiz: rewrite – rewrote – rewritten' },
+          reserved: { word: 'reserve', tr: 'ayırmak, rezerve etmek', pos: 'fiil' },
+          warning: { tr: 'uyarı', pos: 'isim' },
+          refunded: { word: 'refund', tr: '(parayı) iade etmek', pos: 'fiil' },
+          'pocket money': { tr: 'harçlık', pos: 'isim' },
+          blamed: { word: 'blame', tr: 'suçlamak', pos: 'fiil' },
+          extend: { tr: 'uzatmak (süre)', pos: 'fiil' },
+        },
+        questions: [
+          { prompt: 'How did Mira and Onur deal with the students who didn’t get their food?', options: ['They paid them back with their own pocket money.', 'They gave them free pastries the next day.', 'They asked Mr Selim to pay them back.', 'They apologised in the class group chat.'],
+            explanation: 'Onur, yemeğini alamayan 31 öğrencinin parasını kendi harçlıklarından iade ettiklerini söylüyor.' },
+          { prompt: 'Why did Mr Selim say “You two did better than me”?', options: ['When he made his first big mistake, he blamed someone else.', 'His own app had failed years ago.', 'He couldn’t write any code.', 'He had never had complaints from parents.'],
+            explanation: 'Mr Selim ilk büyük hatasında tedarikçiyi suçladığını anlatıyor; Mira ve Onur ise hatalarını kabul edip düzelttiler.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'en-b2-lighthouse',
+    level: 'B2',
+    title: 'The Lighthouse',
+    summary: 'Bozcaada’da tatil yapan Duru, eski deniz fenerinin bekçisinin hikâyesini araştırıyor.',
+    chapters: [
+      {
+        title: 'An Old Photograph',
+        paragraphs: [
+          'Duru had been [[dreading]] the summer. Her parents had rented a small stone house on Bozcaada for a month, and the island had no cinema, weak internet and, as far as she could tell, nobody under the age of sixty. On the third day, bored and [[restless]], she walked along the coast until she reached the lighthouse at the [[far end]] of the island.',
+          'An old man was painting a boat on the beach below it. When she asked if she could go inside, he laughed. “It’s been [[automatic]] since 1990. Nobody goes inside anymore.” Then he looked at her more carefully. “But if you like stories, go to the café in the main square and ask Hatice to show you the photograph.”',
+          'The photograph hung behind the café counter, [[faded]] and slightly [[crooked]]. It showed a young man in a [[uniform]] standing at the top of the lighthouse, holding a [[lantern]]. Underneath, someone had written in old Turkish letters a date and a name. “That’s Halil, the last [[keeper]],” Hatice said. “He saved forty people one winter night, but he never told anyone how. When he died, he left a diary. Nobody has ever read it properly.”',
+        ],
+        glosses: {
+          dreading: { word: 'dread', tr: '… den çok korkmak, … i hiç istememek', pos: 'fiil' },
+          restless: { tr: 'huzursuz, yerinde duramayan', pos: 'sıfat' },
+          'far end': { tr: 'en uç, öbür uç', pos: 'kalıp' },
+          automatic: { tr: 'otomatik', pos: 'sıfat' },
+          faded: { tr: 'solmuş, rengi açılmış', pos: 'sıfat' },
+          crooked: { tr: 'eğri, yamuk', pos: 'sıfat' },
+          uniform: { tr: 'üniforma', pos: 'isim' },
+          lantern: { tr: 'fener (elde taşınan), kandil', pos: 'isim' },
+          keeper: { tr: '(fener) bekçisi', pos: 'isim', note: 'lighthouse keeper: fener bekçisi' },
+        },
+        questions: [
+          { prompt: 'How did Duru feel about the summer at first?', options: ['She expected it to be boring.', 'She was excited to see the island.', 'She was nervous about meeting new people.', 'She was happy to have weak internet.'],
+            explanation: 'Metin “Duru had been dreading the summer” diye başlıyor: adada sinema yok, internet zayıf; sıkıcı geçeceğini düşünüyordu.' },
+          { prompt: 'What does Hatice say about Halil’s diary?', options: ['Nobody has ever read it properly.', 'It was lost in a fire.', 'It is in a museum in İstanbul.', 'Halil wrote it in English.'],
+            explanation: 'Hatice, Halil öldüğünde bir günlük bıraktığını ama kimsenin onu düzgünce okumadığını söylüyor.' },
+        ],
+      },
+      {
+        title: 'The Keeper’s Diary',
+        paragraphs: [
+          'The diary belonged to Halil’s granddaughter, a [[retired]] teacher called Nermin who lived above the bakery. She brought it down wrapped in a cloth: a thick notebook with [[stained]] pages, written in the Ottoman script that Duru’s grandfather had once tried to teach her. “I can read some of it,” Nermin said, “but my eyes aren’t what they were. If you have the patience, it’s yours for the summer.”',
+          'Duru’s grandfather was [[delighted]] to help over video calls. Every evening she photographed a page, and together they [[decoded]] it word by word. Most of it was ordinary: the weather, the price of oil for the lamp, [[quarrels]] with the fishermen. Then, in an entry from January 1951, the handwriting changed. It was fast and [[messy]], as if Halil had written it with cold hands.',
+          '“Storm from the north. The lamp went out at midnight – the [[mechanism]] froze. A ship close to the rocks. I could not [[relight]] the main lamp, so I took every lantern in the house up the stairs …” The rest of the page was [[torn]].',
+        ],
+        glosses: {
+          retired: { tr: 'emekli', pos: 'sıfat' },
+          stained: { tr: 'lekeli', pos: 'sıfat' },
+          delighted: { tr: 'çok memnun, çok sevinçli', pos: 'sıfat' },
+          decoded: { word: 'decode', tr: '(şifre, yazı) çözmek', pos: 'fiil' },
+          quarrels: { word: 'quarrel', tr: 'atışma, kavga', pos: 'isim' },
+          messy: { tr: 'dağınık, düzensiz', pos: 'sıfat' },
+          mechanism: { tr: 'mekanizma, düzenek', pos: 'isim' },
+          relight: { tr: 'yeniden yakmak', pos: 'fiil' },
+          torn: { word: 'tear', tr: 'yırtmak, yırtılmak', pos: 'fiil', note: 'düzensiz: tear – tore – torn' },
+        },
+        questions: [
+          { prompt: 'Who helped Duru read the diary?', options: ['Her grandfather, over video calls', 'Nermin, every evening', 'Hatice from the café', 'A teacher at a museum'],
+            explanation: 'Dedesi görüntülü aramalarla yardım ediyor: Duru her akşam bir sayfanın fotoğrafını çekiyor ve birlikte kelime kelime çözüyorlar.' },
+          { prompt: 'What happened to the lighthouse lamp in January 1951?', options: ['It went out because the mechanism froze.', 'The fishermen broke it.', 'It ran out of oil.', 'Lightning hit it.'],
+            explanation: 'Günlükte “The lamp went out at midnight – the mechanism froze” yazıyor: düzenek donduğu için lamba söndü.' },
+        ],
+      },
+      {
+        title: 'What the Island Remembered',
+        paragraphs: [
+          'The [[missing]] part of the story did not come from the diary but from the island itself. When Duru told Hatice, the news spread through the village in an afternoon. The next morning an old woman knocked on the stone house’s door. Her father had been the cook on that ship, and he had told the story every winter.',
+          'According to him, the sailors had seen a [[strange]], [[flickering]] light high above the rocks – not the usual steady beam, but dozens of small flames moving in a circle. Halil had placed every lantern he owned around the top of the tower and walked round and round them all night, [[shielding]] them from the wind with his own coat so that the ship could [[steer]] away from the rocks. By [[dawn]] his hands were badly burned. He never mentioned it to anyone, not even in his diary.',
+          'On her last evening, Duru gave a short talk in the café. Half the village came. Nermin cried, Hatice [[straightened]] the photograph behind the counter, and the old man with the boat [[proposed]] a [[toast]] to Halil. Duru had come expecting a boring month. She was leaving with the feeling that she had helped an island remember something it had almost [[lost]].',
+        ],
+        glosses: {
+          missing: { tr: 'eksik, kayıp', pos: 'sıfat' },
+          strange: { tr: 'tuhaf, garip', pos: 'sıfat' },
+          flickering: { word: 'flicker', tr: '(ışık) titremek, yanıp sönmek', pos: 'fiil' },
+          shielding: { word: 'shield', tr: 'korumak, siper olmak', pos: 'fiil' },
+          steer: { tr: '(gemi, araç) yönlendirmek, dümen kırmak', pos: 'fiil' },
+          dawn: { tr: 'şafak, gün doğumu', pos: 'isim' },
+          straightened: { word: 'straighten', tr: 'düzeltmek, doğrultmak', pos: 'fiil' },
+          proposed: { word: 'propose a toast', tr: 'kadeh kaldırmayı önermek (birinin şerefine)', pos: 'kalıp' },
+          toast: { tr: '(birinin şerefine) kadeh kaldırma', pos: 'isim' },
+          lost: { word: 'lose', tr: 'kaybetmek', pos: 'fiil', note: 'düzensiz: lose – lost – lost' },
+        },
+        questions: [
+          { prompt: 'How did Duru find out the end of the story?', options: ['A woman whose father was on the ship told her.', 'She found the torn page in the lighthouse.', 'Nermin remembered it.', 'Her grandfather read it in a book.'],
+            explanation: 'Hikâyenin eksik kısmı günlükten değil adadan geliyor: babası o gemide aşçı olan yaşlı bir kadın kapıyı çalıp anlatıyor.' },
+          { prompt: 'What did Halil do to save the ship?', options: ['He put lanterns around the top of the tower and protected them from the wind all night.', 'He rowed out to the ship in a small boat.', 'He repaired the frozen mechanism.', 'He called the fishermen to help.'],
+            explanation: 'Halil bütün fenerleri kulenin tepesine dizdi ve gece boyunca etraflarında dönerek onları paltosuyla rüzgârdan korudu.' },
+        ],
+      },
+    ],
+  },
+];

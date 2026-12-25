@@ -38,7 +38,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
       assert((await tid(page, `section-${id}`).evaluate((el) => el.tagName)) === 'BUTTON', `${id} is a button`);
       assert((await tid(page, `section-${id}`).innerText()).includes('açık'), id);
     }
-    assert((await tid(page, 'reading-tile-note').innerText()) === 'A1–C1 · 12 hikâye', 'reading tile');
+    assert((await tid(page, 'reading-tile-note').innerText()) === 'A1–C1 · 20 hikâye', 'reading tile');
     assert((await tid(page, 'words-tile-note').innerText()) === 'Hikâye ve dinlemelerden kelime ekle', 'words tile');
     assert((await tid(page, 'coming-soon').innerText()).includes('Okuma (A1–C1), dinleme (A1–C1), konuşma ve kelime destesi de açık'), 'section text');
     assert((await tid(page, 'week-title').innerText()) === 'Bu hafta 0 gün çalıştın', 'week');
@@ -48,13 +48,13 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
     await context.close();
   });
 
-  await check('story list: A2 learner opens on A2, two stories per level, "later" note, continue at the next chapter', async () => {
+  await check('story list: A2 learner opens on A2, four stories per level since E2, "later" note, continue at the next chapter', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A2'), [READING]: JSON.stringify({ version: 1, chapters: { 'en-a2-lost-phone-1': '2026-12-10' }, days: ['2026-12-10'] }) } });
-    assert((await tid(page, 'reading-tile-note').innerText()) === 'A1–C1 · 12 hikâye · 1 bölüm bitti', 'tile count');
+    assert((await tid(page, 'reading-tile-note').innerText()) === 'A1–C1 · 20 hikâye · 1 bölüm bitti', 'tile count');
     await tid(page, 'section-reading').click();
     assert((await tid(page, 'reading-tab-A2').getAttribute('aria-selected')) === 'true', 'A2 selected');
     const ids = await page.locator('[data-testid^="story-en-"]').evaluateAll((els) => els.map((e) => e.dataset.testid));
-    assert(ids.join() === 'story-en-a2-lost-phone,story-en-a2-cooking-contest', ids.join());
+    assert(ids.join() === 'story-en-a2-lost-phone,story-en-a2-cooking-contest,story-en-a2-snow-day,story-en-a2-new-player', ids.join());
     assert((await tid(page, 'story-status-en-a2-lost-phone').innerText()).includes('Bölüm 2’den devam et'), 'continue');
     assert((await tid(page, 'chapter-en-a2-lost-phone-1').getAttribute('data-done')) === 'yes', 'chapter 1 done');
     assert(!(await tid(page, 'reading-later-note').count()), 'no later note'); // since D4c all levels have stories
@@ -226,7 +226,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
     assert(await saved(page, 'other') === 'keep', 'other key kept');
     await tid(page, 'button-language-en').click();
     await tid(page, 'button-start-a1').click();
-    assert((await tid(page, 'reading-tile-note').innerText()) === 'A1–C1 · 12 hikâye', 'reading cleared');
+    assert((await tid(page, 'reading-tile-note').innerText()) === 'A1–C1 · 20 hikâye', 'reading cleared');
     assert((await tid(page, 'words-tile-note').innerText()) === 'Hikâye ve dinlemelerden kelime ekle', 'deck cleared');
     assert((await tid(page, 'week-title').innerText()) === 'Bu hafta 0 gün çalıştın', 'week cleared');
     await context.close();

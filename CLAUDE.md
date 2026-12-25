@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 149/149; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 156/156; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -85,6 +85,12 @@ Reply in the language the teacher writes in (usually Turkish).
 - D4c: `en-c1-stories.ts`, 4 stories (teacher asked for 4 at C1): `en-c1-interpreter`, `en-c1-algorithm`, `en-c1-restoration`,
   `en-c1-off-the-grid`; 195–240 words and 12–13 glossed words per chapter. Approved samples, keep word for word: "The Interpreter"
   chapter 1 "A Last-Minute Call" and "The Algorithm" chapter 1 "The Internship". No new storage key. English: 12 stories, 36 chapters.
+- Stage E2 (plan, story list and 2 samples approved): two more stories per level A1–B2 in `src/reading/en-<level>-stories-more.ts`
+  (`en-a1-market`, `en-a1-school-garden`, `en-a2-snow-day`, `en-a2-new-player`, `en-b1-volunteer`, `en-b1-exchange-student`,
+  `en-b2-the-app`, `en-b2-lighthouse`; 9–12 glossed words per chapter). They come AFTER the C1 stories in `STORIES.en` (chapters 36–59),
+  so the answer places of the older chapters stay the same; each level now lists 4 stories (old first). No headword glossed in an
+  earlier story of the same level is glossed again (`e2-reading-more` checks it). Approved samples, keep word for word: "A Day at the
+  Market" chapter 1 "An Early Start" and "The Volunteer" chapter 1 "Too Many Dogs". No new storage key. English: 20 stories, 60 chapters.
 - Text marks glossed words as `[[key]]`; `glosses[key]` = `{word? (card headword), tr, pos, note?}` (8–12 per chapter, each marked
   once). Two questions per chapter, options[0] correct, then moved to `(g + 3i + 1) % 4` (g = chapter number over all English
   chapters), Turkish explanations. Types and helpers (`sentences`, `sentenceOf`, `glossNote`) in `reading-types.ts`; `stories.ts`
@@ -307,4 +313,6 @@ Reply in the language the teacher writes in (usually Turkish).
 - E1 grammar Alıştırma 2 (250 questions; plan and samples approved, teacher chose two short practices): built and tested on branch
   `e1-dilbilgisi`, backup tag `backup/before-stage-e1` (local only); merged (PR #20), deployed. Tested on the tablet and approved by the teacher.
   Site opened to students (Dec 2026).
+- E2 reading (8 more stories A1–B2, 24 chapters, 48 questions, 235 new words; plan, story list and samples approved): built and tested
+  on branch `e2-okuma`, backup tag `backup/before-stage-e2` (local only).
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
