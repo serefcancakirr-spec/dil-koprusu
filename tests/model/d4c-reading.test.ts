@@ -12,8 +12,9 @@ test('4 C1 stories, 3 chapters each, after B2; English reading is complete; ids 
   assert.deepEqual(SOURCE.map((s) => s.id), ['en-c1-interpreter', 'en-c1-algorithm', 'en-c1-restoration', 'en-c1-off-the-grid']);
   assert.ok(SOURCE.every((s) => s.level === 'C1' && s.chapters.length === 3 && s.title && s.summary));
   assert.deepEqual(readingLevels('en'), ['A1', 'A2', 'B1', 'B2', 'C1']);
-  assert.equal(STORIES.en.length, 12);
-  assert.equal(STORIES.en.reduce((n, s) => n + s.chapters.length, 0), 36);
+  // Stage E2 adds 8 stories after these 12 (checked in e2-reading-more.test.ts).
+  assert.equal(STORIES.en.slice(0, 12).reduce((n, s) => n + s.chapters.length, 0), 36);
+  assert.deepEqual(STORIES.en[11].id, 'en-c1-off-the-grid');
   assert.deepEqual(storiesOf('en', 'C1').map((s) => s.chapters[0].id), ['en-c1-interpreter-1', 'en-c1-algorithm-1', 'en-c1-restoration-1', 'en-c1-off-the-grid-1']);
   assert.equal(defaultReadingLevel('en', 'C1'), 'C1');
   assert.equal(APP_STORAGE_KEYS.indexOf('dil-koprusu:listening:v1'), 4, 'no new key in this stage (D5a adds listening as the 5th)');
@@ -69,7 +70,7 @@ test('two questions per chapter, 4 different options, Turkish explanation; answe
       assert.ok(q.prompt.endsWith('?'), q.prompt);
     }
   }
-  for (const s of STORIES.en.slice(8)) for (const c of s.chapters) c.questions.forEach((q, i) => {
+  for (const s of STORIES.en.slice(8, 12)) for (const c of s.chapters) c.questions.forEach((q, i) => {
     const source = SOURCE.find((x) => x.id === s.id)!.chapters[c.number - 1].questions[i];
     assert.equal(q.options[q.answer], source.options[0], 'correct option moved, not changed');
     positions.set(q.answer, (positions.get(q.answer) ?? 0) + 1);

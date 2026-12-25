@@ -30,9 +30,9 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
 (async () => {
   const browser = await chromium.launch();
 
-  await check('C1 learner: tile "A1–C1 · 12 hikâye", list opens on C1 with 4 stories, five tabs in one row on a phone, no "later" note', async () => {
+  await check('C1 learner: tile "A1–C1 · 20 hikâye", list opens on C1 with 4 stories, five tabs in one row on a phone, no "later" note', async () => {
     const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('C1') } });
-    assert((await tid(page, 'reading-tile-note').innerText()) === 'A1–C1 · 12 hikâye', 'tile');
+    assert((await tid(page, 'reading-tile-note').innerText()) === 'A1–C1 · 20 hikâye', 'tile');
     await tid(page, 'section-reading').click();
     assert((await tid(page, 'reading-tab-C1').getAttribute('aria-selected')) === 'true', 'C1 selected');
     const ids = await page.locator('[data-testid^="story-en-"]').evaluateAll((els) => els.map((e) => e.dataset.testid));

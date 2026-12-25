@@ -1,0 +1,177 @@
+// Stage E2: two more English B1 stories (original texts written for Dil Köprüsü). "The Volunteer", chapter 1
+// "Too Many Dogs" is the sample the teacher approved; keep it as it is. No word glossed in an earlier B1 story is glossed again.
+import type { SourceStory } from './reading-types.ts';
+
+export const EN_B1_STORIES_MORE: SourceStory[] = [
+  {
+    id: 'en-b1-volunteer',
+    level: 'B1',
+    title: 'The Volunteer',
+    summary: 'Ahmet kış tatilinde bir hayvan barınağında gönüllü çalışıyor.',
+    chapters: [
+      {
+        title: 'Too Many Dogs',
+        paragraphs: [
+          'Ahmet had always wanted a dog, but pets were not [[allowed]] in their building. So when his teacher talked about [[volunteering]] during the winter holiday, he knew exactly what to do. On Monday morning he took two buses to the animal [[shelter]] [[on the edge of]] the city.',
+          'The moment he opened the gate, about thirty dogs started [[barking]] at once. A young woman in a muddy coat came over. “I’m Nihan. I’m [[in charge]] here,” she said, and gave him a [[bucket]] and a brush. “Today you’ll clean the [[kennels]]. It isn’t exciting, but it’s the most important job.”',
+          'By lunchtime Ahmet’s back hurt and his shoes were [[covered in]] mud. Then he saw a small grey dog sitting alone in the corner of the last kennel. It didn’t bark. It didn’t even look at him. “That’s Duman,” Nihan said quietly. “Someone [[abandoned]] him on the motorway last month. He doesn’t [[trust]] people yet.”',
+        ],
+        glosses: {
+          allowed: { word: 'allow', tr: 'izin vermek', pos: 'fiil' },
+          volunteering: { word: 'volunteer', tr: 'gönüllü çalışmak', pos: 'fiil', note: 'isim olarak: gönüllü' },
+          shelter: { tr: 'barınak', pos: 'isim' },
+          'on the edge of': { tr: '… in kenarında', pos: 'kalıp' },
+          barking: { word: 'bark', tr: 'havlamak', pos: 'fiil' },
+          'in charge': { tr: 'sorumlu, işin başında', pos: 'kalıp' },
+          bucket: { tr: 'kova', pos: 'isim' },
+          kennels: { word: 'kennel', tr: 'köpek kulübesi', pos: 'isim' },
+          'covered in': { tr: '… ile kaplı', pos: 'kalıp' },
+          abandoned: { word: 'abandon', tr: 'terk etmek', pos: 'fiil' },
+          trust: { tr: 'güvenmek', pos: 'fiil' },
+        },
+        questions: [
+          { prompt: 'Why didn’t Ahmet have a dog?', options: ['Pets weren’t allowed in their building.', 'His father was afraid of dogs.', 'Dogs were too expensive for his family.', 'He lived too far from the shelter.'],
+            explanation: 'Metnin başında “pets were not allowed in their building” deniyor: oturdukları binada evcil hayvana izin verilmiyordu.' },
+          { prompt: 'Why doesn’t Duman come near Ahmet?', options: ['Someone left him on the motorway, so he doesn’t trust people yet.', 'He is ill and very tired.', 'He only likes Nihan because he is her dog.', 'He is too old to walk.'],
+            explanation: 'Nihan, birinin Duman’ı geçen ay otoyolda terk ettiğini ve onun henüz insanlara güvenmediğini söylüyor.' },
+        ],
+      },
+      {
+        title: 'The Shy One',
+        paragraphs: [
+          'Every day that week, Ahmet went to the shelter. After cleaning the kennels, he sat outside Duman’s kennel with a book and read [[aloud]]. He didn’t try to touch him. “Let him come to you,” Nihan had told him. “Never [[force]] a frightened dog.”',
+          'On the third day, Duman came to the door of the kennel and [[sniffed]] the air. On the fourth day, he lay down next to the [[fence]], [[close enough]] to hear Ahmet’s voice. On the fifth day, Ahmet [[held out]] a piece of chicken. For a long time nothing happened. Then Duman walked over, took the chicken [[gently]] and licked Ahmet’s fingers.',
+          'Nihan was watching from the office window. “Do you know how long I’ve been trying to do that?” she said. “Two months. You have a [[gift]], Ahmet.” That evening Ahmet asked his parents the question he had asked many times. His father [[sighed]]. “Our building doesn’t allow pets. You know that.” “I know,” said Ahmet. “But I have a better [[argument]] this time.”',
+        ],
+        glosses: {
+          aloud: { tr: 'sesli olarak', pos: 'zarf' },
+          force: { tr: 'zorlamak', pos: 'fiil' },
+          sniffed: { word: 'sniff', tr: 'koklamak', pos: 'fiil' },
+          fence: { tr: 'çit, tel örgü', pos: 'isim' },
+          'close enough': { tr: 'yeterince yakın', pos: 'kalıp' },
+          'held out': { word: 'hold out', tr: 'uzatmak (elini, bir şeyi)', pos: 'kalıp' },
+          gently: { tr: 'nazikçe, yavaşça', pos: 'zarf' },
+          gift: { tr: 'yetenek; hediye', pos: 'isim' },
+          sighed: { word: 'sigh', tr: 'iç çekmek', pos: 'fiil' },
+          argument: { tr: 'gerekçe, savunma; tartışma', pos: 'isim' },
+        },
+        questions: [
+          { prompt: 'How did Ahmet make friends with Duman?', options: ['He sat near his kennel every day and read aloud without touching him.', 'He took him for long walks in the city.', 'He bought him a new bed and toys.', 'He brought his family to meet him.'],
+            explanation: 'Ahmet her gün Duman’ın kulübesinin önünde oturup sesli kitap okudu ve ona dokunmaya çalışmadı; Duman yavaş yavaş yaklaştı.' },
+          { prompt: 'Why was Nihan so pleased?', options: ['She had tried for two months to do what Ahmet did.', 'Ahmet cleaned all the kennels alone.', 'A family wanted to adopt Duman.', 'Ahmet’s parents visited the shelter.'],
+            explanation: 'Nihan “Do you know how long I’ve been trying to do that? Two months” diyor: Duman’ın elinden yemek almasını iki aydır başaramamıştı.' },
+        ],
+      },
+      {
+        title: 'Adoption Day',
+        paragraphs: [
+          'Aunt Sevgi lived ten minutes from Ahmet’s flat, in an old house with a big garden. Since her husband died, she said, the house felt too quiet. When Ahmet showed her photos of Duman, she was silent for a moment. “A dog is a big [[responsibility]],” she said. “Who will walk him every day?” “Me,” said Ahmet. “Every afternoon after school. I [[promise]].”',
+          'On the last Saturday of the holiday, Ahmet, Aunt Sevgi and Nihan [[filled in]] the [[adoption]] form. Nihan put a new [[collar]] on Duman and gave Ahmet the [[lead]]. At the gate Duman stopped and [[looked back]] at the kennels. Then he [[wagged]] his [[tail]] for the first time and jumped into Aunt Sevgi’s car.',
+          'Ahmet still goes to the shelter every Saturday. There are always new dogs [[waiting]], and some of them are shy. He knows what to do.',
+        ],
+        glosses: {
+          responsibility: { tr: 'sorumluluk', pos: 'isim' },
+          promise: { tr: 'söz vermek', pos: 'fiil' },
+          'filled in': { word: 'fill in', tr: '(form) doldurmak', pos: 'kalıp' },
+          adoption: { tr: 'sahiplenme, evlat edinme', pos: 'isim' },
+          collar: { tr: 'tasma; yaka', pos: 'isim' },
+          lead: { tr: '(köpek) kayışı', pos: 'isim' },
+          'looked back': { word: 'look back', tr: 'arkasına bakmak', pos: 'kalıp' },
+          wagged: { word: 'wag', tr: '(kuyruk) sallamak', pos: 'fiil' },
+          tail: { tr: 'kuyruk', pos: 'isim' },
+          waiting: { word: 'wait', tr: 'beklemek', pos: 'fiil' },
+        },
+        questions: [
+          { prompt: 'Who adopted Duman?', options: ['Ahmet’s Aunt Sevgi', 'Nihan', 'Ahmet’s parents', 'A family from the city centre'],
+            explanation: 'Sahiplenme formunu Sevgi Teyze doldurdu ve Duman onun arabasına bindi; bahçeli evde onunla yaşayacak.' },
+          { prompt: 'What did Duman do for the first time at the gate?', options: ['He wagged his tail.', 'He barked at Nihan.', 'He ran back to his kennel.', 'He refused to get in the car.'],
+            explanation: 'Metinde “he wagged his tail for the first time” deniyor: ilk kez kuyruğunu salladı.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'en-b1-exchange-student',
+    level: 'B1',
+    title: 'The Exchange Student',
+    summary: 'Burak’ın ailesi iki hafta İspanyol bir değişim öğrencisini ağırlıyor.',
+    chapters: [
+      {
+        title: 'Arrival',
+        paragraphs: [
+          'Burak’s school had a [[partner school]] in Valencia, and every spring some Spanish students came to İzmir for two weeks. This year Burak’s family had [[agreed]] to [[host]] one of them. Burak wasn’t sure it was a good idea. His English was OK, but he had never talked to a [[foreigner]] [[for more than]] five minutes.',
+          'At the airport he held a sign that said “Welcome, Lucía!” A tall girl with a huge [[suitcase]] smiled and waved. “Hola! I mean … hello!” she said, and they both laughed. In the car there was an [[awkward]] [[silence]]. Burak’s mother tried to help. “Are you hungry, Lucía?” Burak [[translated]]. “No, thank you,” Lucía said. “I ate on the plane.” His mother looked [[disappointed]]. She had cooked for three hours.',
+        ],
+        glosses: {
+          'partner school': { tr: 'kardeş okul', pos: 'isim' },
+          agreed: { word: 'agree', tr: 'kabul etmek, razı olmak', pos: 'fiil' },
+          host: { tr: '(misafir) ağırlamak', pos: 'fiil', note: 'isim olarak: ev sahibi' },
+          foreigner: { tr: 'yabancı (başka ülkeden biri)', pos: 'isim' },
+          'for more than': { tr: '… den fazla (süre)', pos: 'kalıp' },
+          suitcase: { tr: 'bavul', pos: 'isim' },
+          awkward: { tr: 'tuhaf, rahatsız edici, sıkıntılı', pos: 'sıfat' },
+          silence: { tr: 'sessizlik', pos: 'isim' },
+          translated: { word: 'translate', tr: 'çevirmek (dil)', pos: 'fiil' },
+          disappointed: { tr: 'hayal kırıklığına uğramış', pos: 'sıfat' },
+        },
+        questions: [
+          { prompt: 'Why wasn’t Burak sure about hosting a student?', options: ['He had never talked to a foreigner for long.', 'His house was too small.', 'He didn’t like Spain.', 'He had exams in those two weeks.'],
+            explanation: 'Metinde “he had never talked to a foreigner for more than five minutes” deniyor: bir yabancıyla hiç uzun konuşmamıştı.' },
+          { prompt: 'Why did Burak’s mother look disappointed?', options: ['She had cooked for three hours, but Lucía wasn’t hungry.', 'Lucía’s plane was late.', 'Lucía didn’t say hello to her.', 'Lucía’s suitcase was too big for the car.'],
+            explanation: 'Annesi üç saat yemek pişirmişti ama Lucía uçakta yediği için aç değildi.' },
+        ],
+      },
+      {
+        title: 'Breakfast Problems',
+        paragraphs: [
+          'The next morning Lucía came into the kitchen and stopped. The table was full: cheese, [[olives]], tomatoes, cucumbers, eggs, honey, [[jam]], simit and a big pot of tea. “Is there a party?” she asked. “No,” said Burak. “This is just breakfast.” In Spain, she told him, breakfast was usually a coffee and a piece of [[toast]].',
+          'Lucía tried a little of everything, but she didn’t touch the olives. Burak’s grandmother, who lived with them, was [[offended]]. “She doesn’t like our olives?” she asked in Turkish. Burak didn’t want to [[upset]] anyone, so he said that Lucía was full. Later he [[found out]] the [[truth]]: Lucía loved olives, but in her family people ate them in the evening, never for breakfast.',
+          'That night at dinner Lucía asked for more olives, and his grandmother [[beamed]]. Burak realised that many [[misunderstandings]] are really about different [[habits]].',
+        ],
+        glosses: {
+          olives: { word: 'olive', tr: 'zeytin', pos: 'isim' },
+          jam: { tr: 'reçel', pos: 'isim' },
+          toast: { tr: 'kızarmış ekmek', pos: 'isim' },
+          offended: { tr: 'kırılmış, gücenmiş', pos: 'sıfat' },
+          upset: { tr: 'üzmek, kırmak', pos: 'fiil' },
+          'found out': { word: 'find out', tr: 'öğrenmek, ortaya çıkarmak', pos: 'kalıp' },
+          truth: { tr: 'gerçek', pos: 'isim' },
+          beamed: { word: 'beam', tr: 'gülümseyip ışıl ışıl olmak', pos: 'fiil' },
+          misunderstandings: { word: 'misunderstanding', tr: 'yanlış anlama', pos: 'isim' },
+          habits: { word: 'habit', tr: 'alışkanlık', pos: 'isim' },
+        },
+        questions: [
+          { prompt: 'What did Lucía usually have for breakfast in Spain?', options: ['A coffee and a piece of toast', 'Eggs, cheese and olives', 'Nothing at all', 'Bread with honey and tea'],
+            explanation: 'Lucía, İspanya’da kahvaltının genellikle bir kahve ve bir dilim kızarmış ekmek olduğunu anlatıyor.' },
+          { prompt: 'Why didn’t Lucía eat the olives at breakfast?', options: ['In her family people eat olives in the evening, not in the morning.', 'She doesn’t like olives.', 'She was already full.', 'She is allergic to olives.'],
+            explanation: 'Burak gerçeği sonra öğreniyor: Lucía zeytini çok seviyor ama ailesinde zeytin kahvaltıda değil, akşam yeniyor.' },
+        ],
+      },
+      {
+        title: 'Goodbye at the Station',
+        paragraphs: [
+          'The two weeks [[went by]] quickly. Burak showed Lucía the old city, they took the [[ferry]] across the [[bay]], and she taught him how to make a real Spanish [[omelette]]. She even learned to say “Kolay gelsin” to shopkeepers, which always made them smile.',
+          'On the last morning, the whole family went with her to the train station, where her group was meeting. Burak’s grandmother gave her a jar of olives [[wrapped]] in three plastic bags. “For the evening,” she said, and everybody laughed. Lucía hugged them all. “Next summer you have to come to Valencia,” she told Burak. “My family will make you eat dinner at ten o’clock at night.”',
+          'As the train [[pulled out of]] the station, Burak was surprised to feel a [[lump in his throat]]. Two weeks ago Lucía had been a [[stranger]]. Now she [[felt like]] a cousin.',
+        ],
+        glosses: {
+          'went by': { word: 'go by', tr: '(zaman) geçmek', pos: 'kalıp' },
+          ferry: { tr: 'vapur, feribot', pos: 'isim' },
+          bay: { tr: 'körfez', pos: 'isim' },
+          omelette: { tr: 'omlet', pos: 'isim' },
+          wrapped: { word: 'wrap', tr: 'sarmak, paketlemek', pos: 'fiil' },
+          'pulled out of': { word: 'pull out of', tr: '(tren) … den ayrılmak', pos: 'kalıp' },
+          'lump in his throat': { word: 'a lump in your throat', tr: 'boğazında bir düğüm (ağlayacak gibi olmak)', pos: 'kalıp' },
+          stranger: { tr: 'tanımadığın biri, yabancı', pos: 'isim' },
+          'felt like': { word: 'feel like', tr: '… gibi gelmek', pos: 'kalıp' },
+        },
+        questions: [
+          { prompt: 'What did Lucía teach Burak?', options: ['How to make a Spanish omelette', 'How to speak Spanish', 'How to take the ferry', 'How to make Turkish tea'],
+            explanation: 'Metinde “she taught him how to make a real Spanish omelette” deniyor: ona gerçek bir İspanyol omleti yapmayı öğretti.' },
+          { prompt: 'How did Burak feel when the train left?', options: ['Sad, because Lucía now felt like family', 'Relieved, because he was tired', 'Angry, because she forgot the olives', 'Bored, because the station was crowded'],
+            explanation: 'Boğazında bir düğüm hissetti: iki hafta önce yabancı olan Lucía artık bir kuzen gibiydi.' },
+        ],
+      },
+    ],
+  },
+];

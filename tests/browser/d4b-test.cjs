@@ -35,12 +35,12 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
     await tid(page, 'section-reading').click();
     assert((await tid(page, 'reading-tab-B2').getAttribute('aria-selected')) === 'true', 'B2 selected');
     const ids = await page.locator('[data-testid^="story-en-"]').evaluateAll((els) => els.map((e) => e.dataset.testid));
-    assert(ids.join() === 'story-en-b2-viral-video,story-en-b2-debate', ids.join());
+    assert(ids.join() === 'story-en-b2-viral-video,story-en-b2-debate,story-en-b2-the-app,story-en-b2-lighthouse', ids.join());
     const tabs = await page.locator('[role="tab"]').evaluateAll((els) => els.map((e) => e.getBoundingClientRect()));
     assert(tabs.length >= 4 && new Set(tabs.map((r) => Math.round(r.top))).size === 1, 'one row'); // D4c adds C1
     await tid(page, 'reading-tab-B1').click();
     const b1 = await page.locator('[data-testid^="story-en-"]').evaluateAll((els) => els.map((e) => e.dataset.testid));
-    assert(b1.join() === 'story-en-b1-last-bus,story-en-b1-summer-job', b1.join());
+    assert(b1.join() === 'story-en-b1-last-bus,story-en-b1-summer-job,story-en-b1-volunteer,story-en-b1-exchange-student', b1.join());
     assert(await saved(page, READING) === null && await saved(page, WORDS) === null, 'a visit saves nothing');
     await context.close();
   });
@@ -90,7 +90,9 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
     let count = 0;
     for (const level of ['B1', 'B2']) {
       await tid(page, `reading-tab-${level}`).click();
-      const chapters = await page.locator('[data-testid^="chapter-en-"]').evaluateAll((els) => els.map((e) => e.dataset.testid));
+      // Stage E2 stories have their own test (e2-test); this one checks the four D4b stories.
+      const chapters = (await page.locator('[data-testid^="chapter-en-"]').evaluateAll((els) => els.map((e) => e.dataset.testid)))
+        .filter((ch) => /^chapter-en-b[12]-(last-bus|summer-job|viral-video|debate)-/.test(ch));
       for (const ch of chapters) {
         count += 1;
         await tid(page, ch).click();

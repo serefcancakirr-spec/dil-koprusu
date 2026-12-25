@@ -15,7 +15,7 @@ test('4 stories (2 B1, 2 B2), 3 chapters each, after A1–A2; ids are saved, nev
   assert.ok(SOURCE.every((s) => s.chapters.length === 3 && s.title && s.summary));
   assert.deepEqual(readingLevels('en').slice(0, 4), ['A1', 'A2', 'B1', 'B2']); // D4c adds C1
   assert.deepEqual(STORIES.en.slice(4, 8).map((s) => s.id), SOURCE.map((s) => s.id));
-  assert.deepEqual(storiesOf('en', 'B2').map((s) => s.chapters[2].id), ['en-b2-viral-video-3', 'en-b2-debate-3']);
+  assert.deepEqual(storiesOf('en', 'B2').slice(0, 2).map((s) => s.chapters[2].id), ['en-b2-viral-video-3', 'en-b2-debate-3']);
   assert.equal(defaultReadingLevel('en', 'B2'), 'B2');
   assert.equal(defaultReadingLevel('en', 'B1'), 'B1');
   assert.equal(APP_STORAGE_KEYS.indexOf('dil-koprusu:listening:v1'), 4, 'no new key in this stage (D5a adds listening as the 5th)');

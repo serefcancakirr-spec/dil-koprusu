@@ -5,6 +5,10 @@ import { EN_A2_STORIES } from './en-a2-stories.ts';
 import { EN_B1_STORIES } from './en-b1-stories.ts';
 import { EN_B2_STORIES } from './en-b2-stories.ts';
 import { EN_C1_STORIES } from './en-c1-stories.ts';
+import { EN_A1_STORIES_MORE } from './en-a1-stories-more.ts';
+import { EN_A2_STORIES_MORE } from './en-a2-stories-more.ts';
+import { EN_B1_STORIES_MORE } from './en-b1-stories-more.ts';
+import { EN_B2_STORIES_MORE } from './en-b2-stories-more.ts';
 import { arrangeStory, sentenceOf, type Chapter, type Gloss, type SourceStory, type Story } from './reading-types.ts';
 import { trackById } from '../listening/listening.ts';
 import { lineSentences } from '../listening/listening-types.ts';
@@ -19,7 +23,11 @@ function arrangeAll(stories: SourceStory[]): Story[] {
 }
 
 export const STORIES: Record<LanguageId, Story[]> = {
-  en: arrangeAll([...EN_A1_STORIES, ...EN_A2_STORIES, ...EN_B1_STORIES, ...EN_B2_STORIES, ...EN_C1_STORIES]),
+  // Stage E2 stories come after the C1 stories so the answer places of the older chapters stay the same.
+  en: arrangeAll([
+    ...EN_A1_STORIES, ...EN_A2_STORIES, ...EN_B1_STORIES, ...EN_B2_STORIES, ...EN_C1_STORIES,
+    ...EN_A1_STORIES_MORE, ...EN_A2_STORIES_MORE, ...EN_B1_STORIES_MORE, ...EN_B2_STORIES_MORE,
+  ]),
   de: [],
 };
 

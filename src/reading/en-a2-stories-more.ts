@@ -1,0 +1,175 @@
+// Stage E2: two more English A2 stories (original texts written for Dil Köprüsü). No word glossed in an earlier A2 story
+// is glossed again.
+import type { SourceStory } from './reading-types.ts';
+
+export const EN_A2_STORIES_MORE: SourceStory[] = [
+  {
+    id: 'en-a2-snow-day',
+    level: 'A2',
+    title: 'Snow Day',
+    summary: 'Kar yüzünden okullar tatil; iki kardeş yaşlı komşuları Ayten Hanım’a yardım ediyor.',
+    chapters: [
+      {
+        title: 'No School Today',
+        paragraphs: [
+          'When Defne woke up on Tuesday, her room was very bright. She looked out of the window. Everything was white! It [[snowed]] all night, and the cars were under [[thick]] snow. Then her mother came in with her phone. “No school today,” she said. “The roads are too [[dangerous]].”',
+          'Defne and her little brother Emir [[put on]] their coats, [[gloves]] and [[scarves]] and ran outside. They made a big [[snowman]] with a carrot nose. Soon all the children in the street were outside, laughing and [[shouting]].',
+          'Then Defne looked at the house [[across]] the road. Mrs Ayten’s house was quiet, and there were no [[footprints]] in front of her door. “That’s strange,” Defne thought.',
+        ],
+        glosses: {
+          snowed: { word: 'snow', tr: 'kar yağmak', pos: 'fiil', note: 'isim olarak: kar' },
+          thick: { tr: 'kalın', pos: 'sıfat' },
+          dangerous: { tr: 'tehlikeli', pos: 'sıfat' },
+          'put on': { tr: 'giymek, takmak', pos: 'kalıp' },
+          gloves: { word: 'glove', tr: 'eldiven', pos: 'isim' },
+          scarves: { word: 'scarf', tr: 'atkı', pos: 'isim', note: 'çoğulu: scarves' },
+          snowman: { tr: 'kardan adam', pos: 'isim' },
+          shouting: { word: 'shout', tr: 'bağırmak', pos: 'fiil' },
+          across: { tr: '(yolun) karşısında', pos: 'edat' },
+          footprints: { word: 'footprint', tr: 'ayak izi', pos: 'isim' },
+        },
+        questions: [
+          { prompt: 'Why was there no school on Tuesday?', options: ['The roads were too dangerous because of the snow.', 'The teachers were ill.', 'It was a national holiday.', 'The school had no heating.'],
+            explanation: 'Annesi “No school today. The roads are too dangerous” diyor: bütün gece kar yağdığı için yollar tehlikeli.' },
+          { prompt: 'What did Defne notice about Mrs Ayten’s house?', options: ['There were no footprints in front of her door.', 'Her door was open.', 'There was a snowman in her garden.', 'All her lights were on.'],
+            explanation: 'Metinde “there were no footprints in front of her door” deniyor: kapısının önünde hiç ayak izi yoktu, yani kimse çıkmamıştı.' },
+        ],
+      },
+      {
+        title: 'The Door Is Closed',
+        paragraphs: [
+          'Mrs Ayten was eighty-two and lived alone. Every morning she went to the bakery for fresh bread. But today there were no footprints. Defne and Emir crossed the road and [[rang]] the [[doorbell]]. Nobody answered. Defne rang again. Then they heard a [[weak]] voice: “I’m here, children. I’m all right, but I can’t open the door.”',
+          'There was a lot of snow [[against]] the door, and it was too [[heavy]] for her. “Don’t [[worry]]!” Emir shouted. They ran home and came back with their father and two [[shovels]]. For twenty minutes they moved the snow away from the door. [[Finally]] the door opened. Mrs Ayten was in her [[dressing gown]], and she looked very cold. “There is no bread and no milk in the house,” she said [[quietly]].',
+        ],
+        glosses: {
+          rang: { word: 'ring', tr: '(zil) çalmak', pos: 'fiil', note: 'geçmişi: rang' },
+          doorbell: { tr: 'kapı zili', pos: 'isim' },
+          weak: { tr: 'zayıf, cılız', pos: 'sıfat' },
+          against: { tr: '… e dayalı, … e karşı', pos: 'edat' },
+          heavy: { tr: 'ağır', pos: 'sıfat' },
+          worry: { tr: 'endişelenmek', pos: 'fiil' },
+          shovels: { word: 'shovel', tr: 'kürek (kar, toprak için)', pos: 'isim' },
+          Finally: { word: 'finally', tr: 'sonunda', pos: 'zarf' },
+          'dressing gown': { tr: 'sabahlık', pos: 'isim' },
+          quietly: { tr: 'sessizce, alçak sesle', pos: 'zarf' },
+        },
+        questions: [
+          { prompt: 'Why couldn’t Mrs Ayten open the door?', options: ['The snow against the door was too heavy for her.', 'She lost her keys.', 'She was asleep.', 'The doorbell didn’t work.'],
+            explanation: 'Kapının önünde çok kar vardı ve onun için fazla ağırdı: “it was too heavy for her”.' },
+          { prompt: 'What did Defne and Emir bring back from home?', options: ['Their father and two shovels', 'Bread and milk', 'A doctor', 'Hot tea and blankets'],
+            explanation: 'Eve koşup babaları ve iki kürekle geri dönüyorlar: “came back with their father and two shovels”.' },
+        ],
+      },
+      {
+        title: 'Hot Soup',
+        paragraphs: [
+          'Defne’s mother made a big [[pot]] of [[lentil soup]], and the children took it across the road with fresh bread and a [[jar]] of [[honey]]. Mrs Ayten sat by the [[heater]] and ate [[slowly]]. “This is the best soup in the world,” she said. Then she told them about the winter of 1987, when the snow was [[as high as]] the windows.',
+          'For the next three days the snow didn’t [[melt]]. Every morning Defne and Emir went to the shop for Mrs Ayten. On Friday the schools opened again, but the children didn’t [[forget]] her. Now they visit her every Saturday, and she always has a story and a plate of [[homemade]] biscuits for them.',
+        ],
+        glosses: {
+          pot: { tr: 'tencere', pos: 'isim' },
+          'lentil soup': { tr: 'mercimek çorbası', pos: 'isim' },
+          jar: { tr: 'kavanoz', pos: 'isim' },
+          honey: { tr: 'bal', pos: 'isim' },
+          heater: { tr: 'soba, ısıtıcı', pos: 'isim' },
+          slowly: { tr: 'yavaşça', pos: 'zarf' },
+          'as high as': { tr: '… kadar yüksek', pos: 'kalıp' },
+          melt: { tr: 'erimek', pos: 'fiil' },
+          forget: { tr: 'unutmak', pos: 'fiil' },
+          homemade: { tr: 'ev yapımı', pos: 'sıfat' },
+        },
+        questions: [
+          { prompt: 'What did Mrs Ayten talk about while she was eating?', options: ['The winter of 1987', 'Her school days', 'Her favourite recipe', 'Her grandchildren in Ankara'],
+            explanation: 'Çorbasını içerken çocuklara 1987 kışını, karın pencerelere kadar yükseldiği zamanı anlatıyor.' },
+          { prompt: 'What do Defne and Emir do now?', options: ['They visit Mrs Ayten every Saturday.', 'They make soup every day.', 'They clear the roads every winter.', 'They buy bread for the whole street.'],
+            explanation: 'Metnin sonunda “Now they visit her every Saturday” deniyor: artık her cumartesi Ayten Hanım’ı ziyaret ediyorlar.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'en-a2-new-player',
+    level: 'A2',
+    title: 'The New Player',
+    summary: 'Selin okulun futbol takımına girmek istiyor.',
+    chapters: [
+      {
+        title: 'Only Boys?',
+        paragraphs: [
+          'Selin loved football. She played every afternoon in the park with her [[cousin]] Kaan, and she was faster than [[most of]] the boys in her class. One day she saw a note on the school [[noticeboard]]: “School football team. [[Trials]] on Thursday at four o’clock.”',
+          'At lunch she told her friends. “But the team is only boys,” said Burcu. “Is that a rule?” asked Selin. Nobody knew. So after lunch Selin went to Mr Doğan, the [[PE teacher]]. “Can girls [[try out]] for the team?” she asked. Mr Doğan looked surprised [[for a second]]. Then he smiled. “Of course. The team is for the best players, not only for boys. [[See you]] on Thursday, and bring your [[trainers]].”',
+        ],
+        glosses: {
+          cousin: { tr: 'kuzen', pos: 'isim' },
+          'most of': { tr: '… nin çoğu', pos: 'kalıp' },
+          noticeboard: { tr: 'duyuru panosu', pos: 'isim' },
+          Trials: { word: 'trial', tr: 'seçme, deneme (takım için)', pos: 'isim' },
+          'PE teacher': { word: 'physical education teacher', tr: 'beden eğitimi öğretmeni', pos: 'isim', note: 'kısaca: PE teacher' },
+          'try out': { tr: '(takım için) seçmelere katılmak', pos: 'kalıp' },
+          'for a second': { tr: 'bir an, bir saniyeliğine', pos: 'kalıp' },
+          'See you': { word: 'see you', tr: 'görüşürüz', pos: 'kalıp' },
+          trainers: { word: 'trainer', tr: 'spor ayakkabısı', pos: 'isim', note: 'genelde çoğul: trainers' },
+        },
+        questions: [
+          { prompt: 'Where did Selin see the news about the trials?', options: ['On the school noticeboard', 'In the park', 'On her phone', 'In a newspaper'],
+            explanation: 'Metinde “she saw a note on the school noticeboard” deniyor: haberi okulun duyuru panosunda gördü.' },
+          { prompt: 'What did Mr Doğan say?', options: ['Girls can try out for the team.', 'Only boys can play in the team.', 'Selin is too young for the team.', 'The trials are on Friday.'],
+            explanation: 'Öğretmen “Of course. The team is for the best players, not only for boys” diyor: kızlar da seçmelere katılabilir.' },
+        ],
+      },
+      {
+        title: 'Training in the Rain',
+        paragraphs: [
+          'On Thursday it was raining hard. Twenty boys and one girl were on the [[pitch]]. Some of the boys [[whispered]] and laughed when they saw Selin. She [[ignored]] them and [[tied]] her shoes.',
+          'Mr Doğan [[blew]] his [[whistle]]. First they ran ten [[laps]]. Then they passed the ball in pairs, and after that they played a short game. Selin [[slipped]] in the [[mud]] twice, but she got up every time. In the last minute she got the ball, ran [[past]] two players and [[scored]]. The boys stopped laughing.',
+          'After training, Mr Doğan read the names of the new players. The last name was “Selin Arslan”.',
+        ],
+        glosses: {
+          pitch: { tr: '(futbol) sahası', pos: 'isim' },
+          whispered: { word: 'whisper', tr: 'fısıldamak', pos: 'fiil' },
+          ignored: { word: 'ignore', tr: 'aldırmamak, görmezden gelmek', pos: 'fiil' },
+          tied: { word: 'tie', tr: 'bağlamak', pos: 'fiil' },
+          blew: { word: 'blow', tr: '(düdük) çalmak, üflemek', pos: 'fiil', note: 'geçmişi: blew' },
+          whistle: { tr: 'düdük', pos: 'isim' },
+          laps: { word: 'lap', tr: 'tur (koşu)', pos: 'isim' },
+          slipped: { word: 'slip', tr: 'kaymak', pos: 'fiil' },
+          mud: { tr: 'çamur', pos: 'isim' },
+          past: { tr: '(… in) yanından geçerek', pos: 'edat' },
+          scored: { word: 'score', tr: 'gol atmak, sayı yapmak', pos: 'fiil' },
+        },
+        questions: [
+          { prompt: 'What did some boys do when they saw Selin?', options: ['They whispered and laughed.', 'They left the pitch.', 'They gave her the ball.', 'They clapped for her.'],
+            explanation: 'Metinde “Some of the boys whispered and laughed when they saw Selin” deniyor: bazı çocuklar fısıldaşıp güldüler.' },
+          { prompt: 'What happened in the last minute of the game?', options: ['Selin scored a goal.', 'Selin fell and hurt her leg.', 'The game stopped because of the rain.', 'Mr Doğan scored a goal.'],
+            explanation: 'Son dakikada Selin topu alıyor, iki oyuncuyu geçiyor ve gol atıyor: “ran past two players and scored”.' },
+        ],
+      },
+      {
+        title: 'The First Match',
+        paragraphs: [
+          'Two weeks later the team played its first match against another school. Selin was [[on the bench]] for the first [[half]]. The score was 0–0, and the other team was strong. In the second half Mr Doğan looked at her. “Selin, you’re on!”',
+          'Her heart was [[beating]] fast. Ten minutes later, Kerem [[kicked]] a long ball. Selin ran, stopped the ball and shot. The [[goalkeeper]] [[dived]], but the ball went into the corner of the [[net]]. 1–0! At the end of the match, the same boys who laughed at her on the first day [[lifted]] her onto their [[shoulders]]. In the [[stands]], her cousin Kaan was [[cheering]] louder than anyone.',
+        ],
+        glosses: {
+          'on the bench': { tr: 'yedek kulübesinde', pos: 'kalıp' },
+          half: { tr: '(maçın) yarısı, devre', pos: 'isim' },
+          beating: { word: 'beat', tr: '(kalp) atmak', pos: 'fiil' },
+          kicked: { word: 'kick', tr: 'tekme atmak, (topa) vurmak', pos: 'fiil' },
+          goalkeeper: { tr: 'kaleci', pos: 'isim' },
+          dived: { word: 'dive', tr: 'atlamak, dalış yapmak', pos: 'fiil' },
+          net: { tr: '(kale) ağı', pos: 'isim' },
+          lifted: { word: 'lift', tr: 'kaldırmak', pos: 'fiil' },
+          shoulders: { word: 'shoulder', tr: 'omuz', pos: 'isim' },
+          stands: { word: 'stand', tr: 'tribün', pos: 'isim', note: 'genelde çoğul: the stands' },
+          cheering: { word: 'cheer', tr: 'tezahürat yapmak', pos: 'fiil' },
+        },
+        questions: [
+          { prompt: 'When did Selin start playing in the match?', options: ['In the second half', 'At the start of the match', 'In the last minute', 'She didn’t play at all.'],
+            explanation: 'İlk yarıda yedek kulübesindeydi; ikinci yarıda öğretmen “Selin, you’re on!” diyerek onu oyuna aldı.' },
+          { prompt: 'Who lifted Selin onto their shoulders?', options: ['The boys who laughed at her on the first day', 'Her cousin Kaan', 'Mr Doğan', 'Players from the other team'],
+            explanation: 'Maçın sonunda ilk gün ona gülen çocuklar onu omuzlarına aldı. Kuzeni Kaan tribündeydi.' },
+        ],
+      },
+    ],
+  },
+];
