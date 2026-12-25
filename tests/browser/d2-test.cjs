@@ -35,20 +35,20 @@ const saved = (page) => page.evaluate((k) => localStorage.getItem(k), KEY);
     await context.close();
   });
 
-  await check('placement test: the approved sample (A1 4, A2 4, B1 3, B2 1) → B1, C1 "sorulmadı", saved with the date', async () => {
+  await check('placement test (30 questions since E4): A1 6, A2 6, B1 4, B2 2 → B1, C1 "sorulmadı", saved with the date', async () => {
     const { context, page } = await open(browser);
     await tid(page, 'button-language-en').click();
     await tid(page, 'button-start-test').click();
-    assert((await tid(page, 'question-counter').innerText()).includes('Soru 1 / 20 · A1'), 'counter');
+    assert((await tid(page, 'question-counter').innerText()).includes('Soru 1 / 30 · A1'), 'counter');
     assert(await tid(page, 'button-next').isDisabled(), 'next disabled before choosing');
-    await answerTest(page, [4, 4, 3, 1]);
+    await answerTest(page, [6, 6, 4, 2]);
     await page.waitForSelector('[data-testid="placement-result"]');
     assert((await tid(page, 'result-hero').innerText()).includes('Önerilen seviyen: B1'), 'level');
-    assert((await tid(page, 'result-row-B1').innerText()).includes('3 / 4'), 'B1 row');
+    assert((await tid(page, 'result-row-B1').innerText()).includes('4 / 6 ✓'), 'B1 row');
     assert((await tid(page, 'result-row-C1').innerText()).includes('sorulmadı'), 'C1 row');
-    assert((await tid(page, 'result-rule').innerText()).includes('B2’de 1 doğru olduğu için test burada bitti'), 'rule');
+    assert((await tid(page, 'result-rule').innerText()).includes('6 sorudan en az 4’ü') && (await tid(page, 'result-rule').innerText()).includes('B2’de 2 doğru olduğu için test burada bitti'), 'rule');
     const p = JSON.parse(await saved(page));
-    assert(JSON.stringify(p.languages.en) === JSON.stringify({ level: 'B1', source: 'test', testedAt: '2026-12-12', counts: [4, 4, 3, 1, null] }), JSON.stringify(p));
+    assert(JSON.stringify(p.languages.en) === JSON.stringify({ level: 'B1', source: 'test', testedAt: '2026-12-12', counts: [6, 6, 4, 2, null] }), JSON.stringify(p));
     await tid(page, 'button-result-start').click();
     assert((await tid(page, 'roadmap-step-B1').getAttribute('data-state')) === 'now', 'road map B1 now');
     assert((await tid(page, 'roadmap-step-A2').getAttribute('data-state')) === 'done', 'A2 done');
@@ -56,11 +56,11 @@ const saved = (page) => page.evaluate((k) => localStorage.getItem(k), KEY);
     await context.close();
   });
 
-  await check('all correct → C1 after 20 questions; "Bilmiyorum" everywhere → A1 after 4', async () => {
+  await check('all correct → C1 after 30 questions; "Bilmiyorum" everywhere → A1 after 6', async () => {
     let { context, page } = await open(browser);
     await tid(page, 'button-language-en').click();
     await tid(page, 'button-start-test').click();
-    await answerTest(page, [4, 4, 4, 4, 4]);
+    await answerTest(page, [6, 6, 6, 6, 6]);
     assert((await tid(page, 'result-hero').innerText()).includes('C1'), 'C1');
     await context.close();
     ({ context, page } = await open(browser));
@@ -155,7 +155,7 @@ const saved = (page) => page.evaluate((k) => localStorage.getItem(k), KEY);
       await look('quit');
       await tid(page, 'button-quit-yes').click();
       await tid(page, 'button-start-test').click();
-      await answerTest(page, [4, 4, 3, 1]);
+      await answerTest(page, [6, 6, 4, 2]);
       await look('result');
       await tid(page, 'button-result-pick').click();
       await look('picker');

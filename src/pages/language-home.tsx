@@ -77,7 +77,7 @@ export function LanguageHome({ language, progress, onTest, onPick, onStartA1, on
           text={`Seviyen ${progress.level} (${SOURCE_TEXT[progress.source]}${progress.testedAt ? `, ${turkishDate(progress.testedAt)}` : ''}).`}
         />
       ) : (
-        <Hero pose="point" title={`${language.hello} Önce seviyeni bulalım.`} text={testOpen ? 'Yaklaşık 10 dakikalık bir test, süre yok. İstersen seviyeni kendin de seçebilirsin.' : 'Seviyeni kendin seçebilir ya da A1’den başlayabilirsin.'} />
+        <Hero pose="point" title={`${language.hello} Önce seviyeni bulalım.`} text={testOpen ? 'Yaklaşık 15 dakikalık bir test, süre yok. İstersen seviyeni kendin de seçebilirsin.' : 'Seviyeni kendin seçebilir ya da A1’den başlayabilirsin.'} />
       )}
 
       {!progress && (

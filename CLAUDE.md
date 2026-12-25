@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 163/163; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 177/177; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -208,8 +208,12 @@ Reply in the language the teacher writes in (usually Turkish).
   `qrcode` 1.5.4 (MIT, loaded only for printing). No school or student names. No new storage key.
 - Domain: see "Website" (dil-koprusu.com.tr since 24 Dec 2026); the QR code follows the address by itself.
 
-## Placement test (Stage D2)
-- `src/placement/placement-en.ts` and `placement-de.ts`: 20 original questions each, 4 per level A1–C1 (grammar, vocabulary,
+## Placement test (Stage D2; English 30 questions since Stage E4)
+- Stage E4 (teacher approved the 10 new questions and chose "6'da 4"): English has 30 questions, 6 per level (questions 5–6 of
+  each level are new, ids `en-<level>-5/6`; every level 2 grammar, 2 vocabulary, 2 reading). Rules follow the questions per level
+  (`rulesFor`/`rulesOf`): 6 → pass 4+, stop below 3; 4 (German, still hidden, 20 questions) → pass 3+, stop below 2. Saved counts
+  may be 0–6 (`MAX_PER_LEVEL`, same shape; older results out of 4 stay readable). Intro says "Yaklaşık 15 dakikalık".
+- `src/placement/placement-en.ts` and `placement-de.ts`: D2 wrote 20 original questions each, 4 per level A1–C1 (grammar, vocabulary,
   reading), prompts in the language, instructions and explanations in Turkish, `options[0]` correct (moved to A–D by `arrange`,
   5 answers on each letter). Explanations never name an option by its letter. Five English ones were the approved samples;
   the teacher (English teacher) approved them. German stays HIDDEN (`PLACEMENT_PUBLISHED.de = false`) until a German teacher
@@ -328,5 +332,7 @@ Reply in the language the teacher writes in (usually Turkish).
   merged (PR #22), deployed. Tested on the tablet and approved by the teacher.
   E3b (8 tracks B2–C1, 16 recordings; 2 recorded samples approved): built and tested, backup tag `backup/before-stage-e3b`
   (local only); merged (PR #23), deployed. Tested on the tablet and approved by the teacher.
+- E4 (English placement test 30 questions; 10 new questions approved, teacher chose 4 of 6 to pass a level): built and tested on branch
+  `e4-seviye-testi`, backup tag `backup/before-stage-e4` (local only).
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.

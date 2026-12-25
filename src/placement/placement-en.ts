@@ -1,4 +1,5 @@
-// English placement test: 20 original questions written for Dil Köprüsü (Stage D2), 4 per level A1–C1.
+// English placement test: 30 original questions written for Dil Köprüsü, 6 per level A1–C1 (Stage D2: 1–4 of each level;
+// Stage E4: 5–6, all ten shown to the teacher and approved). Each level: 2 grammar, 2 vocabulary, 2 reading.
 // Prompts in English, instructions and explanations in Turkish. options[0] is the correct answer.
 // The A1, A2 (2nd), B1 (1st), B2 (1st) and C1 (1st) questions were shown to the teacher (an English teacher) as samples and approved.
 import type { SourceQuestion } from './placement-model.ts';
@@ -20,6 +21,13 @@ export const PLACEMENT_EN: SourceQuestion[] = [
   { id: 'en-a1-4', level: 'A1', skill: 'reading', instruction: READ, text: 'Tom is ten years old. His sister Anna is six.',
     prompt: 'Who is older?', options: ['Tom', 'Anna', 'They are the same age.', 'The text doesn’t say.'],
     explanation: 'Tom on, Anna altı yaşında; daha büyük (older) olan Tom.' },
+  { id: 'en-a1-5', level: 'A1', skill: 'vocabulary', instruction: FILL, prompt: 'My grandmother is my mother’s ____.',
+    options: ['mother', 'sister', 'daughter', 'aunt'],
+    explanation: 'Büyükanne, annenin annesidir (mother). “sister” annenin kız kardeşi, yani teyze olur; “daughter” kız çocuk, “aunt” teyze/hala demektir.' },
+  { id: 'en-a1-6', level: 'A1', skill: 'reading', instruction: READ,
+    text: 'Hi! I’m Lena. I get up at seven. I have breakfast with my family, and then I go to school by bus.',
+    prompt: 'How does Lena go to school?', options: ['By bus', 'On foot', 'By car', 'By bike'],
+    explanation: 'Lena “I go to school by bus” diyor: okula otobüsle gidiyor.' },
   // A2
   { id: 'en-a2-1', level: 'A2', skill: 'grammar', instruction: FILL, prompt: 'We ____ to the cinema last Saturday.',
     options: ['went', 'go', 'have gone', 'are going'],
@@ -34,6 +42,13 @@ export const PLACEMENT_EN: SourceQuestion[] = [
     text: 'LIBRARY: Closed on Sundays. On Saturdays we open at 10 a.m. and close at 2 p.m.',
     prompt: 'When can you visit the library on a Saturday afternoon?', options: ['At 1 p.m.', 'At 3 p.m.', 'At 5 p.m.', 'You can’t visit on Saturdays.'],
     explanation: 'Cumartesi kütüphane 10:00–14:00 açık. Öğleden sonra yalnızca 13:00 bu aralıkta.' },
+  { id: 'en-a2-5', level: 'A2', skill: 'vocabulary', instruction: FILL, prompt: 'The train was ____, so we waited on the platform for forty minutes.',
+    options: ['delayed', 'crowded', 'expensive', 'comfortable'],
+    explanation: 'Peronda kırk dakika beklemelerinin nedeni trenin gecikmesidir (delayed). Kalabalık, pahalı ya da rahat olması beklemeyi açıklamaz.' },
+  { id: 'en-a2-6', level: 'A2', skill: 'reading', instruction: READ,
+    text: 'SWIMMING POOL – Children under 8 must swim with an adult. Please take a shower before you swim.',
+    prompt: 'Who can swim without an adult?', options: ['A ten-year-old child', 'A five-year-old child', 'Any child after a shower', 'Nobody'],
+    explanation: 'Yalnızca 8 yaşından küçük çocuklar bir yetişkinle yüzmek zorunda. On yaşındaki bir çocuk tek başına yüzebilir; duş kuralı bunu değiştirmez.' },
   // B1
   { id: 'en-b1-1', level: 'B1', skill: 'vocabulary', instruction: FILL, prompt: 'The museum was so crowded that we could hardly ____ the paintings.',
     options: ['see', 'look', 'watch', 'seem'],
@@ -48,6 +63,13 @@ export const PLACEMENT_EN: SourceQuestion[] = [
     text: 'Hi Sam, thanks for the invitation! I’d love to come to your barbecue, but I’m working until six on Saturday. Is it OK if I come a bit later?',
     prompt: 'What does the writer want to do?', options: ['Arrive late at the barbecue', 'Cancel the barbecue', 'Work on Sunday instead', 'Invite Sam to dinner'],
     explanation: 'Yazar cumartesi altıya kadar çalıştığını söylüyor ve “biraz geç gelsem olur mu?” diye soruyor: partiye geç gelmek istiyor.' },
+  { id: 'en-b1-5', level: 'B1', skill: 'vocabulary', instruction: FILL, prompt: 'I’d like to ____ this jacket. It’s too small, and I still have the receipt.',
+    options: ['return', 'borrow', 'lend', 'rent'],
+    explanation: 'Fişi olan, küçük gelen bir ceketi mağazaya geri vermek “return” ile anlatılır. “borrow” ödünç almak, “lend” ödünç vermek, “rent” kiralamak demektir.' },
+  { id: 'en-b1-6', level: 'B1', skill: 'reading', instruction: READ,
+    text: 'Dear customers, from 1 March our shop will close at 6 p.m. instead of 8 p.m. on weekdays. Weekend opening hours will stay the same, and you can still order online at any time.',
+    prompt: 'What is changing?', options: ['The shop will close earlier on weekdays.', 'The shop will be closed at weekends.', 'Online orders will stop.', 'The shop will open later every day.'],
+    explanation: 'Hafta içi kapanış saati 20:00’den 18:00’e çekiliyor. Hafta sonu saatleri ve internetten sipariş aynı kalıyor.' },
   // B2
   { id: 'en-b2-1', level: 'B2', skill: 'grammar', instruction: FILL, prompt: 'If I ____ about the traffic, I would have left earlier.',
     options: ['had known', 'knew', 'have known', 'would know'],
@@ -62,6 +84,13 @@ export const PLACEMENT_EN: SourceQuestion[] = [
     text: 'Although remote work offers flexibility, many employees report that the boundary between their professional and personal lives has become increasingly blurred.',
     prompt: 'What problem does the sentence describe?', options: ['Work and private life are harder to keep apart.', 'Employees have less flexibility.', 'Offices have become too crowded.', 'Employees prefer working in the office.'],
     explanation: '“the boundary … has become increasingly blurred” iş ile özel hayat arasındaki sınırın giderek bulanıklaştığını, yani ikisini ayırmanın zorlaştığını söylüyor.' },
+  { id: 'en-b2-5', level: 'B2', skill: 'vocabulary', instruction: FILL, prompt: 'After months of negotiations, the two sides finally ____ an agreement.',
+    options: ['reached', 'arrived', 'made up', 'came'],
+    explanation: '“reach an agreement” bir anlaşmaya varmak demektir. “arrive” “at” ister (arrive at an agreement), “come” “to” ister (come to an agreement); “make up” uydurmak ya da barışmak demektir.' },
+  { id: 'en-b2-6', level: 'B2', skill: 'reading', instruction: READ,
+    text: 'The town council had promised a new sports centre for years. When the plans were finally published, however, residents were surprised to learn that the project would replace the town’s only public park.',
+    prompt: 'Why were residents surprised?', options: ['The sports centre would be built where the park is.', 'The plans were never published.', 'The council cancelled the sports centre.', 'The park would be made bigger.'],
+    explanation: 'Planlar yayımlanınca spor merkezinin kasabanın tek parkının yerine yapılacağı ortaya çıktı (“would replace the town’s only public park”).' },
   // C1
   { id: 'en-c1-1', level: 'C1', skill: 'vocabulary', instruction: FILL,
     prompt: 'Despite the committee’s assurances, the new policy has been met with considerable scepticism; critics argue that its benefits are largely ____.',
@@ -77,4 +106,11 @@ export const PLACEMENT_EN: SourceQuestion[] = [
     text: 'The author concedes that the data are incomplete, yet maintains that the overall trend is unmistakable.',
     prompt: 'Which statement best reflects the author’s position?', options: ['The trend is clear even though the data have gaps.', 'The data are complete and the trend is clear.', 'No trend can be identified from the data.', 'The data prove that the trend is temporary.'],
     explanation: '“concedes” kabul eder (veriler eksik), “yet maintains” yine de savunur (genel eğilim açık). Yani verilerdeki boşluklara rağmen eğilim nettir.' },
+  { id: 'en-c1-5', level: 'C1', skill: 'grammar', instruction: FILL, prompt: 'If she ____ the job in London, she would be living there now.',
+    options: ['had taken', 'took', 'has taken', 'would take'],
+    explanation: 'Geçmişteki bir seçimin bugünkü sonucu anlatılıyor (karışık koşul cümlesi): if + had + V3 (geçmiş), would + be + V-ing (şimdi).' },
+  { id: 'en-c1-6', level: 'C1', skill: 'reading', instruction: READ,
+    text: 'While proponents hail the scheme as a long-overdue reform, sceptics point out that similar initiatives elsewhere have yielded only modest gains, often at a disproportionate cost.',
+    prompt: 'What do the sceptics suggest?', options: ['The benefits may not justify the cost.', 'The reform came too late to help.', 'Similar schemes have been very successful.', 'The scheme should be introduced elsewhere first.'],
+    explanation: 'Şüpheciler benzer girişimlerin başka yerlerde yalnızca küçük kazançlar sağladığını, üstelik çoğu zaman orantısız bir maliyetle: yani faydanın maliyete değmeyebileceğini söylüyor. “long-overdue” (çoktan yapılması gereken) destekçilerin sözü.' },
 ];
