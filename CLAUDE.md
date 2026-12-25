@@ -314,5 +314,5 @@ Reply in the language the teacher writes in (usually Turkish).
   `e1-dilbilgisi`, backup tag `backup/before-stage-e1` (local only); merged (PR #20), deployed. Tested on the tablet and approved by the teacher.
   Site opened to students (Dec 2026).
 - E2 reading (8 more stories A1–B2, 24 chapters, 48 questions, 235 new words; plan, story list and samples approved): built and tested
-  on branch `e2-okuma`, backup tag `backup/before-stage-e2` (local only).
+  on branch `e2-okuma`, backup tag `backup/before-stage-e2` (local only); merged (PR #21), deployed. Tablet test by the teacher pending.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
