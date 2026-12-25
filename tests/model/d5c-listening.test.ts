@@ -28,7 +28,7 @@ test('6 C1 tracks after A1–B2; ids are saved, never rename them; every level i
   // Stage E3 adds tracks after these 30 (checked in e3a-listening-more.test.ts).
   assert.deepEqual(LISTENING.en.slice(0, 30).map((t) => t.id), ALL.map((t) => t.id));
   assert.deepEqual(listeningLevels('en'), [...LEVELS]);
-  assert.deepEqual(tracksOf('en', 'C1').map((t) => t.number), [1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(tracksOf('en', 'C1').slice(0, 6).map((t) => t.number), [1, 2, 3, 4, 5, 6]); // E3b adds 7–10
   assert.equal(defaultListeningLevel('en', 'C1'), 'C1');
   assert.equal(defaultSpeed('C1'), 'natural');
   assert.deepEqual(SPEEDS.C1, { slow: 0.9, natural: 1.05 });

@@ -1,6 +1,6 @@
 # İngilizce dinleme metinleri (A1–C1) – kontrol listesi
 
-Dil Köprüsü, D5a (A1–A2), D5b (B1–B2), D5c (C1) ve E3a (A1–B1’e 4’er dinleme daha). Uygulama için yazılmış özgün metinler: A1–B1 seviye başına 10, B2–C1 6 dinleme, her birinde 3 soru. Kayıtlar Kokoro ile bir kez yapıldı (Yavaş ve Doğal).
+Dil Köprüsü, D5a (A1–A2), D5b (B1–B2), D5c (C1) E3a (A1–B1) ve E3b (B2–C1) ile her seviyeye 4’er dinleme daha. Uygulama için yazılmış özgün metinler: seviye başına 10 dinleme, her birinde 3 soru. Kayıtlar Kokoro ile bir kez yapıldı (Yavaş ve Doğal).
 Doğru cevap burada hep ilk sırada (kalın); uygulamada yeri karışık.
 
 ## A1 · Lunch at the Canteen (Konuşma)
@@ -1081,6 +1081,118 @@ Kelimeler: limit (sınırlamak), exhausted (çok yorgun, bitkin), complain (şik
    - **Teenagers should learn to manage screen time themselves.** · Parents should set strict time limits. · Phones should be banned at school. · Screen time is always a waste of time.
    - Açıklama: Gary sonunda “the ultimate goal is for them not to need our rules” diyor: ikisi de gençlerin bunu kendilerinin yönetmesi gerektiğinde buluşuyor.
 
+## B2 · Should Homework Be Banned? (Konuşma)
+
+Durum: Okul podcast’inde öğretmen Ms Carter, Arda ve Lily ile ödev yasağını tartışıyor.
+Sesler: Ms Carter (bf_isabella), Arda (am_puck), Lily (bf_lily). Yavaş 1:31 (hız 0.9), Doğal 1:26 (hız 1).
+
+**Ms Carter:** Welcome back to the school podcast. This week a school in our city decided to get rid of homework completely, and we want to know what you think. Arda, you’re in favour of the idea, aren’t you?
+
+**Arda:** Definitely. Most nights I spend two or three hours on homework after a seven-hour school day. By the time I finish, I’m too tired to read for fun or see my friends. And a lot of it is just repetition: thirty maths problems when ten would be enough.
+
+**Lily:** I get that, but I don’t think banning it is the answer. Homework is when I find out what I haven’t understood. In class everything seems easy because the teacher is there. At home, on my own, I realise what I still need to work on.
+
+**Ms Carter:** So it’s about quality rather than quantity?
+
+**Lily:** Exactly. Short tasks that make you think are useful. Copying out notes isn’t.
+
+**Arda:** OK, I could live with that. But teachers should talk to each other. Sometimes we get three big projects in the same week, and nobody takes it into account.
+
+**Ms Carter:** That’s a fair criticism. Some schools now use a shared homework calendar so that teachers can see what the others have set. Would that help?
+
+**Arda:** That would make a huge difference, actually.
+
+**Lily:** And maybe one homework-free weekend a month. Everyone needs time to recharge.
+
+**Ms Carter:** Well, it sounds as though you two agree more than you expected. Thanks, both of you.
+
+Kelimeler: get rid of (… den kurtulmak, kaldırmak), repetition (tekrar), get (anlamak (gündelik dil)), work on (… üzerinde çalışmak), quality (nitelik, kalite), live with (… e katlanmak, kabul etmek), take into account (hesaba katmak), homework calendar (ödev takvimi), homework free (ödevsiz), recharge (dinlenip enerji toplamak, şarj olmak).
+
+1. Why does Arda support the ban?
+   - **Homework leaves him no time to rest or see friends.** · His teachers never check his homework. · He finds maths too difficult. · He prefers to study at school.
+   - Açıklama: Arda yedi saatlik okul gününden sonra her akşam iki üç saat ödev yaptığını, sonra kitap okumaya ya da arkadaşlarını görmeye vakit kalmadığını söylüyor.
+2. Why does Lily think homework is useful?
+   - **It shows her what she hasn’t understood.** · It helps her get better marks. · Her parents can see what she is learning. · It keeps her busy in the evenings.
+   - Açıklama: Lily evde tek başına çalışırken neyi anlamadığını fark ettiğini söylüyor: “Homework is when I find out what I haven’t understood.”
+3. What do Arda and Lily agree on in the end?
+   - **Better planned, shorter homework** · Banning homework completely · Having homework only at weekends · Doing all homework at school
+   - Açıklama: İkisi de yasak yerine daha iyi planlanmış ödevde buluşuyor: düşündüren kısa görevler, ortak ödev takvimi ve ayda bir ödevsiz hafta sonu. Ms Carter de sandıklarından daha çok anlaştıklarını söylüyor.
+
+## B2 · The Science of Sleep (Anlatım)
+
+Durum: Bir uyku araştırmacısı, gençlerin neden geç uyuyup geç kalktığını anlatıyor.
+Sesler: Dr Evans (af_sarah). Yavaş 1:29 (hız 0.9), Doğal 1:23 (hız 1).
+
+If you’re a teenager who can’t fall asleep before midnight and can barely open your eyes at seven, you’re not lazy. You’re biologically normal. During adolescence, the body’s internal clock shifts by about two hours. The brain starts releasing melatonin, the hormone that makes us feel sleepy, much later in the evening than it did in childhood.
+
+At the same time, teenagers still need between eight and ten hours of sleep a night. So when school starts at eight, many of them are permanently short of sleep. And the effects add up. A tired brain finds it harder to concentrate, to control emotions and to store new memories, which is a problem, because much of what we learn during the day is consolidated while we sleep.
+
+Screens make things worse, but not only because of the blue light. The bigger issue is that a phone is designed to keep you hooked: one more video, one more message. My advice is simple. Charge your phone outside your bedroom, and try to get up at roughly the same time every day, even at the weekend. Sleeping until noon on Sunday feels wonderful, but it resets your clock and makes Monday morning even harder.
+
+Some schools have started classes an hour later, and the results are encouraging: fewer students late, better attention, and in some cases, better exam results. It turns out that the cheapest way to improve learning might simply be to let teenagers sleep.
+
+Kelimeler: biologically (biyolojik olarak), permanently (sürekli, kalıcı olarak), consolidate (pekiştirmek, sağlamlaştırmak), hooked (bağımlı, kancaya takılmış), reset (sıfırlamak, yeniden ayarlamak), encouraging (umut verici, cesaret verici), adolescence (ergenlik), short of (… sıkıntısı çeken, … i eksik).
+
+1. According to Dr Evans, why do teenagers go to sleep late?
+   - **Their internal clock shifts later during adolescence.** · They use their phones too much. · They have too much homework. · They need less sleep than children.
+   - Açıklama: Ergenlikte iç saat yaklaşık iki saat kayıyor ve uyku hormonu melatonin akşam daha geç salgılanıyor. Telefonlar durumu kötüleştiriyor ama asıl neden bu değil.
+2. Why does she advise against sleeping until noon at the weekend?
+   - **It resets the body clock and makes Monday harder.** · It is bad for your memory. · You miss breakfast. · It makes you feel tired all day.
+   - Açıklama: Pazar öğlene kadar uyumak güzel geliyor ama “it resets your clock and makes Monday morning even harder”: iç saati bozuyor.
+3. What happened in schools that started an hour later?
+   - **Students were less often late and paid better attention.** · Students went to bed even later. · Exam results got worse. · Teachers complained about the timetable.
+   - Açıklama: Sonuçlar umut verici: daha az geç kalan öğrenci, daha iyi dikkat ve bazı okullarda daha iyi sınav sonuçları.
+
+## B2 · Museum Night (Duyuru)
+
+Durum: Yerel bir radyoda şehrin “Müze Gecesi” etkinliği duyuruluyor.
+Sesler: Presenter (am_michael). Yavaş 1:21 (hız 0.9), Doğal 1:16 (hız 1).
+
+And finally, some news for anyone looking for something different to do this Saturday. It’s Museum Night again, and this year twelve of the city’s museums and galleries will stay open from seven in the evening until one in the morning, with free admission to all of them.
+
+There’s a lot going on. The Natural History Museum is running torch-lit tours of its dinosaur hall, which were so popular last year that you now have to book a place online in advance. The Modern Art Gallery has live music on the roof terrace, and the old Printing Museum is inviting visitors to print their own poster on a hundred-year-old press.
+
+A free shuttle bus will run between all twelve venues every fifteen minutes, so you can leave the car at home. Bear in mind that the last bus leaves the city centre at half past one.
+
+Organisers are expecting record numbers, so their advice is to start early, wear comfortable shoes and avoid the most popular venues between eight and ten, when the queues tend to be longest. Under-sixteens must be accompanied by an adult after nine o’clock. You’ll find the full programme and a map on the city council’s website.
+
+Kelimeler: admission (giriş (ücreti)), book (yer ayırtmak, rezervasyon yapmak), press (baskı makinesi, matbaa), run ((otobüs) çalışmak, sefer yapmak), record (rekor), queue (kuyruk, sıra), accompany (… e eşlik etmek), website (internet sitesi), bear in mind (aklında bulundurmak), venue (etkinlik yeri, mekân).
+
+1. What do visitors have to do for the dinosaur tours?
+   - **Book a place online in advance** · Pay a small fee · Bring their own torch · Arrive before seven
+   - Açıklama: Geçen yıl çok ilgi gördüğü için artık “you now have to book a place online in advance”: internetten önceden yer ayırtmak gerekiyor.
+2. Why should people leave their cars at home?
+   - **A free shuttle bus runs between the museums.** · There is no parking in the city centre. · The roads will be closed. · Petrol is too expensive.
+   - Açıklama: On iki mekân arasında on beş dakikada bir ücretsiz servis otobüsü çalışıyor; bu yüzden araba gerekmiyor.
+3. What do the organisers advise?
+   - **Avoid the busiest venues between eight and ten.** · Come after midnight. · Visit only one museum. · Buy tickets at the door.
+   - Açıklama: Organizatörler erken başlamayı, rahat ayakkabı giymeyi ve kuyrukların en uzun olduğu sekizle on arasında en popüler yerlerden kaçınmayı öneriyor.
+
+## B2 · A Message from the Exchange Coordinator (Mesaj)
+
+Durum: Değişim programı koordinatörü, İngiltere’ye gidecek öğrenciye sesli mesaj bırakıyor.
+Sesler: Coordinator (bf_emma). Yavaş 1:10 (hız 0.9), Doğal 1:06 (hız 1).
+
+Hello, this is Rachel Moore, the exchange coordinator at Westfield School. I’m calling about your two-week exchange next month. First of all, good news: your host family has been confirmed. You’ll be staying with the Bennetts, who live about ten minutes’ walk from the school. They have a daughter your age, Hannah, who’ll be your exchange partner, and a very friendly dog, so let me know if you’re allergic to animals.
+
+There are a few things I need from you by Friday. Please send me a copy of your passport and the permission form, signed by one of your parents. I also need to know about any dietary needs or medical conditions, just so the family can be prepared.
+
+As for the timetable, you’ll attend lessons with Hannah most mornings, and in the afternoons there are trips, including a day in London. Please bring some pocket money for those, around a hundred pounds should be plenty, and a waterproof jacket, because it will almost certainly rain.
+
+Finally, I’d encourage you to write a short email to the Bennetts before you arrive, just to introduce yourself. It really helps to break the ice. If you have any questions, call me on this number. I look forward to meeting you.
+
+Kelimeler: host family (ev sahibi aile (konaklanan aile)), dietary (beslenmeyle ilgili), attend ((derse, okula) katılmak, devam etmek), pocket money (harçlık), waterproof (su geçirmez), encourage (teşvik etmek, önermek), break the ice (buzları eritmek, tanışma gerginliğini atmak), confirm (onaylamak, kesinleştirmek).
+
+1. Why does Rachel mention the dog?
+   - **The student might be allergic to animals.** · The student will have to walk it. · It lives at the school. · Hannah wants to show it to everyone.
+   - Açıklama: Ailenin çok sevimli bir köpeği var; Rachel “let me know if you’re allergic to animals” diyor: hayvan alerjisi varsa bilmesi gerekiyor.
+2. What must the student send by Friday?
+   - **A copy of the passport and a signed form** · A hundred pounds · An email to the Bennetts · A list of school subjects
+   - Açıklama: Cumaya kadar pasaportun bir kopyası ve velinin imzaladığı izin formu gerekiyor; ayrıca özel beslenme ya da sağlık durumu varsa bildirilmeli.
+3. Why should the student write to the Bennetts?
+   - **To introduce themselves before arriving** · To ask for their address · To tell them the arrival time · To say thank you after the trip
+   - Açıklama: Rachel varmadan önce kısa bir e-postayla kendini tanıtmayı öneriyor; bu, tanışma gerginliğini atmaya yardım ediyor.
+
 ## C1 · The Four-Day Week (Konuşma)
 
 Durum: Bir radyo programında sunucu, dört günlük çalışma haftası denemelerini inceleyen Profesör Clarke ile konuşuyor.
@@ -1262,3 +1374,109 @@ Kelimeler: persistent (inatçı, bir türlü ortadan kalkmayan), draw on ((bilgi
 3. What does Elena recommend?
    - **Practising in a place where mistakes are normal** · Taking one long lesson every week · Not speaking until you are fluent · Working mainly on your accent
    - Açıklama: “find a place where mistakes are expected, like a conversation group”: hataların doğal karşılandığı bir ortam, örneğin bir sohbet grubu öneriyor.
+
+## C1 · Can We Trust Online Reviews? (Konuşma)
+
+Durum: Bir radyo programında sunucu, tüketici araştırmacısı Dr Hall ile internetteki yorumları konuşuyor.
+Sesler: Host (am_eric), Dr Hall (bf_alice). Yavaş 1:44 (hız 0.9), Doğal 1:35 (hız 1.05).
+
+**Host:** Most of us check the reviews before we book a hotel or buy a pair of headphones. But how much can we actually rely on them? Doctor Hall, you’ve studied this for years.
+
+**Dr Hall:** I have, and the honest answer is: less than we’d like to think. Estimates vary, but a significant share of online reviews are thought to be fake, written by people who are paid, or given free products, in exchange for five stars. And there’s a subtler problem. Genuine customers who had an average experience rarely bother to write anything at all, so ratings tend to be skewed towards the extremes.
+
+**Host:** That’s rather worrying, given how much weight we put on star ratings. So how can an ordinary shopper tell the difference?
+
+**Dr Hall:** There are a few red flags. Be suspicious of a sudden burst of very positive reviews posted within a few days, especially if they’re short, vague and full of exclamation marks. Real reviews tend to mention specific details, including small flaws: the room was lovely, but the shower was weak. Ironically, a product with a 4.6 rating and a handful of complaints is often more trustworthy than one with a perfect five.
+
+**Host:** Should platforms be doing more?
+
+**Dr Hall:** Absolutely, and some countries now impose heavy fines for buying fake reviews. But I’d caution against relying on regulation alone. The most effective tool is still a healthy dose of scepticism. Read the three-star reviews first. They’re usually the most balanced. And if a review sounds like an advertisement, it probably is.
+
+**Host:** Good advice. Doctor Hall, thank you.
+
+Kelimeler: fake (sahte), skewed (çarpık, bir yana kaymış), red flag (tehlike işareti, uyarı sinyali), burst (ani artış, patlama), flaw (kusur), trustworthy (güvenilir), impose ((ceza, kural) koymak, uygulamak), caution (uyarmak (… e karşı)), scepticism (şüphecilik, kuşkuculuk).
+
+1. Why are ratings often pushed towards the extremes?
+   - **Customers with an average experience rarely write reviews.** · Platforms delete negative reviews. · Most products are either excellent or terrible. · Fake reviews are always negative.
+   - Açıklama: Dr Hall, ortalama deneyim yaşayan gerçek müşterilerin nadiren yorum yazdığını söylüyor; bu yüzden puanlar uçlara doğru kayıyor.
+2. Which review is most likely to be genuine?
+   - **One that mentions specific details, including small problems** · A short review full of exclamation marks · One of many five-star reviews posted in the same week · A review that gives a perfect score
+   - Açıklama: Gerçek yorumlar küçük kusurlar dahil somut ayrıntılardan söz eder: “the room was lovely, but the shower was weak”.
+3. What is Dr Hall’s main advice to shoppers?
+   - **Stay sceptical and read the three-star reviews first.** · Trust only products with a perfect rating. · Rely on government fines to remove fake reviews. · Stop reading online reviews altogether.
+   - Açıklama: Cezaların tek başına yetmeyeceğini, en etkili aracın sağlıklı bir şüphecilik olduğunu söylüyor ve önce üç yıldızlı yorumları okumayı öneriyor.
+
+## C1 · Why Cities Plant Trees (Anlatım)
+
+Durum: Bir şehir plancısı, bilim podcast’inde kentlerde ağaçlandırmanın neden önemli olduğunu anlatıyor.
+Sesler: Dr Kaplan (af_bella). Yavaş 1:37 (hız 0.9), Doğal 1:28 (hız 1.05).
+
+When people hear that a city is planting ten thousand trees, they tend to think of it as decoration: something pleasant, but hardly essential. In fact, trees are one of the most cost-effective pieces of infrastructure a city can invest in.
+
+Take heat. Asphalt and concrete absorb sunlight all day and release it at night, which is why city centres can be several degrees warmer than the surrounding countryside, the so-called urban heat island effect. A mature tree cools the air around it through shade and through the water it releases from its leaves. On a hot afternoon, a street lined with trees can be up to five degrees cooler than one without them, and in a heatwave that difference can be a matter of life and death for elderly residents.
+
+Trees also soak up rainwater. When a heavy storm hits a city that is mostly hard surfaces, the water has nowhere to go, and drains overflow. Tree roots slow that water down and let it seep into the ground.
+
+There is, however, a catch. A newly planted tree provides very little of this for the first ten or fifteen years, and many young trees die because nobody waters them during their first summers. So the number of trees planted is a rather misleading headline. What matters is how many survive to maturity, and whether they are planted where they are most needed, which is often in poorer neighbourhoods with the least green space. Planting is the easy part. Looking after trees is where the real commitment lies.
+
+Kelimeler: essential (vazgeçilmez, temel), infrastructure (altyapı), urban heat island (kentsel ısı adası), soak up (emmek, çekmek (su)), overflow (taşmak), seep (sızmak), catch (işin püf noktası, gizli sorun), headline (manşet; göze çarpan başlık), commitment (bağlılık, kararlı emek).
+
+1. According to Dr Kaplan, how do trees cool a street?
+   - **Through shade and the water released from their leaves** · By stopping cars from parking there · By reflecting sunlight back into the sky · By absorbing heat at night
+   - Açıklama: Yetişkin bir ağaç çevresindeki havayı gölgesiyle ve yapraklarından saldığı suyla serinletiyor. Isıyı emip gece salan, asfalt ve beton.
+2. Why does she call the number of trees planted “misleading”?
+   - **What matters is how many survive and where they are.** · Cities usually plant fewer trees than they say. · Old trees are more useful than young ones. · Most trees are planted in rich areas.
+   - Açıklama: Dikilen ağaç sayısı yanıltıcı, çünkü önemli olan kaçının yetişkinliğe ulaştığı ve en çok ihtiyaç duyulan yerlere dikilip dikilmediği.
+3. What is her main point at the end?
+   - **Caring for trees after planting is the real challenge.** · Cities should stop planting new trees. · Poorer neighbourhoods need more parks than trees. · Trees are mainly useful as decoration.
+   - Açıklama: Konuşmacı “Planting is the easy part. Looking after trees is where the real commitment lies” diyor: asıl iş ağaçlara dikildikten sonra bakmak.
+
+## C1 · A Change to the Research Project (Mesaj)
+
+Durum: Üniversite yaz okulunun danışmanı, araştırma projesindeki bir değişiklik için öğrenciye sesli mesaj bırakıyor.
+Sesler: Professor Grant (bm_lewis). Yavaş 1:41 (hız 0.9), Doğal 1:32 (hız 1.05).
+
+Hello, it’s Professor Grant from the summer research programme. I’m afraid I have some news about your project on air quality near schools, and I wanted to explain it properly rather than send a two-line email.
+
+The sensors we were planning to use have been held up at customs, and the supplier can’t give us a delivery date. Rather than lose three of your six weeks waiting, I’d like to reshape the project slightly. Instead of collecting new measurements, you’d work with a dataset the city council has already published: five years of readings from forty monitoring stations. It’s actually a richer source than anything we could have gathered ourselves in a single summer. It also covers several weekends and school holidays, which would let you compare traffic patterns in a way we hadn’t originally planned.
+
+The research question stays essentially the same, so none of your reading will be wasted. What changes is the method. You’ll be doing more statistical analysis and less fieldwork, which I appreciate isn’t what you signed up for. On the other hand, it’s a skill that will stand you in good stead at university, and I’ll arrange two extra sessions with one of our data analysts to get you started.
+
+If you’d rather stick with the original plan and take the risk that the sensors arrive late, I’ll respect that, but I’d need to know by Monday so we can revise the timetable. Give me a call or drop by my office. And please don’t be discouraged: setbacks like this are a completely normal part of real research.
+
+Kelimeler: hold up (geciktirmek, bekletmek), dataset (veri seti), statistical (istatistiksel), stand someone in good stead (birinin çok işine yaramak), stick with (… den vazgeçmemek, … e bağlı kalmak), respect (saygı duymak), revise (gözden geçirip değiştirmek), discouraged (cesareti kırılmış), setback (aksilik, gerileme).
+
+1. Why does the project have to change?
+   - **The sensors are delayed and have no delivery date.** · The city council refused to share its data. · The student’s research question was too broad. · The summer programme has been shortened.
+   - Açıklama: Sensörler gümrükte bekliyor ve tedarikçi bir teslim tarihi veremiyor; altı haftanın üçünü beklemekle geçirmemek için proje yeniden şekilleniyor.
+2. What will be different in the new plan?
+   - **More statistical analysis and less fieldwork** · A completely new research question · Measurements at forty new schools · Working with a different professor
+   - Açıklama: Araştırma sorusu aynı kalıyor, değişen yöntem: daha çok istatistiksel analiz, daha az saha çalışması.
+3. What does Professor Grant say about setbacks?
+   - **They are a normal part of real research.** · They usually mean a project should be cancelled. · They can be avoided with good planning. · They are the supplier’s responsibility.
+   - Açıklama: Mesajın sonunda öğrencinin cesaretinin kırılmamasını istiyor: “setbacks like this are a completely normal part of real research”.
+
+## C1 · Welcome to the Robotics Final (Duyuru)
+
+Durum: Liseler arası robotik yarışmasının finalinde sunucu seyircilere açılış konuşması yapıyor.
+Sesler: Announcer (af_sarah). Yavaş 1:35 (hız 0.9), Doğal 1:28 (hız 1.05).
+
+Good afternoon, everyone, and welcome to the final of the National Schools Robotics Challenge. Over the past four months, more than three hundred teams entered the competition. This afternoon, the eight that remain will go head to head for the trophy.
+
+Before we begin, a word about this year’s challenge. Each team was asked to design a robot that could help after a flood: navigate a flooded street, find a stranded person and deliver a first-aid kit, all without a human steering it. The robots will be judged not only on speed, but on how reliably they complete each task and how well the teams can explain the thinking behind their designs.
+
+A few practical points. Please keep the area around the arena clear; the robots are less predictable than their designers would like to admit. Flash photography is fine during the intervals, but not during the runs, as it can confuse the robots’ cameras. Food and drinks are available in the main hall, and the results will be announced at around six. Between rounds, you’re welcome to visit the team stands in the side hall and ask the students about their work.
+
+Finally, whatever happens today, I’d like you to remember that every team here has already achieved something remarkable. Many of these students taught themselves to code, built their prototypes from spare parts and spent their weekends troubleshooting machines that refused to cooperate. This competition is as much about persistence as it is about talent. So please give all eight teams a warm welcome.
+
+Kelimeler: go head to head (karşı karşıya gelmek, kafa kafaya yarışmak), navigate (yolunu bulmak, içinde ilerlemek), steer (yönlendirmek, kullanmak), predictable (tahmin edilebilir), interval (ara, mola), prototype (prototip, ilk örnek), troubleshoot (arıza bulup gidermek), warm welcome (sıcak bir karşılama), stranded (mahsur kalmış).
+
+1. What did this year’s robots have to do?
+   - **Help after a flood without a human controlling them** · Build a bridge across a river · Race each other through a maze · Clean a flooded street
+   - Açıklama: Robotlar insan yönlendirmesi olmadan sel basmış bir sokakta ilerlemeli, mahsur kalan birini bulmalı ve ilk yardım çantası götürmeli.
+2. Why is flash photography not allowed during the runs?
+   - **It can confuse the robots’ cameras.** · It disturbs the judges. · The arena is too dark. · The teams asked for it.
+   - Açıklama: Flaşlı fotoğraf aralarda serbest ama yarış sırasında değil, çünkü “it can confuse the robots’ cameras”.
+3. What is the announcer’s final message?
+   - **Every team has already achieved something remarkable.** · Only the winning team will get a prize. · The results will be published online. · The robots are dangerous, so stay back.
+   - Açıklama: Sunucu, ne olursa olsun buradaki her takımın şimdiden dikkate değer bir şey başardığını hatırlatıyor.

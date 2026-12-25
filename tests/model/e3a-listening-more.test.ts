@@ -23,13 +23,10 @@ const ids = (level: string) => [7, 8, 9, 10].map((n) => `en-${level}-listen-${n}
 
 test('12 new tracks (7–10 for A1, A2, B1) after the 30 older ones; ids are saved, never rename them', () => {
   assert.deepEqual(NEW.map((t) => t.id), [...ids('a1'), ...ids('a2'), ...ids('b1')]);
-  assert.equal(LISTENING.en.length, 42);
-  assert.deepEqual(LISTENING.en.slice(30).map((t) => t.id), NEW.map((t) => t.id));
+  assert.deepEqual(LISTENING.en.slice(30, 42).map((t) => t.id), NEW.map((t) => t.id)); // E3b adds B2 and C1 after these
   for (const level of ['A1', 'A2', 'B1'] as const) assert.deepEqual(tracksOf('en', level).map((t) => t.number), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-  for (const level of ['B2', 'C1'] as const) assert.equal(tracksOf('en', level).length, 6, `${level} comes in E3b`);
   assert.equal(trackById('en-b1-listen-10')?.title, 'A Problem with an Online Order');
   assert.equal(LISTENING.de.length, 0);
-  assert.equal(contentSummary(), '50 dil bilgisi konusu · 20 hikâye · 42 dinleme · 30 konuşma görevi · seviye testi');
   assert.equal(APP_STORAGE_KEYS.length, 6, 'no new storage key');
 });
 
@@ -82,7 +79,7 @@ test('glossed words: each marked once, 7–10 per track; no headword glossed in 
 
 test('three questions per track, four options, Turkish explanations that never name a letter; answers spread, older ones unmoved', () => {
   const positions = new Map<number, number>();
-  LISTENING.en.slice(30).forEach((t, i) => {
+  LISTENING.en.slice(30, 42).forEach((t, i) => {
     assert.equal(t.questions.length, 3, t.id);
     t.questions.forEach((q, qi) => {
       assert.equal(new Set(q.options).size, 4, `${t.id}: ${q.prompt}`);

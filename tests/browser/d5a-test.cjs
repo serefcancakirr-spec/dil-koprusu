@@ -39,9 +39,9 @@ async function answerAll(page, g, wrongFirst = false) {
 (async () => {
   const browser = await chromium.launch();
 
-  await check('A2 learner: tile "A1–C1 · 42 dinleme", list opens on A2 with 6 tracks, no "later" note; a visit saves nothing', async () => {
+  await check('A2 learner: tile "A1–C1 · 50 dinleme", list opens on A2 with 6 tracks, no "later" note; a visit saves nothing', async () => {
     const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('A2') } });
-    assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–C1 · 42 dinleme', 'tile');
+    assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–C1 · 50 dinleme', 'tile');
     assert((await tid(page, 'coming-soon').innerText()).includes('Okuma (A1–C1), dinleme (A1–C1), konuşma ve kelime destesi de açık'), 'section text');
     await tid(page, 'section-listening').click();
     assert((await tid(page, 'listening-tab-A2').getAttribute('aria-selected')) === 'true', 'A2 selected');
@@ -110,7 +110,7 @@ async function answerAll(page, g, wrongFirst = false) {
     await tid(page, 'button-track-back').click();
     assert((await tid(page, 'track-en-a1-listen-1').getAttribute('data-done')) === 'yes', 'done in the list');
     await tid(page, 'button-listening-back').click();
-    assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–C1 · 42 dinleme · 1 bitti', 'tile count');
+    assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–C1 · 50 dinleme · 1 bitti', 'tile count');
     await context.close();
   });
 

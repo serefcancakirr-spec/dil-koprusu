@@ -8,6 +8,8 @@ import { EN_C1_LISTENING } from './en-c1-listening.ts';
 import { EN_A1_LISTENING_MORE } from './en-a1-listening-more.ts';
 import { EN_A2_LISTENING_MORE } from './en-a2-listening-more.ts';
 import { EN_B1_LISTENING_MORE } from './en-b1-listening-more.ts';
+import { EN_B2_LISTENING_MORE } from './en-b2-listening-more.ts';
+import { EN_C1_LISTENING_MORE } from './en-c1-listening-more.ts';
 import { arrangeTrack, type SourceTrack, type Speed, type Track } from './listening-types.ts';
 
 function arrangeAll(tracks: SourceTrack[]): Track[] {
@@ -22,7 +24,7 @@ export const LISTENING: Record<LanguageId, Track[]> = {
   // Stage E3 tracks come after the C1 tracks so the answer places of the older tracks stay the same.
   en: arrangeAll([
     ...EN_A1_LISTENING, ...EN_A2_LISTENING, ...EN_B1_LISTENING, ...EN_B2_LISTENING, ...EN_C1_LISTENING,
-    ...EN_A1_LISTENING_MORE, ...EN_A2_LISTENING_MORE, ...EN_B1_LISTENING_MORE,
+    ...EN_A1_LISTENING_MORE, ...EN_A2_LISTENING_MORE, ...EN_B1_LISTENING_MORE, ...EN_B2_LISTENING_MORE, ...EN_C1_LISTENING_MORE,
   ]),
   de: [],
 };

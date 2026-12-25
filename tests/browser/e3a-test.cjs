@@ -36,15 +36,15 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
 (async () => {
   const browser = await chromium.launch();
 
-  await check('tile "A1–C1 · 42 dinleme"; A1, A2 and B1 list 10 tracks (new ones after the old), B2 and C1 still 6; a visit saves nothing', async () => {
+  await check('tile "A1–C1 · 50 dinleme"; A1, A2 and B1 list 10 tracks (new ones after the old), B2 and C1 10 since E3b; a visit saves nothing', async () => {
     const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('A1') } });
-    assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–C1 · 42 dinleme', 'tile');
+    assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–C1 · 50 dinleme', 'tile');
     await tid(page, 'section-listening').click();
-    for (const [level, n] of [['A1', 10], ['A2', 10], ['B1', 10], ['B2', 6], ['C1', 6]]) {
+    for (const [level, n] of [['A1', 10], ['A2', 10], ['B1', 10], ['B2', 10], ['C1', 10]]) {
       await tid(page, `listening-tab-${level}`).click();
       const ids = await listIds(page);
       assert(ids.length === n, `${level}: ${ids.length}`);
-      if (n === 10) assert(ids.slice(6).join() === NEW.filter((id) => id.startsWith(`en-${level.toLowerCase()}-`)).join(), ids.join());
+      if (['A1', 'A2', 'B1'].includes(level)) assert(ids.slice(6).join() === NEW.filter((id) => id.startsWith(`en-${level.toLowerCase()}-`)).join(), ids.join());
     }
     assert(await saved(page, LISTENING) === null && await saved(page, WORDS) === null, 'a visit saves nothing');
     await context.close();

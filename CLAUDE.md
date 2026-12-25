@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 163/163; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 163/163; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -133,6 +133,9 @@ Reply in the language the teacher writes in (usually Turkish).
   `LISTENING.en` (tracks 30–41), so older answer places stay; each level lists old first. No headword glossed in an older track of
   the level is glossed again (`e3a-listening-more` checks it). Approved samples, keep word for word: A1 track 7 "A Birthday Present"
   and B1 track 7 "Volunteers Wanted". They join shadowing and the level audio box by themselves (A1–B1: 32 files). No new storage key.
+  E3b adds tracks 7–10 for B2 and C1 in `en-b2-listening-more.ts` / `en-c1-listening-more.ts` (8 tracks, 16 recordings; tracks 42–49):
+  every level now has 10 tracks (50 in all, 32 files per level). Approved samples, keep word for word: B2 track 7 "Should Homework Be
+  Banned?" (speaker Arda: Kokoro read "Efe" as "ef") and C1 track 8 "Why Cities Plant Trees". Write "Doctor" in spoken text, not "Dr".
 
 ## Speaking (Stage D6a: shadowing + tasks A1–A2; D6b: tasks B1–B2; D6c: tasks C1)
 - No live AI, no speech recognition (the browser's sends sound to a server), no scores. The learner's recordings
@@ -187,7 +190,7 @@ Reply in the language the teacher writes in (usually Turkish).
   summary (`summaryOf`, real numbers) + warning → "Evet, geri yükle" replaces this device's Dil Köprüsü keys (other sites untouched); if the
   browser refuses, the data before is put back. Broken, foreign, empty or over 5 MB files are refused and nothing changes. "Devam et" reloads.
 - Level audio: `src/audio/level-audio-box.tsx` (`LevelAudioBox`, on the Listening and Speaking lists under the level tabs, `listening-audio` /
-  `speaking-audio`): "<level> seslerini internetsiz dinle · 10 dinleme ve 6 konuşma görevinin sesleri · 32 dosya · 6,5 MB" (A2 since E3a; counts follow the data). Downloads the level's
+  `speaking-audio`): "<level> seslerini internetsiz dinle · 10 dinleme ve 6 konuşma görevinin sesleri · 32 dosya · 6,5 MB" (every level since E3b; counts follow the data). Downloads the level's
   own files into the service worker's audio cache `dil-koprusu-audio-v1` (files already played count); states idle / loading (N / 24) / done /
   failed ("Bağlantı kesildi; N / 24 dosya indi." + "Yeniden dene"). Files and sizes: `level-audio-model.ts` and the GENERATED
   `src/audio/audio-sizes.ts` (`node scripts/audio-sizes.ts` after any new recording; `d7c-keep` fails while it is out of date).
@@ -323,5 +326,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - E3 listening (teacher: 10 tracks per level; split E3a A1–B1, E3b B2–C1; list and 2 recorded samples approved). E3a (12 tracks,
   24 recordings, about 5 MB): built and tested on branch `e3a-dinleme`, backup tag `backup/before-stage-e3a` (local only);
   merged (PR #22), deployed. Tested on the tablet and approved by the teacher.
+  E3b (8 tracks B2–C1, 16 recordings; 2 recorded samples approved): built and tested on branch `e3b-dinleme`, backup tag
+  `backup/before-stage-e3b` (local only).
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.

@@ -37,10 +37,10 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
 (async () => {
   const browser = await chromium.launch();
 
-  await check('a B2 learner lands on B2, a B1 learner on B1 (6 tracks each); tile "A1–C1 · 42 dinleme"', async () => {
+  await check('a B2 learner lands on B2, a B1 learner on B1 (6 tracks each); tile "A1–C1 · 50 dinleme"', async () => {
     for (const [level, tab] of [['B2', 'B2'], ['B1', 'B1']]) {
       const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile(level) } });
-      assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–C1 · 42 dinleme', 'tile');
+      assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–C1 · 50 dinleme', 'tile');
       await tid(page, 'section-listening').click();
       assert((await tid(page, `listening-tab-${tab}`).getAttribute('aria-selected')) === 'true', `${level}: ${tab} selected`);
       const ids = await listIds(page);
