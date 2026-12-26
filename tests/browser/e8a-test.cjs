@@ -1,5 +1,5 @@
 // Stage E8a browser tests: A1–B1 listening tracks show 6 questions (teacher's choice A: same page); the transcript and
-// "Dinlemeyi bitir" come only after all six; the approved sample answers and explanations; B2–C1 still have 3;
+// "Dinlemeyi bitir" come only after all six; the approved sample answers and explanations; B2–C1 got 6 in E8b;
 // readable text and no sideways scrolling on tablet and phone.
 // Usage: node tests/browser/e8a-test.cjs <siteUrl>
 const { chromium } = require('playwright');
@@ -56,10 +56,10 @@ const count = (page) => page.locator('[data-testid$="-option-0"][data-testid^="q
     await context.close();
   });
 
-  await check('every A1–B1 track has 6 questions, every B2–C1 track 3', async () => {
+  await check('every track has 6 questions (B2–C1 since E8b)', async () => {
     const { context, page } = await open(browser, '#/dinleme');
     const bad = [];
-    for (const [level, n] of [['A1', 6], ['A2', 6], ['B1', 6], ['B2', 3], ['C1', 3]]) {
+    for (const [level, n] of [['A1', 6], ['A2', 6], ['B1', 6], ['B2', 6], ['C1', 6]]) {
       for (let k = 1; k <= 10; k += 1) {
         await page.goto(`${SITE}/#/dinle/en-${level.toLowerCase()}-listen-${k}`);
         await tid(page, 'question-0-option-0').waitFor();
