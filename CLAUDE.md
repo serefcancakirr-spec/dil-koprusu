@@ -349,7 +349,10 @@ Reply in the language the teacher writes in (usually Turkish).
   English changes "Ne zaman? / Yapı / Örnekler / Dikkat!" to "When? / Form / Examples / Watch out!" and the texts; example meanings stay
   Turkish. The choice is App state only (stays for the visit, a refresh opens Turkish): no new storage key. `docs/dil-bilgisi-konulari.md`
   lists the new examples "(yeni)" and the English explanation. Built and tested on branch `e6a-konu-anlatimi`, backup tag
-  `backup/before-stage-e6a` (local only). Then E6b (B2–C1), and Google Play preparation (plan and samples shown: store texts,
-  feature graphic, 4 screenshots; decisions pending).
+  `backup/before-stage-e6a` (local only); merged (PR #26), deployed. Then E6b (B2–C1), and Google Play preparation (plan and samples
+  shown: store texts, feature graphic, 4 screenshots; decisions pending).
+- E7 plain, human wording (a learner said the texts sound "AI-like"; samples shown, teacher chose A = "sınıftaki öğretmen": sen dili,
+  short and warm, like a teacher in class; no slogans, no long lists, little praise). Only Turkish display texts change; learning content in
+  English, design and saved data stay. Proposed split: E7a screen texts + Menti, E7b grammar explanations (with E6b).
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
