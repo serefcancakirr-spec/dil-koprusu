@@ -1,8 +1,9 @@
 // Stage E6a: every English A1–B1 grammar topic has 8 examples (4 older + 4 new) and its explanation in English;
-// B2 and C1 are unchanged until E6b. The teacher approved the "to be" and B1 Present Perfect samples as written.
+// B2 and C1 followed in E6b (e6b-grammar-explain). The teacher approved the "to be" and B1 Present Perfect samples as written.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GRAMMAR, EXTRA } from '../../src/grammar/grammar.ts';
+import { GRAMMAR } from '../../src/grammar/grammar.ts';
+import { EN_EXTRA_A1_B1 } from '../../src/grammar/en-explain-a1-b1.ts';
 import { EN_A1 } from '../../src/grammar/en-a1.ts';
 import { EN_A2 } from '../../src/grammar/en-a2.ts';
 import { EN_B1 } from '../../src/grammar/en-b1.ts';
@@ -12,11 +13,10 @@ import { APP_STORAGE_KEYS } from '../../src/storage-keys.ts';
 
 const SOURCE = [...EN_A1, ...EN_A2, ...EN_B1, ...EN_B2, ...EN_C1];
 const lower = GRAMMAR.en.filter((t) => ['A1', 'A2', 'B1'].includes(t.level));
-const upper = GRAMMAR.en.filter((t) => ['B2', 'C1'].includes(t.level));
 
 test('A1–B1: 30 topics, each with 8 examples; the 4 older ones come first and are unchanged', () => {
   assert.equal(lower.length, 30);
-  assert.equal(Object.keys(EXTRA).length, 30);
+  assert.equal(Object.keys(EN_EXTRA_A1_B1).length, 30);
   for (const t of lower) {
     const src = SOURCE.find((s) => s.id === t.id)!;
     assert.equal(t.examples.length, 8, t.id);
@@ -40,7 +40,7 @@ test('the new examples cover negatives and questions in every topic, and use typ
   }
 });
 
-test('every A1–B1 topic has an English explanation with the same table shape; B2–C1 have none yet', () => {
+test('every A1–B1 topic has an English explanation with the same table shape', () => {
   for (const t of lower) {
     assert.ok(t.en, t.id);
     const en = t.en!;
@@ -54,10 +54,6 @@ test('every A1–B1 topic has an English explanation with the same table shape; 
     assert.equal(turkish, null, `${t.id} Turkish letters in the English explanation`);
     // Bold words are the same pattern count as in Turkish (the same examples are highlighted).
     assert.equal((en.warning.match(/\*\*/g) ?? []).length % 2, 0, `${t.id} bold pairs`);
-  }
-  for (const t of upper) {
-    assert.equal(t.examples.length, 4, t.id);
-    assert.equal(t.en, undefined, t.id);
   }
 });
 

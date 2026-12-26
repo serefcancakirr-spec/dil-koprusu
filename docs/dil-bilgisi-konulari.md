@@ -1,6 +1,6 @@
 # İngilizce dil bilgisi konuları (A1–C1) – kontrol listesi
 
-Dil Köprüsü, D3a (A1–A2), D3b (B1–B2) ve D3c (C1). Her konuda: Ne zaman?, yapı tablosu, 4 örnek, Dikkat! kutusu ve 5 alıştırma. E6a: A1–B1 konularında 4 yeni örnek (8 örnek) ve İngilizce anlatım.
+Dil Köprüsü, D3a (A1–A2), D3b (B1–B2) ve D3c (C1). Her konuda: Ne zaman?, yapı tablosu, 4 örnek, Dikkat! kutusu ve 5 alıştırma. E6a (A1–B1) ve E6b (B2–C1): her konuda 4 yeni örnek (8 örnek) ve İngilizce anlatım; E7b: B2–C1 “Ne zaman?” metinleri sadeleştirildi.
 Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkların yeri karışıktır (A–D).
 
 ## A1
@@ -1693,7 +1693,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Altı yıldır İngilizce öğreniyorum.*
 
-**Ne zaman?** Geçmişte başlayıp şu ana kadar süren ve süresini vurguladığımız eylemler için (How long…?) ve az önce bitip etkisi hâlâ görülen eylemler için (Nefes nefesesin, koşuyor muydun?).
+**Ne zaman?** Bir iş geçmişte başladı ve hâlâ sürüyorsa, ne kadar zamandır sürdüğünü anlatmak için bunu kullanırız (How long…?). Bir de az önce biten ama izi hâlâ belli olan işler için: nefes nefese kalmış bir arkadaşına “Koşuyor muydun?” diye sorarken.
 
 |   | Olumlu | Olumsuz | Soru |
 | --- | --- | --- | --- |
@@ -1706,8 +1706,23 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - It has been raining since this morning. = Sabahtan beri yağmur yağıyor.
 - Your eyes are red. Have you been crying? = Gözlerin kızarmış. Ağlıyor muydun?
 - How long have you been waiting? = Ne zamandır bekliyorsun?
+- (yeni) She’s been working at the hospital since 2019. = 2019’dan beri hastanede çalışıyor.
+- (yeni) We haven’t been sleeping well because of the noise. = Gürültü yüzünden son zamanlarda iyi uyuyamıyoruz.
+- (yeni) What have you been doing? Your hands are covered in paint! = Ne yapıyordun? Ellerin boya içinde!
+- (yeni) He’s been playing the guitar for three hours, and he still isn’t tired. = Üç saattir gitar çalıyor ve hâlâ yorulmadı.
 
 **Dikkat!** Süreç ve süre için continuous, sonuç ve sayı için simple kullanılır: **I’ve been reading this book for two hours** ama **I’ve read three chapters.** Durum fiilleri (know, like, own) continuous olmaz: “I’ve been knowing her” yanlış, **I’ve known her** doğru.
+
+**İngilizce anlatım (English)**
+
+**When?** Use the present perfect continuous for an action that started in the past and is still going on, when you want to stress how long it has lasted (How long…? / for / since). Also use it for an action that has just stopped when we can still see the result (You’re out of breath. Have you been running?).
+
+|   | Positive | Negative | Question |
+| --- | --- | --- | --- |
+| I, you, we, they | have been working | haven’t been working | Have you been working…? |
+| he, she, it | has been working | hasn’t been working | Has she been working…? |
+
+**Watch out!** Use the continuous form for the activity and how long it lasts, and the simple form for the result or a number: **I’ve been reading this book for two hours**, but **I’ve read three chapters.** State verbs (know, like, own) are not used in the continuous: “I’ve been knowing her” is wrong, **I’ve known her** is right.
 
 **Alıştırma**
 
@@ -1731,7 +1746,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Yarın bu saatte uçuyor olacağım.*
 
-**Ne zaman?** Future Continuous: gelecekte belli bir anda sürmekte olacak eylemler (Yarın bu saatte uçuyor olacağım). Future Perfect: gelecekte belli bir zamana kadar bitmiş olacak eylemler (Hazirana kadar okulu bitirmiş olacağım).
+**Ne zaman?** Future Continuous ile gelecekte belli bir anda yapıyor olacağın şeyi anlatırsın (Yarın bu saatte uçuyor olacağım). Future Perfect ile de gelecekte bir zamana kadar bitirmiş olacağın şeyi (Hazirana kadar okulu bitirmiş olacağım).
 
 |   | Yapı | Örnek |
 | --- | --- | --- |
@@ -1745,8 +1760,24 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - This time next week I’ll be lying on the beach. = Gelecek hafta bu saatte plajda uzanıyor olacağım.
 - By the time you arrive, I’ll have cooked dinner. = Sen gelene kadar yemeği pişirmiş olacağım.
 - Will you have finished the report by Friday? = Raporu cumaya kadar bitirmiş olacak mısın?
+- (yeni) At ten tomorrow, I’ll be sitting my maths exam. = Yarın saat onda matematik sınavına giriyor olacağım.
+- (yeni) Will you be using the car this evening? = Bu akşam arabayı kullanıyor olacak mısın?
+- (yeni) By the end of the year, we’ll have saved enough for a holiday. = Yıl sonuna kadar tatil için yeterince para biriktirmiş olacağız.
+- (yeni) Don’t worry, the film won’t have started by the time we get there. = Merak etme, biz oraya varana kadar film başlamış olmayacak.
 
 **Dikkat!** **by** (… -e kadar) çoğunlukla Future Perfect ile gelir: **by Friday, by the time…** “by the time” kısmında “will” kullanılmaz: “by the time you will arrive” yanlış, **by the time you arrive** doğru.
+
+**İngilizce anlatım (English)**
+
+**When?** Future continuous: an action that will be in progress at a certain moment in the future (This time tomorrow I’ll be flying). Future perfect: an action that will be finished before a certain time in the future (By June I’ll have finished school).
+
+|   | Form | Example |
+| --- | --- | --- |
+| Future Continuous | will be + -ing | This time tomorrow I’ll be flying to Berlin. |
+| Future Perfect | will have + past participle | By June I’ll have finished school. |
+| Negative | won’t be + -ing / won’t have + past participle | She won’t have arrived by 6. |
+
+**Watch out!** **by** (= not later than) often goes with the future perfect: **by Friday, by the time…** Do not use “will” after “by the time”: “by the time you will arrive” is wrong, **by the time you arrive** is right.
 
 **Alıştırma**
 
@@ -1770,7 +1801,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Erken çıksaydık treni kaçırmazdık.*
 
-**Ne zaman?** Geçmişte olmamış bir şeyi hayal edip sonucunu söylerken (Daha erken çıksaydık treni kaçırmazdık); pişmanlık ve eleştiri için de kullanılır. Karışık conditional: geçmişteki bir durumun bugünkü sonucu.
+**Ne zaman?** Geçmişte olmamış bir şeyi hayal edip “Öyle olsaydı ne olurdu?” diye düşünürken kullanırız (Daha erken çıksaydık treni kaçırmazdık). Pişmanlığını ya da birinin hatasını söylerken de işine yarar. Karışık conditional ise geçmişteki bir şeyin bugüne etkisini anlatır.
 
 |   | If kısmı | Sonuç kısmı | Örnek |
 | --- | --- | --- | --- |
@@ -1783,8 +1814,23 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - She would have come if you had invited her. = Onu davet etseydin gelirdi.
 - If I hadn’t eaten so much, I wouldn’t have felt sick. = O kadar çok yemeseydim midem bulanmazdı.
 - If I had learned to swim as a child, I wouldn’t be afraid of the sea now. = Çocukken yüzmeyi öğrenseydim şimdi denizden korkmazdım.
+- (yeni) If you had told me about the party, I would have come. = Bana partiden bahsetseydin gelirdim.
+- (yeni) We wouldn’t have got lost if we had taken a map. = Yanımıza harita alsaydık kaybolmazdık.
+- (yeni) Would you have bought the house if it had been cheaper? = Ev daha ucuz olsaydı alır mıydın?
+- (yeni) If she hadn’t missed the bus, she would be here now. = Otobüsü kaçırmasaydı şimdi burada olurdu.
 
 **Dikkat!** If kısmında **would have** kullanılmaz: “If I would have known” yanlış, **If I had known** doğru. Kısaltmada **’d** iki anlama gelir: **If I’d known** (had), **I’d have told you** (would).
+
+**İngilizce anlatım (English)**
+
+**When?** Use the third conditional to imagine a different past and its result (If we had left earlier, we wouldn’t have missed the train). We also use it for regrets and criticism. Mixed conditional: a past situation with a result now.
+
+|   | If part | Result part | Example |
+| --- | --- | --- | --- |
+| Third | had + past participle | would have + past participle | If I had studied, I would have passed. |
+| Mixed | had + past participle | would + base form (now) | If I had taken the job, I would live in İzmir now. |
+
+**Watch out!** Do not use **would have** in the if part: “If I would have known” is wrong, **If I had known** is right. The short form **’d** has two meanings: **If I’d known** (had), **I’d have told you** (would).
 
 **Alıştırma**
 
@@ -1808,7 +1854,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Keşke …*
 
-**Ne zaman?** Bir şeyin farklı olmasını istediğimizi, pişmanlığımızı ya da şikâyetimizi söylerken. Türkçedeki “Keşke …” yapısının karşılığıdır.
+**Ne zaman?** Türkçedeki “Keşke …” demenin İngilizcesi. Bir şeyin farklı olmasını istediğinde, bir şeye pişman olduğunda ya da birinden yakınırken kullanırsın.
 
 | Ne hakkında? | Yapı | Örnek |
 | --- | --- | --- |
@@ -1822,8 +1868,24 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - If only it weren’t so cold! = Keşke bu kadar soğuk olmasa!
 - I wish I had studied harder for the test. = Keşke sınava daha çok çalışsaydım.
 - I wish my neighbours would turn the music down. = Keşke komşularım müziğin sesini kıssa.
+- (yeni) I wish I could speak Japanese. = Keşke Japonca konuşabilsem.
+- (yeni) Do you ever wish you were taller? = Hiç daha uzun olmayı diledin mi?
+- (yeni) If only I hadn’t lost my keys! = Keşke anahtarlarımı kaybetmeseydim!
+- (yeni) I wish it would stop raining. = Keşke yağmur dursa.
 
 **Dikkat!** “wish”ten sonra zaman bir adım geriye gider: şimdi için Past, geçmiş için Past Perfect. “I wish I have a dog” yanlış, **I wish I had a dog** doğru. Kendin için “wish … would” kullanılmaz: “I wish I would be taller” yanlış, **I wish I were taller** doğru.
+
+**İngilizce anlatım (English)**
+
+**When?** Use wish / if only to say that we want something to be different, to talk about regrets and to complain. It is like “Keşke …” in Turkish.
+
+| About what? | Form | Example |
+| --- | --- | --- |
+| Now | wish + past simple | I wish I had a bike. |
+| The past | wish + past perfect | I wish I hadn’t said that. |
+| Someone else’s behaviour | wish + would + base form | I wish you would stop talking. |
+
+**Watch out!** After “wish”, the tense goes one step back: past simple for now, past perfect for the past. “I wish I have a dog” is wrong, **I wish I had a dog** is right. Do not use “wish … would” about yourself: “I wish I would be taller” is wrong, **I wish I were taller** is right.
 
 **Alıştırma**
 
@@ -1847,7 +1909,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Acıktığını söyledi, nerede yaşadığımı sordu.*
 
-**Ne zaman?** Birinin söylediğini ya da sorduğunu kendi cümlemizle aktarırken. Türkçedeki “… dediğini söyledi, … diye sordu” yapılarının karşılığıdır. Aktarırken zaman genellikle bir adım geriye gider.
+**Ne zaman?** Birinin ne dediğini ya da ne sorduğunu başkasına anlatırken kullanırız; Türkçedeki “… dedi, … diye sordu” gibi. Aktarırken zaman genellikle bir adım geriye gider.
 
 | Doğrudan | Aktarılan |
 | --- | --- |
@@ -1864,8 +1926,27 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - She told me she would call later. = Bana daha sonra arayacağını söyledi.
 - My teacher asked me why I was late. = Öğretmenim neden geç kaldığımı sordu.
 - He asked if we had finished the project. = Projeyi bitirip bitirmediğimizi sordu.
+- (yeni) She said she had already seen the film. = Filmi zaten izlediğini söyledi.
+- (yeni) He told us he couldn’t come to the meeting. = Bize toplantıya gelemeyeceğini söyledi.
+- (yeni) They asked me what time the train left. = Bana trenin saat kaçta kalktığını sordular.
+- (yeni) My mum asked whether I had done my homework. = Annem ödevimi yapıp yapmadığımı sordu.
 
 **Dikkat!** **tell** kişiyle kullanılır, **say** kişisiz: “He said me” yanlış, **He told me** ya da **He said (to me)** doğru. Aktarılan soruda soru düzeni yoktur: “She asked where did I live” yanlış, **She asked where I lived** doğru.
+
+**İngilizce anlatım (English)**
+
+**When?** Use reported speech to tell someone what another person said or asked, in your own sentence. The tense usually goes one step back.
+
+| Direct | Reported |
+| --- | --- |
+| “I am tired.” | She said (that) she was tired. |
+| “I’m watching TV.” | He said he was watching TV. |
+| “We went home.” | They said they had gone home. |
+| “I will help.” | She said she would help. |
+| “Where do you live?” | He asked me where I lived. |
+| “Are you OK?” | She asked if I was OK. |
+
+**Watch out!** Use **tell** with a person and **say** without one: “He said me” is wrong, **He told me** or **He said (to me)** is right. Reported questions have no question word order: “She asked where did I live” is wrong, **She asked where I lived** is right.
 
 **Alıştırma**
 
@@ -1889,7 +1970,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Yol onarılıyor, saçımı kestirdim.*
 
-**Ne zaman?** Edilgen yapı her zamanda kurulur: “be” fiili zamana göre değişir, ana fiil hep 3. hâlde kalır. **have something done**: bir işi başkasına yaptırdığımızı söylerken (Saçımı kestirdim).
+**Ne zaman?** Edilgen yapıyı her zamanda kurabilirsin: “be” fiili zamana göre değişir, ana fiil hep 3. hâlde kalır. Bir işi kendin yapmayıp başkasına yaptırdığında da **have something done** dersin (Saçımı kestirdim).
 
 | Zaman | Edilgen | Örnek |
 | --- | --- | --- |
@@ -1905,8 +1986,26 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - All the tickets have been sold. = Bütün biletler satıldı.
 - The results will be announced on Monday. = Sonuçlar pazartesi açıklanacak.
 - We’re having our kitchen painted. = Mutfağımızı boyatıyoruz.
+- (yeni) The bridge was being repaired when we drove past. = Yanından geçtiğimizde köprü onarılıyordu.
+- (yeni) Has the winner been chosen yet? = Kazanan seçildi mi?
+- (yeni) The letters must be posted today. = Mektuplar bugün postalanmalı.
+- (yeni) I’m going to have my eyes tested next week. = Gelecek hafta gözlerimi muayene ettireceğim.
 
 **Dikkat!** “have something done” yapısında sıra önemlidir: **I had my hair cut** (kestirdim) ama “I had cut my hair” (kendim kesmiştim). Modaldan sonra **be + 3. hâl**: “It must done” yanlış, **It must be done** doğru.
+
+**İngilizce anlatım (English)**
+
+**When?** The passive can be used in every tense: “be” changes with the tense, and the main verb is always the past participle. **have something done**: when someone else does a job for us (I had my hair cut).
+
+| Tense | Passive | Example |
+| --- | --- | --- |
+| Present Continuous | am / is / are being + past participle | The road is being repaired. |
+| Present Perfect | have / has been + past participle | The tickets have been sold. |
+| will / modal | will be / can be + past participle | It will be finished tomorrow. |
+| Past Perfect | had been + past participle | The car had been stolen. |
+| have something done | have + object + past participle | I had my hair cut. |
+
+**Watch out!** In “have something done” the word order matters: **I had my hair cut** (someone cut it for me), but “I had cut my hair” (I cut it myself). After a modal use **be + past participle**: “It must done” is wrong, **It must be done** is right.
 
 **Alıştırma**
 
@@ -1930,7 +2029,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Unutmuş olmalı, evde olabilir*
 
-**Ne zaman?** Kesin bilmediğimiz bir şey hakkında, elimizdeki ipuçlarına göre tahmin yürütürken. Türkçedeki “-iyor olmalı, -mış olabilir, -mış olamaz” yapılarının karşılığıdır.
+**Ne zaman?** Bir şeyi kesin bilmiyorsun ama elinde ipuçları var; işte o zaman tahmin yürütürken kullanırsın. Türkçedeki “-iyor olmalı, -mış olabilir, -mış olamaz” gibi.
 
 | Ne kadar emin? | Şimdi | Geçmiş |
 | --- | --- | --- |
@@ -1944,8 +2043,24 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - She might be at the library. = Kütüphanede olabilir.
 - He can’t have seen us. He didn’t say hello. = Bizi görmüş olamaz. Selam vermedi.
 - I must have left my phone on the bus. = Telefonumu otobüste unutmuş olmalıyım.
+- (yeni) You’ve been travelling all day. You must be exhausted. = Bütün gün yoldaydın. Çok yorgun olmalısın.
+- (yeni) That can’t be Ayşe. She’s in London this week. = O Ayşe olamaz. Bu hafta Londra’da.
+- (yeni) Where’s Tom? He might have missed the bus. = Tom nerede? Otobüsü kaçırmış olabilir.
+- (yeni) Could they have forgotten about the meeting? = Toplantıyı unutmuş olabilirler mi?
 
 **Dikkat!** Emin olduğun olumsuz tahminde **can’t** kullanılır, “mustn’t” değil: “mustn’t” yasak bildirir. Geçmiş için **modal + have + fiilin 3. hâli**: “must went” ya da “must have went” yanlış, **must have gone** doğru.
+
+**İngilizce anlatım (English)**
+
+**When?** Use must, might and can’t to guess about something when we are not sure but have some clues. They are like “-iyor olmalı, -mış olabilir, -mış olamaz” in Turkish.
+
+| How sure? | Now | Past |
+| --- | --- | --- |
+| Almost sure: yes | must be | must have been |
+| Possible | might / may / could be | might / may / could have been |
+| Almost sure: no | can’t / couldn’t be | can’t / couldn’t have been |
+
+**Watch out!** For a negative guess you are sure about, use **can’t**, not “mustn’t”: “mustn’t” means something is not allowed. For the past use **modal + have + past participle**: “must went” and “must have went” are wrong, **must have gone** is right.
 
 **Alıştırma**
 
@@ -1969,7 +2084,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *My brother, who lives in Ankara, …*
 
-**Ne zaman?** Virgülsüz (defining): hangi kişi ya da şeyden söz ettiğimizi belirler; çıkarılırsa cümle eksik kalır. Virgüllü (non-defining): zaten bilinen bir şey hakkında ek bilgi verir; çıkarılsa da cümle anlamlıdır.
+**Ne zaman?** Virgülsüz olan, kimden ya da neden söz ettiğini belirler; onu çıkarırsan cümle eksik kalır. Virgüllü olan ise zaten bilinen bir şeye ek bilgi katar; çıkarsan da cümle anlamını korur.
 
 |   | Virgülsüz | Virgüllü |
 | --- | --- | --- |
@@ -1984,8 +2099,25 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - My grandfather, who is 85, still swims every day. = 85 yaşındaki dedem hâlâ her gün yüzüyor.
 - Ankara, which is the capital of Türkiye, is in Central Anatolia. = Türkiye’nin başkenti Ankara, İç Anadolu’dadır.
 - He passed all his exams, which surprised everyone. = Bütün sınavlarını geçti, bu da herkesi şaşırttı.
+- (yeni) The book that you lent me was brilliant. = Bana ödünç verdiğin kitap harikaydı.
+- (yeni) Our teacher, whose husband is a pilot, has been to over forty countries. = Kocası pilot olan öğretmenimiz kırktan fazla ülkeye gitmiş.
+- (yeni) Is this the café where you met your best friend? = En yakın arkadaşınla tanıştığın kafe bu mu?
+- (yeni) We visited Bodrum, which was full of tourists. = Bodrum’u gezdik, her yer turist doluydu.
 
 **Dikkat!** Virgüllü yapıda **that** kullanılmaz: “My sister, that lives in Paris, …” yanlış, **My sister, who lives in Paris, …** doğru. Virgüllü **which** bütün bir cümleyi de gösterebilir: **…, which was a surprise.**
+
+**İngilizce anlatım (English)**
+
+**When?** Defining (no commas): tells us which person or thing we mean; without it the sentence is incomplete. Non-defining (with commas): gives extra information about something already known; without it the sentence still makes sense.
+
+|   | Defining | Non-defining |
+| --- | --- | --- |
+| What it does | says which one | gives extra information |
+| Can we use “that”? | yes | no (who / which) |
+| Can we leave out the pronoun? | yes, if it is the object: the book (that) I read | no |
+| Example | Students who study hard pass. | My brother, who lives in Ankara, is a doctor. |
+
+**Watch out!** Do not use **that** in a clause with commas: “My sister, that lives in Paris, …” is wrong, **My sister, who lives in Paris, …** is right. A non-defining **which** can refer to the whole sentence: **…, which was a surprise.**
 
 **Alıştırma**
 
@@ -2009,7 +2141,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Zıtlık bildiren bağlaçlar*
 
-**Ne zaman?** Zıt iki fikri bağlarken. Hangi kelimeden sonra cümle (özne + fiil), hangisinden sonra isim ya da -ing geldiği önemlidir.
+**Ne zaman?** Birbirine zıt iki fikri bağlarken kullanırız. Burada dikkat etmen gereken şey şu: bazı kelimelerden sonra cümle (özne + fiil), bazılarından sonra isim ya da -ing gelir.
 
 | Bağlaç | Ardından ne gelir? | Örnek |
 | --- | --- | --- |
@@ -2024,8 +2156,25 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - Despite the traffic, we arrived on time. = Trafiğe rağmen zamanında vardık.
 - The hotel was expensive. However, the rooms were small. = Otel pahalıydı. Ancak odalar küçüktü.
 - My brother loves football, whereas I prefer basketball. = Ağabeyim futbolu sever, bense basketbolu tercih ederim.
+- (yeni) Even though I set two alarms, I still overslept. = İki alarm kurmama rağmen yine de uyuya kaldım.
+- (yeni) In spite of being tired, she finished the race. = Yorgun olmasına rağmen yarışı bitirdi.
+- (yeni) The test was difficult. However, most students passed. = Sınav zordu. Ancak öğrencilerin çoğu geçti.
+- (yeni) Some people love winter, while others can’t wait for summer. = Bazı insanlar kışı çok sever, bazılarıysa yazı iple çeker.
 
 **Dikkat!** **despite** ile “of” ya da cümle kullanılmaz: “despite of the rain” ve “despite it was raining” yanlış; **despite the rain** ya da **despite the fact that it was raining** doğru. **although** ile “but” birlikte kullanılmaz.
+
+**İngilizce anlatım (English)**
+
+**When?** Use these words to join two opposite ideas. It is important to know which ones are followed by a clause (subject + verb) and which by a noun or -ing.
+
+| Linker | What comes after it? | Example |
+| --- | --- | --- |
+| although / even though | subject + verb | Although it was cold, we went out. |
+| despite / in spite of | a noun or -ing | Despite the cold, we went out. |
+| however | at the start of a new sentence, with a comma | It was cold. However, we went out. |
+| whereas / while | compares two things | I like tea, whereas my sister prefers coffee. |
+
+**Watch out!** Do not use “of” or a clause after **despite**: “despite of the rain” and “despite it was raining” are wrong; **despite the rain** or **despite the fact that it was raining** is right. Do not use **although** and “but” together.
 
 **Alıştırma**
 
@@ -2049,7 +2198,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Erken kalkmaya alışkınım.*
 
-**Ne zaman?** **be used to + -ing / isim**: bir şeye alışkın olmak. **get used to + -ing / isim**: bir şeye alışmak (süreç). B1’deki **used to + yalın fiil** (eskiden …-ırdım) ile karıştırılmamalıdır.
+**Ne zaman?** **be used to + -ing / isim**: bir şeye alışkınsın. **get used to + -ing / isim**: bir şeye yavaş yavaş alışıyorsun. Bunları B1’de gördüğün **used to + yalın fiil** (eskiden …-ırdım) ile karıştırma.
 
 | Yapı | Anlamı | Örnek |
 | --- | --- | --- |
@@ -2063,8 +2212,24 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - I can’t get used to this new phone. = Bu yeni telefona alışamıyorum.
 - It took me a month to get used to the noise. = Gürültüye alışmam bir ay sürdü.
 - We weren’t used to such hot weather. = Böyle sıcak havaya alışkın değildik.
+- (yeni) Are you used to the food here yet? = Buradaki yemeklere alıştın mı?
+- (yeni) My dad isn’t used to working from home. = Babam evden çalışmaya alışkın değil.
+- (yeni) You’ll soon get used to wearing glasses. = Gözlük takmaya yakında alışırsın.
+- (yeni) When I lived in Erzurum, I used to walk to school in the snow. = Erzurum’da yaşarken okula karda yürüyerek giderdim.
 
 **Dikkat!** be / get used to’daki **to** bir edattır, bu yüzden ardından **-ing** gelir: “I’m used to wake up early” yanlış, **I’m used to waking up early** doğru.
+
+**İngilizce anlatım (English)**
+
+**When?** **be used to + -ing / noun**: something is normal and familiar for you. **get used to + -ing / noun**: something is becoming normal for you (a process). Do not mix them up with **used to + base form** from B1 (a past habit).
+
+| Form | Meaning | Example |
+| --- | --- | --- |
+| used to + base form | a past habit | I used to live in Sivas. |
+| be used to + -ing | it is normal for me | I’m used to living in a cold city. |
+| get used to + -ing | it is becoming normal for me | I’m getting used to driving on the left. |
+
+**Watch out!** In be / get used to, **to** is a preposition, so it is followed by **-ing**: “I’m used to wake up early” is wrong, **I’m used to waking up early** is right.
 
 **Alıştırma**
 
@@ -2090,7 +2255,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Never have I seen…*
 
-**Ne zaman?** Resmî ya da etkileyici anlatımda, olumsuz ya da kısıtlayıcı bir ifade (never, rarely, not only, hardly, no sooner, under no circumstances, only then) cümlenin başına alındığında özne ile yardımcı fiil yer değiştirir. Daha çok yazı dilinde ve konuşmalarda kullanılır.
+**Ne zaman?** Never, rarely, not only, hardly gibi olumsuz ya da sınırlayıcı bir sözle cümleye başlarsak yardımcı fiil öznenin önüne geçer, tıpkı soru cümlesindeki gibi. Günlük konuşmada pek duymazsın; daha çok yazıda, haberlerde ve konuşmalarda, cümleyi etkileyici yapmak için kullanılır.
 
 | Başta | Yapı | Örnek |
 | --- | --- | --- |
@@ -2106,8 +2271,26 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - Rarely do we see such talent. = Böyle bir yeteneğe nadiren rastlarız.
 - No sooner had the film started than the power went off. = Film başlar başlamaz elektrikler kesildi.
 - Under no circumstances should you open this door. = Bu kapıyı hiçbir koşulda açmamalısın.
+- (yeni) Not only did they lose the match, but they also lost their best player. = Maçı kaybetmekle kalmadılar, en iyi oyuncularını da kaybettiler.
+- (yeni) Hardly had I closed my eyes when the alarm went off. = Gözlerimi kapatır kapatmaz alarm çaldı.
+- (yeni) Only after the exam did I realise my mistake. = Hatamı ancak sınavdan sonra fark ettim.
+- (yeni) Seldom has a book made me laugh so much. = Bir kitap beni pek az bu kadar güldürmüştür.
 
 **Dikkat!** Yardımcı fiil yoksa Present ya da Past Simple’da **do / does / did** eklenir: “Never I saw” ya da “Never saw I” yanlış, **Never did I see** doğru. **No sooner** ile **than**, **Hardly** ile **when** kullanılır.
+
+**İngilizce anlatım (English)**
+
+**When?** In formal writing and speeches, when a negative or limiting word or phrase (never, rarely, not only, hardly, no sooner, under no circumstances, only then) comes at the start of the sentence, the auxiliary verb comes before the subject, as in a question. It makes the sentence sound stronger and more dramatic.
+
+| At the start | Structure | Example |
+| --- | --- | --- |
+| Never / Rarely / Seldom | auxiliary + subject | Never have I seen such a view. |
+| Not only … but also | auxiliary + subject | Not only did she win, but she also broke the record. |
+| Hardly / Scarcely … when | had + subject + past participle | Hardly had we arrived when it started to rain. |
+| No sooner … than | had + subject + past participle | No sooner had I sat down than the phone rang. |
+| Only then / Only after / Not until | auxiliary + subject | Only then did I understand the problem. |
+
+**Watch out!** If there is no auxiliary verb in the present or past simple, add **do / does / did**: “Never I saw” and “Never saw I” are wrong, **Never did I see** is right. Use **than** with **No sooner** and **when** with **Hardly**.
 
 **Alıştırma**
 
@@ -2131,7 +2314,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *What I need is a holiday.*
 
-**Ne zaman?** Cümlenin bir bölümünü öne çıkarıp vurgulamak için. Türkçede vurguyu sözcük sırasıyla ya da “-an … -dı” yapısıyla veririz (Kapıyı açık bırakan Ali’ydi).
+**Ne zaman?** Cümlenin bir parçasını öne çıkarıp vurgulamak istediğinde kullanırsın. Türkçede bunu kelime sırasıyla ya da “-an … -dı” yapısıyla yaparız (Kapıyı açık bırakan Ali’ydi).
 
 | Yapı | Ne vurgulanır? | Örnek |
 | --- | --- | --- |
@@ -2146,8 +2329,25 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - What surprised me was her calm voice. = Beni şaşırtan, onun sakin sesiydi.
 - All you have to do is press this button. = Tek yapman gereken bu düğmeye basmak.
 - It wasn’t until midnight that we got home. = Eve ancak gece yarısı vardık.
+- (yeni) It was my grandmother who taught me to cook. = Bana yemek yapmayı öğreten babaannemdi.
+- (yeni) What I love about this city is its old streets. = Bu şehirde sevdiğim şey eski sokakları.
+- (yeni) The reason why we moved is that my mum found a new job. = Taşınmamızın nedeni annemin yeni bir iş bulmasıydı.
+- (yeni) Was it you who called me last night? = Dün gece beni arayan sen miydin?
 
 **Dikkat!** What-cümlesinde bir eylemi vurgularken **do** kullanılır: **What I did was (to) call the police.** It-cümlesinde ardından **that** ya da kişi için **who** gelir: “It was Ali which…” yanlıştır.
+
+**İngilizce anlatım (English)**
+
+**When?** Use a cleft sentence to bring one part of the sentence forward and stress it. In Turkish we do this with word order or with “-an … -dı” (Kapıyı açık bırakan Ali’ydi).
+
+| Form | What is stressed? | Example |
+| --- | --- | --- |
+| It is / was … that / who | a person, thing, time or place | It was Ali who left the door open. |
+| What … is / was | a thing or an action | What I need is a long holiday. |
+| All … is / was | “the only thing …” | All I want is some sleep. |
+| The reason why … is that | a reason | The reason why I’m late is that the bus broke down. |
+
+**Watch out!** To stress an action in a what-sentence, use **do**: **What I did was (to) call the police.** In an it-sentence, use **that**, or **who** for a person: “It was Ali which…” is wrong.
 
 **Alıştırma**
 
@@ -2171,7 +2371,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *He is believed to be…*
 
-**Ne zaman?** Haberlerde, resmî ve akademik metinlerde, kaynağı söylemeden genel bir kanıyı aktarırken (söyleniyor ki, … olduğuna inanılıyor). Çoğunlukla say, believe, think, report, know, expect, consider fiilleriyle kurulur.
+**Ne zaman?** Haberlerde, resmî yazılarda ve makalelerde, kimin söylediğini belirtmeden genel bir kanıyı aktarırken kullanılır: “söyleniyor ki, … olduğuna inanılıyor” gibi. En çok say, believe, think, report, know, expect ve consider ile kurulur.
 
 | Yapı | Zaman ilişkisi | Örnek |
 | --- | --- | --- |
@@ -2186,8 +2386,25 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - The president is expected to arrive tomorrow. = Cumhurbaşkanının yarın gelmesi bekleniyor.
 - She is known to be an excellent pianist. = Mükemmel bir piyanist olduğu biliniyor.
 - The painting is thought to have been stolen in 1990. = Tablonun 1990’da çalındığı düşünülüyor.
+- (yeni) It is said that the bridge will be finished next year. = Köprünün gelecek yıl biteceği söyleniyor.
+- (yeni) The singer is reported to be recovering in hospital. = Şarkıcının hastanede iyileşmekte olduğu bildiriliyor.
+- (yeni) Three people are thought to have been injured in the fire. = Yangında üç kişinin yaralandığı düşünülüyor.
+- (yeni) It isn’t known how the fire started. = Yangının nasıl başladığı bilinmiyor.
 
 **Dikkat!** Olay söylenme anından **önce** olduysa **to have + 3. hâl**: “He is said to steal the money last year” yanlış, **He is said to have stolen the money** doğru. “It” ile **that**, kişi ya da şey özne olunca **to** kullanılır: “He is said that…” yanlıştır.
+
+**İngilizce anlatım (English)**
+
+**When?** Use the reporting passive in the news and in formal and academic writing to report a general opinion without saying who holds it (people say…, it is believed…). It is usually formed with say, believe, think, report, know, expect and consider.
+
+| Form | Time | Example |
+| --- | --- | --- |
+| It is said that + clause | any time | It is said that the castle is haunted. |
+| subject + is said to + base form | same time | The castle is said to be haunted. |
+| subject + is said to be + -ing | happening now | He is said to be working on a new book. |
+| subject + is said to have + past participle | earlier | The thieves are believed to have escaped. |
+
+**Watch out!** If the event happened **before** the time of reporting, use **to have + past participle**: “He is said to steal the money last year” is wrong, **He is said to have stolen the money** is right. Use **that** after “It” and **to** when a person or thing is the subject: “He is said that…” is wrong.
 
 **Alıştırma**
 
@@ -2211,7 +2428,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Having finished my homework, …*
 
-**Ne zaman?** İki cümleyi kısaltıp daha akıcı ve resmî bir anlatım için. Bağlaç ve özne atılır; fiil -ing, 3. hâl ya da having + 3. hâl olur. Türkçedeki “-ip, -ince, -dikten sonra, -ılan” gibi eklerin karşılığıdır.
+**Ne zaman?** İki cümleyi kısaltıp daha akıcı ve resmî yazmak için kullanırız. Bağlacı ve özneyi atarız; fiil -ing, 3. hâl ya da having + 3. hâl olur. Türkçedeki “-ip, -ince, -dikten sonra, -ılan” eklerine benzer.
 
 | Biçim | Anlamı | Örnek |
 | --- | --- | --- |
@@ -2226,8 +2443,25 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - Not knowing what to say, he stayed silent. = Ne diyeceğini bilemediği için sessiz kaldı.
 - Written in simple English, the book is easy to read. = Basit İngilizceyle yazıldığı için kitap kolay okunuyor.
 - Having lived in Germany for years, she speaks German fluently. = Yıllarca Almanya’da yaşadığı için akıcı Almanca konuşuyor.
+- (yeni) Looking out of the window, I saw a fox in the garden. = Pencereden bakarken bahçede bir tilki gördüm.
+- (yeni) Having lost his keys, he had to wait outside. = Anahtarlarını kaybettiği için dışarıda beklemek zorunda kaldı.
+- (yeni) Made by hand, these carpets are very expensive. = El yapımı oldukları için bu halılar çok pahalı.
+- (yeni) Not wanting to wake the baby, we spoke quietly. = Bebeği uyandırmak istemediğimiz için sessizce konuştuk.
 
 **Dikkat!** Yan cümlenin öznesi ana cümleninkiyle **aynı** olmalı: “Walking to school, the rain started” yanlış (yağmur yürümüyor); **Walking to school, I got caught in the rain** doğru. Olumsuzda **not** başa gelir: **Not having** …
+
+**İngilizce anlatım (English)**
+
+**When?** Use participle clauses to join two sentences in a shorter, smoother and more formal way. The linking word and the subject are left out, and the verb becomes -ing, a past participle or having + past participle. They are like the Turkish endings “-ip, -ince, -dikten sonra, -ılan”.
+
+| Form | Meaning | Example |
+| --- | --- | --- |
+| -ing (active) | happening at the same time, or a reason | Feeling tired, I went to bed early. |
+| past participle (passive) | a passive meaning | Built in 1890, the house needs repairs. |
+| having + past participle | happened earlier | Having finished the test, she left the room. |
+| -ing after a noun | a short who / which clause | The man sitting next to me was a doctor. |
+
+**Watch out!** The subject of the participle clause must be the **same** as in the main clause: “Walking to school, the rain started” is wrong (the rain wasn’t walking); **Walking to school, I got caught in the rain** is right. In the negative, **not** comes first: **Not having** …
 
 **Alıştırma**
 
@@ -2251,7 +2485,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *It’s time we left.*
 
-**Ne zaman?** Past biçimi geçmiş değil, “olsa / yapsa” anlamı verdiği kalıplar: **It’s (high) time** (… zamanı geldi, hatta geçiyor), **would rather** (… -mesini tercih ederim), **as if** (… -mış gibi). Resmî öneri ve isteklerde (suggest, insist, recommend, it is essential) fiil yalın kalabilir.
+**Ne zaman?** Bu kalıplarda Past biçimi geçmişi değil, “olsa / yapsa” anlamını verir: **It’s (high) time** (… vakti geldi, hatta geçiyor), **would rather** (… -mesini tercih ederim), **as if** (… -mış gibi). Resmî öneri ve isteklerde de (suggest, insist, recommend, it is essential) fiil yalın kalabilir.
 
 | Kalıp | Yapı | Örnek |
 | --- | --- | --- |
@@ -2267,8 +2501,26 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - I’d rather you came tomorrow. = Yarın gelmeni tercih ederim.
 - She looks as if she had seen a ghost. = Hayalet görmüş gibi görünüyor.
 - The doctor recommended that she rest for a week. = Doktor bir hafta dinlenmesini önerdi.
+- (yeni) It’s about time you cleaned your room. = Odanı temizlemenin vakti çoktan geldi.
+- (yeni) Would you rather we met at the café? = Kafede buluşmamızı mı tercih edersin?
+- (yeni) He acts as though nothing had happened. = Hiçbir şey olmamış gibi davranıyor.
+- (yeni) The teacher insisted that every phone be switched off. = Öğretmen her telefonun kapatılmasında ısrar etti.
 
 **Dikkat!** Bu kalıplarda Past biçimi **şimdi** anlamı verir: “It’s time we leave” yanlış, **It’s time we left** doğru. Resmî öneride fiil yalın kalabilir: **It is essential that every student be on time.**
+
+**İngilizce anlatım (English)**
+
+**When?** In these patterns the past form does not mean the past; it means something unreal or wished for now: **It’s (high) time** (it should already be happening), **would rather** (I prefer that…), **as if** (in a way that suggests…). In formal suggestions and demands (suggest, insist, recommend, it is essential), the verb can stay in the base form.
+
+| Pattern | Form | Example |
+| --- | --- | --- |
+| It’s (high) time | + subject + past simple | It’s high time we left. |
+| would rather (about someone else) | + subject + past simple | I’d rather you didn’t tell anyone. |
+| would rather (about yourself) | + base form | I’d rather stay at home. |
+| as if / as though | + past (unreal) | He talks as if he were the boss. |
+| suggest / insist / essential | that + subject + base form | They suggested that he take a break. |
+
+**Watch out!** In these patterns the past form has a **present** meaning: “It’s time we leave” is wrong, **It’s time we left** is right. In formal suggestions the verb can stay in the base form: **It is essential that every student be on time.**
 
 **Alıştırma**
 
@@ -2292,7 +2544,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Yapmalıydın, gerek yokmuş*
 
-**Ne zaman?** Geçmişteki bir davranışı eleştirirken ya da pişmanlık söylerken (should have / shouldn’t have), geçmişte gereksiz yapılan ya da gerekmeyen işleri anlatırken (needn’t have / didn’t need to) ve olabilecekken olmayan şeyler için (could have).
+**Ne zaman?** Geçmişte yapılan bir şeyi eleştirirken ya da pişmanlığını söylerken (should have / shouldn’t have), geçmişte bir şeye gerek olmadığını anlatırken (needn’t have / didn’t need to) ve olabilecekken olmayan şeyler için (could have) kullanırsın.
 
 | Yapı | Anlamı | Örnek |
 | --- | --- | --- |
@@ -2308,8 +2560,26 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - You shouldn’t have shouted at him. = Ona bağırmamalıydın.
 - I needn’t have taken an umbrella. It didn’t rain. = Şemsiye almama gerek yokmuş. Yağmur yağmadı.
 - Why did you walk? I could have given you a lift. = Neden yürüdün? Seni arabayla bırakabilirdim.
+- (yeni) I should have listened to your advice. = Tavsiyeni dinlemeliydim.
+- (yeni) She needn’t have cooked so much. Only three people came. = O kadar çok yemek yapmasına gerek yokmuş. Sadece üç kişi geldi.
+- (yeni) We didn’t need to buy tickets because the concert was free. = Konser ücretsiz olduğu için bilet almamıza gerek yoktu.
+- (yeni) Should we have called the police? = Polisi aramalı mıydık?
 
 **Dikkat!** **needn’t have done**: iş yapıldı ama gereksizdi. **didn’t need to do**: gerek yoktu (çoğunlukla yapılmadı). Geçmiş için **should have + 3. hâl** kullanılır: “You should told me” yanlış, **You should have told me** doğru.
+
+**İngilizce anlatım (English)**
+
+**When?** Use these forms to criticise past actions and talk about regrets (should have / shouldn’t have), to say that something in the past was not necessary (needn’t have / didn’t need to), and to talk about things that were possible but did not happen (could have).
+
+| Form | Meaning | Example |
+| --- | --- | --- |
+| should have + past participle | it was a good idea (but you didn’t do it) | You should have told me. |
+| shouldn’t have + past participle | it was a bad idea (but you did it) | I shouldn’t have eaten so much. |
+| needn’t have + past participle | you did it, but it wasn’t necessary | You needn’t have brought food. |
+| didn’t need to + base form | it wasn’t necessary (usually not done) | I didn’t need to wait. |
+| could have + past participle | it was possible (but it didn’t happen) | You could have been hurt. |
+
+**Watch out!** **needn’t have done**: it was done, but it was not necessary. **didn’t need to do**: it was not necessary (and usually not done). For the past use **should have + past participle**: “You should told me” is wrong, **You should have told me** is right.
 
 **Alıştırma**
 
@@ -2333,7 +2603,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Bilseydim gelirdim.*
 
-**Ne zaman?** Resmî ve yazılı dilde “if” atılıp yardımcı fiil başa alınabilir (Had I known…, Should you need…, Were I…). Ayrıca “if” yerine geçen kalıplar vardır: **provided (that), as long as, unless, but for, otherwise**.
+**Ne zaman?** Resmî ve yazılı dilde “if” düşer, yardımcı fiil başa gelir (Had I known…, Should you need…, Were I…). Bir de “if” yerine kullanabileceğin kalıplar var: **provided (that), as long as, unless, but for, otherwise**.
 
 | Yapı | Eşdeğeri | Örnek |
 | --- | --- | --- |
@@ -2349,8 +2619,26 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - Had we left earlier, we would have caught the train. = Daha erken çıksaydık treni yakalardık.
 - Were it not for the rain, we could play outside. = Yağmur olmasa dışarıda oynayabilirdik.
 - I’ll lend you my bike as long as you return it tomorrow. = Yarın geri getirmen şartıyla bisikletimi sana ödünç veririm.
+- (yeni) Had she studied medicine, she would have been a great doctor. = Tıp okusaydı harika bir doktor olurdu.
+- (yeni) Were I in your position, I would ask for a second opinion. = Senin yerinde olsam bir başka görüş daha alırdım.
+- (yeni) Unless you hurry, we’ll miss the start of the film. = Acele etmezsen filmin başını kaçıracağız.
+- (yeni) But for the seat belt, he would have been badly hurt. = Emniyet kemeri olmasaydı ağır yaralanırdı.
 
 **Dikkat!** Devrik yapıda **if** kullanılmaz: “If had I known” yanlış, **Had I known** doğru. Olumsuzda **not** özneden sonra gelir: **Had I not seen it, …** (“Hadn’t I seen it” yanlış).
+
+**İngilizce anlatım (English)**
+
+**When?** In formal and written English, “if” can be left out and the auxiliary verb comes first (Had I known…, Should you need…, Were I…). There are also expressions that can replace “if”: **provided (that), as long as, unless, but for, otherwise**.
+
+| Form | Meaning | Example |
+| --- | --- | --- |
+| Should + subject + base form | If you need… | Should you need help, call me. |
+| Were + subject … | If I were… | Were I you, I would accept. |
+| Had + subject + past participle | If I had known… | Had I known, I would have come. |
+| provided (that) / as long as | only if | You can go, provided that you’re back by 10. |
+| But for + noun | if it hadn’t been for… | But for your help, I would have failed. |
+
+**Watch out!** Do not use **if** in the inverted form: “If had I known” is wrong, **Had I known** is right. In the negative, **not** comes after the subject: **Had I not seen it, …** (“Hadn’t I seen it” is wrong).
 
 **Alıştırma**
 
@@ -2374,7 +2662,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *… yapacaktım ama …*
 
-**Ne zaman?** Geçmişteki bir anda gelecek olan planları, niyetleri ve gerçekleşmeyen planları anlatırken. Türkçedeki “-acaktım, -mak üzereydim” yapılarının karşılığıdır.
+**Ne zaman?** Geçmişte bir an için gelecek olan planları ve niyetleri, bir de gerçekleşmeyen planları anlatırken kullanırız. Türkçedeki “-acaktım, -mak üzereydim” gibi.
 
 | Yapı | Anlamı | Örnek |
 | --- | --- | --- |
@@ -2389,8 +2677,25 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - The film was about to start when my phone rang. = Telefonum çaldığında film başlamak üzereydi.
 - I never thought I would live abroad. = Yurt dışında yaşayacağımı hiç düşünmemiştim.
 - Little did they know that they were to meet again twenty years later. = Yirmi yıl sonra yeniden karşılaşacaklarından habersizdiler.
+- (yeni) We were going to have a picnic, but it rained all day. = Piknik yapacaktık ama bütün gün yağmur yağdı.
+- (yeni) I was just about to text you when you called. = Sen aradığında tam sana mesaj atmak üzereydim.
+- (yeni) She promised she would help me with my essay. = Kompozisyonumda bana yardım edeceğine söz verdi.
+- (yeni) Weren’t you going to start a new course this year? = Bu yıl yeni bir kursa başlamayacak mıydın?
 
 **Dikkat!** **was about to** “tam o anda” demektir ve ardından çoğunlukla **when** gelir: **I was about to leave when …** “I was about leaving” yanlıştır. Gerçekleşmeyen bir plan için en doğal yapı **was going to**’dur.
+
+**İngilizce anlatım (English)**
+
+**When?** Use these forms to talk about plans and intentions from a moment in the past, and about plans that did not happen. They are like “-acaktım, -mak üzereydim” in Turkish.
+
+| Form | Meaning | Example |
+| --- | --- | --- |
+| was / were going to | a plan (that often didn’t happen) | I was going to call you, but I forgot. |
+| was / were about to | just going to | We were about to leave when it started to rain. |
+| would + base form | the future seen from the past | She knew she would win. |
+| was / were to + base form | a formal plan or destiny | He was to become the first president. |
+
+**Watch out!** **was about to** means “at that very moment” and is usually followed by **when**: **I was about to leave when …** “I was about leaving” is wrong. The most natural form for a plan that did not happen is **was going to**.
 
 **Alıştırma**
 
@@ -2414,7 +2719,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *the house in which I grew up*
 
-**Ne zaman?** Resmî ve yazılı dilde edat, relative zamirin önüne gelir (in which, to whom). Miktar ifadeleriyle (some of which, most of whom, none of whom) ve **whereby** (… -dığı, bu yolla) ile ek bilgi verilir.
+**Ne zaman?** Resmî ve yazılı dilde edat, relative zamirin önüne gelir (in which, to whom). Ek bilgi verirken miktar sözcükleriyle de kullanılır (some of which, most of whom, none of whom); **whereby** ise “bu yolla, … sayesinde” demektir.
 
 | Yapı | Ne zaman? | Örnek |
 | --- | --- | --- |
@@ -2430,8 +2735,26 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - The woman to whom I sent the letter never replied. = Mektubu gönderdiğim kadın hiç cevap vermedi.
 - I have three cousins, all of whom live in Germany. = Üç kuzenim var, hepsi Almanya’da yaşıyor.
 - The school introduced a system whereby parents can follow homework online. = Okul, velilerin ödevleri internetten takip edebildiği bir sistem başlattı.
+- (yeni) The hotel at which we stayed had a beautiful garden. = Kaldığımız otelin çok güzel bir bahçesi vardı.
+- (yeni) She has two brothers, neither of whom lives at home. = İki erkek kardeşi var, ikisi de evde yaşamıyor.
+- (yeni) He gave me a lot of advice, most of which was useful. = Bana pek çok tavsiye verdi, çoğu işe yaradı.
+- (yeni) Is this the teacher with whom you did the project? = Projeyi birlikte yaptığın öğretmen bu mu?
 
 **Dikkat!** Edattan sonra insanlar için **whom**, eşyalar için **which** gelir; **that** ve **who** gelmez: “the man to who I spoke” ve “the house in that I live” yanlış. Miktar ifadesinden sonra da **whom / which**: “most of them” değil, **most of whom**.
+
+**İngilizce anlatım (English)**
+
+**When?** In formal and written English, the preposition can come before the relative pronoun (in which, to whom). Expressions of quantity (some of which, most of whom, none of whom) and **whereby** (by which, through which) give extra information.
+
+| Form | When? | Example |
+| --- | --- | --- |
+| preposition + which | things and places, formal | the house in which I grew up |
+| preposition + whom | people, formal | the person to whom I spoke |
+| some / most / all / none of whom | a quantity of people | thirty students, most of whom passed |
+| … of which | a quantity of things | three books, two of which were new |
+| whereby | “by which, through which” | a system whereby students vote online |
+
+**Watch out!** After a preposition use **whom** for people and **which** for things, never **that** or **who**: “the man to who I spoke” and “the house in that I live” are wrong. After a quantity, also use **whom / which**: not “most of them” but **most of whom**.
 
 **Alıştırma**
 
@@ -2455,7 +2778,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *I hope so. I’m afraid not.*
 
-**Ne zaman?** Aynı kelimeleri tekrar etmemek için cümlenin bir bölümü atılır (ellipsis) ya da yerine kısa bir kelime konur (substitution). Doğal ve akıcı İngilizcenin önemli bir parçasıdır.
+**Ne zaman?** Aynı kelimeleri tekrar etmemek için cümlenin bir parçasını atarız (ellipsis) ya da yerine kısa bir kelime koyarız (substitution). İngilizceyi doğal ve akıcı yapan şeylerden biri budur.
 
 | Yerine | Ne için? | Örnek |
 | --- | --- | --- |
@@ -2471,8 +2794,26 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - “Is he coming?” “I’m afraid not.” = “Geliyor mu?” “Korkarım hayır.”
 - I haven’t finished yet, but Elif has. = Ben henüz bitirmedim ama Elif bitirdi.
 - These shoes are too small. Do you have bigger ones? = Bu ayakkabılar çok küçük. Daha büyükleri var mı?
+- (yeni) “Do you think we’ll win?” “I doubt it, but I hope so.” = “Kazanacağımızı düşünüyor musun?” “Sanmıyorum ama umarım.”
+- (yeni) I’d like to help, but I’m not sure I can. = Yardım etmek isterim ama edebileceğimden emin değilim.
+- (yeni) “Did you lock the door?” “Yes, I did.” = “Kapıyı kilitledin mi?” “Evet, kilitledim.”
+- (yeni) My old laptop was slow, so I bought a new one. = Eski dizüstü bilgisayarım yavaştı, ben de yenisini aldım.
 
 **Dikkat!** Olumsuzda **I hope not / I’m afraid not** denir: “I don’t hope so” yanlıştır. **think** ile iki biçim de olur: **I don’t think so** (daha yaygın) ya da **I think not** (resmî). Sayılamayan isimlerin yerine **one** konmaz.
+
+**İngilizce anlatım (English)**
+
+**When?** To avoid repeating the same words, we leave part of the sentence out (ellipsis) or put a short word in its place (substitution). This is an important part of natural, fluent English.
+
+| Instead of | What for? | Example |
+| --- | --- | --- |
+| so / not | a whole clause after think, hope, expect, suppose, be afraid | “Is it going to rain?” “I hope not.” |
+| do / does / did | a repeated verb phrase | She likes jazz and so do I. |
+| one / ones | a countable noun | I prefer the blue one. |
+| to (the verb is left out) | the verb phrase after to | “Will you come?” “I’d love to.” |
+| an auxiliary verb | a repeated verb phrase | I can’t swim, but my sister can. |
+
+**Watch out!** In the negative say **I hope not / I’m afraid not**: “I don’t hope so” is wrong. With **think**, both forms are possible: **I don’t think so** (more common) or **I think not** (formal). Do not use **one** instead of an uncountable noun.
 
 **Alıştırma**
 

@@ -6,7 +6,7 @@ import type { SourceTopic } from './grammar-types.ts';
 export const EN_C1: SourceTopic[] = [
   {
     id: 'en-c1-inversion', level: 'C1', title: 'Devrik yapı (inversion)', hint: 'Never have I seen…',
-    when: 'Resmî ya da etkileyici anlatımda, olumsuz ya da kısıtlayıcı bir ifade (never, rarely, not only, hardly, no sooner, under no circumstances, only then) cümlenin başına alındığında özne ile yardımcı fiil yer değiştirir. Daha çok yazı dilinde ve konuşmalarda kullanılır.',
+    when: 'Never, rarely, not only, hardly gibi olumsuz ya da sınırlayıcı bir sözle cümleye başlarsak yardımcı fiil öznenin önüne geçer, tıpkı soru cümlesindeki gibi. Günlük konuşmada pek duymazsın; daha çok yazıda, haberlerde ve konuşmalarda, cümleyi etkileyici yapmak için kullanılır.',
     table: {
       head: ['Başta', 'Yapı', 'Örnek'],
       rows: [
@@ -39,7 +39,7 @@ export const EN_C1: SourceTopic[] = [
   },
   {
     id: 'en-c1-cleft', level: 'C1', title: 'Vurgulu cümleler (cleft sentences)', hint: 'What I need is a holiday.',
-    when: 'Cümlenin bir bölümünü öne çıkarıp vurgulamak için. Türkçede vurguyu sözcük sırasıyla ya da “-an … -dı” yapısıyla veririz (Kapıyı açık bırakan Ali’ydi).',
+    when: 'Cümlenin bir parçasını öne çıkarıp vurgulamak istediğinde kullanırsın. Türkçede bunu kelime sırasıyla ya da “-an … -dı” yapısıyla yaparız (Kapıyı açık bırakan Ali’ydi).',
     table: {
       head: ['Yapı', 'Ne vurgulanır?', 'Örnek'],
       rows: [
@@ -71,7 +71,7 @@ export const EN_C1: SourceTopic[] = [
   },
   {
     id: 'en-c1-reporting-passive', level: 'C1', title: 'Bildirme edilgeni: It is said that…', hint: 'He is believed to be…',
-    when: 'Haberlerde, resmî ve akademik metinlerde, kaynağı söylemeden genel bir kanıyı aktarırken (söyleniyor ki, … olduğuna inanılıyor). Çoğunlukla say, believe, think, report, know, expect, consider fiilleriyle kurulur.',
+    when: 'Haberlerde, resmî yazılarda ve makalelerde, kimin söylediğini belirtmeden genel bir kanıyı aktarırken kullanılır: “söyleniyor ki, … olduğuna inanılıyor” gibi. En çok say, believe, think, report, know, expect ve consider ile kurulur.',
     table: {
       head: ['Yapı', 'Zaman ilişkisi', 'Örnek'],
       rows: [
@@ -103,7 +103,7 @@ export const EN_C1: SourceTopic[] = [
   },
   {
     id: 'en-c1-participle-clauses', level: 'C1', title: 'Participle clauses (-ing / -ed yan cümleler)', hint: 'Having finished my homework, …',
-    when: 'İki cümleyi kısaltıp daha akıcı ve resmî bir anlatım için. Bağlaç ve özne atılır; fiil -ing, 3. hâl ya da having + 3. hâl olur. Türkçedeki “-ip, -ince, -dikten sonra, -ılan” gibi eklerin karşılığıdır.',
+    when: 'İki cümleyi kısaltıp daha akıcı ve resmî yazmak için kullanırız. Bağlacı ve özneyi atarız; fiil -ing, 3. hâl ya da having + 3. hâl olur. Türkçedeki “-ip, -ince, -dikten sonra, -ılan” eklerine benzer.',
     table: {
       head: ['Biçim', 'Anlamı', 'Örnek'],
       rows: [
@@ -135,7 +135,7 @@ export const EN_C1: SourceTopic[] = [
   },
   {
     id: 'en-c1-unreal', level: 'C1', title: 'Gerçek dışı yapılar: it’s time, would rather, as if', hint: 'It’s time we left.',
-    when: 'Past biçimi geçmiş değil, “olsa / yapsa” anlamı verdiği kalıplar: **It’s (high) time** (… zamanı geldi, hatta geçiyor), **would rather** (… -mesini tercih ederim), **as if** (… -mış gibi). Resmî öneri ve isteklerde (suggest, insist, recommend, it is essential) fiil yalın kalabilir.',
+    when: 'Bu kalıplarda Past biçimi geçmişi değil, “olsa / yapsa” anlamını verir: **It’s (high) time** (… vakti geldi, hatta geçiyor), **would rather** (… -mesini tercih ederim), **as if** (… -mış gibi). Resmî öneri ve isteklerde de (suggest, insist, recommend, it is essential) fiil yalın kalabilir.',
     table: {
       head: ['Kalıp', 'Yapı', 'Örnek'],
       rows: [
@@ -168,7 +168,7 @@ export const EN_C1: SourceTopic[] = [
   },
   {
     id: 'en-c1-modal-perfects', level: 'C1', title: 'Geçmiş modallar: should have, needn’t have', hint: 'Yapmalıydın, gerek yokmuş',
-    when: 'Geçmişteki bir davranışı eleştirirken ya da pişmanlık söylerken (should have / shouldn’t have), geçmişte gereksiz yapılan ya da gerekmeyen işleri anlatırken (needn’t have / didn’t need to) ve olabilecekken olmayan şeyler için (could have).',
+    when: 'Geçmişte yapılan bir şeyi eleştirirken ya da pişmanlığını söylerken (should have / shouldn’t have), geçmişte bir şeye gerek olmadığını anlatırken (needn’t have / didn’t need to) ve olabilecekken olmayan şeyler için (could have) kullanırsın.',
     table: {
       head: ['Yapı', 'Anlamı', 'Örnek'],
       rows: [
@@ -201,7 +201,7 @@ export const EN_C1: SourceTopic[] = [
   },
   {
     id: 'en-c1-advanced-conditionals', level: 'C1', title: 'İleri conditional: Had I known, Should you…', hint: 'Bilseydim gelirdim.',
-    when: 'Resmî ve yazılı dilde “if” atılıp yardımcı fiil başa alınabilir (Had I known…, Should you need…, Were I…). Ayrıca “if” yerine geçen kalıplar vardır: **provided (that), as long as, unless, but for, otherwise**.',
+    when: 'Resmî ve yazılı dilde “if” düşer, yardımcı fiil başa gelir (Had I known…, Should you need…, Were I…). Bir de “if” yerine kullanabileceğin kalıplar var: **provided (that), as long as, unless, but for, otherwise**.',
     table: {
       head: ['Yapı', 'Eşdeğeri', 'Örnek'],
       rows: [
@@ -234,7 +234,7 @@ export const EN_C1: SourceTopic[] = [
   },
   {
     id: 'en-c1-future-in-past', level: 'C1', title: 'Geçmişte gelecek: was going to, was about to', hint: '… yapacaktım ama …',
-    when: 'Geçmişteki bir anda gelecek olan planları, niyetleri ve gerçekleşmeyen planları anlatırken. Türkçedeki “-acaktım, -mak üzereydim” yapılarının karşılığıdır.',
+    when: 'Geçmişte bir an için gelecek olan planları ve niyetleri, bir de gerçekleşmeyen planları anlatırken kullanırız. Türkçedeki “-acaktım, -mak üzereydim” gibi.',
     table: {
       head: ['Yapı', 'Anlamı', 'Örnek'],
       rows: [
@@ -266,7 +266,7 @@ export const EN_C1: SourceTopic[] = [
   },
   {
     id: 'en-c1-advanced-relatives', level: 'C1', title: 'İleri relative clauses: in which, most of whom', hint: 'the house in which I grew up',
-    when: 'Resmî ve yazılı dilde edat, relative zamirin önüne gelir (in which, to whom). Miktar ifadeleriyle (some of which, most of whom, none of whom) ve **whereby** (… -dığı, bu yolla) ile ek bilgi verilir.',
+    when: 'Resmî ve yazılı dilde edat, relative zamirin önüne gelir (in which, to whom). Ek bilgi verirken miktar sözcükleriyle de kullanılır (some of which, most of whom, none of whom); **whereby** ise “bu yolla, … sayesinde” demektir.',
     table: {
       head: ['Yapı', 'Ne zaman?', 'Örnek'],
       rows: [
@@ -299,7 +299,7 @@ export const EN_C1: SourceTopic[] = [
   },
   {
     id: 'en-c1-ellipsis-substitution', level: 'C1', title: 'Tekrardan kaçınma: so, not, do so, one', hint: 'I hope so. I’m afraid not.',
-    when: 'Aynı kelimeleri tekrar etmemek için cümlenin bir bölümü atılır (ellipsis) ya da yerine kısa bir kelime konur (substitution). Doğal ve akıcı İngilizcenin önemli bir parçasıdır.',
+    when: 'Aynı kelimeleri tekrar etmemek için cümlenin bir parçasını atarız (ellipsis) ya da yerine kısa bir kelime koyarız (substitution). İngilizceyi doğal ve akıcı yapan şeylerden biri budur.',
     table: {
       head: ['Yerine', 'Ne için?', 'Örnek'],
       rows: [

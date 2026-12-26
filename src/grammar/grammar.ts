@@ -11,13 +11,14 @@ import { EN_B1_MORE } from './en-b1-more.ts';
 import { EN_B2_MORE } from './en-b2-more.ts';
 import { EN_C1_MORE } from './en-c1-more.ts';
 import { EN_EXTRA_A1_B1 } from './en-explain-a1-b1.ts';
+import { EN_EXTRA_B2_C1 } from './en-explain-b2-c1.ts';
 import { arrangeTopic, type SourceExercise, type SourceTopic, type Topic, type TopicExtra } from './grammar-types.ts';
 
 /** Stage E1: "Alıştırma 2" questions by topic id. */
 export const MORE: Record<string, SourceExercise[]> = { ...EN_A1_MORE, ...EN_A2_MORE, ...EN_B1_MORE, ...EN_B2_MORE, ...EN_C1_MORE };
 
 /** Stage E6: four more examples and the English explanation by topic id (E6a: A1–B1). */
-export const EXTRA: Record<string, TopicExtra> = { ...EN_EXTRA_A1_B1 };
+export const EXTRA: Record<string, TopicExtra> = { ...EN_EXTRA_A1_B1, ...EN_EXTRA_B2_C1 };
 
 /** Adds a topic's Stage E6 examples (after the older ones) and its English explanation. */
 export function withExtra(topic: Topic, extra: TopicExtra | undefined): Topic {
