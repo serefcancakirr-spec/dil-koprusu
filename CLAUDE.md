@@ -366,6 +366,6 @@ Reply in the language the teacher writes in (usually Turkish).
   `listening.ts` (`MORE_QUESTIONS`, appended before `arrangeTrack`, so the older three keep their answer places). Track files and
   recordings unchanged; listening progress saves only dates, so no data change. "Bütün soruları cevaplayınca…" hint. Old tests check
   the first three. `docs/dinleme-metinleri.md` marks new ones "(yeni)". Built and tested on branch `e8a-dinleme-sorulari`, backup tag
-  `backup/before-stage-e8a` (local only); merged (PR #28), deployed. Then E8b (B2–C1, 60 questions).
+  `backup/before-stage-e8a` (local only); merged (PR #28), deployed. Tested on the tablet and approved by the teacher. Then E8b (B2–C1, 60 questions).
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
