@@ -19,7 +19,7 @@ import { practiceOf } from './grammar/grammar-types';
 import { doneCount } from './grammar/grammar-progress';
 import { useGrammar } from './grammar/use-grammar';
 import { ChooseLanguage } from './pages/choose-language';
-import { GrammarList, GrammarPractice, GrammarResult, GrammarTopic } from './pages/grammar-pages';
+import { GrammarList, GrammarPractice, GrammarResult, GrammarTopic, type ExplainIn } from './pages/grammar-pages';
 import { LanguageHome } from './pages/language-home';
 import { LevelPicker } from './pages/level-picker';
 import { PlacementResult, PlacementTest } from './pages/placement-test';
@@ -71,6 +71,8 @@ export default function App() {
     return hasLanguage || fromAddress.name === 'about' || fromAddress.name === 'install' ? fromAddress : { name: 'choose' };
   });
   const [quitRequest, setQuitRequest] = useState(0);
+  // Stage E6: grammar explanations open in Turkish; "English" stays chosen for this visit only (nothing is saved).
+  const [explainIn, setExplainIn] = useState<ExplainIn>('tr');
   const viewRef = useRef(view);
   viewRef.current = view;
   // The addresses of this visit's history steps (in memory only), so an on-screen "Geri" to the screen before is the
@@ -298,6 +300,8 @@ export default function App() {
             count={topicsOf(language.id, topic.level).length}
             onPractice={(part) => setView({ name: 'practice', id: topic.id, run: Date.now(), ...(part === 2 ? { part: 2 as const } : {}) })}
             onBack={() => setView({ name: 'grammar', level: topic.level })}
+            explainIn={explainIn}
+            onExplainIn={setExplainIn}
           />
         )}
         {language && view.name === 'practice' && topic && (

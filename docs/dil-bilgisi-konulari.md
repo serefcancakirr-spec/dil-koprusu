@@ -1,6 +1,6 @@
 # İngilizce dil bilgisi konuları (A1–C1) – kontrol listesi
 
-Dil Köprüsü, D3a (A1–A2), D3b (B1–B2) ve D3c (C1). Her konuda: Ne zaman?, yapı tablosu, 4 örnek, Dikkat! kutusu ve 5 alıştırma.
+Dil Köprüsü, D3a (A1–A2), D3b (B1–B2) ve D3c (C1). Her konuda: Ne zaman?, yapı tablosu, 4 örnek, Dikkat! kutusu ve 5 alıştırma. E6a: A1–B1 konularında 4 yeni örnek (8 örnek) ve İngilizce anlatım.
 Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkların yeri karışıktır (A–D).
 
 ## A1
@@ -23,8 +23,24 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - She is at home. = O evde.
 - We aren’t tired. = Yorgun değiliz.
 - Is your brother 15? = Kardeşin 15 yaşında mı?
+- (yeni) My parents are teachers. = Annem ve babam öğretmen.
+- (yeni) It isn’t cold today. = Bugün hava soğuk değil.
+- (yeni) Are you from İzmir? — Yes, I am. = İzmirli misin? — Evet.
+- (yeni) Where are my keys? = Anahtarlarım nerede?
 
 **Dikkat!** Yaş “be” ile söylenir: **I am 14.** ya da **I am 14 years old.** — “I have 14 years” yanlıştır.
+
+**İngilizce anlatım (English)**
+
+**When?** Use “be” to say who or what someone is, where they are, how old they are and how they feel.
+
+|   | Positive | Negative | Question |
+| --- | --- | --- | --- |
+| I | am (I’m) | am not (I’m not) | Am I…? |
+| you, we, they | are (’re) | are not (aren’t) | Are you…? |
+| he, she, it | is (’s) | is not (isn’t) | Is she…? |
+
+**Watch out!** Use “be” for age: **I am 14.** or **I am 14 years old.** — “I have 14 years” is wrong.
 
 **Alıştırma**
 
@@ -61,8 +77,23 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - My sister has got long hair. = Kız kardeşimin uzun saçı var.
 - We haven’t got a car. = Arabamız yok.
 - Have you got a pen? = Kalemin var mı?
+- (yeni) He’s got blue eyes. = Onun mavi gözleri var.
+- (yeni) They’ve got a big garden. = Onların büyük bir bahçesi var.
+- (yeni) My grandmother hasn’t got a mobile phone. = Büyükannemin cep telefonu yok.
+- (yeni) Has your school got a library? — Yes, it has. = Okulunuzun kütüphanesi var mı? — Evet, var.
 
 **Dikkat!** He, she, it ile **has got** kullanılır: “She have got” yanlıştır. Kısa cevap: **Yes, I have. / No, she hasn’t.**
+
+**İngilizce anlatım (English)**
+
+**When?** Use “have got” to talk about things you own, your family and what people look like (I’ve got a cat. She’s got brown eyes.).
+
+|   | Positive | Negative | Question |
+| --- | --- | --- | --- |
+| I, you, we, they | have got (’ve got) | haven’t got | Have you got…? |
+| he, she, it | has got (’s got) | hasn’t got | Has she got…? |
+
+**Watch out!** Use **has got** with he, she and it: “She have got” is wrong. Short answers: **Yes, I have. / No, she hasn’t.**
 
 **Alıştırma**
 
@@ -99,8 +130,23 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - My father works in a hospital. = Babam bir hastanede çalışır.
 - We don’t eat meat. = Et yemeyiz.
 - Does she speak English? = O İngilizce konuşur mu?
+- (yeni) The shop opens at nine. = Dükkân dokuzda açılır.
+- (yeni) My cousins live in Trabzon. = Kuzenlerim Trabzon’da yaşıyor.
+- (yeni) He doesn’t like rainy days. = Yağmurlu günleri sevmez.
+- (yeni) Do you walk to school? — No, I don’t. = Okula yürüyerek mi gidiyorsun? — Hayır.
 
 **Dikkat!** He, she, it ile olumlu cümlede fiile **-s** gelir: works, watches, studies. Ama **doesn’t** ve **Does** ile fiil yalın kalır: “She doesn’t works” yanlış, **She doesn’t work** doğru.
+
+**İngilizce anlatım (English)**
+
+**When?** Use the present simple for things that happen always, every day or usually, for habits and for facts that do not change.
+
+|   | Positive | Negative | Question |
+| --- | --- | --- | --- |
+| I, you, we, they | play | don’t play | Do you play…? |
+| he, she, it | plays | doesn’t play | Does she play…? |
+
+**Watch out!** With he, she and it, add **-s** to the verb in positive sentences: works, watches, studies. But after **doesn’t** and **Does** the verb has no -s: “She doesn’t works” is wrong, **She doesn’t work** is right.
 
 **Alıştırma**
 
@@ -138,8 +184,24 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - Look! It’s raining. = Bak! Yağmur yağıyor.
 - They aren’t watching TV. = Televizyon izlemiyorlar.
 - What are you eating? = Ne yiyorsun?
+- (yeni) My mum is talking on the phone. = Annem telefonda konuşuyor.
+- (yeni) Listen! The baby is crying. = Dinle! Bebek ağlıyor.
+- (yeni) I’m not sleeping. I’m reading. = Uyumuyorum. Kitap okuyorum.
+- (yeni) Are they playing in the garden? — Yes, they are. = Bahçede mi oynuyorlar? — Evet.
 
 **Dikkat!** Yapı **be + fiil-ing** şeklindedir; “be” unutulmaz: “I reading” yanlış, **I’m reading** doğru. Yazımı: make → making, swim → swimming.
+
+**İngilizce anlatım (English)**
+
+**When?** Use the present continuous for things that are happening now, at the moment of speaking (now, at the moment, Look!, Listen!).
+
+|   | Positive | Negative | Question |
+| --- | --- | --- | --- |
+| I | am reading | am not reading | Am I reading…? |
+| you, we, they | are reading | aren’t reading | Are you reading…? |
+| he, she, it | is reading | isn’t reading | Is she reading…? |
+
+**Watch out!** The form is **be + verb-ing**; do not forget “be”: “I reading” is wrong, **I’m reading** is right. Spelling: make → making, swim → swimming.
 
 **Alıştırma**
 
@@ -176,8 +238,23 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - There are 30 students in our class. = Sınıfımızda 30 öğrenci var.
 - There isn’t any milk in the fridge. = Buzdolabında hiç süt yok.
 - Are there any shops here? = Burada dükkân var mı?
+- (yeni) There’s a cat under the table. = Masanın altında bir kedi var.
+- (yeni) There are two bakeries in our street. = Sokağımızda iki fırın var.
+- (yeni) There aren’t any trees in the playground. = Oyun alanında hiç ağaç yok.
+- (yeni) Is there a bus stop near here? — Yes, there is. = Yakınlarda bir otobüs durağı var mı? — Evet, var.
 
 **Dikkat!** “var” için “have” kullanılmaz: “In my room has a bed” yanlış, **There is a bed in my room.** doğru.
+
+**İngilizce anlatım (English)**
+
+**When?** Use “there is / there are” to say that something is or is not in a place.
+
+|   | Positive | Negative | Question |
+| --- | --- | --- | --- |
+| One thing | There is (There’s) a… | There isn’t a… | Is there a…? |
+| More than one | There are some… | There aren’t any… | Are there any…? |
+
+**Watch out!** Do not use “have” for this: “In my room has a bed” is wrong, **There is a bed in my room.** is right.
 
 **Alıştırma**
 
@@ -215,8 +292,24 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - She eats an egg every morning. = Her sabah bir yumurta yer.
 - The dog is black and the cat is white. = Köpek siyah, kedi beyaz.
 - Close the door, please. = Kapıyı kapat lütfen.
+- (yeni) My uncle is an engineer. = Amcam bir mühendis.
+- (yeni) I bought a new bag. The bag is blue. = Yeni bir çanta aldım. Çanta mavi.
+- (yeni) Can you open the window, please? = Pencereyi açabilir misin lütfen?
+- (yeni) There’s an old castle in the city. = Şehirde eski bir kale var.
 
 **Dikkat!** Yazıya değil **sese** bakılır: **an hour** (h okunmaz), **a university** (“yu” sesiyle başlar). Meslek söylerken “a/an” unutulmaz: **She is a doctor.**
+
+**İngilizce anlatım (English)**
+
+**When?** Use them before nouns. Use “a / an” when you talk about one thing for the first time. Use “the” for a thing that both the speaker and the listener know.
+
+|   | When? | Example |
+| --- | --- | --- |
+| a | before a word that starts with a consonant sound | a book, a university |
+| an | before a word that starts with a vowel sound | an apple, an hour |
+| the | a thing we know, the only one, or a thing we talked about before | the sun, the book on the table |
+
+**Watch out!** Look at the **sound**, not the letter: **an hour** (the h is silent), **a university** (it starts with a “you” sound). Do not forget “a/an” with jobs: **She is a doctor.**
 
 **Alıştırma**
 
@@ -256,8 +349,26 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - The children are in the garden. = Çocuklar bahçede.
 - These boxes are heavy. = Bu kutular ağır.
 - Many people live in big cities. = Birçok insan büyük şehirlerde yaşar.
+- (yeni) There are five buses in the car park. = Otoparkta beş otobüs var.
+- (yeni) Wash your feet before bed. = Yatmadan önce ayaklarını yıka.
+- (yeni) These babies are twins. = Bu bebekler ikiz.
+- (yeni) How many people are in your family? = Ailende kaç kişi var?
 
 **Dikkat!** Sayıdan sonra isim **çoğul** olur: “three apple” yanlış, **three apples** doğru. “people” zaten çoğuldur: **people are**.
+
+**İngilizce anlatım (English)**
+
+**When?** Use a plural noun when you talk about more than one thing. In English we also use the plural after a number: **two books** (in Turkish “iki kitap”).
+
+| Rule | Example |
+| --- | --- |
+| Most nouns: + s | book → books, car → cars |
+| Nouns that end in -s, -sh, -ch, -x: + es | bus → buses, watch → watches, box → boxes |
+| Consonant + y: y → ies | city → cities, baby → babies |
+| -f / -fe: → ves | knife → knives, leaf → leaves |
+| Irregular | man → men, woman → women, child → children, foot → feet, tooth → teeth, person → people |
+
+**Watch out!** After a number the noun is **plural**: “three apple” is wrong, **three apples** is right. “people” is already plural: **people are**.
 
 **Alıştırma**
 
@@ -299,8 +410,28 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - Her name is Elif. = Onun (kızın) adı Elif.
 - We love our teacher. = Öğretmenimizi seviyoruz.
 - Mert’s bike is red. = Mert’in bisikleti kırmızı.
+- (yeni) Is this your pencil? = Bu senin kalemin mi?
+- (yeni) His favourite colour is green. = Onun en sevdiği renk yeşil.
+- (yeni) The cat is playing with its toy. = Kedi oyuncağıyla oynuyor.
+- (yeni) My cousins’ house is very big. = Kuzenlerimin evi çok büyük.
 
 **Dikkat!** **his** erkek, **her** kadın içindir. **its** (onun) ile **it’s** (it is) farklıdır: “The dog wants its food.”
+
+**İngilizce anlatım (English)**
+
+**When?** Use them to say who something belongs to. Put “my, your…” before the noun. With names, add **’s**: **Ali’s bag**.
+
+| Person | Possessive | Example |
+| --- | --- | --- |
+| I | my | my book |
+| you | your | your book |
+| he | his | his book |
+| she | her | her book |
+| it | its | its name |
+| we | our | our book |
+| they | their | their book |
+
+**Watch out!** Use **his** for a man or boy and **her** for a woman or girl. **its** (belonging to it) is different from **it’s** (it is): “The dog wants its food.”
 
 **Alıştırma**
 
@@ -336,8 +467,22 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - My brother can’t cook. = Ağabeyim yemek yapamaz.
 - Can you speak German? = Almanca konuşabilir misin?
 - Can I open the window? = Pencereyi açabilir miyim?
+- (yeni) She can play the piano. = Piyano çalabilir.
+- (yeni) We can’t go out. It’s raining. = Dışarı çıkamayız. Yağmur yağıyor.
+- (yeni) Can your sister swim? — Yes, she can. = Kız kardeşin yüzebilir mi? — Evet.
+- (yeni) Can I borrow your ruler? = Cetvelini ödünç alabilir miyim?
 
 **Dikkat!** “can”den sonra fiil **yalın** gelir ve “to” kullanılmaz: “She can to swim” ya da “She can swims” yanlış, **She can swim** doğru. “can” her kişide aynıdır (he cans diye bir şey yok).
+
+**İngilizce anlatım (English)**
+
+**When?** Use “can” to talk about abilities (I can swim.) and to ask for permission (Can I come in?).
+
+|   | Positive | Negative | Question |
+| --- | --- | --- | --- |
+| All persons | can swim | can’t (cannot) swim | Can you swim? |
+
+**Watch out!** After “can” the verb is in its **base form**, with no “to”: “She can to swim” and “She can swims” are wrong, **She can swim** is right. “can” is the same for everyone (there is no “he cans”).
 
 **Alıştırma**
 
@@ -375,8 +520,24 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - Don’t touch that! = Ona dokunma!
 - Turn left at the bank. = Bankadan sola dön.
 - Be careful! = Dikkatli ol!
+- (yeni) Close your eyes. = Gözlerini kapat.
+- (yeni) Don’t be late! = Geç kalma!
+- (yeni) Please write your name here. = Lütfen adını buraya yaz.
+- (yeni) Don’t eat in the classroom. = Sınıfta yemek yeme.
 
 **Dikkat!** Emir cümlesinde özne (you) söylenmez ve fiil yalın kalır. Olumsuzda her zaman **Don’t** kullanılır: “Not run!” ya da “No run!” yanlış, **Don’t run!** doğru.
+
+**İngilizce anlatım (English)**
+
+**When?** Use the imperative to tell someone to do or not to do something: instructions, rules and warnings.
+
+|   | Form | Example |
+| --- | --- | --- |
+| Positive | base form of the verb | Open the door. |
+| Negative | Don’t + base form | Don’t open the door. |
+| Polite | add please | Sit down, please. |
+
+**Watch out!** Do not say the subject (you), and use the base form of the verb. For the negative always use **Don’t**: “Not run!” and “No run!” are wrong, **Don’t run!** is right.
 
 **Alıştırma**
 
@@ -415,8 +576,23 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - The film was very funny. = Film çok komikti.
 - We weren’t at school on Monday. = Pazartesi okulda değildik.
 - Were you tired after the match? = Maçtan sonra yorgun muydun?
+- (yeni) My grandparents were teachers. = Büyükannem ve büyükbabam öğretmendi.
+- (yeni) It was very hot last summer. = Geçen yaz hava çok sıcaktı.
+- (yeni) The shop wasn’t open on Sunday. = Dükkân pazar günü açık değildi.
+- (yeni) Where were you at six o’clock? — I was at the gym. = Saat altıda neredeydin? — Spor salonundaydım.
 
 **Dikkat!** “I” ile **was** kullanılır (I were değil). “you” tek kişi olsa da **were** alır: **You were right.**
+
+**İngilizce anlatım (English)**
+
+**When?** Use “was / were” to say who or what someone was, where they were and how they were in the past. It is the past form of “be”.
+
+|   | Positive | Negative | Question |
+| --- | --- | --- | --- |
+| I, he, she, it | was | wasn’t | Was she…? |
+| you, we, they | were | weren’t | Were you…? |
+
+**Watch out!** Use **was** with “I” (not “I were”). “you” takes **were**, even for one person: **You were right.**
 
 **Alıştırma**
 
@@ -455,8 +631,25 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - She bought a new phone yesterday. = Dün yeni bir telefon aldı.
 - I didn’t watch the match. = Maçı izlemedim.
 - Did you finish your homework? = Ödevini bitirdin mi?
+- (yeni) I played basketball after school. = Okuldan sonra basketbol oynadım.
+- (yeni) We saw a great film two days ago. = İki gün önce harika bir film izledik.
+- (yeni) My brother didn’t come to the party. = Erkek kardeşim partiye gelmedi.
+- (yeni) Where did you go last summer? = Geçen yaz nereye gittin?
 
 **Dikkat!** “didn’t” ve “Did” varken fiil yalın kalır: “I didn’t went” yanlış, **I didn’t go** doğru. “Did you saw?” yanlış, **Did you see?** doğru.
+
+**İngilizce anlatım (English)**
+
+**When?** Use the past simple for finished actions at a known time in the past (yesterday, last week, in 2020, two days ago).
+
+|   | Form | Example |
+| --- | --- | --- |
+| Positive (regular verb) | verb + -ed | work → worked, live → lived, stop → stopped, study → studied |
+| Positive (irregular verb) | learn each one | go → went, see → saw, have → had, buy → bought |
+| Negative | didn’t + base form | I didn’t go. |
+| Question | Did + subject + base form | Did you see it? |
+
+**Watch out!** After “didn’t” and “Did” the verb is in its base form: “I didn’t went” is wrong, **I didn’t go** is right. “Did you saw?” is wrong, **Did you see?** is right.
 
 **Alıştırma**
 
@@ -494,8 +687,24 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - We’re going to visit Antalya this summer. = Bu yaz Antalya’ya gideceğiz.
 - Look at those clouds! It’s going to rain. = Şu bulutlara bak! Yağmur yağacak.
 - What are you going to do tomorrow? = Yarın ne yapacaksın?
+- (yeni) She’s going to buy a new bike. = Yeni bir bisiklet alacak.
+- (yeni) Be careful! You’re going to fall. = Dikkat et! Düşeceksin.
+- (yeni) We aren’t going to watch TV tonight. = Bu akşam televizyon izlemeyeceğiz.
+- (yeni) Are you going to call Ayşe? — Yes, I am. = Ayşe’yi arayacak mısın? — Evet.
 
 **Dikkat!** “be” unutulmaz ve “going to”dan sonra fiil yalın gelir: “I going to play” ya da “I’m going to played” yanlış, **I’m going to play** doğru.
+
+**İngilizce anlatım (English)**
+
+**When?** Use “be going to” for plans you made before (What are you going to do tomorrow?) and for things that will happen because you can see a sign now (Look at the clouds! It’s going to rain.).
+
+|   | Positive | Negative | Question |
+| --- | --- | --- | --- |
+| I | am going to visit | am not going to visit | Am I going to…? |
+| you, we, they | are going to visit | aren’t going to visit | Are you going to…? |
+| he, she, it | is going to visit | isn’t going to visit | Is she going to…? |
+
+**Watch out!** Do not forget “be”, and use the base form after “going to”: “I going to play” and “I’m going to played” are wrong, **I’m going to play** is right.
 
 **Alıştırma**
 
@@ -531,8 +740,22 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - The phone is ringing. I’ll answer it. = Telefon çalıyor. Ben açarım.
 - I won’t tell anyone. I promise. = Kimseye söylemeyeceğim. Söz veriyorum.
 - Will you help me with this bag? = Bu çantayı taşımama yardım eder misin?
+- (yeni) I’m thirsty. — I’ll get you some water. = Susadım. — Sana biraz su getireyim.
+- (yeni) People will live on Mars one day. = İnsanlar bir gün Mars’ta yaşayacak.
+- (yeni) Don’t worry. It won’t take long. = Merak etme. Uzun sürmeyecek.
+- (yeni) Will you be at home this evening? = Bu akşam evde olacak mısın?
 
 **Dikkat!** “will”den sonra fiil yalın gelir ve “to” kullanılmaz: “She will to come” yanlış, **She will come** doğru. Olumsuzu **won’t**’tur (willn’t diye bir şey yok).
+
+**İngilizce anlatım (English)**
+
+**When?** Use “will” for predictions about the future (I think…), for decisions you make at the moment of speaking, and for promises and offers.
+
+|   | Positive | Negative | Question |
+| --- | --- | --- | --- |
+| All persons | will help (’ll help) | will not (won’t) help | Will you help…? |
+
+**Watch out!** After “will” use the base form, with no “to”: “She will to come” is wrong, **She will come** is right. The negative is **won’t** (there is no “willn’t”).
 
 **Alıştırma**
 
@@ -573,8 +796,27 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - This book is more interesting than the film. = Bu kitap filmden daha ilginç.
 - Ağrı is the highest mountain in Türkiye. = Ağrı, Türkiye’nin en yüksek dağıdır.
 - Today is the best day of my life! = Bugün hayatımın en güzel günü!
+- (yeni) A plane is faster than a train. = Uçak trenden daha hızlıdır.
+- (yeni) My bag is heavier than yours. = Benim çantam seninkinden daha ağır.
+- (yeni) This is the most expensive phone in the shop. = Bu, dükkândaki en pahalı telefon.
+- (yeni) Who is the youngest student in your class? = Sınıfındaki en küçük öğrenci kim?
 
 **Dikkat!** “more” ile -er birlikte kullanılmaz: “more bigger” yanlış, **bigger** doğru. “daha … -den” için **than** kullanılır (“then” değil).
+
+**İngilizce anlatım (English)**
+
+**When?** Use comparatives to compare two things (bigger) and superlatives to say that one thing in a group is the most… (the biggest).
+
+| Adjective | More … | The most … |
+| --- | --- | --- |
+| Short: old | older than | the oldest |
+| Ends in -e: nice | nicer than | the nicest |
+| Consonant–vowel–consonant: big | bigger than | the biggest |
+| Ends in -y: happy | happier than | the happiest |
+| Long: beautiful | more beautiful than | the most beautiful |
+| Irregular: good / bad | better / worse than | the best / the worst |
+
+**Watch out!** Do not use “more” with -er: “more bigger” is wrong, **bigger** is right. Use **than** (not “then”) after a comparative.
 
 **Alıştırma**
 
@@ -614,8 +856,26 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - We haven’t got any bread. = Hiç ekmeğimiz yok.
 - How many brothers have you got? = Kaç erkek kardeşin var?
 - I don’t drink much coffee. = Çok kahve içmem.
+- (yeni) Would you like some cake? = Biraz kek ister misin?
+- (yeni) There aren’t many students in the library today. = Bugün kütüphanede çok öğrenci yok.
+- (yeni) How much money have you got? = Ne kadar paran var?
+- (yeni) She has a lot of friends. = Onun çok arkadaşı var.
 
 **Dikkat!** Sayılamayan isimler çoğul olmaz: “moneys, breads, informations” yanlıştır. Bir şey teklif ederken soruda **some** kullanılır: **Would you like some tea?**
+
+**İngilizce anlatım (English)**
+
+**When?** Use them to talk about quantity. First check if the noun is countable (apple → apples) or uncountable (water, money, bread).
+
+|   | Countable (plural) | Uncountable |
+| --- | --- | --- |
+| Positive | some apples | some water |
+| Negative and questions | any apples | any water |
+| A lot (negative / question) | many apples | much water |
+| How many? / How much? | How many apples? | How much water? |
+| A lot (positive) | a lot of apples | a lot of water |
+
+**Watch out!** Uncountable nouns have no plural: “moneys, breads, informations” are wrong. Use **some** in questions when you offer something: **Would you like some tea?**
 
 **Alıştırma**
 
@@ -656,8 +916,27 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - She is usually late. = Genellikle geç kalır.
 - We sometimes play football after school. = Okuldan sonra bazen futbol oynarız.
 - My father never drinks coffee. = Babam hiç kahve içmez.
+- (yeni) I usually do my homework after dinner. = Ödevimi genellikle akşam yemeğinden sonra yaparım.
+- (yeni) They are never late for school. = Okula asla geç kalmazlar.
+- (yeni) Do you often go to the cinema? = Sık sık sinemaya gider misin?
+- (yeni) My grandmother rarely watches TV. = Büyükannem nadiren televizyon izler.
 
 **Dikkat!** Sıklık zarfı **normal fiilden önce**, **“be”den sonra** gelir: **I often go…** ama **He is often late.** “never” zaten olumsuzdur, “don’t” ile kullanılmaz.
+
+**İngilizce anlatım (English)**
+
+**When?** Use them to say how often you do something. They usually go with the present simple.
+
+| Adverb | How often? |
+| --- | --- |
+| always | every time |
+| usually | most of the time |
+| often | many times |
+| sometimes | some of the time |
+| rarely | not often |
+| never | not at any time |
+
+**Watch out!** Put the adverb **before a normal verb** but **after “be”**: **I often go…** but **He is often late.** “never” is already negative, so do not use it with “don’t”.
 
 **Alıştırma**
 
@@ -695,8 +974,24 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - I was born on 3 April. = 3 Nisan’da doğdum.
 - We go skiing in winter. = Kışın kayağa gideriz.
 - I do my homework in the evening. = Ödevimi akşam yaparım.
+- (yeni) The shops close at midnight. = Dükkânlar gece yarısı kapanıyor.
+- (yeni) We have a test on Friday. = Cuma günü sınavımız var.
+- (yeni) My birthday is in July. = Doğum günüm temmuzda.
+- (yeni) What do you do at the weekend? = Hafta sonu ne yaparsın?
 
 **Dikkat!** **in the morning / in the evening** ama **at night**. Belli bir günün sabahı **on**: **on Monday morning**. “next, last, every, this” varken edat kullanılmaz: **next week** (“in next week” değil).
+
+**İngilizce anlatım (English)**
+
+**When?** Use them to say when something happens. Turkish uses “-de” for all of them; English changes the word for different kinds of time.
+
+|   | For what? | Example |
+| --- | --- | --- |
+| at | times and some fixed phrases | at 7 o’clock, at night, at the weekend |
+| on | days and dates | on Monday, on 29 October, on my birthday |
+| in | months, seasons, years, parts of the day | in May, in winter, in 2025, in the morning |
+
+**Watch out!** **in the morning / in the evening** but **at night**. For the morning of one day, use **on**: **on Monday morning**. Do not use a preposition with “next, last, every, this”: **next week** (not “in next week”).
 
 **Alıştırma**
 
@@ -738,8 +1033,28 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - I know him. He’s my neighbour. = Onu tanıyorum. Komşum.
 - This present is for you. = Bu hediye senin için.
 - Our cousins visited us last week. = Kuzenlerimiz geçen hafta bizi ziyaret etti.
+- (yeni) Please give it to me. = Lütfen onu bana ver.
+- (yeni) My grandparents live with us. = Büyükannem ve büyükbabam bizimle yaşıyor.
+- (yeni) I like these shoes. Where did you buy them? = Bu ayakkabıları beğendim. Onları nereden aldın?
+- (yeni) Ask her about the homework. = Ödevi ona sor.
 
 **Dikkat!** Fiil ya da edattan sonra özne zamiri (I, he, they) kullanılmaz: “Come with I” yanlış, **Come with me** doğru.
+
+**İngilizce anlatım (English)**
+
+**When?** Use them after a verb or a preposition (with, for, to…) to talk about a person or a thing.
+
+| Subject | Object | Example |
+| --- | --- | --- |
+| I | me | Help me. |
+| you | you | I love you. |
+| he | him | Call him. |
+| she | her | Ask her. |
+| it | it | Open it. |
+| we | us | Wait for us. |
+| they | them | Look at them. |
+
+**Watch out!** Do not use subject pronouns (I, he, they) after a verb or a preposition: “Come with I” is wrong, **Come with me** is right.
 
 **Alıştırma**
 
@@ -776,8 +1091,23 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - She has never eaten sushi. = Hiç suşi yemedi.
 - Have you ever seen the sea? = Hiç deniz gördün mü?
 - We haven’t met your sister. = Kız kardeşinle tanışmadık.
+- (yeni) I’ve read this book three times. = Bu kitabı üç kez okudum.
+- (yeni) He has never been on a plane. = Hiç uçağa binmedi.
+- (yeni) Has she ever played tennis? — No, she hasn’t. = Hiç tenis oynadı mı? — Hayır.
+- (yeni) We’ve been to Ankara, but we haven’t been to Van. = Ankara’ya gittik ama Van’a hiç gitmedik.
 
 **Dikkat!** Yapı **have/has + fiilin 3. hâli**dir: go → gone, see → seen, eat → eaten, be → been. Belli bir geçmiş zamanla (yesterday, in 2020, ago) kullanılmaz: “I have seen it yesterday” yanlış, **I saw it yesterday** doğru.
+
+**İngilizce anlatım (English)**
+
+**When?** Use the present perfect for experiences in your life when you do not say when they happened (Have you ever been to Paris?). If you say when, use the past simple.
+
+|   | Positive | Negative | Question |
+| --- | --- | --- | --- |
+| I, you, we, they | have (’ve) seen | haven’t seen | Have you seen…? |
+| he, she, it | has (’s) seen | hasn’t seen | Has she seen…? |
+
+**Watch out!** The form is **have/has + past participle**: go → gone, see → seen, eat → eaten, be → been. Do not use it with a finished time (yesterday, in 2020, ago): “I have seen it yesterday” is wrong, **I saw it yesterday** is right.
 
 **Alıştırma**
 
@@ -819,8 +1149,26 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - We’ve known each other since primary school. = İlkokuldan beri birbirimizi tanıyoruz.
 - The film has just started. = Film az önce başladı.
 - Have you done your homework yet? = Ödevini yaptın mı?
+- (yeni) She hasn’t called me since Friday. = Cumadan beri beni aramadı.
+- (yeni) I’ve already seen this film twice. = Bu filmi zaten iki kez izledim.
+- (yeni) They haven’t arrived yet. = Henüz gelmediler.
+- (yeni) How long have you had this phone? — For about a year. = Bu telefon ne zamandır sende? — Yaklaşık bir yıldır.
 
 **Dikkat!** Türkçede “Beş yıldır burada yaşıyorum” şimdiki zamanla söylenir, İngilizcede Present Perfect gerekir: “I am living here for five years” yanlış, **I have lived here for five years** doğru. **for** + süre, **since** + başlangıç: “since three years” yanlış, **for three years** doğru.
+
+**İngilizce anlatım (English)**
+
+**When?** Use the present perfect for situations that started in the past and are still true now (for / since), for things that happened a moment ago (just), and to say whether something we expected has happened (already / yet). At A2 we used it for experiences; here we focus on the link with now.
+
+| Word | Meaning | Example |
+| --- | --- | --- |
+| for | a length of time | for two years, for a long time |
+| since | the starting point | since 2020, since Monday |
+| just | a moment ago (before the main verb) | I’ve just eaten. |
+| already | earlier than expected (before the main verb) | She’s already left. |
+| yet | until now (at the end; in negatives and questions) | I haven’t finished yet. Have you finished yet? |
+
+**Watch out!** Turkish uses the present tense in “Beş yıldır burada yaşıyorum”, but English needs the present perfect: “I am living here for five years” is wrong, **I have lived here for five years** is right. Use **for** + a length of time and **since** + a starting point: “since three years” is wrong, **for three years** is right.
 
 **Alıştırma**
 
@@ -857,8 +1205,23 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - It was raining when we left school. = Okuldan çıktığımızda yağmur yağıyordu.
 - While I was cooking, my brother was setting the table. = Ben yemek yaparken kardeşim sofrayı kuruyordu.
 - What were you doing at midnight? = Gece yarısı ne yapıyordun?
+- (yeni) I was walking home when I saw an old friend. = Eve yürüyordum, o sırada eski bir arkadaşımı gördüm.
+- (yeni) The children were playing outside all afternoon. = Çocuklar bütün öğleden sonra dışarıda oynuyordu.
+- (yeni) She wasn’t listening when the teacher explained the homework. = Öğretmen ödevi anlatırken o dinlemiyordu.
+- (yeni) Were you sleeping when I called? = Aradığımda uyuyor muydun?
 
 **Dikkat!** **when** çoğunlukla kısa olayla (Past Simple), **while** uzun olayla (Past Continuous) gelir: **I was sleeping when the phone rang.** “know, like, want” gibi durum fiilleri -ing almaz: “I was knowing” yanlıştır.
+
+**İngilizce anlatım (English)**
+
+**When?** Use the past continuous for actions that were in progress at a moment in the past, and when one action interrupts another (the long action in the past continuous, the short one in the past simple).
+
+|   | Positive | Negative | Question |
+| --- | --- | --- | --- |
+| I, he, she, it | was reading | wasn’t reading | Was she reading…? |
+| you, we, they | were reading | weren’t reading | Were you reading…? |
+
+**Watch out!** **when** usually goes with the short action (past simple), **while** with the long action (past continuous): **I was sleeping when the phone rang.** State verbs such as “know, like, want” do not take -ing: “I was knowing” is wrong.
 
 **Alıştırma**
 
@@ -896,8 +1259,24 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - There used to be a cinema here. = Eskiden burada bir sinema vardı.
 - My father didn’t use to wear glasses. = Babam eskiden gözlük takmazdı.
 - Did you use to have long hair? = Eskiden saçın uzun muydu?
+- (yeni) We used to spend every summer in the village. = Eskiden her yazı köyde geçirirdik.
+- (yeni) He used to be very shy. = Eskiden çok utangaçtı.
+- (yeni) I didn’t use to like vegetables, but now I love them. = Eskiden sebze sevmezdim ama şimdi bayılıyorum.
+- (yeni) Where did you use to play when you were a child? = Çocukken nerede oynardın?
 
 **Dikkat!** Olumsuz ve soruda “d” düşer: **didn’t use to**, **Did you use to…?** “used to” yalnızca geçmiş içindir; bugünkü alışkanlık için Present Simple kullanılır: “I use to get up early” yanlış, **I usually get up early** doğru.
+
+**İngilizce anlatım (English)**
+
+**When?** Use “used to” for habits that you had in the past but do not have now, and for things that were true in the past but are not true now.
+
+|   | Form | Example |
+| --- | --- | --- |
+| Positive | used to + base form | I used to play the violin. |
+| Negative | didn’t use to + base form | She didn’t use to like coffee. |
+| Question | Did + subject + use to…? | Did you use to live here? |
+
+**Watch out!** In negatives and questions the “d” goes: **didn’t use to**, **Did you use to…?** “used to” is only for the past; for a present habit use the present simple: “I use to get up early” is wrong, **I usually get up early** is right.
 
 **Alıştırma**
 
@@ -935,8 +1314,24 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - I had never seen snow before I moved to Erzurum. = Erzurum’a taşınmadan önce hiç kar görmemiştim.
 - She was tired because she hadn’t slept well. = Yorgundu çünkü iyi uyumamıştı.
 - Had you finished your homework before dinner? = Akşam yemeğinden önce ödevini bitirmiş miydin?
+- (yeni) By the time the police arrived, the thief had escaped. = Polis geldiğinde hırsız çoktan kaçmıştı.
+- (yeni) I couldn’t get in because I had lost my key. = İçeri giremedim çünkü anahtarımı kaybetmiştim.
+- (yeni) They hadn’t eaten anything all day, so they were very hungry. = Bütün gün hiçbir şey yememişlerdi, bu yüzden çok açtılar.
+- (yeni) Had you ever been abroad before that trip? = O geziden önce hiç yurt dışına çıkmış mıydın?
 
 **Dikkat!** Hangi olayın önce olduğuna bak: **When I got home, my sister had cooked dinner.** (önce yemek pişti, sonra geldim) ama **When I got home, my sister cooked dinner.** (geldim, sonra pişirdi). Bütün kişilerde **had** kullanılır.
+
+**İngilizce anlatım (English)**
+
+**When?** Use the past perfect to show which of two past actions happened first.
+
+|   | Form | Example |
+| --- | --- | --- |
+| Positive | had + past participle | I had eaten. |
+| Negative | hadn’t + past participle | She hadn’t seen it. |
+| Question | Had + subject + past participle? | Had they left? |
+
+**Watch out!** Check which action happened first: **When I got home, my sister had cooked dinner.** (dinner was ready before I arrived) but **When I got home, my sister cooked dinner.** (I arrived, then she cooked). Use **had** with every person.
 
 **Alıştırma**
 
@@ -973,8 +1368,23 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - If you study, you’ll pass the exam. = Çalışırsan sınavı geçersin.
 - We won’t go out if it’s too cold. = Hava çok soğuk olursa dışarı çıkmayacağız.
 - What will you do if you miss the bus? = Otobüsü kaçırırsan ne yapacaksın?
+- (yeni) If you don’t water plants, they die. = Bitkileri sulamazsan ölürler.
+- (yeni) If I see Can, I’ll give him your message. = Can’ı görürsem ona mesajını iletirim.
+- (yeni) You’ll be late unless you leave now. = Şimdi çıkmazsan geç kalacaksın.
+- (yeni) If the weather is nice tomorrow, can we have a picnic? = Yarın hava güzel olursa piknik yapabilir miyiz?
 
 **Dikkat!** **if** kısmında “will” kullanılmaz: “If it will rain” yanlış, **If it rains, …** doğru. If kısmı başta ise araya virgül konur. **unless** = if … not: **Unless you hurry, you’ll be late.**
+
+**İngilizce anlatım (English)**
+
+**When?** Zero: results that are always true (If you heat ice, it melts.). First: a possible situation in the future and its result (If it rains, we’ll stay at home.).
+
+|   | If part | Result part | Example |
+| --- | --- | --- | --- |
+| Zero | Present Simple | Present Simple | If you heat ice, it melts. |
+| First | Present Simple | will / can + base form | If it rains, we’ll stay at home. |
+
+**Watch out!** Do not use “will” in the **if** part: “If it will rain” is wrong, **If it rains, …** is right. Put a comma after the if part when it comes first. **unless** = if … not: **Unless you hurry, you’ll be late.**
 
 **Alıştırma**
 
@@ -1011,8 +1421,23 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - If she lived closer, we could meet more often. = Daha yakında otursa daha sık görüşebilirdik.
 - I wouldn’t do that if I were you. = Yerinde olsam bunu yapmazdım.
 - What would you do if you found a wallet in the street? = Sokakta bir cüzdan bulsan ne yapardın?
+- (yeni) If I knew the answer, I would tell you. = Cevabı bilsem sana söylerdim.
+- (yeni) We would go to the beach if it weren’t so windy. = Bu kadar rüzgârlı olmasa sahile giderdik.
+- (yeni) If I were you, I wouldn’t buy that phone. = Yerinde olsam o telefonu almazdım.
+- (yeni) Would you be happier if you lived in a big city? = Büyük bir şehirde yaşasan daha mutlu olur muydun?
 
 **Dikkat!** Past Simple kullanılır ama anlam geçmiş değil, **şimdi ve hayalî**dir. If kısmında “would” kullanılmaz: “If I would have a car” yanlış, **If I had a car** doğru. Kalıp: **If I were you**.
+
+**İngilizce anlatım (English)**
+
+**When?** Use the second conditional for imaginary situations that are not true now or are unlikely, and their results (If I had a lot of money…). It is also used for advice: **If I were you…**
+
+|   | If part | Result part | Example |
+| --- | --- | --- | --- |
+| Imaginary | Past Simple | would / could + base form | If I had more time, I would learn the guitar. |
+| Advice | If I were you | I would / wouldn’t + base form | If I were you, I would ask the teacher. |
+
+**Watch out!** The verb is in the past simple, but the meaning is **now and imaginary**, not past. Do not use “would” in the if part: “If I would have a car” is wrong, **If I had a car** is right. The fixed phrase is **If I were you**.
 
 **Alıştırma**
 
@@ -1052,8 +1477,26 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - You mustn’t swim here. It’s dangerous. = Burada yüzmemelisin. Tehlikeli.
 - Tomorrow is Saturday, so I don’t have to get up early. = Yarın cumartesi, erken kalkmama gerek yok.
 - You should apologise to her. = Ondan özür dilemelisin.
+- (yeni) I have to wear glasses for reading. = Okumak için gözlük takmak zorundayım.
+- (yeni) Visitors mustn’t feed the animals. = Ziyaretçiler hayvanları beslememeli.
+- (yeni) You don’t have to pay. It’s free. = Ödemen gerekmiyor. Ücretsiz.
+- (yeni) Should I take an umbrella? = Şemsiye almalı mıyım?
 
 **Dikkat!** **mustn’t** (yasak) ile **don’t have to** (gerek yok) çok farklıdır: “You mustn’t come” = gelme! ama **You don’t have to come** = gelmen gerekmiyor. Geçmişte “must” yoktur, **had to** kullanılır.
+
+**İngilizce anlatım (English)**
+
+**When?** Use them to talk about obligation (must, have to), no obligation (don’t have to), things that are not allowed (mustn’t) and advice (should).
+
+|   | Meaning | Example |
+| --- | --- | --- |
+| must | necessary (the speaker thinks so) | I must call my mum. |
+| have to | necessary (a rule or a situation) | We have to wear a uniform. |
+| mustn’t | not allowed | You mustn’t use your phone in the exam. |
+| don’t have to | not necessary | You don’t have to come. |
+| should / shouldn’t | advice | You should drink more water. |
+
+**Watch out!** **mustn’t** (not allowed) and **don’t have to** (not necessary) are very different: “You mustn’t come” = do not come! but **You don’t have to come** = it is not necessary to come. There is no past form of “must”; use **had to**.
 
 **Alıştırma**
 
@@ -1092,8 +1535,25 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - We decided to stay at home. = Evde kalmaya karar verdik.
 - I’m interested in learning German. = Almanca öğrenmekle ilgileniyorum.
 - She went to the library to study. = Çalışmak için kütüphaneye gitti.
+- (yeni) I can’t stand waiting in long queues. = Uzun kuyruklarda beklemeye dayanamam.
+- (yeni) She promised to help me with my project. = Projemde bana yardım edeceğine söz verdi.
+- (yeni) He left without saying goodbye. = Hoşça kal demeden gitti.
+- (yeni) Would you mind closing the door? = Kapıyı kapatır mısınız?
 
 **Dikkat!** Edattan sonra her zaman **-ing** gelir: “I’m good at swim” yanlış, **I’m good at swimming** doğru. Amaç için “for” kullanılmaz: “I came for to learn” yanlış, **I came to learn** doğru.
+
+**İngilizce anlatım (English)**
+
+**When?** Use this when a second verb comes after a verb. Some verbs are followed by -ing, others by to + base form; learn the most common ones.
+
+|   | When? | Example |
+| --- | --- | --- |
+| -ing | enjoy, finish, mind, avoid, keep, suggest, can’t stand | I enjoy reading. |
+| to + verb | want, decide, hope, plan, agree, promise, refuse, would like | I want to read. |
+| -ing | after prepositions (in, at, of, about, without…) | She’s good at drawing. |
+| to + verb | to say why you do something (purpose) | I went out to buy bread. |
+
+**Watch out!** After a preposition always use **-ing**: “I’m good at swim” is wrong, **I’m good at swimming** is right. Do not use “for” for purpose: “I came for to learn” is wrong, **I came to learn** is right.
 
 **Alıştırma**
 
@@ -1133,8 +1593,26 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - This is the phone which I bought last week. = Bu, geçen hafta aldığım telefon.
 - That’s the café where we first met. = Burası ilk tanıştığımız kafe.
 - I have a friend whose father is a pilot. = Babası pilot olan bir arkadaşım var.
+- (yeni) Do you know the man who is talking to our teacher? = Öğretmenimizle konuşan adamı tanıyor musun?
+- (yeni) The bus that goes to the airport leaves every hour. = Havalimanına giden otobüs saatte bir kalkıyor.
+- (yeni) This is the park where I learned to ride a bike. = Burası bisiklet sürmeyi öğrendiğim park.
+- (yeni) She’s the writer whose books are famous all over the world. = Kitapları bütün dünyada ünlü olan yazar o.
 
 **Dikkat!** who / which / that ismin yerini tutar; zamiri tekrar etme: “the book which I bought it” yanlış, **the book which I bought** doğru. Yerler için **where**: “the city which I was born” yanlış, **the city where I was born** doğru.
+
+**İngilizce anlatım (English)**
+
+**When?** Use them to add information about a noun or to join two sentences (the girl who reads books, the phone that I bought).
+
+| Word | For what? | Example |
+| --- | --- | --- |
+| who | people | the girl who lives next door |
+| which | things, animals | the book which I bought |
+| that | people and things (instead of who / which) | the film that we watched |
+| where | places | the town where I was born |
+| whose | belonging to someone | the boy whose bike was stolen |
+
+**Watch out!** who / which / that take the place of the noun, so do not repeat the pronoun: “the book which I bought it” is wrong, **the book which I bought** is right. Use **where** for places: “the city which I was born” is wrong, **the city where I was born** is right.
 
 **Alıştırma**
 
@@ -1172,8 +1650,24 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 - These cars are made in Bursa. = Bu arabalar Bursa’da üretiliyor.
 - My bike was stolen yesterday. = Bisikletim dün çalındı.
 - The windows weren’t cleaned last week. = Pencereler geçen hafta temizlenmedi.
+- (yeni) Breakfast is served from seven to ten. = Kahvaltı yediden ona kadar servis edilir.
+- (yeni) Our classroom was painted last summer. = Sınıfımız geçen yaz boyandı.
+- (yeni) The letters weren’t sent on time. = Mektuplar zamanında gönderilmedi.
+- (yeni) When was this mosque built? = Bu cami ne zaman yapıldı?
 
 **Dikkat!** Fiilin **3. hâli** kullanılır ve “be” unutulmaz: “The bridge built in 1973” yanlış, **The bridge was built in 1973** doğru. Yapan önemsizse “by …” hiç söylenmez.
+
+**İngilizce anlatım (English)**
+
+**When?** Use the passive when it is not important or not known who does the action, and the action or the result is more important.
+
+|   | Form | Example |
+| --- | --- | --- |
+| Present Simple | am / is / are + past participle | English is spoken here. |
+| Past Simple | was / were + past participle | The bridge was built in 1973. |
+| Saying who did it | by + person | This book was written by Orhan Pamuk. |
+
+**Watch out!** Use the **past participle** and do not forget “be”: “The bridge built in 1973” is wrong, **The bridge was built in 1973** is right. If the doer is not important, do not say “by …” at all.
 
 **Alıştırma**
 
