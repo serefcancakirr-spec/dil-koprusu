@@ -7,6 +7,7 @@ import { topicById } from '../grammar/grammar.ts';
 import { chapterById } from '../reading/stories.ts';
 import { trackById } from '../listening/listening.ts';
 import { taskById } from '../speaking/speaking.ts';
+import type { MatchMode, MatchSource } from '../games/match-model.ts';
 
 export type View =
   | { name: 'choose' }
@@ -33,7 +34,10 @@ export type View =
   | { name: 'shadow'; shadowId: string }
   | { name: 'task'; taskId: string }
   | { name: 'speaking-done'; kind: 'shadow' | 'tasks'; doneId: string }
-  | { name: 'review'; start: string[] };
+  | { name: 'review'; start: string[] }
+  | { name: 'games' }
+  /** Stage F1a: a word-matching round (a new round on every visit or refresh; nothing is saved). */
+  | { name: 'match'; mode: MatchMode; source: MatchSource; run: number };
 
 const withLevel = (path: string, level?: Level) => (level ? `${path}/${level}` : path);
 
@@ -58,6 +62,8 @@ export function hashOf(view: View): string {
     case 'chapter-done': return `#/bolum-bitti/${view.chapterId}`;
     case 'words': return '#/kelimeler';
     case 'review': return '#/tekrar';
+    case 'games': return '#/oyunlar';
+    case 'match': return `#/${view.mode === 'memory' ? 'hafiza' : 'eslestir'}/${view.source === 'deck' ? 'deste' : view.source}`;
     case 'listening': return withLevel('#/dinleme', view.level);
     case 'track': return `#/dinle/${view.trackId}`;
     case 'track-done': return `#/dinleme-bitti/${view.trackId}`;
@@ -88,6 +94,12 @@ export function viewOf(hash: string, now = 0): View {
     case 'yol-haritasi': return parts.length === 1 ? { name: 'roadmap' } : { name: 'not-found' };
     case 'kelimeler':
     case 'tekrar': return parts.length === 1 ? { name: 'words' } : { name: 'not-found' }; // a review starts from the deck
+    case 'oyunlar': return parts.length === 1 ? { name: 'games' } : { name: 'not-found' };
+    case 'eslestir':
+    case 'hafiza': {
+      const source: MatchSource | undefined = a === 'deste' ? 'deck' : isLevel(a) ? a : undefined;
+      return one && source ? { name: 'match', mode: head === 'hafiza' ? 'memory' : 'columns', source, run: now } : { name: 'not-found' };
+    }
     case 'dil-bilgisi': return list('grammar');
     case 'okuma': return list('reading');
     case 'dinleme': return list('listening');

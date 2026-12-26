@@ -42,6 +42,9 @@ import { useListening } from './listening/use-listening';
 import { ShadowView, SpeakingDone, SpeakingList, TaskView } from './pages/speaking-pages';
 import { SPEAKING, defaultSpeakingLevel, taskById, tasksOf } from './speaking/speaking';
 import { useSpeaking } from './speaking/use-speaking';
+import { GamesPage, MatchGame, type GameChoice } from './pages/games-pages';
+import { LEVELS } from './languages';
+import { deckPlayable, levelWords, matchWord, pickRound, type MatchWord } from './games/match-model';
 
 const LISTS = ['grammar', 'reading', 'listening', 'speaking'];
 /** Two addresses of the same part's list (with or without a level). */
@@ -73,6 +76,8 @@ export default function App() {
   const [quitRequest, setQuitRequest] = useState(0);
   // Stage E6: grammar explanations open in Turkish; "English" stays chosen for this visit only (nothing is saved).
   const [explainIn, setExplainIn] = useState<ExplainIn>('tr');
+  // Stage F1a: the game choice (way to play, which words) is kept for this visit only.
+  const [gameChoice, setGameChoice] = useState<GameChoice | null>(null);
   const viewRef = useRef(view);
   viewRef.current = view;
   // The addresses of this visit's history steps (in memory only), so an on-screen "Geri" to the screen before is the
@@ -155,6 +160,9 @@ export default function App() {
   const track = 'trackId' in view ? trackById(view.trackId) : undefined;
   const levelTracks = track ? tracksOf(track.id.slice(0, 2) as LanguageId, track.level) : [];
   const inDeckWord = (word: string) => deck.some((c) => headword(c.key, c.gloss) === word);
+  const deckWords: MatchWord[] = deck.map((c) => matchWord(c.id, c.key, c.gloss));
+  const gameLevels = language ? LEVELS.filter((l) => levelWords(language.id, l).length >= 6) : [];
+  const choice: GameChoice = gameChoice ?? { mode: 'columns', source: progress && gameLevels.includes(progress.level) ? progress.level : gameLevels[0] ?? 'A1' };
 
   const choose = (id: LanguageId) => {
     save(chooseLanguage(profile, id));
@@ -255,6 +263,7 @@ export default function App() {
             onListening={() => setView({ name: 'listening' })}
             tracksDone={LISTENING[language.id].filter((t) => listening.state.progress.tracks[t.id]).length}
             onSpeaking={() => setView({ name: 'speaking' })}
+            onGames={() => setView({ name: 'games' })}
             speakingDone={
               SPEAKING[language.id].filter((t) => speaking.state.progress.tasks[t.id]).length
               + LISTENING[language.id].filter((t) => speaking.state.progress.shadow[t.id]).length
@@ -513,6 +522,44 @@ export default function App() {
               week={week}
               onNext={() => next && setView({ name: 'task', taskId: next.id })}
               onList={() => setView({ name: 'speaking', level: done.level })}
+            />
+          );
+        })()}
+        {language && view.name === 'games' && (
+          <GamesPage
+            language={language}
+            choice={choice}
+            onChoice={setGameChoice}
+            deckCount={deck.length}
+            deckReady={deckPlayable(deckWords)}
+            levels={gameLevels}
+            onPlay={() => setView({ name: 'match', mode: choice.mode, source: choice.source === 'deck' && !deckPlayable(deckWords) ? gameLevels[0] : choice.source, run: Date.now() })}
+            onBack={() => setView({ name: 'language' })}
+          />
+        )}
+        {language && view.name === 'match' && (() => {
+          const pool = view.source === 'deck' ? deckWords : levelWords(language.id, view.source);
+          const round = pickRound(pool, view.run);
+          if (round.length < 6) {
+            return (
+              <Card testId="match-not-enough">
+                <p className="text-[15px]">Bu oyun için destende en az 6 farklı kelime olmalı. Hikâye ve dinlemelerden kelime ekleyebilir ya da bir seviyenin kelimeleriyle oynayabilirsin.</p>
+                <Button className="mt-3" testId="button-match-not-enough-back" onClick={() => setView({ name: 'games' })}>Oyunlara dön</Button>
+              </Card>
+            );
+          }
+          return (
+            <MatchGame
+              key={view.run}
+              language={language}
+              mode={view.mode}
+              sourceLabel={view.source === 'deck' ? 'Destem' : view.source}
+              round={round}
+              seed={view.run}
+              inDeck={(w) => inDeckWord(w.word)}
+              onAdd={(w) => words.add(w.id, today)}
+              onAgain={() => setView({ name: 'match', mode: view.mode, source: view.source, run: Date.now() }, true)}
+              onBack={() => setView({ name: 'games' })}
             />
           );
         })()}

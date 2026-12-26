@@ -38,6 +38,7 @@ export const SECTIONS = [
   { id: 'reading', icon: '📖', name: 'Okuma', note: 'Bölüm bölüm hikâyeler', stage: 'D4' },
   { id: 'listening', icon: '🎧', name: 'Dinleme', note: 'Yavaş ve doğal hız', stage: 'D5' },
   { id: 'speaking', icon: '🗣️', name: 'Konuşma', note: 'Dinle, kaydet, karşılaştır', stage: 'D6' },
+  { id: 'games', icon: '🎲', name: 'Oyunlar', note: 'Kelime eşleştirme', stage: 'F1' },
   { id: 'words', icon: '🃏', name: 'Kelime destem', note: 'Günde en fazla 20 tekrar', stage: 'D4' },
   { id: 'roadmap', icon: '🧭', name: 'Yol haritası', note: 'A1 → C1', stage: 'D2' },
 ] as const;

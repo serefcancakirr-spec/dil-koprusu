@@ -30,6 +30,8 @@ interface Props {
   onListening: () => void;
   tracksDone: number;
   onSpeaking: () => void;
+  /** Stage F1a: the games page. */
+  onGames: () => void;
   /** Finished "30 saniye konuş" tasks and shadowed tracks of this language. */
   speakingDone: number;
 }
@@ -54,7 +56,7 @@ function OpenTile({ id, icon, name, note, onClick }: { id: string; icon: string;
 
 const SOURCE_TEXT = { test: 'seviye testine göre', self: 'kendi seçimin', start: 'baştan başladın' } as const;
 
-export function LanguageHome({ language, progress, onTest, onPick, onStartA1, onRoadmap, onGrammar, grammarDone, onReading, onWords, chaptersDone, deckCount, dueCount, week, onListening, tracksDone, onSpeaking, speakingDone }: Props) {
+export function LanguageHome({ language, progress, onTest, onPick, onStartA1, onRoadmap, onGrammar, grammarDone, onReading, onWords, chaptersDone, deckCount, dueCount, week, onListening, tracksDone, onSpeaking, speakingDone, onGames }: Props) {
   const testOpen = PLACEMENT_PUBLISHED[language.id];
   const grammarCount = GRAMMAR[language.id].length;
   const grammarRange = grammarLevels(language.id);
@@ -66,7 +68,7 @@ export function LanguageHome({ language, progress, onTest, onPick, onStartA1, on
   const listeningRange = listeningLevels(language.id);
   const listeningRangeText = listeningRange.length > 1 ? `${listeningRange[0]}–${listeningRange[listeningRange.length - 1]}` : listeningRange[0];
   const openNow = (id: string) =>
-    id === 'grammar' ? grammarCount > 0 : id === 'reading' || id === 'words' ? stories.length > 0 : id === 'listening' ? tracks.length > 0 : id === 'speaking' ? tracks.length > 0 : false;
+    id === 'grammar' ? grammarCount > 0 : id === 'reading' || id === 'words' ? stories.length > 0 : id === 'listening' ? tracks.length > 0 : id === 'speaking' || id === 'games' ? tracks.length > 0 : false;
   const openParts = [stories.length ? `Okuma (${readingRangeText})` : '', tracks.length ? `dinleme (${listeningRangeText})` : '', tracks.length ? 'konuşma' : ''].filter(Boolean);
   return (
     <>
@@ -120,7 +122,7 @@ export function LanguageHome({ language, progress, onTest, onPick, onStartA1, on
                 id={section.id}
                 icon={section.icon}
                 name={section.name}
-                onClick={section.id === 'grammar' ? onGrammar : section.id === 'reading' ? onReading : section.id === 'listening' ? onListening : section.id === 'speaking' ? onSpeaking : onWords}
+                onClick={section.id === 'grammar' ? onGrammar : section.id === 'reading' ? onReading : section.id === 'listening' ? onListening : section.id === 'speaking' ? onSpeaking : section.id === 'games' ? onGames : onWords}
                 note={section.id === 'grammar'
                   ? `${grammarRangeText} · ${grammarCount} konu${grammarDone ? ` · ${grammarDone} bitti` : ''}`
                   : section.id === 'reading'
@@ -129,6 +131,8 @@ export function LanguageHome({ language, progress, onTest, onPick, onStartA1, on
                       ? `${listeningRangeText} · ${tracks.length} dinleme${tracksDone ? ` · ${tracksDone} bitti` : ''}`
                     : section.id === 'speaking'
                       ? `Gölge konuşma · ${SPEAKING[language.id].length} görev${speakingDone ? ` · ${speakingDone} bitti` : ''}`
+                    : section.id === 'games'
+                      ? 'Kelime eşleştirme · süre yok'
                     : deckCount
                       ? `${deckCount} kelime · bugün ${dueCount} tekrar sırada`
                       : 'Hikâye ve dinlemelerden kelime ekle'}
