@@ -35,8 +35,23 @@ export interface SourceTopic {
   exercises: SourceExercise[];
 }
 
+/** Stage E6: four more examples for a topic and its explanation in English (rows only where the Turkish table has Turkish words). */
+export interface TopicExtra {
+  examples: [string, string][];
+  en?: { when: string; head: string[]; rows?: string[][]; warning: string };
+}
+
+/** The explanation in English ("Türkçe | English" on the topic page, Stage E6). */
+export interface EnglishExplanation {
+  when: string;
+  table: { head: string[]; rows: string[][] };
+  warning: string;
+}
+
 export interface Topic extends Omit<SourceTopic, 'exercises'> {
   exercises: Exercise[];
+  /** Stage E6: the explanation in English (topics without it show only Turkish). */
+  en?: EnglishExplanation;
   /** Stage E1: "Alıştırma 2", five more questions (empty for a topic without them). */
   more: Exercise[];
 }

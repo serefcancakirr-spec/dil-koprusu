@@ -98,34 +98,63 @@ export function GrammarList({ language, level, onLevel, progress, unreadable, on
   );
 }
 
-export function GrammarTopic({ language, topic, number, count, onPractice, onBack }: {
+/** Stage E6: the explanation in Turkish (always first) or in English; remembered in memory for the visit only. */
+export type ExplainIn = 'tr' | 'en';
+const LABELS = {
+  tr: { when: 'Ne zaman?', form: 'Yapı', examples: 'Örnekler', warning: 'Dikkat!' },
+  en: { when: 'When?', form: 'Form', examples: 'Examples', warning: 'Watch out!' },
+} as const;
+
+export function GrammarTopic({ language, topic, number, count, onPractice, onBack, explainIn = 'tr', onExplainIn }: {
   language: Language;
   topic: Topic;
   number: number;
   count: number;
   onPractice: (part: Part) => void;
   onBack: () => void;
+  explainIn?: ExplainIn;
+  onExplainIn?: (value: ExplainIn) => void;
 }) {
+  const english = explainIn === 'en' && topic.en ? topic.en : undefined;
+  const shown = english ?? { when: topic.when, table: topic.table, warning: topic.warning };
+  const label = LABELS[english ? 'en' : 'tr'];
+  const textLang = english ? language.id : undefined;
   return (
     <article data-testid="grammar-topic">
       <BackLink onClick={onBack} testId="button-topic-back">Konular</BackLink>
       <p className="mt-1 text-sm font-semibold text-[var(--muted)]" data-testid="topic-counter">{topic.level} · Konu {number} / {count}</p>
       <h1 className="text-2xl font-bold" data-testid="topic-title">{topic.title}</h1>
+      {topic.en && onExplainIn && (
+        <div className="mt-3 inline-flex rounded-full border-2 border-[var(--line)] bg-[var(--card)] p-1" role="group" aria-label="Anlatım dili" data-testid="explain-switch">
+          {(['tr', 'en'] as const).map((value) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={explainIn === value}
+              className={`min-h-10 rounded-full px-4 text-[15px] font-semibold ${explainIn === value ? 'bg-[var(--main)] text-white' : 'text-[var(--main)] hover:bg-[var(--soft)]'}`}
+              onClick={() => onExplainIn(value)}
+              data-testid={`button-explain-${value}`}
+            >
+              {value === 'tr' ? 'Türkçe' : 'English'}
+            </button>
+          ))}
+        </div>
+      )}
       <Card className="mt-3" testId="topic-when">
-        <p className="text-[16px] leading-relaxed"><strong>Ne zaman?</strong> <Rich text={topic.when} /></p>
+        <p className="text-[16px] leading-relaxed" lang={textLang}><strong>{label.when}</strong> <Rich text={shown.when} /></p>
       </Card>
-      <h2 className="mt-5 text-lg font-bold">Yapı</h2>
+      <h2 className="mt-5 text-lg font-bold" lang={textLang}>{label.form}</h2>
       <div className="mt-2 overflow-x-auto rounded-[14px] border border-[var(--line)] bg-[var(--card)]">
         <table className="w-full border-collapse text-[15px]" data-testid="topic-table">
           <thead>
             <tr>
-              {topic.table.head.map((h, i) => (
+              {shown.table.head.map((h, i) => (
                 <th key={i} scope="col" className="bg-[var(--soft)] px-3 py-2 text-left font-semibold text-[var(--main)]">{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {topic.table.rows.map((row, r) => (
+            {shown.table.rows.map((row, r) => (
               <tr key={r} className="border-t border-[var(--line)]">
                 {row.map((cell, c) => (
                   <td key={c} className={`px-3 py-2 align-top ${c === 0 ? 'font-semibold' : ''}`}>{cell}</td>
@@ -135,7 +164,7 @@ export function GrammarTopic({ language, topic, number, count, onPractice, onBac
           </tbody>
         </table>
       </div>
-      <h2 className="mt-5 text-lg font-bold">Örnekler</h2>
+      <h2 className="mt-5 text-lg font-bold" lang={textLang}>{label.examples}</h2>
       <Card className="mt-2 grid gap-3" testId="topic-examples">
         {topic.examples.map(([en, tr]) => (
           <div key={en} className="border-l-4 border-[var(--cta)] pl-3">
@@ -145,7 +174,7 @@ export function GrammarTopic({ language, topic, number, count, onPractice, onBac
         ))}
       </Card>
       <div className="mt-4 rounded-[14px] border border-[#e8cf8f] bg-[#fdf4dc] p-4" data-testid="topic-warning">
-        <p className="text-[16px] leading-relaxed text-[var(--ink)]"><strong>Dikkat!</strong> <Rich text={topic.warning} /></p>
+        <p className="text-[16px] leading-relaxed text-[var(--ink)]" lang={textLang}><strong>{label.warning}</strong> <Rich text={shown.warning} /></p>
       </div>
       <h2 className="mt-5 text-lg font-bold">Alıştırmalar</h2>
       <div className="mt-2 grid gap-3 sm:grid-cols-2" data-testid="topic-practices">

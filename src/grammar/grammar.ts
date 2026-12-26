@@ -10,13 +10,26 @@ import { EN_A2_MORE } from './en-a2-more.ts';
 import { EN_B1_MORE } from './en-b1-more.ts';
 import { EN_B2_MORE } from './en-b2-more.ts';
 import { EN_C1_MORE } from './en-c1-more.ts';
-import { arrangeTopic, type SourceExercise, type Topic } from './grammar-types.ts';
+import { EN_EXTRA_A1_B1 } from './en-explain-a1-b1.ts';
+import { arrangeTopic, type SourceExercise, type SourceTopic, type Topic, type TopicExtra } from './grammar-types.ts';
 
 /** Stage E1: "Alıştırma 2" questions by topic id. */
 export const MORE: Record<string, SourceExercise[]> = { ...EN_A1_MORE, ...EN_A2_MORE, ...EN_B1_MORE, ...EN_B2_MORE, ...EN_C1_MORE };
 
+/** Stage E6: four more examples and the English explanation by topic id (E6a: A1–B1). */
+export const EXTRA: Record<string, TopicExtra> = { ...EN_EXTRA_A1_B1 };
+
+/** Adds a topic's Stage E6 examples (after the older ones) and its English explanation. */
+export function withExtra(topic: Topic, extra: TopicExtra | undefined): Topic {
+  if (!extra) return topic;
+  const en = extra.en && { when: extra.en.when, table: { head: extra.en.head, rows: extra.en.rows ?? topic.table.rows }, warning: extra.en.warning };
+  return { ...topic, examples: [...topic.examples, ...extra.examples], ...(en ? { en } : {}) };
+}
+
+const SOURCE: SourceTopic[] = [...EN_A1, ...EN_A2, ...EN_B1, ...EN_B2, ...EN_C1];
+
 export const GRAMMAR: Record<LanguageId, Topic[]> = {
-  en: [...EN_A1, ...EN_A2, ...EN_B1, ...EN_B2, ...EN_C1].map((topic, i) => arrangeTopic(topic, i, MORE[topic.id])),
+  en: SOURCE.map((topic, i) => withExtra(arrangeTopic(topic, i, MORE[topic.id]), EXTRA[topic.id])),
   de: [],
 };
 
