@@ -30,7 +30,7 @@ const saved = (page) => page.evaluate((k) => localStorage.getItem(k), GRAMMAR);
 
   await check('C1 learner: tile "A1–C1 · 50 konu", list opens on C1 with 10 topics in order, no "later" note, five tabs in one row on a phone', async () => {
     const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('C1') } });
-    assert((await tid(page, 'coming-soon').innerText()).includes('İngilizce dil bilgisi açıldı (A1–C1)'), 'section text');
+    assert((await tid(page, 'coming-soon').innerText()).includes('Bugün ne çalışmak istersin?'), 'section text');
     assert((await tid(page, 'grammar-tile-note').innerText()).includes('A1–C1 · 50 konu'), 'tile');
     await tid(page, 'section-grammar').click();
     assert((await tid(page, 'grammar-tab-C1').getAttribute('aria-selected')) === 'true', 'C1 selected');

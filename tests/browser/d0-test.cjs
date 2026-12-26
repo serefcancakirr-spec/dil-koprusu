@@ -43,7 +43,7 @@ async function open(browser, { viewport = { width: 800, height: 1280 }, at = '/'
     const { context, page } = await open(browser);
     assert((await tid(page, 'button-language-en').innerText()).includes('İngilizce'), 'en');
     assert(!(await tid(page, 'button-language-de').count()), 'de hidden');
-    assert((await tid(page, 'german-note').innerText()).includes('Almanca öğretmeni içeriği kontrol ettikten sonra'), 'note');
+    assert((await tid(page, 'german-note').innerText()).includes('Almanca öğretmeni içeriği kontrol edecek'), 'note');
     await context.close();
   });
 
@@ -53,7 +53,7 @@ async function open(browser, { viewport = { width: 800, height: 1280 }, at = '/'
       await tid(page, `button-language-${id}`).click();
       const text = await tid(page, 'coming-soon').innerText();
       // Since Stage D6a every English part is open, so only German still says "yakında".
-      assert(text.includes(name) && text.includes(id === 'en' ? 'açık' : 'yakında'), `${id}: ${text}`);
+      assert(text.includes('Bugün ne çalışmak istersin?') && !text.includes('yakında') && name, `${id}: ${text}`); // E7a: plain wording
       await tid(page, 'language-chip').click();
       assert(await tid(page, 'button-language-en').isVisible(), 'back');
     }

@@ -21,7 +21,7 @@ function laterNote(levels: Level[]): string {
   const later = LEVELS.slice(LEVELS.indexOf(levels[levels.length - 1]) + 1);
   if (!later.length) return '';
   const names = later.length > 1 ? `${later.slice(0, -1).join(', ')} ve ${later[later.length - 1]}` : later[0];
-  return `${names} hikâyeleri sonraki ${later.length > 1 ? 'aşamalarda' : 'aşamada'} eklenecek.`;
+  return `${names} hikâyeleri de yakında gelecek.`;
 }
 
 export function ReadingList({ language, level, onLevel, progress, unreadable, onOpen, onBack }: {
@@ -39,10 +39,10 @@ export function ReadingList({ language, level, onLevel, progress, unreadable, on
     <section data-testid="reading-list">
       <BackLink onClick={onBack} testId="button-reading-back">{language.name} sayfası</BackLink>
       <h1 className="mt-1 text-2xl font-bold">Okuma</h1>
-      <p className="mt-1 text-[15px] text-[var(--muted)]">Bölüm bölüm kısa hikâyeler. Altı çizili kelimelere dokun: Türkçe anlamı çıkar, istersen destene ekle.</p>
+      <p className="mt-1 text-[15px] text-[var(--muted)]">Bölüm bölüm kısa hikâyeler. Altı çizili bir kelimeye dokunursan Türkçesini görürsün, istersen destene de eklersin.</p>
       {unreadable && (
         <Card className="mt-3 border-[#b3261e]" testId="reading-unreadable-note">
-          <p className="text-[15px] leading-relaxed">Bu cihazda okunamayan eski bir okuma kaydı var. Ona dokunmadık; bu ziyarette bitirdiğin bölümler kaydedilmeyecek.</p>
+          <p className="text-[15px] leading-relaxed">Bu cihazda açamadığımız eski bir okuma kaydı var. Ona dokunmadık ama bu ziyarette bitirdiğin bölümler kaydedilmeyecek.</p>
         </Card>
       )}
       <div className="mt-4 flex gap-2" role="tablist" aria-label="Seviye">
@@ -248,7 +248,7 @@ export function ChapterView({ language, story, chapter, inDeck, onAdd, onFinish,
       {story.level} · <span lang={language.id}>{story.title}</span> · Bölüm {chapter.number} / {story.chapters.length}
       </p>
       <h1 className="mt-1 text-2xl font-bold" lang={language.id} data-testid="chapter-title">{chapter.title}</h1>
-      <p className="mt-1 text-[15px] text-[var(--muted)]">Altı noktalı çizili kelimeye dokun: Türkçe anlamı aşağıda görünür.</p>
+      <p className="mt-1 text-[15px] text-[var(--muted)]">Altı noktalı çizili bir kelimeye dokun, Türkçesi aşağıda çıkar.</p>
       <Card className="mt-3 grid gap-4 sm:p-5" testId="chapter-text">
         {chapter.paragraphs.map((p, i) => (
           <Paragraph key={i} text={p} language={language} selected={selected} onWord={setSelected} />
@@ -256,12 +256,12 @@ export function ChapterView({ language, story, chapter, inDeck, onAdd, onFinish,
       </Card>
 
       <h2 className="mt-6 text-lg font-bold">Sorular</h2>
-      <p className="text-[15px] text-[var(--muted)]">Hikâyeye göre doğru seçeneğe dokun.</p>
+      <p className="text-[15px] text-[var(--muted)]">Hikâyede ne oldu? Doğru cevaba dokun.</p>
       <QuestionList questions={chapter.questions} answers={answers} language={language} onChoose={choose} />
       {allAnswered ? (
         <Button kind="cta" className="mt-5 w-full" testId="button-finish-chapter" onClick={() => onFinish(correct)}>Bölümü bitir</Button>
       ) : (
-        <p className="mt-4 text-center text-sm text-[var(--muted)]" data-testid="finish-hint">İki soruyu da cevaplayınca “Bölümü bitir” düğmesi çıkar.</p>
+        <p className="mt-4 text-center text-sm text-[var(--muted)]" data-testid="finish-hint">İki soruyu da cevaplayınca “Bölümü bitir” düğmesi açılır.</p>
       )}
 
       {gloss && selected && <WordPanel language={language} wordKey={selected} gloss={gloss} inDeck={inDeck(selected)} onAdd={() => onAdd(selected)} onClose={() => setSelected(null)} />}
@@ -284,10 +284,10 @@ export function ChapterDone({ language, story, chapter, correct, week, deckCount
   const next = story.chapters[chapter.number];
   const pose: MentiPose = correct === total ? 'cheer' : correct > 0 ? 'encourage' : 'comfort';
   const text = correct === total
-    ? `${total} sorunun ${total}’si de doğru. Harika okudun!`
+    ? `${total} sorunun hepsi doğru. Çok iyi okumuşsun!`
     : correct > 0
-      ? `${total} sorudan ${correct} doğru. Açıklamaya bir kez daha göz atabilirsin.`
-      : 'Bu sefer sorular zor geldi; sorun değil. Bölümü bir kez daha okuyabilirsin.';
+      ? `${total} sorudan ${correct} doğru. Yanlış olanın açıklamasına bir bak.`
+      : 'Bu sefer zor geldi, olur böyle. Bölümü bir daha oku.';
   return (
     <section data-testid="chapter-done">
       <BackLink onClick={onStories} testId="button-done-top-back">Hikâyeler</BackLink>

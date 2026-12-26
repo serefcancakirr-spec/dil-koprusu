@@ -47,7 +47,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(30
     assert((await tid(page, 'speaking-tile-note').innerText()) === 'Gölge konuşma · 30 görev', await tid(page, 'speaking-tile-note').innerText()); // 30 since D6c
     assert(!(await tid(page, 'coming-soon').innerText()).includes('yakında'), 'nothing "yakında" for English');
     await tile.click();
-    assert((await tid(page, 'speaking-privacy').innerText()).includes('hiçbir yere gönderilmez ve kaydedilmez'), 'privacy');
+    assert((await tid(page, 'speaking-privacy').innerText()).includes('hiçbir yere gönderilmez'), 'privacy');
     for (const level of ['A1', 'A2', 'B1', 'B2', 'C1']) assert(await tid(page, `speaking-tab-${level}`).count(), level);
     assert((await tid(page, 'speaking-tab-A2').getAttribute('aria-selected')) === 'true', 'A2 selected');
     assert((await ids(page, 'shadow-en-')).join() === [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `en-a2-listen-${n}`).join(), 'shadow list (E3a: 10 tracks)');
@@ -95,7 +95,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(30
     assert(await saved(page, SPEAKING) === null, 'nothing saved before finishing');
     await tid(page, 'button-finish-shadow').click();
     assert((await tid(page, 'speaking-done-hero').innerText()).includes('Gölge konuşmayı bitirdin!'), 'done');
-    assert((await tid(page, 'speaking-done-saved').innerText()).includes('Ses kaydın kaydedilmedi.'), 'no sound saved');
+    assert((await tid(page, 'speaking-done-saved').innerText()).includes('Ses kaydın saklanmadı.'), 'no sound saved');
     assert((await tid(page, 'week-title').innerText()) === 'Bu hafta 1 gün çalıştın', 'week');
     const value = JSON.parse(await saved(page, SPEAKING));
     assert(JSON.stringify(value) === JSON.stringify({ version: 1, shadow: { 'en-a1-listen-1': '2026-12-12' }, tasks: {}, days: ['2026-12-12'] }), JSON.stringify(value));
@@ -162,7 +162,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(30
     await tid(page, 'task-en-a2-speak-5').click();
     await tid(page, 'button-record').click();
     await page.waitForSelector('[data-testid="mic-note"][data-reason="denied"]');
-    assert((await tid(page, 'mic-note').innerText()).includes('Mikrofon izni verilmedi'), 'note');
+    assert((await tid(page, 'mic-note').innerText()).includes('Mikrofona ulaşamadım'), 'note');
     await tid(page, 'button-silent-start').click();
     await page.clock.fastForward(31000);
     await page.waitForSelector('[data-testid="button-model-listen"]', { timeout: 5000 });
@@ -204,7 +204,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(30
     await tid(page, 'button-finish-task').click();
     assert(await saved(page, SPEAKING) === bad, 'untouched');
     await tid(page, 'button-delete-data').click();
-    assert((await tid(page, 'delete-confirm').innerText()).includes('bitirdiğin konuşma görevleri'), 'confirm text');
+    assert((await tid(page, 'delete-confirm').innerText()).includes('bitirdiğin çalışmalar'), 'confirm text');
     await tid(page, 'button-delete-yes').click();
     assert(await saved(page, SPEAKING) === null, 'removed');
     await context.close();

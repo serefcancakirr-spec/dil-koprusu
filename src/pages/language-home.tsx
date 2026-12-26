@@ -77,14 +77,14 @@ export function LanguageHome({ language, progress, onTest, onPick, onStartA1, on
           text={`Seviyen ${progress.level} (${SOURCE_TEXT[progress.source]}${progress.testedAt ? `, ${turkishDate(progress.testedAt)}` : ''}).`}
         />
       ) : (
-        <Hero pose="point" title={`${language.hello} Önce seviyeni bulalım.`} text={testOpen ? 'Yaklaşık 15 dakikalık bir test, süre yok. İstersen seviyeni kendin de seçebilirsin.' : 'Seviyeni kendin seçebilir ya da A1’den başlayabilirsin.'} />
+        <Hero pose="point" title={`${language.hello} Önce seviyeni bulalım.`} text={testOpen ? '15 dakikalık kısa bir test çöz, seviyeni birlikte bulalım. Acele etme, süre yok. İstersen seviyeni kendin de seçebilirsin.' : 'Seviyeni kendin seçebilir ya da A1’den başlayabilirsin.'} />
       )}
 
       {!progress && (
         <section className="mt-6" data-testid="find-level">
           {!testOpen && (
             <p className="mb-3 rounded-[14px] border border-[var(--line)] bg-[var(--card)] p-4 text-[15px] leading-relaxed text-[var(--muted)]" data-testid="test-hidden-note">
-              {language.name} seviye testi hazırlanıyor; bir {language.name} öğretmeni kontrol ettikten sonra açılacak. Şimdilik seviyeni kendin seç.
+              {language.name} seviye testi hazırlanıyor. Bir {language.name} öğretmeni kontrol edince açacağız. Şimdilik seviyeni kendin seç.
             </p>
           )}
           <div className="grid gap-3 sm:grid-cols-3">
@@ -109,7 +109,7 @@ export function LanguageHome({ language, progress, onTest, onPick, onStartA1, on
         <h2 className="text-xl font-bold">Bölümler</h2>
         <p className="mt-1 text-[15px] text-[var(--muted)]">
           {grammarCount
-            ? `${language.name} dil bilgisi açıldı (${grammarRangeText}).${stories.length ? ` ${openParts.join(', ')} ve kelime destesi de açık.` : ''}${SECTIONS.some((x) => x.id !== 'roadmap' && !openNow(x.id)) ? ' Diğer bölümler yakında, her biri kendi aşamasında açılacak.' : ''}`
+            ? `Bugün ne çalışmak istersin?${SECTIONS.some((x) => x.id !== 'roadmap' && !openNow(x.id)) ? ' Diğer bölümler de yakında gelecek.' : ''}`
             : comingSoonText(language)}
         </p>
         <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">

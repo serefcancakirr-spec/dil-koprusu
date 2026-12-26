@@ -6,7 +6,7 @@ export function NotFound({ language, onHome }: { language: Language; onHome: () 
   return (
     <section data-testid="not-found">
       <BackLink onClick={onHome} testId="button-not-found-top-back">{language.name} sayfası</BackLink>
-      <Hero pose="surprised" title="Bu sayfa bulunamadı." text="Link eski ya da eksik olabilir. Kayıtların yerinde; hiçbir şey silinmedi." testId="not-found-hero" />
+      <Hero pose="surprised" title="Bu sayfa bulunamadı." text="Bu sayfayı bulamadım, bağlantı eski olabilir. Merak etme, kayıtların yerinde." testId="not-found-hero" />
       <Button kind="cta" className="mt-4 w-full" testId="button-not-found-home" onClick={onHome}>{language.name} sayfasına dön</Button>
     </section>
   );

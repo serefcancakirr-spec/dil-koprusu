@@ -45,7 +45,7 @@ async function answer(page, seed, rightCount) {
 
   await check('topic page: two practices with 5 questions each; the list says "iki alıştırma"', async () => {
     const { context, page } = await open(browser, { path: '/#/dil-bilgisi/A1', ready: 'grammar-list', seed: { [PROFILE]: profile('A1') } });
-    assert((await tid(page, 'grammar-list').innerText()).includes('iki alıştırma (5’er soru)'), 'list text');
+    assert((await tid(page, 'grammar-list').innerText()).includes('5’er soruluk iki alıştırma'), 'list text');
     await page.goto(`${SITE}/#/konu/en-a1-be`);
     await page.waitForSelector('[data-testid="grammar-topic"]');
     assert((await tid(page, 'button-start-practice').innerText()).includes('Alıştırma 1 (5 soru)'), await tid(page, 'button-start-practice').innerText());

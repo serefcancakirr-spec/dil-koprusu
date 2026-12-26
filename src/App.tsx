@@ -211,7 +211,7 @@ export default function App() {
         {state.status === 'unreadable' && (
           <Card className="mb-4 border-[#b3261e]" testId="unreadable-note">
             <p className="text-[15px] leading-relaxed">
-              Bu cihazda okunamayan eski bir kayıt var. Ona dokunmadık; bu ziyarette yaptığın seçimler kaydedilmeyecek.
+              Bu cihazda açamadığımız eski bir kayıt var. Ona dokunmadık ama bu ziyarette yaptığın seçimler kaydedilmeyecek.
               İstersen aşağıdan “Bu cihazdaki verilerimi sil” ile temizleyebilirsin.
             </p>
           </Card>
@@ -552,7 +552,7 @@ export default function App() {
         <p>AI Kulübü · Hesap yok, reklam yok. Verilerin yalnızca bu cihazda.</p>
         {confirmDelete ? (
           <div className="mx-auto mt-3 max-w-md rounded-[14px] border border-[var(--line)] bg-[var(--card)] p-3 text-[var(--ink)]" data-testid="delete-confirm">
-            <p className="font-semibold">Dil seçimin, seviyelerin, test ve alıştırma sonuçların, okuduğun bölümler, dinlediklerin, bitirdiğin konuşma görevleri ve kelime desten bu cihazdan silinsin mi? Bu geri alınamaz.</p>
+            <p className="font-semibold">Bu cihazdaki bütün kayıtların silinsin mi? Seviyen, sonuçların, bitirdiğin çalışmalar ve kelime desten gider. Bunu geri alamazsın.</p>
             <div className="mt-3 flex flex-wrap justify-center gap-3">
               <Button kind="main" testId="button-delete-yes" onClick={deleteData}>Evet, sil</Button>
               <Button testId="button-delete-no" onClick={() => setConfirmDelete(false)}>Vazgeç</Button>

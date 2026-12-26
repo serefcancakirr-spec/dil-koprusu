@@ -6,11 +6,11 @@ import { WEEKDAYS, WEEKDAY_NAMES, type Week } from '../words/week';
 
 export function WeekCard({ week }: { week: Week }) {
   const hint = week.count
-    ? 'Bir hikâye bölümü, bir dinleme ya da bir konuşma çalışması bitirmek, ya da bir kelime tekrar etmek o günü işaretler.'
-    : 'Bu hafta henüz işaretli gün yok. Bir hikâye bölümü, bir dinleme, bir konuşma çalışması ya da bir kelime tekrarı yeter.';
+    ? 'Bir gün içinde ne çalışırsan çalış, o gün işaretlenir.'
+    : 'Bu hafta daha başlamadın. Küçük bir şey yeter: bir hikâye bölümü, bir dinleme ya da birkaç kelime.';
   return (
     <div className="rounded-[14px] border border-[var(--line)] bg-[var(--card)] p-4" data-testid="week-card" data-count={week.count}>
-      <p className="text-lg font-bold" data-testid="week-title">Bu hafta {week.count} gün çalıştın</p>
+      <p className="text-lg font-bold" data-testid="week-title">{week.count ? `Bu hafta ${week.count} gün çalıştın` : 'Bu hafta'}</p>
       <ol className="mt-3 grid grid-cols-7 gap-1" aria-label="Bu haftanın günleri">
         {week.dates.map((date, i) => {
           const done = week.studied[i];
@@ -30,7 +30,7 @@ export function WeekCard({ week }: { week: Week }) {
         })}
       </ol>
       {week.weekEnd ? (
-        <Menti pose="cheer" size={64} className="mt-3" testId="week-menti" message={`Haftayı ${week.count} günle bitiriyorsun. Aferin! Yarın yeni bir hafta başlıyor.`} />
+        <Menti pose="cheer" size={64} className="mt-3" testId="week-menti" message={`Bu hafta ${week.count} gün çalıştın, aferin! Yarın yeni hafta başlıyor.`} />
       ) : (
         <p className="mt-3 text-[15px] text-[var(--muted)]" data-testid="week-hint">{hint}</p>
       )}

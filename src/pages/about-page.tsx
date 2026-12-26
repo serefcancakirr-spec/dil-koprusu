@@ -22,7 +22,7 @@ export function AboutPage({ backLabel, onBack, onInstallGuide, standalone }: { b
       <h1 className="text-3xl font-bold">Hakkında ve Gizlilik</h1>
       <p className="mt-1 text-[15px] text-[var(--muted)]" data-testid="about-updated">Son güncelleme: {ABOUT_UPDATED}</p>
       <div className="mt-4">
-        <Hero pose="wave" title="Merhaba! Ben Menti." text="Dil Köprüsü’nü bir AI Kulübü yaptı: bir öğretmen ve öğrencileri. Ücretsiz ve reklamsız." testId="about-hero" heading="h2" />
+        <Hero pose="wave" title="Merhaba! Ben Menti." text="Dil Köprüsü’nü bir AI Kulübü’nde bir öğretmen ve öğrencileri hazırladı. Ücretsiz, reklam yok." testId="about-hero" heading="h2" />
       </div>
 
       <Part title="Dil Köprüsü nedir?" testId="about-what">
@@ -35,7 +35,7 @@ export function AboutPage({ backLabel, onBack, onInstallGuide, standalone }: { b
           modeliyle bir kez, internet olmadan yapıldı.
         </p>
       </Part>
-      <Part title="Almanca" testId="about-german">Almanca bölümü, bir Almanca öğretmeni içeriği kontrol ettikten sonra eklenecek.</Part>
+      <Part title="Almanca" testId="about-german">Almanca da gelecek. Önce bir Almanca öğretmeni içeriği kontrol edecek.</Part>
       <Part title="Bir hata mı buldun?" testId="about-contact">
         Yanlış bir cevap, yazım hatası ya da çalışmayan bir şey gördüysen bize yaz:{' '}
         <a className="font-semibold text-[var(--main)] underline" href={`mailto:${CONTACT_EMAIL}`} data-testid="about-email">{CONTACT_EMAIL}</a>

@@ -65,7 +65,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
     await tid(page, `question-1-option-${rightIndex(g, 1)}`).click();
     assert((await tid(page, 'question-1-explanation').innerText()).includes('fiyatları küçük kartlara yazıyor'), 'explanation');
     await tid(page, 'button-finish-chapter').click();
-    assert((await tid(page, 'chapter-done-hero').innerText()).includes('2 sorunun 2’si de doğru'), 'real score');
+    assert((await tid(page, 'chapter-done-hero').innerText()).includes('2 sorunun hepsi doğru'), 'real score');
     assert(JSON.parse(await saved(page, READING)).chapters['en-a1-market-1'] === '2026-12-26', 'saved');
     assert(JSON.parse(await saved(page, WORDS)).cards['en-a1-market-1:gets dressed'], 'card saved');
     await tid(page, 'button-next-chapter').click();

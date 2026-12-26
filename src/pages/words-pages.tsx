@@ -68,7 +68,7 @@ export function WordsPage({ language, progress, today, due, week, unreadable, on
       </p>
       {unreadable && (
         <Card className="mt-3 border-[#b3261e]" testId="words-unreadable-note">
-          <p className="text-[15px] leading-relaxed">Bu cihazda okunamayan eski bir kelime destesi kaydı var. Ona dokunmadık; bu ziyarette eklediğin kelimeler ve tekrarlar kaydedilmeyecek.</p>
+          <p className="text-[15px] leading-relaxed">Bu cihazda açamadığımız eski bir kelime destesi kaydı var. Ona dokunmadık ama bu ziyarette eklediğin kelimeler ve tekrarlar kaydedilmeyecek.</p>
         </Card>
       )}
       <div className="mt-4 grid grid-cols-3 gap-2">
@@ -80,12 +80,12 @@ export function WordsPage({ language, progress, today, due, week, unreadable, on
       <div className="mt-4">
         {!deck.length ? (
           <Card testId="deck-empty">
-            <Menti pose="point" size={72} message="Destende henüz kelime yok. Hikâyelerde altı çizili bir kelimeye dokun, sonra “Desteme ekle”." />
+            <Menti pose="point" size={72} message="Destende henüz kelime yok. Hikâyede altı çizili bir kelimeye dokun ve “Desteme ekle”yi seç." />
             <Button kind="cta" className="mt-3 w-full" testId="button-go-reading" onClick={onReading}>Okumaya git</Button>
           </Card>
         ) : left <= 0 ? (
           <Card testId="deck-limit">
-            <Menti pose="calm" size={72} message={`Bugünlük bu kadar: ${DAILY_LIMIT} tekrarın hepsini yaptın. Yarın devam ederiz.`} />
+            <Menti pose="calm" size={72} message={`${DAILY_LIMIT} kelimenin hepsini tekrar ettin, bugünlük yeter. Yarın görüşürüz!`} />
           </Card>
         ) : !due.length ? (
           <Card testId="deck-done">
@@ -151,7 +151,7 @@ export function ReviewPage({ language, progress, today, start, onAnswer, onDone 
             pose={limit ? 'calm' : 'cheer'}
             size={88}
             testId="review-menti"
-            message={limit ? `Bugünlük bu kadar: ${DAILY_LIMIT} tekrarın hepsini yaptın. Yarın devam ederiz.` : 'Bugünkü tekrarlar bitti. Kelimeler sırası gelince yeniden karşına çıkacak.'}
+            message={limit ? `${DAILY_LIMIT} kelimenin hepsini tekrar ettin, bugünlük yeter. Yarın görüşürüz!` : 'Bugünkü tekrarlar bitti. Kelimeler zamanı gelince yine karşına çıkacak.'}
           />
         </Card>
         <Button kind="cta" className="mt-4 w-full" testId="button-review-done" onClick={onDone}>Desteme dön</Button>
@@ -182,7 +182,7 @@ export function ReviewPage({ language, progress, today, start, onAnswer, onDone 
       ) : (
         <Button kind="cta" className="mt-4 w-full" testId="button-show-meaning" onClick={() => setShown(true)}>Anlamını göster</Button>
       )}
-      <p className="mt-3 text-center text-sm text-[var(--muted)]">“Tekrar göster” kelimeyi bugün yeniden sorar; “Biliyorum” bir sonraki tekrarı ileri bir güne atar.</p>
+      <p className="mt-3 text-center text-sm text-[var(--muted)]">“Tekrar göster” dersen kelime bugün yine gelir. “Biliyorum” dersen birkaç gün sonra gelir.</p>
     </section>
   );
 }

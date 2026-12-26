@@ -54,7 +54,7 @@ const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebK
     const { context, page } = await open(browser, { path: '/#/kurulum', ready: 'install-guide', userAgent: IPHONE, viewport: { width: 390, height: 844 } });
     assert((await tid(page, 'install-tab-ios').getAttribute('aria-selected')) === 'true', 'ios first');
     assert((await tid(page, 'install-step-3').innerText()).includes('“Ana Ekrana Ekle”yi seç'), 'ios step 3');
-    assert((await tid(page, 'install-storage-note').innerText()).includes('Safari’dekinden ayrıdır'), 'ios note');
+    assert((await tid(page, 'install-storage-note').innerText()).includes('Safari’deki kayıtlarını görmez'), 'ios note');
     await tid(page, 'install-tab-computer').click();
     assert(await page.locator('[data-testid^="install-step-"]').count() === 3, 'computer steps');
     const bad = await page.evaluate(contrast);

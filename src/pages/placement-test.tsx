@@ -53,7 +53,7 @@ export function PlacementTest({ language, onDone, onQuit, quitRequest = 0 }: Pro
 
       {confirmQuit && (
         <Card className="mt-4 border-[var(--main)]" testId="quit-confirm">
-          <p className="font-semibold">Testten çıkılsın mı? Verdiğin cevaplar kaydedilmez.</p>
+          <p className="font-semibold">Testten çıkmak istiyor musun? Bu cevaplar kaydedilmez.</p>
           <div className="mt-3 flex flex-wrap gap-3">
             <Button kind="main" testId="button-quit-yes" onClick={onQuit}>Evet, çık</Button>
             <Button testId="button-quit-no" onClick={() => setConfirmQuit(false)}>Teste devam et</Button>
@@ -101,7 +101,7 @@ export function PlacementResult({ language, level, counts, onStart, onPick, onHo
   return (
     <section data-testid="placement-result">
       <BackLink onClick={onHome} testId="button-result-home">{language.name} sayfası</BackLink>
-      <Hero pose={counts[0] !== null && counts[0] >= PASS ? 'cheer' : 'encourage'} title={`Önerilen seviyen: ${level}`} text="Testi bitirdin. İşte her seviyedeki doğru sayın." testId="result-hero" />
+      <Hero pose={counts[0] !== null && counts[0] >= PASS ? 'cheer' : 'encourage'} title={`Önerilen seviyen: ${level}`} text="Testi bitirdin! Her seviyede kaç doğru yaptığın aşağıda." testId="result-hero" />
       <Card className="mt-4">
         <table className="w-full text-[15px]" data-testid="result-table">
           <tbody>

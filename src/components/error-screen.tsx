@@ -14,7 +14,7 @@ export class ErrorScreen extends Component<{ children: ReactNode }, { failed: bo
     if (!this.state.failed) return this.props.children;
     return (
       <main className="mx-auto w-full max-w-3xl px-4 py-6" data-testid="error-screen">
-        <Hero pose="comfort" title="Bir şey ters gitti." text="Üzgünüm, bu ekran açılamadı. Kayıtların yerinde; hiçbir şey silinmedi." testId="error-hero" />
+        <Hero pose="comfort" title="Bir şey ters gitti." text="Bu ekran açılmadı, kusura bakma. Merak etme, kayıtların yerinde." testId="error-hero" />
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <Button kind="cta" testId="button-error-reload" onClick={() => window.location.reload()}>Yeniden aç</Button>
           <Button
@@ -27,7 +27,7 @@ export class ErrorScreen extends Component<{ children: ReactNode }, { failed: bo
             Dil sayfasına dön
           </Button>
         </div>
-        <p className="mt-3 text-[15px] text-[var(--muted)]">Sorun tekrar ederse uygulamayı kapatıp yeniden açabilirsin.</p>
+        <p className="mt-3 text-[15px] text-[var(--muted)]">Yine olursa uygulamayı kapatıp yeniden aç.</p>
       </main>
     );
   }

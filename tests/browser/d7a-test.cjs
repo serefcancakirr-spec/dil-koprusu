@@ -117,7 +117,7 @@ const allData = (page) => page.evaluate(() => JSON.stringify(Object.entries(loca
       init: () => { if (location.protocol === 'http:' && !sessionStorage.getItem('broke')) { sessionStorage.setItem('broke', '1'); history.replaceState = () => { throw new Error('test error'); }; } },
     });
     assert((await tid(page, 'error-hero').innerText()).includes('Bir şey ters gitti'), 'error screen');
-    assert((await tid(page, 'error-hero').innerText()).includes('Kayıtların yerinde'), 'calm text');
+    assert((await tid(page, 'error-hero').innerText()).includes('kayıtların yerinde'), 'calm text');
     const bad = await page.evaluate(contrast);
     assert(!bad.length, bad.join(' | '));
     assert(await allData(page) === JSON.stringify(Object.entries({ seeded: undefined, ...seed }).filter(([k]) => k !== 'seeded').sort()), await allData(page));
@@ -132,7 +132,7 @@ const allData = (page) => page.evaluate(() => JSON.stringify(Object.entries(loca
     const de = JSON.stringify({ version: 1, current: 'de', languages: { de: { level: 'A2', source: 'self' }, en: { level: 'B1', source: 'self' } } });
     const { context, page } = await open(browser, { seed: { [PROFILE]: de } });
     assert(!(await tid(page, 'button-language-de').count()), 'no German card');
-    assert((await tid(page, 'german-note').innerText()) === 'Almanca, bir Almanca öğretmeni içeriği kontrol ettikten sonra eklenecek.', 'note');
+    assert((await tid(page, 'german-note').innerText()) === 'Almanca da gelecek. Önce bir Almanca öğretmeni içeriği kontrol edecek.', 'note');
     assert(!(await tid(page, 'trial-badge').count()), 'no "deneme sürümü"');
     assert(await saved(page, PROFILE) === de, 'German choice kept');
     const bad = await page.evaluate(contrast);
