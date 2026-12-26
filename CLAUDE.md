@@ -339,7 +339,8 @@ Reply in the language the teacher writes in (usually Turkish).
   small right-hand links moved there (same test ids and handlers). Added to pages that had none: roadmap, level picker, about,
   install, not found, placement result (`button-result-home`), grammar result, chapter/track/speaking done, review finished
   (`button-*-top-back`); the placement test's "Testi bırak" is the same button and still asks first. Language home and language
-  choice have none. Phone back button unchanged. Built and tested on branch `e5-geri-dugmesi`, backup tag `backup/before-stage-e5` (local only).
+  choice have none. Phone back button unchanged. Built and tested on branch `e5-geri-dugmesi`, backup tag `backup/before-stage-e5` (local only);
+  merged (PR #25), deployed.
   Then: Google Play preparation (plan and samples shown: store texts, feature graphic, 4 screenshots; decisions pending), and the
   teacher's idea of more grammar examples + Turkish/English explanations (plan and samples first).
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
