@@ -10,7 +10,7 @@ import { WHICH } from '../src/grammar/grammar-types.ts';
 import { EXTRA } from '../src/grammar/grammar.ts';
 
 const lines = ['# İngilizce dil bilgisi konuları (A1–C1) – kontrol listesi', '',
-  'Dil Köprüsü, D3a (A1–A2), D3b (B1–B2) ve D3c (C1). Her konuda: Ne zaman?, yapı tablosu, 4 örnek, Dikkat! kutusu ve 5 alıştırma. E6a (A1–B1) ve E6b (B2–C1): her konuda 4 yeni örnek (8 örnek) ve İngilizce anlatım; E7b: B2–C1 “Ne zaman?” metinleri sadeleştirildi.',
+  'Dil Köprüsü, D3a (A1–A2), D3b (B1–B2) ve D3c (C1). Her konuda: Ne zaman?, yapı tablosu, 4 örnek, Dikkat! kutusu ve 5 alıştırma. E6a (A1–B1) ve E6b (B2–C1): her konuda 4 yeni örnek (8 örnek) ve İngilizce anlatım; E7b (B2–C1) ve E7c (A1–B1): “Ne zaman?” metinleri sadeleştirildi.',
   'Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkların yeri karışıktır (A–D).', ''];
 for (const [name, topics] of [['A1', EN_A1], ['A2', EN_A2], ['B1', EN_B1], ['B2', EN_B2], ['C1', EN_C1]] as const) {
   lines.push(`## ${name}`, '');

@@ -1,6 +1,6 @@
 # İngilizce dil bilgisi konuları (A1–C1) – kontrol listesi
 
-Dil Köprüsü, D3a (A1–A2), D3b (B1–B2) ve D3c (C1). Her konuda: Ne zaman?, yapı tablosu, 4 örnek, Dikkat! kutusu ve 5 alıştırma. E6a (A1–B1) ve E6b (B2–C1): her konuda 4 yeni örnek (8 örnek) ve İngilizce anlatım; E7b: B2–C1 “Ne zaman?” metinleri sadeleştirildi.
+Dil Köprüsü, D3a (A1–A2), D3b (B1–B2) ve D3c (C1). Her konuda: Ne zaman?, yapı tablosu, 4 örnek, Dikkat! kutusu ve 5 alıştırma. E6a (A1–B1) ve E6b (B2–C1): her konuda 4 yeni örnek (8 örnek) ve İngilizce anlatım; E7b (B2–C1) ve E7c (A1–B1): “Ne zaman?” metinleri sadeleştirildi.
 Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkların yeri karışıktır (A–D).
 
 ## A1
@@ -9,7 +9,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Ben öğrenciyim, o evde.*
 
-**Ne zaman?** Kim ya da ne olduğunu, nerede olduğunu, yaşını ve nasıl olduğunu söylerken. Türkçedeki “-(y)im, -sin, -dir” eklerinin karşılığıdır.
+**Ne zaman?** Birinin kim olduğunu, nerede olduğunu, kaç yaşında olduğunu ya da nasıl hissettiğini söylerken kullanırız. Türkçedeki “-(y)im, -sin, -dir” eklerine benzer.
 
 |   | Olumlu | Olumsuz | Soru |
 | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Sahip olmak: I’ve got a cat.*
 
-**Ne zaman?** Sahip olduğun şeyleri, aileni ve görünüşünü anlatırken (bir kedim var, kahverengi gözleri var). Türkçedeki “-im var” yapısının karşılığıdır.
+**Ne zaman?** Nelerin olduğunu, aileni ve nasıl göründüğünü anlatırken kullanırsın (bir kedim var, kahverengi gözleri var). Türkçedeki “-im var” gibi.
 
 |   | Olumlu | Olumsuz | Soru |
 | --- | --- | --- | --- |
@@ -117,7 +117,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Her gün yaptıkların*
 
-**Ne zaman?** Her zaman, her gün ya da genellikle olan şeyler, alışkanlıklar ve değişmeyen gerçekler için. Türkçedeki geniş zamanın (“-ir”) karşılığıdır.
+**Ne zaman?** Her zaman, her gün ya da genellikle olan şeyleri, alışkanlıklarını ve değişmeyen gerçekleri anlatırken kullanırız. Türkçedeki geniş zamana (“-ir”) benzer.
 
 |   | Olumlu | Olumsuz | Soru |
 | --- | --- | --- | --- |
@@ -170,7 +170,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Şu an olanlar*
 
-**Ne zaman?** Konuştuğumuz anda olan şeyler için (now, at the moment, Look!, Listen!). Türkçedeki şimdiki zamanın (“-yor”) karşılığıdır.
+**Ne zaman?** Tam şu anda, konuşurken olan şeyleri anlatırken kullanırız (now, at the moment, Look!, Listen!). Türkçedeki şimdiki zaman (“-yor”) gibi.
 
 |   | Olumlu | Olumsuz | Soru |
 | --- | --- | --- | --- |
@@ -225,7 +225,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Bir yerde bir şey var*
 
-**Ne zaman?** Bir yerde bir şeyin var olduğunu ya da olmadığını söylerken. Türkçedeki “… var / … yok” yapısının karşılığıdır.
+**Ne zaman?** Bir yerde bir şeyin olduğunu ya da olmadığını söylerken kullanırız. Türkçedeki “… var / … yok” gibi.
 
 |   | Olumlu | Olumsuz | Soru |
 | --- | --- | --- | --- |
@@ -278,7 +278,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Tanımlıklar*
 
-**Ne zaman?** İsimlerden önce. “a / an” sayılabilen tekil bir şeyden ilk kez söz ederken (“bir”), “the” konuşan ve dinleyenin bildiği belli bir şey için kullanılır.
+**Ne zaman?** İsimlerden önce gelirler. Sayılabilen tek bir şeyden ilk kez söz ederken “a / an” dersin (“bir”). Sen de karşındaki de hangi şeyden söz ettiğinizi biliyorsanız “the” dersin.
 
 |   | Ne zaman? | Örnek |
 | --- | --- | --- |
@@ -333,7 +333,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *book → books, child → children*
 
-**Ne zaman?** Birden fazla şeyden söz ederken. Türkçedeki “-ler / -lar” ekinin karşılığıdır. Ama sayıdan sonra da çoğul kullanılır: **two books** (Türkçede “iki kitap”).
+**Ne zaman?** Birden fazla şeyden söz ederken kullanırız; Türkçedeki “-ler / -lar” gibi. Ama dikkat: İngilizcede sayıdan sonra da çoğul gelir: **two books** (Türkçede “iki kitap” deriz).
 
 | Kural | Örnek |
 | --- | --- |
@@ -392,7 +392,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Benim, senin, Ali’nin*
 
-**Ne zaman?** Bir şeyin kime ait olduğunu söylerken. Türkçede iyelik eki kullanırız (kitabım), İngilizcede isimden önce “my, your…” gelir. Kişi adlarında **’s** eklenir: **Ali’s bag**.
+**Ne zaman?** Bir şeyin kime ait olduğunu söylerken kullanırız. Türkçede iyelik eki ekleriz (kitabım), İngilizcede ise isimden önce “my, your…” gelir. Kişi adlarına **’s** eklenir: **Ali’s bag**.
 
 | Kişi | İyelik | Örnek |
 | --- | --- | --- |
@@ -455,7 +455,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Yapabilirim, yapamam*
 
-**Ne zaman?** Yeteneklerini söylerken (yüzebilirim) ve izin isterken (girebilir miyim?). Türkçedeki “-ebil” ekinin karşılığıdır.
+**Ne zaman?** Neler yapabildiğini söylerken (yüzebilirim) ve izin isterken (girebilir miyim?) kullanırsın. Türkçedeki “-ebil” eki gibi.
 
 |   | Olumlu | Olumsuz | Soru |
 | --- | --- | --- | --- |
@@ -506,7 +506,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Open your books. Don’t run!*
 
-**Ne zaman?** Birine bir şey yapmasını ya da yapmamasını söylerken: talimatlar, kurallar, uyarılar. Türkçedeki “Aç! / Koşma!” gibi emir kipinin karşılığıdır.
+**Ne zaman?** Birine bir şeyi yapmasını ya da yapmamasını söylerken kullanırız: talimat verirken, kuralları ya da uyarıları söylerken. Türkçedeki “Aç! / Koşma!” gibi.
 
 |   | Yapı | Örnek |
 | --- | --- | --- |
@@ -563,7 +563,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Dün evdeydim.*
 
-**Ne zaman?** Geçmişte kim ya da ne olduğunu, nerede ve nasıl olduğunu söylerken. “to be”nin geçmiş hâlidir; Türkçedeki “-(y)dim, -(y)di” eklerinin karşılığıdır.
+**Ne zaman?** Geçmişte kimin ya da neyin nerede ve nasıl olduğunu söylerken kullanırız. Aslında “to be”nin geçmiş hâli; Türkçedeki “-(y)dim, -(y)di” eklerine benzer.
 
 |   | Olumlu | Olumsuz | Soru |
 | --- | --- | --- | --- |
@@ -616,7 +616,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Geçmişte bitmiş olaylar*
 
-**Ne zaman?** Geçmişte bitmiş, zamanı belli olaylar için (yesterday, last week, in 2020, two days ago). Türkçedeki “-di”li geçmişin karşılığıdır.
+**Ne zaman?** Geçmişte olup bitmiş ve ne zaman olduğu belli olan şeyleri anlatırken kullanırız (yesterday, last week, in 2020, two days ago). Türkçedeki “-di”li geçmiş gibi.
 
 |   | Yapı | Örnek |
 | --- | --- | --- |
@@ -673,7 +673,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Planlar: I’m going to…*
 
-**Ne zaman?** Önceden karar verdiğin planlar için (yarın ne yapacaksın?) ve şu an gördüğün bir işarete göre olacak şeyler için (Bak, bulutlar! Yağmur yağacak.).
+**Ne zaman?** Önceden karar verdiğin planları anlatırken (yarın ne yapacaksın?) ve şu an gördüğün bir işarete bakıp ne olacağını söylerken kullanırsın (Bak, bulutlar! Yağmur yağacak.).
 
 |   | Olumlu | Olumsuz | Soru |
 | --- | --- | --- | --- |
@@ -728,7 +728,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Tahminler ve anlık kararlar*
 
-**Ne zaman?** Gelecekle ilgili tahminler (I think…), o anda verilen kararlar, sözler ve teklifler için. Türkçedeki “-ecek” ekinin bir karşılığıdır.
+**Ne zaman?** Gelecekle ilgili tahminlerde (I think…), o an verdiğin kararlarda, söz verirken ve yardım teklif ederken kullanırsın. Türkçedeki “-ecek” ekinin karşılıklarından biri.
 
 |   | Olumlu | Olumsuz | Soru |
 | --- | --- | --- | --- |
@@ -779,7 +779,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *bigger than, the biggest*
 
-**Ne zaman?** İki şeyi karşılaştırırken (daha büyük) ya da bir şeyin bir grubun içinde en … olduğunu söylerken (en büyük).
+**Ne zaman?** İki şeyi karşılaştırırken (daha büyük) ya da bir şeyin bir grubun içinde en … olduğunu söylerken (en büyük) kullanırız.
 
 | Sıfat | Daha … | En … |
 | --- | --- | --- |
@@ -840,7 +840,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Ne kadar? Kaç tane?*
 
-**Ne zaman?** Bir şeyin miktarını söylerken. Önce ismin sayılabilen (apple → apples) mı yoksa sayılamayan (water, money, bread) mı olduğuna bakılır.
+**Ne zaman?** Bir şeyin ne kadar olduğunu söylerken kullanırız. Önce şuna bak: isim sayılabiliyor mu (apple → apples), yoksa sayılamıyor mu (water, money, bread)?
 
 |   | Sayılabilen (çoğul) | Sayılamayan |
 | --- | --- | --- |
@@ -899,7 +899,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *always, usually, never…*
 
-**Ne zaman?** Bir şeyi ne sıklıkla yaptığını söylerken. Genellikle Present Simple ile kullanılır.
+**Ne zaman?** Bir şeyi ne sıklıkla yaptığını söylerken kullanırsın. Çoğunlukla Present Simple ile birlikte gelirler.
 
 | Zarf | Anlamı |
 | --- | --- |
@@ -960,7 +960,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *at 5 o’clock, on Monday, in May*
 
-**Ne zaman?** Bir şeyin ne zaman olduğunu söylerken. Türkçede hepsi için “-de” kullanırız; İngilizcede zamanın türüne göre değişir.
+**Ne zaman?** Bir şeyin ne zaman olduğunu söylerken kullanırız. Türkçede hepsine “-de” deriz; İngilizcede ise hangisinin geleceği zamanın türüne bağlı.
 
 |   | Ne için? | Örnek |
 | --- | --- | --- |
@@ -1015,7 +1015,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Beni, onu, onları*
 
-**Ne zaman?** Fiilden ya da edattan (with, for, to…) sonra kişiyi ya da şeyi söylerken. Türkçedeki “beni, bana, onu, onlarla” gibi hâllerin karşılığıdır.
+**Ne zaman?** Fiilden ya da with, for, to gibi edatlardan sonra bir kişiyi ya da şeyi söylerken kullanırız. Türkçedeki “beni, bana, onu, onlarla” gibi.
 
 | Özne | Nesne | Örnek |
 | --- | --- | --- |
@@ -1078,7 +1078,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Hiç … yaptın mı?*
 
-**Ne zaman?** Hayatındaki deneyimler için, zaman söylemeden (Hiç Paris’e gittin mi?). Ne zaman olduğu önemli değildir; söylenirse Past Simple kullanılır.
+**Ne zaman?** Hayatındaki deneyimleri, ne zaman olduğunu söylemeden anlatırken kullanırsın (Hiç Paris’e gittin mi?). Burada ne zaman olduğu önemli değil; zamanı söylersen Past Simple’a geçersin.
 
 |   | Olumlu | Olumsuz | Soru |
 | --- | --- | --- | --- |
@@ -1133,7 +1133,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Beş yıldır burada yaşıyorum.*
 
-**Ne zaman?** Geçmişte başlayıp hâlâ süren durumlar (for / since), az önce olan şeyler (just) ve beklenen bir şeyin olup olmadığı (already / yet) için. A2’de deneyimleri görmüştük; burada şimdiyle bağlantıyı çalışıyoruz.
+**Ne zaman?** Geçmişte başlayıp hâlâ süren durumlar (for / since), az önce olan şeyler (just) ve beklediğin bir şeyin olup olmadığı (already / yet) için kullanırız. A2’de deneyimleri görmüştük; şimdi işin bugünle bağlantısına bakıyoruz.
 
 | Kelime | Anlamı | Örnek |
 | --- | --- | --- |
@@ -1192,7 +1192,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Yağmur yağıyordu, ben yürüyordum.*
 
-**Ne zaman?** Geçmişte belli bir anda sürmekte olan olaylar için ve bir olay başka bir olayı kestiğinde (uzun olan Past Continuous, kısa olan Past Simple). Türkçedeki “-iyordu” yapısının karşılığıdır.
+**Ne zaman?** Geçmişte belli bir anda sürmekte olan şeyleri anlatırken kullanırız. Bir olay başka bir olayı kestiğinde de: uzun süren Past Continuous, araya giren kısa olay Past Simple olur. Türkçedeki “-iyordu” gibi.
 
 |   | Olumlu | Olumsuz | Soru |
 | --- | --- | --- | --- |
@@ -1245,7 +1245,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Eskiden okula yürürdüm.*
 
-**Ne zaman?** Geçmişte düzenli yapılan ama artık yapılmayan alışkanlıklar ve eskiden doğru olan ama artık doğru olmayan durumlar için. Türkçedeki “eskiden …-ırdım” yapısının karşılığıdır.
+**Ne zaman?** Eskiden düzenli yaptığın ama artık yapmadığın şeyleri ve eskiden doğru olup artık doğru olmayan durumları anlatırken kullanırsın. Türkçedeki “eskiden …-ırdım” gibi.
 
 |   | Yapı | Örnek |
 | --- | --- | --- |
@@ -1300,7 +1300,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Vardığımızda film başlamıştı.*
 
-**Ne zaman?** Geçmişteki iki olaydan daha önce olanı göstermek için. Türkçedeki “-mıştı” yapısının karşılığıdır.
+**Ne zaman?** Geçmişteki iki olaydan hangisinin daha önce olduğunu göstermek için kullanırız. Türkçedeki “-mıştı” gibi.
 
 |   | Yapı | Örnek |
 | --- | --- | --- |
@@ -1355,7 +1355,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Yağmur yağarsa evde kalırız.*
 
-**Ne zaman?** Zero: her zaman doğru olan sonuçlar (Buz ısıtılırsa erir). First: gelecekte olması mümkün bir durum ve sonucu (Yağmur yağarsa evde kalacağız).
+**Ne zaman?** Zero ile her zaman doğru olan sonuçları anlatırız (Buz ısıtılırsa erir). First ile de gelecekte olabilecek bir durumu ve sonucunu (Yağmur yağarsa evde kalacağız).
 
 |   | If kısmı | Sonuç kısmı | Örnek |
 | --- | --- | --- | --- |
@@ -1408,7 +1408,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Zengin olsam dünyayı gezerdim.*
 
-**Ne zaman?** Şu an gerçek olmayan ya da olma ihtimali düşük, hayalî durumlar ve sonuçları için (Çok param olsa…). Tavsiye verirken de kullanılır: **If I were you…** (Yerinde olsam…).
+**Ne zaman?** Şu an gerçek olmayan ya da olması pek mümkün görünmeyen, hayal ettiğin durumları ve sonuçlarını anlatırken kullanırsın (Çok param olsa…). Tavsiye verirken de işe yarar: **If I were you…** (Yerinde olsam…).
 
 |   | If kısmı | Sonuç kısmı | Örnek |
 | --- | --- | --- | --- |
@@ -1461,7 +1461,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Zorunluluk, yasak ve tavsiye*
 
-**Ne zaman?** Zorunluluk (must, have to), gereksizlik (don’t have to), yasak (mustn’t) ve tavsiye (should) bildirirken.
+**Ne zaman?** Bir şeyin zorunlu olduğunu (must, have to), gerekmediğini (don’t have to), yasak olduğunu (mustn’t) ya da iyi bir fikir olduğunu (should) söylerken kullanırız.
 
 |   | Anlamı | Örnek |
 | --- | --- | --- |
@@ -1520,7 +1520,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *enjoy reading, want to read*
 
-**Ne zaman?** Bir fiilden sonra ikinci bir fiil geldiğinde. Bazı fiillerden sonra -ing, bazılarından sonra to + yalın fiil gelir; en sık kullanılanlar öğrenilir.
+**Ne zaman?** Bir fiilden sonra ikinci bir fiil geldiğinde karşına çıkar. Bazı fiillerden sonra -ing, bazılarından sonra to + yalın fiil gelir; en sık kullanılanları öğrenmen yeterli.
 
 |   | Ne zaman? | Örnek |
 | --- | --- | --- |
@@ -1577,7 +1577,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Yanımda oturan kız, aldığım kitap*
 
-**Ne zaman?** Bir isim hakkında bilgi eklerken ya da iki cümleyi birleştirirken. Türkçedeki “-an, -dığı” ekli yapıların karşılığıdır (kitap okuyan kız, aldığım telefon).
+**Ne zaman?** Bir isim hakkında bilgi eklerken ya da iki cümleyi birleştirirken kullanırız. Türkçedeki “-an, -dığı” ekli yapılar gibi (kitap okuyan kız, aldığım telefon).
 
 | Kelime | Ne için? | Örnek |
 | --- | --- | --- |
@@ -1636,7 +1636,7 @@ Alıştırmalarda doğru cevap **kalın** ve ilk sıradadır; uygulamada şıkla
 
 *Çay Rize’de yetiştirilir.*
 
-**Ne zaman?** İşi kimin yaptığı önemli değilse ya da bilinmiyorsa, asıl önemli olan iş ya da sonuçsa. Türkçedeki edilgen yapının (“yapılır, yapıldı”) karşılığıdır.
+**Ne zaman?** İşi kimin yaptığı önemli değilse ya da bilinmiyorsa, yani asıl önemli olan iş ya da sonuçsa kullanırız. Türkçedeki edilgen yapı (“yapılır, yapıldı”) gibi.
 
 |   | Yapı | Örnek |
 | --- | --- | --- |
