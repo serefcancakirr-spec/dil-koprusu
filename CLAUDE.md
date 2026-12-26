@@ -369,6 +369,6 @@ Reply in the language the teacher writes in (usually Turkish).
   `backup/before-stage-e8a` (local only); merged (PR #28), deployed. Tested on the tablet and approved by the teacher.
   E8b: `src/listening/en-questions-more-b2-c1.ts` (3 new per B2–C1 track: main idea or detail, a phrase in context, the speaker's
   purpose or attitude), joined the same way; now every English track has 6 questions (150 new). Built and tested on branch
-  `e8b-dinleme-sorulari`, backup tag `backup/before-stage-e8b` (local only).
+  `e8b-dinleme-sorulari`, backup tag `backup/before-stage-e8b` (local only); merged (PR #29), deployed.
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
