@@ -340,7 +340,7 @@ Reply in the language the teacher writes in (usually Turkish).
   install, not found, placement result (`button-result-home`), grammar result, chapter/track/speaking done, review finished
   (`button-*-top-back`); the placement test's "Testi bırak" is the same button and still asks first. Language home and language
   choice have none. Phone back button unchanged. Built and tested on branch `e5-geri-dugmesi`, backup tag `backup/before-stage-e5` (local only);
-  merged (PR #25), deployed.
+  merged (PR #25), deployed. Tested on the tablet and approved by the teacher.
   Then: Google Play preparation (plan and samples shown: store texts, feature graphic, 4 screenshots; decisions pending), and the
   teacher's idea of more grammar examples + Turkish/English explanations (plan and samples first).
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
