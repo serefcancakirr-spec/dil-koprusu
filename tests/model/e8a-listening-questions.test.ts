@@ -1,5 +1,5 @@
 // Stage E8a: every English A1–B1 listening track has 6 questions (3 older + 3 new, teacher's choice A, same page); B2–C1
-// keep 3 until E8b. The older three keep their options and answer places; the new ones follow the same rules.
+// got 3 more in E8b (e8b-listening-questions). The older three keep their options and answer places; the new ones follow the same rules.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { LISTENING, MORE_QUESTIONS } from '../../src/listening/listening.ts';
@@ -7,15 +7,12 @@ import { EN_LISTENING_MORE_A1_B1 } from '../../src/listening/en-questions-more-a
 import { APP_STORAGE_KEYS } from '../../src/storage-keys.ts';
 
 const lower = LISTENING.en.filter((t) => ['A1', 'A2', 'B1'].includes(t.level));
-const upper = LISTENING.en.filter((t) => ['B2', 'C1'].includes(t.level));
 
-test('A1–B1: 30 tracks with 6 questions each (90 new); B2–C1 still 3', () => {
+test('A1–B1: 30 tracks with 6 questions each (90 new)', () => {
   assert.equal(lower.length, 30);
   assert.equal(Object.keys(EN_LISTENING_MORE_A1_B1).length, 30);
-  assert.equal(Object.values(MORE_QUESTIONS).flat().length, 90);
   for (const t of lower) assert.equal(t.questions.length, 6, t.id);
-  for (const t of upper) assert.equal(t.questions.length, 3, t.id);
-  for (const id of Object.keys(MORE_QUESTIONS)) assert.ok(lower.some((t) => t.id === id), id);
+  for (const id of Object.keys(EN_LISTENING_MORE_A1_B1)) assert.ok(lower.some((t) => t.id === id), id);
 });
 
 test('new questions: a question mark, 4 different options, Turkish explanation that never names a letter, typographic apostrophes', () => {

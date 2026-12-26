@@ -76,7 +76,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
     await tid(page, 'button-add-word').click();
     await tid(page, 'button-close-word').click();
     await tid(page, 'button-finish-track').click();
-    assert((await tid(page, 'track-done-hero').innerText()).includes('3 sorudan 2 doğru'), 'real score');
+    assert((await tid(page, 'track-done-hero').innerText()).includes('6 sorudan 5 doğru'), 'real score');
     assert(JSON.parse(await saved(page, LISTENING)).tracks['en-c1-listen-1'] === '2026-12-12', 'saved');
     assert(JSON.parse(await saved(page, WORDS)).cards['en-c1-listen-1:wary of'], 'card saved');
     await tid(page, 'button-next-track').click();

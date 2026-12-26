@@ -11,11 +11,12 @@ import { EN_B1_LISTENING_MORE } from './en-b1-listening-more.ts';
 import { EN_B2_LISTENING_MORE } from './en-b2-listening-more.ts';
 import { EN_C1_LISTENING_MORE } from './en-c1-listening-more.ts';
 import { EN_LISTENING_MORE_A1_B1 } from './en-questions-more-a1-b1.ts';
+import { EN_LISTENING_MORE_B2_C1 } from './en-questions-more-b2-c1.ts';
 import { arrangeTrack, type SourceTrack, type Speed, type Track } from './listening-types.ts';
 import type { SourceExercise } from '../grammar/grammar-types.ts';
 
-/** Stage E8: three more questions per track (E8a: A1–B1), after the three older ones; the older answer places stay the same. */
-export const MORE_QUESTIONS: Record<string, SourceExercise[]> = { ...EN_LISTENING_MORE_A1_B1 };
+/** Stage E8: three more questions per track (E8a: A1–B1, E8b: B2–C1), after the three older ones; the older answer places stay the same. */
+export const MORE_QUESTIONS: Record<string, SourceExercise[]> = { ...EN_LISTENING_MORE_A1_B1, ...EN_LISTENING_MORE_B2_C1 };
 
 function arrangeAll(tracks: SourceTrack[]): Track[] {
   const count: Partial<Record<Level, number>> = {};

@@ -1,6 +1,6 @@
 # İngilizce dinleme metinleri (A1–C1) – kontrol listesi
 
-Dil Köprüsü, D5a (A1–A2), D5b (B1–B2), D5c (C1) E3a (A1–B1) ve E3b (B2–C1) ile her seviyeye 4’er dinleme daha. Uygulama için yazılmış özgün metinler: seviye başına 10 dinleme, her birinde 3 soru. E8a: A1–B1 dinlemelerine 3’er yeni soru, “(yeni)” işaretli. Kayıtlar Kokoro ile bir kez yapıldı (Yavaş ve Doğal).
+Dil Köprüsü, D5a (A1–A2), D5b (B1–B2), D5c (C1) E3a (A1–B1) ve E3b (B2–C1) ile her seviyeye 4’er dinleme daha. Uygulama için yazılmış özgün metinler: seviye başına 10 dinleme, her birinde 3 soru. E8a (A1–B1) ve E8b (B2–C1): her dinlemeye 3’er yeni soru, “(yeni)” işaretli. Kayıtlar Kokoro ile bir kez yapıldı (Yavaş ve Doğal).
 Doğru cevap burada hep ilk sırada (kalın); uygulamada yeri karışık.
 
 ## A1 · Lunch at the Canteen (Konuşma)
@@ -1187,6 +1187,15 @@ Kelimeler: disappear (kaybolmak), remarkably (dikkat çekecek kadar, şaşırtı
 3. Why does the speaker mention staying up all night before an exam?
    - **It may stop the brain from storing what we learned.** · It is the best time to review. · It helps the brain replay the day. · Most students do it successfully.
    - Açıklama: Beyin öğrendiklerini uykuda kalıcı hâle getiriyor; bu yüzden sınavdan önce hiç uyumamak “counterproductive”, yani ters etki yapabilir.
+4. (yeni) What is the main message of the talk?
+   - **Forgetting is normal, and we can plan our learning around it.** · Some people simply have a poor memory. · Flashcard apps are the only way to remember words. · Studying through the night is the best way to prepare.
+   - Açıklama: Laura unutmanın öğrenmenin normal bir parçası olduğunu ve doğru zamanlamayla ona karşı değil, onunla birlikte çalışabileceğimizi söylüyor.
+5. (yeni) Laura says the forgetting curve “can be flattened.” What does she mean?
+   - **We can make ourselves forget more slowly.** · We can stop learning new words. · We can make ourselves forget faster. · We can draw the curve more clearly.
+   - Açıklama: Eğri ne kadar hızlı unuttuğumuzu gösteriyor. “Düzleştirmek” unutmayı yavaşlatmak demek: hatırlamaya çalıştıkça bilgi daha yavaş siliniyor.
+6. (yeni) When is the best moment to review something, according to Laura?
+   - **Just before we would forget it** · Immediately after learning it · Once a month · Only the night before an exam
+   - Açıklama: Laura “the best moment to review is just before we would have forgotten it” diyor: tam unutmak üzereyken tekrar etmek.
 
 ## B2 · The Job Interview (Konuşma)
 
@@ -1226,6 +1235,15 @@ Kelimeler: realise (fark etmek, anlamak), combination (birleşim, bir araya gelm
 3. What does Selim do about his weakness?
    - **He writes a list of priorities every morning.** · He has stopped helping people. · He works at the weekends. · He asks the teachers to do his work.
    - Açıklama: “I’ve started writing a list of priorities each morning”: her sabah öncelik listesi yazıyor.
+4. (yeni) How many volunteers did Selim coordinate at the festival?
+   - **Twelve** · Three hundred · Two · Twenty
+   - Açıklama: Selim on iki gönüllüyü yönettiğini söylüyor. Üç yüz ziyaretçi sayısı, iki de yarışmayı yürüten öğretmen sayısı.
+5. (yeni) Selim says he ends up with “too much on my plate.” What does he mean?
+   - **He has too many things to do.** · He eats too much at work. · He doesn’t have enough work. · He isn’t good at cooking.
+   - Açıklama: “too much on my plate” deyimi, birinin üstünde çok fazla iş olması demek. Herkese yardım edince işleri birikiyor.
+6. (yeni) What does Selim say about weekend work?
+   - **It is fine if he can take time off during the week.** · He can’t work at weekends. · He wants extra money for it. · He already works every weekend.
+   - Açıklama: Selim “Not at all, as long as I can take the time off during the week” diyor: hafta içi izin alabilirse sorun yok.
 
 ## B2 · Fast Fashion (Konuşma)
 
@@ -1263,6 +1281,15 @@ Kelimeler: trend (moda akımı, eğilim), garment (giysi, kıyafet), landfill (�
 3. What does Maya suggest?
    - **Asking yourself if you will wear something at least thirty times** · Never buying new clothes · Buying only expensive brands · Throwing away clothes with missing buttons
    - Açıklama: Öneri: “ask yourself whether you’ll wear it at least thirty times”. Düğmesi kopan gömleği atmak değil, tamir etmek gerekiyor.
+4. (yeni) What is the conversation mainly about?
+   - **The hidden costs of cheap clothes and what we can do about them** · How to open a clothes shop · The history of jeans · Why families should only buy new clothes
+   - Açıklama: Maya hızlı modanın gizli bedelini (su, çöp alanları) anlatıyor ve sonunda küçük önerilerde bulunuyor.
+5. (yeni) Maya says, “That’s a fair point.” What does she mean?
+   - **She accepts that Tom is partly right.** · She thinks Tom is being unfair. · She wants to change the subject. · She thinks clothes should be cheaper.
+   - Açıklama: “That’s a fair point” karşıdakinin haklı bir noktaya değindiğini kabul etmek demek. Maya, parası az olan ailelerin suçlanmaması gerektiğini kabul ediyor.
+6. (yeni) Why does Maya say, “Then that’s your homework for this week!”?
+   - **Tom should sew the missing buttons back on.** · Tom must buy some new shirts. · Tom has to write an essay about fashion. · Tom should throw his old shirts away.
+   - Açıklama: Tom’un çekmecesi düğmesi eksik gömleklerle dolu. Maya da tamir etmeyi önerdiği için bu haftaki “ödevi” düğmeleri dikmek.
 
 ## B2 · A Message from the Team Leader (Mesaj)
 
@@ -1286,6 +1313,15 @@ Kelimeler: draft (taslak), deadline (son teslim tarihi), on hold (beklemede), la
 3. Why does Hannah want to know about February holidays?
    - **So that she can plan the work around them** · Because nobody may take a holiday in February · Because the client wants to meet in February · Because the website will launch in February
    - Açıklama: Hannah “we’ll work around them” diyor: tatilleri iptal ettirmek değil, işi onlara göre planlamak istiyor. Açılış 1 Mart’ta.
+4. (yeni) Why does Hannah send a voice message instead of calling?
+   - **The signal on the train isn’t good enough.** · She is still in the meeting. · She doesn’t want to talk to the team. · Her phone battery is low.
+   - Açıklama: Hannah trende ve sinyal telefon görüşmesi için yeterli değil: “the signal isn’t good enough for a call”.
+5. (yeni) Hannah asks Ahmet to put the photo gallery “on hold.” What does this mean?
+   - **Stop working on it for now** · Finish it first · Delete it completely · Show it to the client today
+   - Açıklama: “put something on hold” bir işi şimdilik bekletmek demek. Galeri en az acil bölüm, açılıştan sonra eklenebilir.
+6. (yeni) Why would Hannah rather adjust the plan now?
+   - **She doesn’t want people to burn out later.** · The client told her to. · She wants to cancel the project. · She is going on holiday.
+   - Açıklama: Hannah “I’d rather adjust the plan now than have people burning out later” diyor: ekibin sonra tükenmesini istemiyor.
 
 ## B2 · Train Strike Tomorrow (Duyuru)
 
@@ -1311,6 +1347,15 @@ Kelimeler: industrial action (grev, iş bırakma eylemi), significantly (önemli
 3. What does the announcement say about the replacement buses?
    - **The journey will take much longer than by train.** · They will run once an hour. · They are only for season ticket holders. · They leave from Harbour Road only.
    - Açıklama: “journeys by bus will take considerably longer than usual”: otobüsle yolculuk çok daha uzun sürecek. Otobüsler yirmi dakikada bir, ana girişin önünden kalkıyor.
+4. (yeni) Why will there be fewer trains tomorrow?
+   - **The train drivers are on strike.** · The weather will be bad. · The trains need repairs. · It is a public holiday.
+   - Açıklama: “industrial action by train drivers” makinistlerin grevi demek. Bu yüzden seferler çok azalıyor.
+5. (yeni) The announcement says further changes are possible “at short notice.” What does this mean?
+   - **With very little warning** · After a long discussion · Only on the website · Not before next week
+   - Açıklama: “at short notice” çok az önceden haber vererek demek. Bu yüzden yola çıkmadan web sitesine bakmak gerekiyor.
+6. (yeni) What can’t passengers take on the replacement buses?
+   - **Bicycles** · Large suitcases · Food and drinks · Pets
+   - Açıklama: Duyuru açıkça söylüyor: “bicycles cannot be taken on replacement buses”. Diğerlerinden hiç söz edilmiyor.
 
 ## B2 · Screen Time (Konuşma)
 
@@ -1350,6 +1395,15 @@ Kelimeler: limit (sınırlamak), exhausted (çok yorgun, bitkin), complain (şik
 3. What do Gary and Zoe agree on in the end?
    - **Teenagers should learn to manage screen time themselves.** · Parents should set strict time limits. · Phones should be banned at school. · Screen time is always a waste of time.
    - Açıklama: Gary sonunda “the ultimate goal is for them not to need our rules” diyor: ikisi de gençlerin bunu kendilerinin yönetmesi gerektiğinde buluşuyor.
+4. (yeni) What happened after Gary’s family made the rule?
+   - **His son started sleeping much better.** · His son stopped using his phone completely. · His son complained for a month. · His son started editing videos.
+   - Açıklama: Oğlu bir hafta şikâyet etmiş ama şimdi çok daha iyi uyuyor. Video düzenleyen Zoe.
+5. (yeni) Gary says, “You can’t ask kids to put their phones away if you’re scrolling at the dinner table.” What is his point?
+   - **Parents should follow the same rules.** · Parents should use their phones less at work. · Phones should be banned in restaurants. · Family dinners should be shorter.
+   - Açıklama: Gary’ye göre kural işe yarasın diye ebeveynler de aynı kurala uymalı: “we followed the same rule ourselves”.
+6. (yeni) The presenter says Gary and Zoe have found “common ground.” What does this mean?
+   - **They agree on something.** · They live in the same area. · They still disagree completely. · They want to meet again.
+   - Açıklama: “common ground” iki tarafın uzlaştığı ortak nokta demek. İkisi de gençlerin ekran süresini kendilerinin yönetmeyi öğrenmesi gerektiğinde birleşiyor.
 
 ## B2 · Should Homework Be Banned? (Konuşma)
 
@@ -1387,6 +1441,15 @@ Kelimeler: get rid of (… den kurtulmak, kaldırmak), repetition (tekrar), get 
 3. What do Arda and Lily agree on in the end?
    - **Better planned, shorter homework** · Banning homework completely · Having homework only at weekends · Doing all homework at school
    - Açıklama: İkisi de yasak yerine daha iyi planlanmış ödevde buluşuyor: düşündüren kısa görevler, ortak ödev takvimi ve ayda bir ödevsiz hafta sonu. Ms Carter de sandıklarından daha çok anlaştıklarını söylüyor.
+4. (yeni) What does Arda say about a lot of his homework?
+   - **It is just repetition.** · It is too easy. · It is always useful. · It is done in groups.
+   - Açıklama: Arda “a lot of it is just repetition” diyor: ödevin çoğu tekrar. On soru yeterken otuz matematik sorusu veriliyor.
+5. (yeni) Arda says, “I could live with that.” What does he mean?
+   - **He can accept that idea.** · He wants to live at school. · He disagrees strongly. · He wants more homework.
+   - Açıklama: “I could live with that” “Buna razı olabilirim” demek. Kısa ve düşündüren ödevleri kabul ediyor.
+6. (yeni) What would make “a huge difference” for Arda?
+   - **A shared homework calendar for teachers** · A homework-free month · Shorter school days · More group projects
+   - Açıklama: Ms Carter öğretmenlerin ortak ödev takvimini sorunca Arda “That would make a huge difference” diyor. Ödevsiz hafta sonu Lily’nin önerisi.
 
 ## B2 · The Science of Sleep (Anlatım)
 
@@ -1412,6 +1475,15 @@ Kelimeler: biologically (biyolojik olarak), permanently (sürekli, kalıcı olar
 3. What happened in schools that started an hour later?
    - **Students were less often late and paid better attention.** · Students went to bed even later. · Exam results got worse. · Teachers complained about the timetable.
    - Açıklama: Sonuçlar umut verici: daha az geç kalan öğrenci, daha iyi dikkat ve bazı okullarda daha iyi sınav sonuçları.
+4. (yeni) What is Dr Evans’s main point?
+   - **Teenagers’ late sleep is natural, so habits and school times should take it into account.** · Teenagers are lazy and should go to bed earlier. · Blue light is the only cause of poor sleep. · Exams should be held in the afternoon.
+   - Açıklama: Dr Evans gençlerin geç uyumasının tembellik değil, biyolojik olduğunu anlatıyor; telefon alışkanlıklarını ve geç başlayan okulları öneriyor.
+5. (yeni) Dr Evans says a phone is designed to keep you “hooked.” What does she mean?
+   - **It makes you want to keep using it.** · It breaks easily. · It helps you fall asleep. · It stays charged for a long time.
+   - Açıklama: “hooked” bir şeye takılıp bırakamamak demek: hep bir video, bir mesaj daha.
+6. (yeni) How much sleep do teenagers need, according to Dr Evans?
+   - **Between eight and ten hours** · About seven hours · Between ten and twelve hours · About six hours
+   - Açıklama: Dr Evans “teenagers still need between eight and ten hours of sleep a night” diyor: gecede sekiz ile on saat arası uyku.
 
 ## B2 · Museum Night (Duyuru)
 
@@ -1437,6 +1509,15 @@ Kelimeler: admission (giriş (ücreti)), book (yer ayırtmak, rezervasyon yapmak
 3. What do the organisers advise?
    - **Avoid the busiest venues between eight and ten.** · Come after midnight. · Visit only one museum. · Buy tickets at the door.
    - Açıklama: Organizatörler erken başlamayı, rahat ayakkabı giymeyi ve kuyrukların en uzun olduğu sekizle on arasında en popüler yerlerden kaçınmayı öneriyor.
+4. (yeni) How much does it cost to visit the museums on Museum Night?
+   - **It is free.** · One pound per museum · It depends on the museum. · Only children go in free.
+   - Açıklama: On iki müzenin hepsine giriş ücretsiz: “with free admission to all of them”.
+5. (yeni) What can visitors do at the Printing Museum?
+   - **Print their own poster** · Listen to live music · Take a torch-lit tour · Meet famous artists
+   - Açıklama: Eski Matbaa Müzesi’nde yüz yıllık bir baskı makinesinde kendi afişlerini basabiliyorlar. Canlı müzik Modern Sanat Galerisi’nde.
+6. (yeni) What is the rule for under-sixteens?
+   - **They need an adult with them after nine.** · They can’t go in after nine. · They must book every museum online. · They have to take the shuttle bus.
+   - Açıklama: “Under-sixteens must be accompanied by an adult after nine o’clock”: saat dokuzdan sonra yanlarında bir yetişkin olmalı.
 
 ## B2 · A Message from the Exchange Coordinator (Mesaj)
 
@@ -1462,6 +1543,15 @@ Kelimeler: host family (ev sahibi aile (konaklanan aile)), dietary (beslenmeyle 
 3. Why should the student write to the Bennetts?
    - **To introduce themselves before arriving** · To ask for their address · To tell them the arrival time · To say thank you after the trip
    - Açıklama: Rachel varmadan önce kısa bir e-postayla kendini tanıtmayı öneriyor; bu, tanışma gerginliğini atmaya yardım ediyor.
+4. (yeni) Who is Hannah?
+   - **The Bennetts’ daughter and the student’s exchange partner** · The exchange coordinator · A teacher at Westfield School · The student’s sister
+   - Açıklama: Hannah, Bennett ailesinin öğrenciyle yaşıt kızı ve değişim arkadaşı. Koordinatörün adı Rachel Moore.
+5. (yeni) Rachel says an email will help to “break the ice.” What does this mean?
+   - **Make the first meeting less awkward** · Solve a problem with the passport · Plan the day in London · Avoid the cold weather
+   - Açıklama: “break the ice” ilk tanışmadaki çekingenliği gidermek, “buzları eritmek” demek.
+6. (yeni) Why should the student bring a waterproof jacket?
+   - **It will almost certainly rain.** · They will go swimming. · The school asks for it. · They will go on a boat trip.
+   - Açıklama: Rachel su geçirmez mont getirmesini söylüyor, “because it will almost certainly rain”.
 
 ## C1 · The Four-Day Week (Konuşma)
 
@@ -1499,6 +1589,15 @@ Kelimeler: fad (geçici heves, kısa süren moda), be wary of (…e karşı temk
 3. What is Professor Clarke’s overall view of the four-day week?
    - **It is promising, but it should be tested carefully.** · It should become the law everywhere. · It is a fad that will soon disappear. · It only works in hospitals.
    - Açıklama: Sonuçların iyi olduğunu ama sakıncaları da olduğunu söylüyor ve altı aylık bir deneme öneriyor: “Treat it as an experiment rather than a reward.” Yani umut verici ama dikkatle denenmeli.
+4. (yeni) Professor Clarke says she’d be “wary of” calling the four-day week a fad or the future. What does she mean?
+   - **She is careful not to give it either label.** · She strongly believes it is the future. · She clearly thinks it is a fad. · She hasn’t studied it enough to answer.
+   - Açıklama: “be wary of” bir şeyden çekinmek, temkinli olmak demek. İki etiketi de aceleyle yapıştırmak istemiyor.
+5. (yeni) According to Professor Clarke, what was the real change in the trials?
+   - **How the work was organised** · The number of days on the calendar · Higher salaries · New office buildings
+   - Açıklama: Clarke “The real change wasn’t the calendar. It was how the work was organised” diyor: gereksiz toplantılar azaltıldı, önemli işler seçildi.
+6. (yeni) Why does Professor Clarke say we should be careful about generalising?
+   - **Most evidence comes from office jobs in wealthy countries.** · The trials lasted only a week. · Many companies hid their results. · Most workers disliked the four-day week.
+   - Açıklama: Kanıtların çoğu zengin ülkelerdeki ofis işlerinden geliyor, bu yüzden her yere genellemek doğru olmayabilir.
 
 ## C1 · The Myth of Multitasking (Anlatım)
 
@@ -1524,6 +1623,15 @@ Kelimeler: genuine (gerçek, sahici), barely (neredeyse hiç, ancak), trivial (�
 3. Why might working on one task feel less productive at first?
    - **We miss the small reward of constant novelty.** · It takes much longer to finish the work. · The quality of our work gets worse. · We have more messages to answer later.
    - Açıklama: “precisely because you are no longer getting the small reward of constant novelty”: sürekli yeni bir şeyin verdiği küçük ödülü artık almıyoruz. Konuşmacıya göre iş aslında daha iyi ve daha erken bitebilir.
+4. (yeni) What is the main idea of the talk?
+   - **Switching between tasks costs more than we think, so it is better to focus on one.** · Computers multitask better than people. · Students should never use their phones. · Podcasts make studying more enjoyable.
+   - Açıklama: Nadia her geçişin bir bedeli olduğunu anlatıyor ve benzer işleri toplayıp tek bir işe odaklanmayı öneriyor.
+5. (yeni) Why do reading an essay and following a conversation “collide,” according to Nadia?
+   - **Both rely on language.** · Both are automatic. · Both happen in the same room. · Both take twenty-five minutes.
+   - Açıklama: İki iş de aynı türden düşünmeye, yani dile dayanıyor: “Both rely on language, so they collide.”
+6. (yeni) What does Nadia say about the people who multitask the most?
+   - **They often think they are better at it than they are.** · They make the fewest mistakes. · They usually finish their work sooner. · They are usually students.
+   - Açıklama: Nadia “ironically, the people who multitask the most often overestimate how good they are at it” diyor: kendilerini olduğundan iyi sanıyorlar.
 
 ## C1 · A Change to Your Manuscript (Mesaj)
 
@@ -1549,6 +1657,15 @@ Kelimeler: tighten (sıkılaştırmak, gereksiz yerleri atıp toparlamak), pay o
 3. What will Fiona do if Selin cannot meet the new deadline?
    - **Publish the book later, in the autumn** · Ask another writer to finish the ending · Publish it without changing the ending · Send it to the printer at the end of the month
    - Açıklama: “I’d much rather push publication back to the autumn than have you rush the ending a second time”: sonu yine aceleye getirmektense kitabı sonbahara ertelemeyi tercih ediyor.
+4. (yeni) Why does Fiona ask for the sources used in the hospital chapter?
+   - **The legal team wants to check the medical details.** · She thinks the chapter is too long. · The copy editor has lost them. · She wants to print them at the back of the book.
+   - Açıklama: Hukuk ekibi tıbbi ayrıntıları bir kez daha kontrol etmek istiyor: “our legal team would like to double-check”.
+5. (yeni) Fiona says the pace “no longer drags.” What does she mean?
+   - **The story doesn’t feel slow any more.** · The story is now far too fast. · The book is much shorter than before. · The characters are less convincing.
+   - Açıklama: “drag” bir şeyin uzayıp sıkıcı gelmesi demek. Orta bölüm sıkılaştırılınca hikâye artık ağır ilerlemiyor.
+6. (yeni) What does Fiona call “the slightly awkward part”?
+   - **The deadline has been brought forward.** · She doesn’t like the ending at all. · The book will be published in the autumn. · She will be out of the office all week.
+   - Açıklama: Matbaa takvimi öne almış; son hâl ay sonu yerine on beş şubata kadar gerekiyor. Sonbahar sadece bir seçenek, ofiste de yalnızca perşembe yok.
 
 ## C1 · Welcome to the Conference (Duyuru)
 
@@ -1576,6 +1693,15 @@ Kelimeler: bear with me (biraz sabredin, bana biraz izin verin), keynote (açıl
 3. Why are people asked not to film the sessions?
    - **Some of the research has not been published yet.** · The rooms are too small. · The slides will be sold afterwards. · It disturbs the other listeners.
    - Açıklama: Konuşmacının izni olmadan çekim yapılmamalı, çünkü “Several of them are presenting research that hasn’t been published yet”: bazı araştırmalar henüz yayımlanmadı.
+4. (yeni) What will happen at two o’clock in the main hall?
+   - **A panel discussion on teacher wellbeing** · Professor Okafor’s keynote · Lunch · Workshop registration
+   - Açıklama: Öğretmen iyi oluşu paneli öne alındı ve saat ikide ana salonda. Okafor’un konuşması yarın sabah dokuzda.
+5. (yeni) The organiser says, “please bear with me.” What does this mean?
+   - **Please be patient while I speak.** · Please stand up. · Please follow me to another room. · Please ask your questions now.
+   - Açıklama: “bear with me” “Biraz sabredin, beni dinleyin” demek. Birkaç dakika pratik bilgi verecek.
+6. (yeni) Why does the organiser mention the conference app?
+   - **It has the updated programme.** · It is used to register for workshops. · It shows the lunch menu. · It records every session.
+   - Açıklama: Basılı program biraz eskidi ama “the conference app has been updated”: güncel program uygulamada. Atölye kaydı girişteki masada yapılıyor.
 
 ## C1 · Should the City Centre Be Car-Free? (Konuşma)
 
@@ -1609,6 +1735,15 @@ Kelimeler: consult (danışmak, görüşünü almak), proposal (öneri, teklif),
 3. How does the discussion end?
    - **Mr Hughes says he could accept a slow, well-planned change.** · Mr Hughes and Priya disagree completely. · The council decides to cancel the plan. · Priya stops supporting the plan.
    - Açıklama: “if it were phased in like that, with proper loading areas, I could probably live with it”: aşama aşama yapılırsa kabul edebileceğini söylüyor. Başkan da beklenenden fazla uzlaşma olduğunu belirtiyor.
+4. (yeni) Mr Hughes says losing customers “could finish us off.” What does he mean?
+   - **His shop might have to close.** · He could finish work earlier. · He would sell all his stock. · He might move to the shopping centre.
+   - Açıklama: “finish someone off” birinin işini bitirmek demek. Kâr payı çok düşük olduğu için müşterilerin beşte birini kaybetmek dükkânı kapatabilir.
+5. (yeni) What is Priya’s main argument for the plan?
+   - **Pleasant streets can bring more visitors, and the air near the school is very bad.** · Shops may earn less, but that doesn’t matter. · Everyone should cycle to the city centre. · The buses already run late into the night.
+   - Açıklama: Priya yürünebilir sokakların daha çok ziyaretçi getirdiğini ve Market Street’teki okulun havasının çok kötü olduğunu söylüyor. Otobüsler akşam yedide bitiyor.
+6. (yeni) Mr Hughes begins, “With respect, those cities invested heavily in public transport first.” What is he doing?
+   - **Politely disagreeing** · Thanking Priya · Changing the subject · Agreeing completely
+   - Açıklama: “With respect” kibarca karşı çıkmadan önce söylenir. Hughes, o şehirlerin önce toplu taşımaya yatırım yaptığını hatırlatıyor.
 
 ## C1 · Learning a Language as an Adult (Konuşma)
 
@@ -1644,6 +1779,15 @@ Kelimeler: persistent (inatçı, bir türlü ortadan kalkmayan), draw on ((bilgi
 3. What does Elena recommend?
    - **Practising in a place where mistakes are normal** · Taking one long lesson every week · Not speaking until you are fluent · Working mainly on your accent
    - Açıklama: “find a place where mistakes are expected, like a conversation group”: hataların doğal karşılandığı bir ortam, örneğin bir sohbet grubu öneriyor.
+4. (yeni) What does Elena say about adults’ accents?
+   - **They may always sound a little foreign, and that is fine.** · They can never be understood. · They develop a good accent faster than children. · Accent is the most important part of learning.
+   - Açıklama: Elena yetişkinlerin muhtemelen hep biraz yabancı aksanla konuşacağını, bunun da gayet normal olduğunu söylüyor: “that’s perfectly fine”.
+5. (yeni) Elena says aptitude is “overrated.” What does she mean?
+   - **People think it matters more than it really does.** · It is the key to learning a language. · Nobody has any aptitude for languages. · It is easy to measure.
+   - Açıklama: “overrated” olduğundan fazla önemsenen demek. Ona göre dille anlamlı temas yetenekten çok daha önemli.
+6. (yeni) Elena says to treat every error “as information rather than a judgement.” What does she mean?
+   - **A mistake shows what to work on, not that you are bad at it.** · Teachers should judge every mistake. · You should keep a list of your mistakes. · You should avoid making mistakes in public.
+   - Açıklama: Hata bir yargı değil, neye çalışman gerektiğini gösteren bir bilgi. Elena hataların beklendiği yerlerde pratik yapmayı öneriyor.
 
 ## C1 · Can We Trust Online Reviews? (Konuşma)
 
@@ -1675,6 +1819,15 @@ Kelimeler: fake (sahte), skewed (çarpık, bir yana kaymış), red flag (tehlike
 3. What is Dr Hall’s main advice to shoppers?
    - **Stay sceptical and read the three-star reviews first.** · Trust only products with a perfect rating. · Rely on government fines to remove fake reviews. · Stop reading online reviews altogether.
    - Açıklama: Cezaların tek başına yetmeyeceğini, en etkili aracın sağlıklı bir şüphecilik olduğunu söylüyor ve önce üç yıldızlı yorumları okumayı öneriyor.
+4. (yeni) Why might a product with a 4.6 rating be more trustworthy than one with a perfect five?
+   - **Real products usually get a few honest complaints.** · Five-star ratings are against the law. · Shoppers prefer cheaper products. · Platforms delete the best reviews.
+   - Açıklama: Gerçek yorumlar küçük kusurlardan da söz eder. Birkaç şikâyeti olan bir ürün, kusursuz beş yıldızlıdan çoğu zaman daha güvenilir.
+5. (yeni) Dr Hall mentions some “red flags.” What are they?
+   - **Warning signs** · Star ratings · Fines for platforms · Advertisements
+   - Açıklama: “red flag” bir sorunun işareti olan uyarı demek. Birkaç gün içinde gelen kısa, belirsiz ve ünlemli övgüler bunlardan.
+6. (yeni) What does Dr Hall think about laws against fake reviews?
+   - **They help, but they are not enough on their own.** · They are the most effective tool. · They are completely useless. · Every country already has them.
+   - Açıklama: Bazı ülkeler ağır cezalar veriyor ama Dr Hall “I’d caution against relying on regulation alone” diyor: en etkili araç sağlıklı bir şüphecilik.
 
 ## C1 · Why Cities Plant Trees (Anlatım)
 
@@ -1700,6 +1853,15 @@ Kelimeler: essential (vazgeçilmez, temel), infrastructure (altyapı), urban hea
 3. What is her main point at the end?
    - **Caring for trees after planting is the real challenge.** · Cities should stop planting new trees. · Poorer neighbourhoods need more parks than trees. · Trees are mainly useful as decoration.
    - Açıklama: Konuşmacı “Planting is the easy part. Looking after trees is where the real commitment lies” diyor: asıl iş ağaçlara dikildikten sonra bakmak.
+4. (yeni) What is the “urban heat island” effect?
+   - **Cities being warmer than the countryside around them** · Islands being hotter than cities · Trees giving off heat at night · Storms hitting cities more often
+   - Açıklama: Asfalt ve beton gün boyu güneşi emip gece geri veriyor, bu yüzden şehir merkezi çevresindeki kırsaldan birkaç derece daha sıcak.
+5. (yeni) Dr Kaplan says, “There is, however, a catch.” What does she mean?
+   - **There is a problem or drawback.** · There is a way to catch rainwater. · There is a surprising reward. · There is a competition to win.
+   - Açıklama: “catch” burada gizli sorun, dezavantaj demek. Yeni dikilen ağaç ilk on on beş yıl pek fayda sağlamıyor ve çoğu sulanmadığı için kuruyor.
+6. (yeni) Where are new trees often most needed, according to Dr Kaplan?
+   - **In poorer neighbourhoods with little green space** · In the countryside · In parks that already have many trees · Next to hospitals only
+   - Açıklama: Ağaçlar en çok, yeşil alanı en az olan yoksul mahallelerde gerekli: “often in poorer neighbourhoods with the least green space”.
 
 ## C1 · A Change to the Research Project (Mesaj)
 
@@ -1725,6 +1887,15 @@ Kelimeler: hold up (geciktirmek, bekletmek), dataset (veri seti), statistical (i
 3. What does Professor Grant say about setbacks?
    - **They are a normal part of real research.** · They usually mean a project should be cancelled. · They can be avoided with good planning. · They are the supplier’s responsibility.
    - Açıklama: Mesajın sonunda öğrencinin cesaretinin kırılmamasını istiyor: “setbacks like this are a completely normal part of real research”.
+4. (yeni) Why does Professor Grant think the council’s dataset is a good option?
+   - **It is richer than anything they could collect in one summer.** · It is cheaper than the sensors. · It is shorter and easier to read. · The student has already used it.
+   - Açıklama: Grant beş yıllık, kırk istasyonluk verinin “a richer source than anything we could have gathered ourselves in a single summer” olduğunu söylüyor.
+5. (yeni) Professor Grant says the new skill will “stand you in good stead.” What does he mean?
+   - **It will be useful to you later.** · It will help you stand up for yourself. · It will be hard to learn. · It will replace all your reading.
+   - Açıklama: “stand someone in good stead” ileride işine yaramak demek. İstatistik analizi üniversitede faydalı olacak.
+6. (yeni) What must the student do by Monday if they want to keep the original plan?
+   - **Tell Professor Grant** · Buy their own sensors · Contact the customs office · Read the whole dataset
+   - Açıklama: Öğrenci eski planda kalmak isterse Grant’in pazartesiye kadar bilmesi gerekiyor, böylece takvimi yeniden düzenleyebilir.
 
 ## C1 · Welcome to the Robotics Final (Duyuru)
 
@@ -1750,3 +1921,12 @@ Kelimeler: go head to head (karşı karşıya gelmek, kafa kafaya yarışmak), n
 3. What is the announcer’s final message?
    - **Every team has already achieved something remarkable.** · Only the winning team will get a prize. · The results will be published online. · The robots are dangerous, so stay back.
    - Açıklama: Sunucu, ne olursa olsun buradaki her takımın şimdiden dikkate değer bir şey başardığını hatırlatıyor.
+4. (yeni) How many teams entered the competition?
+   - **More than three hundred** · Eight · Twelve · About thirty
+   - Açıklama: Dört ayda üç yüzden fazla takım katılmış: “more than three hundred teams”. Sekiz, finalde kalan takım sayısı.
+5. (yeni) The final eight teams will “go head to head.” What does this mean?
+   - **They will compete directly against each other.** · They will work together on one robot. · They will meet the judges in private. · They will leave the competition.
+   - Açıklama: “go head to head” birebir, doğrudan karşı karşıya yarışmak demek.
+6. (yeni) Why does the announcer say the robots are “less predictable than their designers would like to admit”?
+   - **To explain why the area around the arena should be kept clear** · To criticise the teams’ work · To make the audience laugh at the robots · To say that the results are already decided
+   - Açıklama: Robotların ne yapacağı her zaman tahmin edilemiyor; bu yüzden seyircilerden arenanın çevresini boş tutmaları isteniyor. Cümle şaka gibi ama amacı güvenlik.
