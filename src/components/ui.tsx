@@ -51,3 +51,18 @@ export function Hero({ pose, title, text, testId = 'hero', heading = 'h1' }: {
     </section>
   );
 }
+
+/** Stage E5 (teacher's choice A): the "← Hikâyeler" button at the top left of every inner page, where the eye looks for "back". */
+export function BackLink({ onClick, testId, children }: { onClick: () => void; testId: string; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      className="mb-3 inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border-2 border-[var(--line)] bg-[var(--card)] py-1 pl-3 pr-4 text-left text-[15px] font-semibold text-[var(--main)] hover:bg-[var(--soft)]"
+      onClick={onClick}
+      data-testid={testId}
+    >
+      <span aria-hidden="true" className="text-xl leading-none">←</span>
+      <span>{children}</span>
+    </button>
+  );
+}

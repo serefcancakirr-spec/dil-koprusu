@@ -69,7 +69,7 @@ export function SpeakingList({ language, level, onLevel, progress, unreadable, o
   const tasks = tasksOf(language.id, level);
   return (
     <section data-testid="speaking-list">
-      <BackLink onClick={onBack} testId="button-speaking-back">← {language.name} sayfası</BackLink>
+      <BackLink onClick={onBack} testId="button-speaking-back">{language.name} sayfası</BackLink>
       <h1 className="mt-1 text-2xl font-bold">Konuşma</h1>
       <p className="mt-1 text-[15px] text-[var(--muted)]" data-testid="speaking-privacy">{PRIVACY_TEXT}</p>
       {unreadable && (
@@ -321,12 +321,10 @@ export function ShadowView({ language, track, onFinish, onBack }: {
 
   return (
     <section data-testid="shadow-view">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-[var(--muted)]" data-testid="shadow-counter">
-          {track.level} · Gölge konuşma · <span lang={language.id}>{track.title}</span>
-        </p>
-        <BackLink onClick={onBack} testId="button-shadow-back">Konuşma</BackLink>
-      </div>
+      <BackLink onClick={onBack} testId="button-shadow-back">Konuşma</BackLink>
+      <p className="text-sm font-semibold text-[var(--muted)]" data-testid="shadow-counter">
+      {track.level} · Gölge konuşma · <span lang={language.id}>{track.title}</span>
+      </p>
       <div className="mt-3 flex gap-1" aria-hidden="true">
         {sentences.map((_, i) => (
           <span key={i} className={`h-1.5 flex-1 rounded-full ${i < index ? 'bg-[#1d6b42]' : i === index ? 'bg-[var(--main)]' : 'bg-[var(--line)]'}`} />
@@ -428,10 +426,8 @@ export function TaskView({ language, task, number, total, onFinish, onBack }: {
 
   return (
     <section data-testid="task-view">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-[var(--muted)]" data-testid="task-counter">{task.level} · 30 saniye konuş · {number} / {total}</p>
-        <BackLink onClick={onBack} testId="button-task-back">Konuşma</BackLink>
-      </div>
+      <BackLink onClick={onBack} testId="button-task-back">Konuşma</BackLink>
+      <p className="text-sm font-semibold text-[var(--muted)]" data-testid="task-counter">{task.level} · 30 saniye konuş · {number} / {total}</p>
       <h1 className="mt-1 text-2xl font-bold" data-testid="task-title">{task.title}</h1>
       <p className="mt-1 text-[15px] text-[var(--muted)]" data-testid="task-text">{task.task}</p>
 
@@ -531,6 +527,7 @@ export function SpeakingDone({ language, title, saved, savedLang, nextLabel, wee
 }) {
   return (
     <section data-testid="speaking-done">
+      <BackLink onClick={onList} testId="button-done-top-back">Konuşma</BackLink>
       <Hero pose="cheer" title={title} text="Sesli çalışmak en zor kısım; harika gidiyorsun! İstediğin zaman tekrar konuşabilirsin." testId="speaking-done-hero" />
       <p className="mt-3 text-center text-sm text-[var(--muted)]" data-testid="speaking-done-saved"><span lang={savedLang ? language.id : undefined}>{saved}</span>: kaydedildi. Ses kaydın kaydedilmedi.</p>
       <div className="mt-4"><WeekCard week={week} /></div>

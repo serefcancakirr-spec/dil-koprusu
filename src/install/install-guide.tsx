@@ -3,7 +3,7 @@
 // with a QR code of the site's address (made on the device with the open-source `qrcode` library, loaded only for printing).
 import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { Button, Card } from '../components/ui';
+import { BackLink, Button, Card } from '../components/ui';
 import { CONTACT_EMAIL } from '../pages/about-model';
 import { DEVICES, DEVICE_TABS, STORAGE_NOTE, guessDevice, shortAddress, siteAddress, stepsFor, type Device } from './install-model';
 
@@ -77,6 +77,7 @@ export function InstallGuide({ backLabel, onBack }: { backLabel: string; onBack:
   const tab = DEVICE_TABS[device];
   return (
     <article data-testid="install-guide">
+      <BackLink onClick={onBack} testId="button-install-top-back">{backLabel.replace(/ sayfasına dön$/, ' sayfası').replace(/ seçimine dön$/, ' seçimi')}</BackLink>
       <h1 className="text-3xl font-bold">Uygulamayı nasıl kurarım?</h1>
       <p className="mt-2 text-[15px] leading-relaxed text-[var(--muted)]">
         Dil Köprüsü’nü bir kez kurarsan ana ekrandan bir uygulama gibi açılır, internetsiz de çalışır. Mağaza, hesap ya da ücret yok.

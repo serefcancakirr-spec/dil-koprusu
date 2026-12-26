@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 177/177; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 177/177; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -334,5 +334,13 @@ Reply in the language the teacher writes in (usually Turkish).
   (local only); merged (PR #23), deployed. Tested on the tablet and approved by the teacher.
 - E4 (English placement test 30 questions; 10 new questions approved, teacher chose 4 of 6 to pass a level): built and tested on branch
   `e4-seviye-testi`, backup tag `backup/before-stage-e4` (local only); merged (PR #24), deployed. Tested on the tablet and approved by the teacher.
+- E5 back button (teacher: "gözler geri kısmını arıyor"; samples A and B shown, teacher chose A): `BackLink` in `src/components/ui.tsx`
+  is now a big "← <where it goes>" button (min 44 px, arrow + label) and the FIRST thing at the top left of every inner page; the
+  small right-hand links moved there (same test ids and handlers). Added to pages that had none: roadmap, level picker, about,
+  install, not found, placement result (`button-result-home`), grammar result, chapter/track/speaking done, review finished
+  (`button-*-top-back`); the placement test's "Testi bırak" is the same button and still asks first. Language home and language
+  choice have none. Phone back button unchanged. Built and tested on branch `e5-geri-dugmesi`, backup tag `backup/before-stage-e5` (local only).
+  Then: Google Play preparation (plan and samples shown: store texts, feature graphic, 4 screenshots; decisions pending), and the
+  teacher's idea of more grammar examples + Turkish/English explanations (plan and samples first).
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.

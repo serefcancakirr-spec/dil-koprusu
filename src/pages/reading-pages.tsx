@@ -37,7 +37,7 @@ export function ReadingList({ language, level, onLevel, progress, unreadable, on
   const stories = storiesOf(language.id, level);
   return (
     <section data-testid="reading-list">
-      <BackLink onClick={onBack} testId="button-reading-back">← {language.name} sayfası</BackLink>
+      <BackLink onClick={onBack} testId="button-reading-back">{language.name} sayfası</BackLink>
       <h1 className="mt-1 text-2xl font-bold">Okuma</h1>
       <p className="mt-1 text-[15px] text-[var(--muted)]">Bölüm bölüm kısa hikâyeler. Altı çizili kelimelere dokun: Türkçe anlamı çıkar, istersen destene ekle.</p>
       {unreadable && (
@@ -243,12 +243,10 @@ export function ChapterView({ language, story, chapter, inDeck, onAdd, onFinish,
   };
   return (
     <section data-testid="chapter-view" className={gloss ? 'pb-56' : ''}>
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-[var(--muted)]" data-testid="chapter-counter">
-          {story.level} · <span lang={language.id}>{story.title}</span> · Bölüm {chapter.number} / {story.chapters.length}
-        </p>
-        <BackLink onClick={onBack} testId="button-chapter-back">Hikâyeler</BackLink>
-      </div>
+      <BackLink onClick={onBack} testId="button-chapter-back">Hikâyeler</BackLink>
+      <p className="text-sm font-semibold text-[var(--muted)]" data-testid="chapter-counter">
+      {story.level} · <span lang={language.id}>{story.title}</span> · Bölüm {chapter.number} / {story.chapters.length}
+      </p>
       <h1 className="mt-1 text-2xl font-bold" lang={language.id} data-testid="chapter-title">{chapter.title}</h1>
       <p className="mt-1 text-[15px] text-[var(--muted)]">Altı noktalı çizili kelimeye dokun: Türkçe anlamı aşağıda görünür.</p>
       <Card className="mt-3 grid gap-4 sm:p-5" testId="chapter-text">
@@ -292,6 +290,7 @@ export function ChapterDone({ language, story, chapter, correct, week, deckCount
       : 'Bu sefer sorular zor geldi; sorun değil. Bölümü bir kez daha okuyabilirsin.';
   return (
     <section data-testid="chapter-done">
+      <BackLink onClick={onStories} testId="button-done-top-back">Hikâyeler</BackLink>
       <Hero pose={pose} title={next ? `Bölüm ${chapter.number} bitti!` : 'Hikâyeyi bitirdin!'} text={text} testId="chapter-done-hero" />
       <p className="mt-3 text-center text-sm text-[var(--muted)]"><span lang={language.id}>{story.title}</span> · Bölüm {chapter.number}: kaydedildi.</p>
       <div className="mt-4"><WeekCard week={week} /></div>
