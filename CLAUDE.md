@@ -378,6 +378,6 @@ Reply in the language the teacher writes in (usually Turkish).
 - E7c (teacher: "Uygun, E7c'ye başla"; samples to be, Past Simple, B1 Present Perfect approved): the Turkish "Ne zaman?" (`when`) of the
   30 A1–B1 topics rewritten in the same plain style in `en-a1.ts` / `en-a2.ts` / `en-b1.ts` (keywords, bold words, tables, warnings,
   examples and exercises unchanged), so all 50 topics now use it. `e7c-grammar-wording` checks the samples, banned textbook phrases on
-  all 50 and the kept keywords. Built and tested on branch `e7c-sade-anlatim`, backup tag `backup/before-stage-e7c` (local only).
+  all 50 and the kept keywords. Built and tested on branch `e7c-sade-anlatim`, backup tag `backup/before-stage-e7c` (local only); merged (PR #31), deployed.
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
