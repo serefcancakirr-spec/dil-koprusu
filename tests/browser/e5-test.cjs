@@ -89,7 +89,7 @@ const PAGES = [
     await tid(page, 'grammar-list').waitFor();
     await context.close();
     ({ context, page } = await open(browser, '#/dinle/en-a1-listen-1'));
-    for (let i = 0; i < 3; i += 1) await tid(page, `question-${i}-option-0`).click();
+    for (let i = 0; await tid(page, `question-${i}-option-0`).count(); i += 1) await tid(page, `question-${i}-option-0`).click();
     await tid(page, 'button-finish-track').click();
     await assertTop(page, 'button-done-top-back', 'Dinlemeler');
     await tid(page, 'button-done-top-back').click();

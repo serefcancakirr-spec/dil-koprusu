@@ -33,7 +33,8 @@ const audioState = (page) => page.evaluate(() => {
   return { time: a.currentTime, paused: a.paused, src: a.currentSrc.split('/').pop(), duration: a.duration };
 });
 async function answerAll(page, g, wrongFirst = false) {
-  for (let i = 0; i < 3; i += 1) await tid(page, `question-${i}-option-${wrongFirst && i === 0 ? (rightIndex(g, i) + 2) % 4 : rightIndex(g, i)}`).click();
+  // Stage E8: every question on the page (6 at A1–B1, 3 at B2–C1 until E8b).
+  for (let i = 0; await tid(page, `question-${i}-option-0`).count(); i += 1) await tid(page, `question-${i}-option-${wrongFirst && i === 0 ? (rightIndex(g, i) + 2) % 4 : rightIndex(g, i)}`).click();
 }
 
 (async () => {
@@ -101,7 +102,7 @@ async function answerAll(page, g, wrongFirst = false) {
     assert(await tid(page, 'word-in-deck').isVisible(), 'in deck');
     await tid(page, 'button-close-word').click();
     await tid(page, 'button-finish-track').click();
-    assert((await tid(page, 'track-done-hero').innerText()).includes('3 sorudan 2 doğru'), 'real score');
+    assert((await tid(page, 'track-done-hero').innerText()).includes('6 sorudan 5 doğru'), 'real score');
     assert((await tid(page, 'week-title').innerText()) === 'Bu hafta 1 gün çalıştın', 'week');
     assert(JSON.parse(await saved(page, LISTENING)).tracks['en-a1-listen-1'] === '2026-12-12', 'saved');
     assert(JSON.parse(await saved(page, WORDS)).cards['en-a1-listen-1:How much'], 'card saved');
@@ -185,7 +186,7 @@ async function answerAll(page, g, wrongFirst = false) {
       const g = 7;
       await tid(page, `question-0-option-${(rightIndex(g, 0) + 1) % 4}`).click();
       await tid(page, `question-1-option-${rightIndex(g, 1)}`).click();
-      await tid(page, `question-2-option-${rightIndex(g, 2)}`).click();
+      for (let i = 2; await tid(page, `question-${i}-option-0`).count(); i += 1) await tid(page, `question-${i}-option-${rightIndex(g, i)}`).click(); // Stage E8: 6 questions
       await look('answered questions');
       await tid(page, 'button-show-transcript').click();
       await tid(page, 'button-sentence-2').click();

@@ -1,6 +1,6 @@
 # İngilizce dinleme metinleri (A1–C1) – kontrol listesi
 
-Dil Köprüsü, D5a (A1–A2), D5b (B1–B2), D5c (C1) E3a (A1–B1) ve E3b (B2–C1) ile her seviyeye 4’er dinleme daha. Uygulama için yazılmış özgün metinler: seviye başına 10 dinleme, her birinde 3 soru. Kayıtlar Kokoro ile bir kez yapıldı (Yavaş ve Doğal).
+Dil Köprüsü, D5a (A1–A2), D5b (B1–B2), D5c (C1) E3a (A1–B1) ve E3b (B2–C1) ile her seviyeye 4’er dinleme daha. Uygulama için yazılmış özgün metinler: seviye başına 10 dinleme, her birinde 3 soru. E8a: A1–B1 dinlemelerine 3’er yeni soru, “(yeni)” işaretli. Kayıtlar Kokoro ile bir kez yapıldı (Yavaş ve Doğal).
 Doğru cevap burada hep ilk sırada (kalın); uygulamada yeri karışık.
 
 ## A1 · Lunch at the Canteen (Konuşma)
@@ -37,6 +37,15 @@ Kelimeler: menu (menü, yemek listesi), chicken (tavuk), rice (pirinç, pilav), 
 3. How much does Deniz pay?
    - **Five pounds** · Four pounds · One pound · Nine pounds
    - Açıklama: Yemek dört, meyve suyu bir pound: Mrs Green “So that’s five pounds” diyor. Dört pound yalnızca yemeğin fiyatı.
+4. (yeni) Which food is NOT on the menu today?
+   - **Fish** · Chicken and rice · Pasta · Vegetable soup
+   - Açıklama: Mrs Green menüyü sayıyor: tavuklu pilav, domates soslu makarna ve sebze çorbası. Balık yok.
+5. (yeni) Deniz says “Here you are.” What is he doing?
+   - **He is giving Mrs Green the money.** · He is saying where he is. · He is asking for a drink. · He is saying goodbye.
+   - Açıklama: “Here you are” bir şeyi birine uzatırken söylenir, “Buyurun” demektir. Deniz parayı veriyor.
+6. (yeni) Which sentence is true?
+   - **Deniz asks how much the lunch is.** · Deniz orders the soup. · There isn’t any orange juice. · Mrs Green asks Deniz to pay four pounds.
+   - Açıklama: Deniz “How much is it?” diye fiyatı soruyor. Çorba sipariş etmiyor, portakal suyu var ve toplam beş pound.
 
 ## A1 · A Message from Mum (Mesaj)
 
@@ -58,6 +67,15 @@ Kelimeler: late (geç), fridge (buzdolabı), heat (ısıtmak), forget (unutmak),
 3. Where is Pamuk’s food?
    - **In the cupboard next to the door** · In the fridge · On the kitchen table · Next to the TV
    - Açıklama: “His food is in the cupboard next to the door”: Pamuk’un maması kapının yanındaki dolapta. Buzdolabında çorba var.
+4. (yeni) Why is Mum calling Elif?
+   - **She is going to be late tonight.** · She is in Ankara. · She wants Elif to cook dinner. · She can’t find Pamuk.
+   - Açıklama: Annesi “I’m going to be late tonight” diyor. Ankara’da olan babası; yemek de hazır, sadece ısıtılacak.
+5. (yeni) Mum says “Lock the door, OK?” What does she want Elif to do?
+   - **Close the door with a key** · Open the door for Dad · Paint the door · Leave the door open for Pamuk
+   - Açıklama: “lock” kilitlemek demek. Elif bu gece evde yalnız, annesi kapıyı kilitlemesini istiyor.
+6. (yeni) Which sentence is true?
+   - **Elif’s dad is away until Friday.** · Elif’s dad is at home tonight. · The soup is in the cupboard. · Mum will be home at six.
+   - Açıklama: Babası iş için cuma gününe kadar Ankara’da. Çorba buzdolabında, annesi de sekiz gibi gelecek.
 
 ## A1 · Meet My Family (Anlatım)
 
@@ -79,6 +97,15 @@ Kelimeler: flat (apartman dairesi), nurse (hemşire), hospital (hastane), cook (
 3. Where does the grandmother grow flowers?
    - **On the balcony** · In the garden · At the hospital · In the restaurant
    - Açıklama: Bahçeleri yok: “she grows tomatoes and flowers on our balcony”. Büyükanne çiçekleri balkonda yetiştiriyor.
+4. (yeni) Where does Zeynep live?
+   - **In a flat in Bursa** · In a house with a big garden · In a flat in Ankara · In a hotel in Bursa
+   - Açıklama: Zeynep “I live in a flat in Bursa” diyor. Bahçeleri yok, bu yüzden büyükannesi balkonda çiçek yetiştiriyor.
+5. (yeni) What does Zeynep say about her father?
+   - **He makes very good soup.** · He works at night in a hospital. · He is very noisy. · He loves gardening.
+   - Açıklama: Babası küçük bir lokantada aşçı: “He makes the best soup in the city!” Gece çalışan annesi, gürültücü olan kardeşi, bahçe işini seven büyükannesi.
+6. (yeni) How old is Zeynep’s grandmother?
+   - **Seventy** · Seventeen · Thirteen · Nine
+   - Açıklama: Büyükannesi yetmiş yaşında: “She’s seventy.” On üç Zeynep’in, dokuz Emre’nin yaşı.
 
 ## A1 · At the Bus Stop (Konuşma)
 
@@ -116,6 +143,15 @@ Kelimeler: excuse me (Affedersiniz. (birine seslenirken)), museum (müze), over 
 3. When does the museum close on Sundays?
    - **At five o’clock** · At four o’clock · At ten o’clock · It is closed all day.
    - Açıklama: Müze bugün açık ama “it closes at five o’clock on Sundays”: pazar günleri saat beşte kapanıyor.
+4. (yeni) Where does the tourist want to go?
+   - **To the museum** · To the bank · To the bus station · To a hotel
+   - Açıklama: Turist ilk cümlede soruyor: “Does this bus go to the museum?” Banka sadece durağın yerini anlatmak için geçiyor.
+5. (yeni) How often does the number twenty come?
+   - **Every ten minutes** · Every twelve minutes · Every twenty minutes · Every hour
+   - Açıklama: Kerem “Every ten minutes, I think” diyor. On iki ve yirmi otobüslerin numaraları.
+6. (yeni) Kerem says “You’re welcome.” Why does he say this?
+   - **The tourist thanks him.** · The tourist says hello. · He is inviting the tourist to his house. · He doesn’t understand the tourist.
+   - Açıklama: “You’re welcome” teşekküre verilen cevaptır, “Rica ederim” demektir. Turist “Thanks a lot!” diyor.
 
 ## A1 · The Weather Today (Duyuru)
 
@@ -137,6 +173,15 @@ Kelimeler: weather (hava durumu, hava), cold (soğuk), degree (derece), sunny (g
 3. What is the weather like tomorrow?
    - **Sunny everywhere** · Rainy in the west · Windy in the east · Cold in the north
    - Açıklama: “Tomorrow is sunny everywhere”: yarın her yer güneşli. Diğer seçenekler bugünün havası.
+4. (yeni) What is the temperature in the north this morning?
+   - **Three degrees** · Thirteen degrees · Eighteen degrees · Eight degrees
+   - Açıklama: Kuzeyde sabah soğuk: “only three degrees”. On sekiz derece güneyde.
+5. (yeni) Where is it windy all day?
+   - **In the east** · In the west · In the north · In the south
+   - Açıklama: “In the east, it’s windy all day.” Batıda öğleden sonra yağmur var.
+6. (yeni) The radio says “wear a warm coat.” Who is this for?
+   - **People in the north** · People in the south · People in the west · Everyone tomorrow
+   - Açıklama: Kalın mont önerisi kuzey için, çünkü orada hava çok soğuk. Güneyde hava ılık, yarın da her yer güneşli.
 
 ## A1 · A New Classmate (Konuşma)
 
@@ -176,6 +221,15 @@ Kelimeler: nice to meet you (Tanıştığımıza memnun oldum.), move (taşınma
 3. Why can’t Lily play basketball today?
    - **She has got a piano lesson.** · She doesn’t like basketball. · She has got art homework. · She isn’t good at sport.
    - Açıklama: Lily “I can’t today. I’ve got a piano lesson” diyor: bugün piyano dersi var.
+4. (yeni) When did Lily’s family move here?
+   - **Last month** · Last week · Last year · Yesterday
+   - Açıklama: Lily “We moved here last month” diyor: geçen ay taşınmışlar.
+5. (yeni) What does Arda say about art?
+   - **He isn’t very good at it.** · It is his favourite subject. · He has an art lesson today. · He wants to draw with Lily.
+   - Açıklama: Arda “I’m not very good at art” diyor. Onun en sevdiği ders fen, resmi seven Lily.
+6. (yeni) When does Arda’s group play basketball?
+   - **On Wednesdays** · On Mondays · Every day after school · At the weekend
+   - Açıklama: Arda “We play basketball on Wednesdays” diyor: çarşamba günleri.
 
 ## A1 · A Birthday Present (Konuşma)
 
@@ -217,6 +271,15 @@ Kelimeler: birthday (doğum günü), especially (özellikle), picture (resim), c
 3. Why does Ece choose blue paper?
    - **It is her brother’s favourite colour.** · There isn’t any red paper. · It is cheaper. · It is her favourite colour.
    - Açıklama: Ece “It’s his favourite colour” diyor: mavi, kardeşinin en sevdiği renk.
+4. (yeni) How old is Ece’s brother?
+   - **Eight** · Eighteen · Ten · Twelve
+   - Açıklama: Ece “He’s eight” diyor. On ve on iki, Ece’nin parası ve köpek kitabının fiyatı.
+5. (yeni) How much is the book Ece buys?
+   - **Eight pounds** · Ten pounds · Twelve pounds · Two pounds
+   - Açıklama: Kedi kitabı sekiz pound: “It’s eight pounds.” On iki pound köpek kitabının fiyatı.
+6. (yeni) Ece says “I’ll take it.” What does she mean?
+   - **She is going to buy the book.** · She wants the book for free. · She wants to look at it again later. · She doesn’t like the book.
+   - Açıklama: Alışverişte “I’ll take it” “Bunu alıyorum” demektir. Hemen ardından paketlenmesini istiyor.
 
 ## A1 · My Morning (Anlatım)
 
@@ -240,6 +303,15 @@ Kelimeler: get up (kalkmak (yataktan)), early (erken), have a shower (duş almak
 3. How does Emir go to school?
    - **He walks with his friend.** · His mum drives him. · He takes the bus. · He rides his bike.
    - Açıklama: Okul uzak değil; Emir arkadaşı Ali ile yürüyerek gidiyor: “I walk there with my friend Ali.”
+4. (yeni) How does Emir feel about getting up early?
+   - **He doesn’t like it.** · He loves it. · He doesn’t mind it. · He never gets up early.
+   - Açıklama: Emir “I don’t like getting up early!” diyor: erken kalkmayı sevmiyor.
+5. (yeni) What does Emir do at half past seven?
+   - **He packs his schoolbag.** · He gets up. · He starts his lessons. · He has a shower.
+   - Açıklama: Yedi buçukta çantasını hazırlıyor. Yedide kalkıyor, dersler sekizde başlıyor.
+6. (yeni) How long does it take Emir to walk to school?
+   - **Fifteen minutes** · Fifty minutes · Five minutes · Thirty minutes
+   - Açıklama: Okul uzak değil: “It takes fifteen minutes.”
 
 ## A1 · The Library Is Closed (Duyuru)
 
@@ -263,6 +335,15 @@ Kelimeler: library (kütüphane), paint (boyamak), closed (kapalı), open (açı
 3. What is new in the library?
    - **Fifty books and a reading corner** · New computers · A new librarian · A café
    - Açıklama: İyi haber: elli yeni kitap ve rahat sandalyeli bir okuma köşesi var.
+4. (yeni) Which days is the library closed this week?
+   - **Tuesday and Wednesday** · Thursday and Friday · Monday and Tuesday · Wednesday and Thursday
+   - Açıklama: Kütüphane salı ve çarşamba kapalı. Perşembe ve cuma açık.
+5. (yeni) What time does the library close on Thursday and Friday?
+   - **At four o’clock** · At nine o’clock · At five o’clock · At two o’clock
+   - Açıklama: Kütüphane dokuzdan dörde kadar açık: “from nine o’clock to four o’clock”.
+6. (yeni) What should students do on Thursday?
+   - **Bring back their library books** · Paint the walls · Buy new books · Bring comfortable chairs
+   - Açıklama: Görevli “Please bring it back on Thursday” diyor: evdeki kütüphane kitabını geri getirmek.
 
 ## A1 · Where Is the Museum? (Konuşma)
 
@@ -298,6 +379,15 @@ Kelimeler: not far (uzak değil), straight on (dümdüz (ileri)), turn left (sol
 3. Why isn’t Lily sure about today?
    - **She thinks the museum is closed on Mondays.** · She doesn’t know the way. · She has never been to the museum. · The museum is very far.
    - Açıklama: Bugün pazartesi; Lily “I think it’s closed on Mondays” diyor ve internet sitesine bakmasını öneriyor.
+4. (yeni) What should the tourist do first?
+   - **Go straight on** · Turn right · Walk past the park · Take a bus
+   - Açıklama: Lily önce düz gitmesini, sonra ışıklardan sola dönmesini söylüyor: “Go straight on and turn left at the traffic lights.”
+5. (yeni) How long does it take to walk to the museum?
+   - **About ten minutes** · About two minutes · About an hour · About thirty minutes
+   - Açıklama: Lily “it’s about ten minutes on foot” diyor. “on foot” yürüyerek demek.
+6. (yeni) What does Lily tell the tourist to do?
+   - **Check the museum’s website** · Call the hotel · Ask at the traffic lights · Come back on Tuesday
+   - Açıklama: Lily müzenin pazartesi açık olduğundan emin değil ve “You can check on its website” diyor.
 
 ## A2 · The School Trip (Duyuru)
 
@@ -321,6 +411,15 @@ Kelimeler: information (bilgi), gate (giriş kapısı, bahçe kapısı), half pa
 3. What must the students do by Wednesday?
    - **Give Mr Davies a form signed by their parents** · Pay for their museum ticket · Buy comfortable shoes · Ask their questions after class
    - Açıklama: “You must give me the form signed by your parents by Wednesday”: velinin imzaladığı formu çarşambaya kadar vermeleri gerekiyor. Biletleri okul zaten ödedi.
+4. (yeni) Where is the class going on the trip?
+   - **To the science museum** · To the art museum · To a café · To the park
+   - Açıklama: Mr Davies “our school trip to the science museum next Friday” diyor. Kafe müzenin yanında ama pahalı.
+5. (yeni) Why don’t the students need money for the tickets?
+   - **The school has already paid for them.** · The museum is free on Fridays. · Their parents will pay at the museum. · They will buy them on the bus.
+   - Açıklama: “the school has already paid for them”: biletleri okul önceden ödemiş.
+6. (yeni) Why should the students wear comfortable shoes?
+   - **They will walk a lot.** · They will play sports. · It is a museum rule. · It is going to rain.
+   - Açıklama: Mr Davies “because we’ll walk a lot” diyor: çok yürüyecekler.
 
 ## A2 · Booking a Table (Konuşma)
 
@@ -366,6 +465,15 @@ Kelimeler: book (yer ayırtmak, rezervasyon yapmak), granddaughter (kız torun),
 3. What does the restaurant offer to do?
    - **Make a birthday cake** · Give them a free dinner · Keep a window table for sure · Open earlier for them
    - Açıklama: Garson önceden haber verilirse “we can make a birthday cake too” diyor. Pencere kenarı için “I can’t promise”: söz vermiyor.
+4. (yeni) How many people is the table for?
+   - **Six** · Seven · Two · Sixteen
+   - Açıklama: Mrs Aksoy altı kişilik masa istiyor: “Six.” Yedi, istediği saat.
+5. (yeni) The waiter says “we’re fully booked at seven.” What does he mean?
+   - **There are no free tables at seven.** · The restaurant closes at seven. · There are seven free tables. · He can’t take calls at seven.
+   - Açıklama: “fully booked” bütün masaların dolu olduğunu anlatır. Bu yüzden yedi buçuğu öneriyor.
+6. (yeni) What does Mrs Aksoy ask about the food?
+   - **If there are dishes without meat** · If there is a cheaper menu · If there is food for children · If they have fish
+   - Açıklama: Aralarından biri vejetaryen, bu yüzden “Do you have any dishes without meat?” diye soruyor.
 
 ## A2 · Lost Property (Konuşma)
 
@@ -401,6 +509,15 @@ Kelimeler: leave (bırakmak, unutmak (bir yerde)), describe (tarif etmek, anlatm
 3. What does the receptionist ask Defne to do?
    - **Leave her phone number** · Look in the changing rooms · Come back in the evening · Talk to the cleaners
    - Açıklama: Görevli “Can you leave your phone number?” diyor; bulurlarsa onu arayacaklar.
+4. (yeni) When did Defne leave her backpack at the sports centre?
+   - **Yesterday** · This morning · Last week · Two days ago
+   - Açıklama: Defne “I think I left my backpack here yesterday” diyor; dünkü yüzme dersinden sonra.
+5. (yeni) What is on the front of Defne’s backpack?
+   - **A white star** · A blue star · A white flower · Her name
+   - Açıklama: Çanta mavi ve küçük, önünde beyaz bir yıldız var: “with a white star on the front”.
+6. (yeni) What does the receptionist say Defne can do tomorrow?
+   - **Come back after nine** · Call the cleaners · Look in the changing rooms herself · Buy a new backpack
+   - Açıklama: Görevli “come back tomorrow after nine” diyor, çünkü kutuyu her sabah yeniden kontrol ediyorlar.
 
 ## A2 · A Message from the Dentist (Mesaj)
 
@@ -422,6 +539,15 @@ Kelimeler: clinic (klinik, muayenehane), appointment (randevu), afraid (korkmuş
 3. What should Mr Kaya bring?
    - **His new insurance card** · His appointment card · His old insurance card · A list of his medicines
    - Açıklama: “please remember to bring your new insurance card”: yeni sigorta kartını getirmeli. Randevu kartında yalnızca numara var.
+4. (yeni) When was Mr Kaya’s appointment?
+   - **On Thursday at a quarter past four** · On Friday at half past nine · On Monday at three o’clock · On Thursday at a quarter to four
+   - Açıklama: Eski randevu perşembe dördü çeyrek geçe. Cuma ve pazartesi saatleri yeni seçenekler.
+5. (yeni) What should Mr Kaya do after he hears the message?
+   - **Call the clinic back** · Go to the clinic on Thursday · Send an email to the doctor · Wait for another message
+   - Açıklama: Sarah “Please call us back” diyor ve hangi saatin uygun olduğunu söylemesini istiyor.
+6. (yeni) When is the clinic closed?
+   - **Between one and two** · Between eight and nine · After four o’clock · On Friday morning
+   - Açıklama: Klinik sekizden altıya açık ama öğle arasında kapalı: “closed for lunch between one and two”.
 
 ## A2 · Learning to Swim (Anlatım)
 
@@ -445,6 +571,15 @@ Kelimeler: afraid of (…den korkmak (be afraid of)), exercise (egzersiz, spor),
 3. How often does Selin swim now?
    - **Twice a week** · Every day · Once a week · Only in summer
    - Açıklama: “Now I go swimming twice a week, before work”: şimdi haftada iki kez yüzüyor.
+4. (yeni) What did Selin do on the beach when she was a child?
+   - **She read a book.** · She swam with her brothers. · She played football. · She took swimming lessons.
+   - Açıklama: Kardeşleri denizde yüzerken o kumsalda kitap okuyordu: “I always sat on the beach with a book.”
+5. (yeni) How old was Selin when she learned to swim?
+   - **Thirty** · Thirteen · Twenty · Three
+   - Açıklama: Selin “I didn’t learn to swim until I was thirty” diyor: otuz yaşına kadar öğrenmemiş.
+6. (yeni) What does Selin say about her teacher, Murat?
+   - **He was very patient.** · He often laughed at the class. · He was nervous on the first day. · He was one of her brothers.
+   - Açıklama: Öğretmeni çok sabırlıymış: “very patient. He never laughed at us.” İlk gün gergin olan Selin.
 
 ## A2 · Weekend Plans (Konuşma)
 
@@ -484,6 +619,15 @@ Kelimeler: plan (plan), adventure (macera), pirate (korsan), prefer (tercih etme
 3. Where will they meet?
    - **In front of the library** · In front of the cinema · At the park · At Selim’s house
    - Açıklama: “Shall we meet in front of the library at two?”: kütüphanenin önünde buluşacaklar.
+4. (yeni) What kind of film does Ece want to see?
+   - **An adventure film about a pirate** · A funny animated film · A film about the weather · A horror film
+   - Açıklama: Ece “It’s an adventure film about a pirate” diyor: bir korsan hakkında macera filmi.
+5. (yeni) Why do they choose the three o’clock film?
+   - **It is cheaper.** · It is longer. · Selim prefers it. · The six o’clock one is full.
+   - Açıklama: Ece “The three o’clock one is cheaper” diyor: saat üçteki daha ucuz. Mert de kabul ediyor.
+6. (yeni) Mert says “Don’t be late this time!” What does this tell us?
+   - **Ece was late before.** · Ece is never late. · Mert is often late. · The film starts early.
+   - Açıklama: “this time” bu sefer demek: Ece daha önce geç kalmış olmalı. Ece’nin “I’m never late!” cevabı şaka.
 
 ## A2 · At the Doctor’s (Konuşma)
 
@@ -521,6 +665,15 @@ Kelimeler: hurt (incitmek; acımak), ankle (ayak bileği), fall over (düşmek, 
 3. When should Kerem come back?
    - **If it still hurts next Friday** · After the match on Saturday · Tomorrow morning · In a month
    - Açıklama: Doktor “If it still hurts next Friday, come back” diyor; o zaman röntgen çekecekler.
+4. (yeni) Which part of his body did Kerem hurt?
+   - **His ankle** · His knee · His hand · His toes
+   - Açıklama: Kerem “I hurt my ankle” diyor: ayak bileği. Ayak parmaklarını oynatabiliyor, bu iyi bir işaret.
+5. (yeni) What does the doctor tell Kerem to do?
+   - **Put ice on it three times a day** · Play in the match on Saturday · Walk a lot · Have an X-ray today
+   - Açıklama: Doktor bir hafta dinlenmesini ve günde üç kez buz koymasını söylüyor. Röntgen ancak ağrı sürerse.
+6. (yeni) Why does Kerem say “That’s terrible”?
+   - **He can’t play football for a week.** · His ankle is broken. · He has to stay in hospital. · The ice is too cold.
+   - Açıklama: Bir hafta dinlenmesi gerekiyor, cumartesi maçına da çıkamayacak. Bileği kırık değil.
 
 ## A2 · Cinema Tonight? (Mesaj)
 
@@ -546,6 +699,15 @@ Kelimeler: animated (animasyon, çizgi (film)), showing (seans, gösterim), too 
 3. Why should Selin bring her student card?
    - **She needs it for the cheap ticket.** · The cinema doesn’t take cash. · She needs it on the bus. · It is a film for students only.
    - Açıklama: Zoe “you need it for the cheap ticket” diyor: indirimli bilet için öğrenci kartı gerekiyor.
+4. (yeni) What kind of film is on at the cinema?
+   - **An animated film** · An adventure film · A sad film · A film about maths
+   - Açıklama: Zoe “a new animated film” diyor, herkes de çok komik olduğunu söylüyor.
+5. (yeni) How will the girls get to the cinema?
+   - **Zoe’s mum will drive them.** · By bus · On foot · By taxi
+   - Açıklama: “My mum can give us a lift there”: annesi onları arabayla bırakacak. Eve otobüsle dönecekler.
+6. (yeni) What does Zoe want Selin to do when she gets the message?
+   - **Send her a text** · Buy the tickets · Call the cinema · Come to her house
+   - Açıklama: Zoe mesajı “Text me when you get this message” diye bitiriyor: mesaj atmasını istiyor. Biletleri Zoe alabilir.
 
 ## A2 · A Day Without Phones (Anlatım)
 
@@ -569,6 +731,15 @@ Kelimeler: worried (endişeli), timetable (tarife, ders programı), strange (tuh
 3. What does Lily do now?
    - **She switches off her phone at nine every evening.** · She never uses her phone. · She leaves her phone at home every weekend. · She plays board games every day.
    - Açıklama: Lily “Now I switch off my phone every evening at nine” diyor: artık her akşam dokuzda telefonunu kapatıyor.
+4. (yeni) Whose idea was the day without phones?
+   - **Their teacher’s** · Lily’s · Lily’s grandad’s · Her brother’s
+   - Açıklama: Lily “our teacher had an idea: a day without phones” diyor: fikir öğretmenlerinin.
+5. (yeni) How did Lily feel before the day without phones?
+   - **Really worried** · Very excited · Bored · Angry with her teacher
+   - Açıklama: Lily “I was really worried” diyor, çünkü telefonu her şey için kullanıyor.
+6. (yeni) What did Lily do after school?
+   - **She played a board game with her brother.** · She watched TV. · She went to the bakery. · She went to bed early.
+   - Açıklama: Okuldan sonra kardeşiyle kutu oyunu oynadı. Erken yatması akşam oldu.
 
 ## A2 · Platform Change (Duyuru)
 
@@ -592,6 +763,15 @@ Kelimeler: platform (peron), bridge (köprü (üst geçit)), cross (karşıya ge
 3. What else is happening with the train?
    - **It is about five minutes late.** · It is cancelled. · It has no first class carriage. · It leaves ten minutes early.
    - Açıklama: Anonsta “The train is running about five minutes late” deniyor: tren yaklaşık beş dakika rötarlı.
+4. (yeni) What time does the Oxford train leave?
+   - **At ten past four** · At ten to four · At four o’clock · At six o’clock
+   - Açıklama: Duyuru “the ten past four train to Oxford” diyor: dördü on geçe. Altı, yeni peronun numarası.
+5. (yeni) How should passengers get to platform six?
+   - **Use the bridge** · Walk across the tracks · Go through the ticket office · Take a bus
+   - Açıklama: “Please use the bridge to cross to platform six.” Ağır çantası olanlar için gişenin yanında asansör var.
+6. (yeni) Where will the first class carriage be?
+   - **At the front of the train** · At the back of the train · In the middle of the train · Next to the lift
+   - Açıklama: “The first class carriage will be at the front of the train.” Birinci sınıf vagon trenin önünde.
 
 ## B1 · A Summer Decision (Konuşma)
 
@@ -629,6 +809,15 @@ Kelimeler: change your mind (fikrini değiştirmek), offer (teklif etmek, önerm
 3. What will Kaan probably do in August?
    - **Work in his uncle’s shop** · Go on the language course · Start university · Travel around Malta
    - Açıklama: Annesi dükkânda ağustosta çalışmayı öneriyor; Kaan amcası kabul ederse kursu temmuz için ayırtacak. Kesin değil, bu yüzden soruda “probably” var.
+4. (yeni) What is the conversation mainly about?
+   - **Choosing between a language course and a summer job** · Planning a family holiday in Malta · Finding a university for Kaan · Saving money for a trip with friends
+   - Açıklama: Konuşmanın tamamı Kaan’ın iki seçeneği üzerine: Malta’daki kurs mu, amcasının dükkânı mı?
+5. (yeni) Kaan says, “I don’t want to let him down.” What does he mean?
+   - **He doesn’t want to disappoint his uncle.** · He doesn’t want to work for his uncle. · He doesn’t want to tell his uncle the truth. · He doesn’t want his uncle to lose money.
+   - Açıklama: “let someone down” birini hayal kırıklığına uğratmak demek. Amcası ona hep iyi davranmış, Kaan onu üzmek istemiyor.
+6. (yeni) How does Kaan probably feel at the end?
+   - **Relieved, because he now has a plan** · Angry with his mother · Sad because he can’t go to Malta · Worried about the cost of the course
+   - Açıklama: Annesinin önerisine “That’s a good idea” diyor ve o akşam amcasını arayacak. Artık bir planı var. Para sorununu da büyükanne ve büyükbabası çözmüş.
 
 ## B1 · Viewing a Flat (Mesaj)
 
@@ -652,6 +841,15 @@ Kelimeler: estate agent (emlakçı, emlak ofisi), current (şimdiki, mevcut), te
 3. What is the problem with the second flat?
    - **It’s on the top floor, and there’s no lift.** · It’s far from the station. · It hasn’t got a balcony. · It’s more expensive.
    - Açıklama: İkinci ev için “it’s on the top floor and there’s no lift” deniyor: en üst katta ve asansör yok.
+4. (yeni) What is the main reason for James’s message?
+   - **To change the time of a flat viewing** · To ask Mrs Demir to pay the deposit · To say the flat is no longer available · To sell Mrs Demir a house
+   - Açıklama: James perşembe saat beşteki ev gezisini değiştirmek için arıyor: “we’ll have to rearrange the viewing”. Kira ve depozito sadece hatırlatma.
+5. (yeni) How much is the deposit?
+   - **Nine hundred pounds** · Ninety pounds · Five hundred pounds · One thousand eight hundred pounds
+   - Açıklama: Ev sahibi bir aylık kira kadar depozito istiyor; kira aylık dokuz yüz pound.
+6. (yeni) How can Mrs Demir answer James?
+   - **By calling his mobile or replying to his email** · Only by visiting the office · By writing a letter · By calling the landlord
+   - Açıklama: James “Please call me back on my mobile, or just reply to the email I sent you this morning” diyor: cep telefonundan arayabilir ya da e-postasına cevap yazabilir.
 
 ## B1 · Flight Delayed (Duyuru)
 
@@ -675,6 +873,15 @@ Kelimeler: delay (ertelemek, geciktirmek), departure (kalkış), collect (almak,
 3. Who should speak to the staff at gate fourteen?
    - **Passengers with another flight to catch in Amsterdam** · Passengers who have lost their boarding pass · Passengers who want their money back · Passengers travelling with children
    - Açıklama: “If you have a connecting flight in Amsterdam, please speak to a member of our staff at gate fourteen”: Amsterdam’da aktarması olanlar.
+4. (yeni) What is the new departure time?
+   - **Seven fifteen in the evening** · Five fifteen in the evening · Two o’clock · Seven fifty in the evening
+   - Açıklama: Yeni kalkış saati akşam yediyi çeyrek geçe: “seven fifteen this evening”, planlanandan iki saat kadar sonra.
+5. (yeni) Which gate will the flight leave from now?
+   - **Gate fourteen** · Gate six · Gate forty · Gate four
+   - Açıklama: Uçak artık on dört numaralı kapıdan kalkacak: “from gate fourteen, not gate six”.
+6. (yeni) Why do passengers need to keep their boarding pass with them?
+   - **They must show it to get a meal voucher.** · They must show it at the pharmacy. · They need it to change gates. · They need it to buy duty-free goods.
+   - Açıklama: Yemek kuponu danışmadan alınıyor ve orada biniş kartı gösterilmeli: “you’ll need to show it at the desk”. Eczane danışmanın yerini anlatmak için geçiyor.
 
 ## B1 · Returning Headphones (Konuşma)
 
@@ -714,6 +921,15 @@ Kelimeler: receipt (fiş, makbuz), guarantee (garanti), exchange (değiştirmek,
 3. What does Elif decide to do?
    - **Buy a different pair and pay a little more** · Get her money back and leave · Exchange them for the same pair · Come back another day
    - Açıklama: “I’ll take these and pay the difference”: başka markayı alıp on poundluk farkı ödüyor.
+4. (yeni) Why is it easy for Elif to return the headphones?
+   - **They are still under guarantee.** · She paid in cash. · She bought them yesterday. · The assistant is her friend.
+   - Açıklama: Satıcı “they’re still under guarantee, so that’s no problem” diyor: kulaklık hâlâ garantili. Elif kartla ödemiş, iki hafta önce almış.
+5. (yeni) Elif says, “To be honest, I’m a bit disappointed with them.” What does she mean?
+   - **She is not happy with them.** · She is angry with the assistant. · She likes them a lot. · She is surprised they were cheap.
+   - Açıklama: “disappointed” hayal kırıklığına uğramış demek. Bu, bozulan ikinci kulaklığı.
+6. (yeni) What does Elif like about the new headphones?
+   - **They are more comfortable.** · They are cheaper. · They are the same brand. · They are a nicer colour.
+   - Açıklama: Taktıktan sonra “they’re much more comfortable” diyor. Yenileri on pound daha pahalı ve başka bir marka.
 
 ## B1 · A Year in Ireland (Anlatım)
 
@@ -737,6 +953,15 @@ Kelimeler: exchange student (değişim öğrencisi), accent (aksan, şive), hard
 3. What was difficult when Ayla came home?
    - **She missed her host family.** · She had forgotten her Turkish. · She couldn’t find a new school. · Her family had moved house.
    - Açıklama: “The hardest part was actually coming home. I missed my host family”: en zoru dönüştü, ev sahibi ailesini özledi.
+4. (yeni) What is the talk mainly about?
+   - **What Ayla learned from a year abroad** · How to find a host family · The weather in Ireland · How to join a drama club
+   - Açıklama: Ayla İrlanda’daki yılını baştan sona anlatıyor: zorluklar, drama kulübü, eve dönüş ve kazandığı özgüven.
+5. (yeni) Ayla says she felt “homesick.” What does this mean?
+   - **She missed her home and family.** · She was ill for a long time. · She wanted a different host family. · She was tired of school.
+   - Açıklama: “homesick” evini ve ailesini özlemek demek, Türkçede “sıla özlemi”.
+6. (yeni) What does Ayla think about studying abroad now?
+   - **She thinks others should try it.** · She thinks it is too difficult. · She is sorry she went. · She thinks it is only for very good students.
+   - Açıklama: Ayla konuşmayı “my advice is simple: go for it” diye bitiriyor: fırsat bulan gitsin.
 
 ## B1 · Planning a Surprise Party (Konuşma)
 
@@ -780,6 +1005,15 @@ Kelimeler: expect (beklemek, ummak), upstairs (üst katta, yukarıda), hire (kir
 3. What present do they choose?
    - **A lamp** · A cake · A playlist of songs · A new phone
    - Açıklama: Tolga odasının çok karanlık olduğundan şikâyet ediyor; bu yüzden “a nice lamp” alacaklar. Pasta ve şarkı listesi partinin parçası.
+4. (yeni) Why are the friends planning a party?
+   - **Tolga is leaving for university.** · It is Tolga’s birthday. · Tolga has passed an exam. · Tolga is moving into a new flat.
+   - Açıklama: Leyla ilk cümlede söylüyor: “Tolga’s leaving for university on the twentieth.”
+5. (yeni) Emir says, “Leave that to me.” What does he mean?
+   - **He will take care of it himself.** · He wants to leave the party early. · He doesn’t want to help. · He wants Leyla to do it.
+   - Açıklama: “Leave that to me” “Onu bana bırak, ben hallederim” demek. Tolga’yı kafeye kahve bahanesiyle getirecek.
+6. (yeni) What will Nora do for the party?
+   - **Make a playlist of Tolga’s favourite songs** · Order the cake · Book the room at Café Luna · Invite Tolga to the café
+   - Açıklama: Nora “I’ll make a playlist with all his favourite songs” diyor. Pastayı Leyla ısmarlayacak, Tolga’yı kafeye Emir getirecek.
 
 ## B1 · Volunteers Wanted (Duyuru)
 
@@ -805,6 +1039,15 @@ Kelimeler: announcement (duyuru, anons), take part in (… e katılmak), rubbish
 3. What must a thirteen-year-old volunteer do?
    - **Bring a form signed by a parent** · Ask the library for permission · Pay for the bus · Come with a parent
    - Açıklama: On dört yaşından küçük öğrenciler için “a form signed by a parent” gerekiyor: velinin imzaladığı bir form.
+4. (yeni) What is the announcement mainly about?
+   - **Finding students to help clean a beach** · A school trip to the seaside · A new rule about plastic bottles · A sports day on Saturday
+   - Açıklama: Mr Hughes sahil temizliği için kırk kadar gönüllü arıyor: “we need about forty volunteers”.
+5. (yeni) Why should students wear old clothes?
+   - **It can get quite messy.** · It will be very hot. · The school will give them new clothes. · They will swim in the sea.
+   - Açıklama: Mr Hughes “because it can get quite messy” diyor: kıyafetler kirlenebilir.
+6. (yeni) What will every volunteer get?
+   - **A certificate** · A free bus ticket · A new hat · Some money
+   - Açıklama: Her gönüllü okul dosyasına ekleyebileceği bir belge alacak: “every volunteer will get a certificate”.
 
 ## B1 · Choosing a Club (Konuşma)
 
@@ -842,6 +1085,15 @@ Kelimeler: deadline (son tarih), useful (yararlı, işe yarar), confidence (özg
 3. What does Maya suggest?
    - **Helping the drama club on Saturdays** · Joining the photography club · Leaving the basketball team · Waiting until March
    - Açıklama: Maya, drama kulübünün dekor ve ışık için yardıma ihtiyaç duyduğunu, Arda’nın cumartesileri yardım edip edemeyeceğini sorabileceğini söylüyor.
+4. (yeni) Which club is Maya going to join?
+   - **The photography club** · The robotics club · The drama club · The basketball team
+   - Açıklama: Maya teyzesinin eski fotoğraf makinesini kullanmayı öğrenmek için fotoğraf kulübüne katılacak.
+5. (yeni) Maya says the two clubs “don’t clash.” What does she mean?
+   - **They don’t meet at the same time.** · They aren’t very different. · They don’t have many members. · They don’t cost any money.
+   - Açıklama: “clash” iki şeyin aynı zamana denk gelmesi demek. Robotik salı, drama perşembe günü.
+6. (yeni) Why does Arda’s mum think the drama club would be good for him?
+   - **It would help him feel more confident.** · It would help him study engineering. · It is closer to home. · His friends are in it.
+   - Açıklama: Arda utangaç ve annesi “it would help my confidence” diye düşünüyor. Mühendislik robotik kulübünün nedeni.
 
 ## B1 · My First Concert (Anlatım)
 
@@ -867,6 +1119,15 @@ Kelimeler: thousands of times (binlerce kez), live (canlı (konser, yayın)), st
 3. Why didn’t Lily take a photo of the lights?
    - **She wanted to remember it with her own eyes.** · Her phone battery was dead. · Photos weren’t allowed. · She was singing too much.
    - Açıklama: Lily “I wanted to remember it with my own eyes” diyor: o anı fotoğrafla değil kendi gözleriyle hatırlamak istedi.
+4. (yeni) How long did they wait to get into the stadium?
+   - **Nearly two hours** · A few minutes · Half an hour · All day
+   - Açıklama: Lily “we had to queue for nearly two hours” diyor. Konser de iki saat sürüyor.
+5. (yeni) Why had Lily almost lost her voice by the end?
+   - **She had sung every word for two hours.** · She had a cold from the rain. · She had shouted at her cousin. · She hadn’t drunk any water.
+   - Açıklama: Lily iki saat boyunca bütün şarkılara eşlik etmiş: “For two hours I sang every word.”
+6. (yeni) How did Lily feel on the way home?
+   - **Very happy** · Disappointed · Angry about the rain · Worried about her cousin
+   - Açıklama: Kulakları çınlıyor ama “I couldn’t stop smiling” diyor: çok mutlu.
 
 ## B1 · A Problem with an Online Order (Mesaj)
 
@@ -892,6 +1153,15 @@ Kelimeler: order number (sipariş numarası), out of stock (stokta yok, tükenmi
 3. What happens if Deniz doesn’t reply by Friday?
    - **The order will be cancelled.** · They will send the black shoes. · They will call her again. · She will lose her money.
    - Açıklama: Mesajın sonunda “If we don’t hear from you by Friday, we’ll cancel the order automatically” deniyor.
+4. (yeni) What colour can the shop send in Deniz’s size?
+   - **Black** · Blue · White · Red
+   - Açıklama: Mavi ayakkabının numarası kalmamış. Aynı ayakkabıyı siyah olarak gönderebilirler: “we have in your size”.
+5. (yeni) Tom says the shoes are “out of stock.” What does this mean?
+   - **The shop doesn’t have any left.** · The shoes are broken. · The shoes are on sale. · The shoes have already been sent.
+   - Açıklama: “out of stock” mağazada kalmamış, stokta yok demek. Gelecek aya kadar da gelmeyecek.
+6. (yeni) How long will it take to get the money back if Deniz cancels?
+   - **Up to five working days** · Until next month · One day · Until Thursday
+   - Açıklama: Para “within five working days”, yani en geç beş iş günü içinde hesaba dönecek. Perşembe siyah ayakkabının geleceği gün.
 
 ## B2 · Why We Forget (Anlatım)
 

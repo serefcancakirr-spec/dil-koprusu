@@ -30,7 +30,8 @@ const saved = (page, key) => page.evaluate((k) => localStorage.getItem(k), key);
 const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(400));
 const audioSrc = (page) => page.evaluate(() => document.querySelector('[data-testid="audio"]').currentSrc.split('/').pop());
 async function answerAll(page, g, wrongFirst = false) {
-  for (let i = 0; i < 3; i += 1) await tid(page, `question-${i}-option-${wrongFirst && i === 0 ? (rightIndex(g, i) + 2) % 4 : rightIndex(g, i)}`).click();
+  // Stage E8: every question on the page (6 at A1–B1, 3 at B2–C1 until E8b).
+  for (let i = 0; await tid(page, `question-${i}-option-0`).count(); i += 1) await tid(page, `question-${i}-option-${wrongFirst && i === 0 ? (rightIndex(g, i) + 2) % 4 : rightIndex(g, i)}`).click();
 }
 const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll((els) => els.map((e) => e.dataset.testid.slice(6)));
 
@@ -75,7 +76,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
     await tid(page, 'button-add-word').click();
     await tid(page, 'button-close-word').click();
     await tid(page, 'button-finish-track').click();
-    assert((await tid(page, 'track-done-hero').innerText()).includes('3 sorudan 2 doğru'), 'real score');
+    assert((await tid(page, 'track-done-hero').innerText()).includes('6 sorudan 5 doğru'), 'real score');
     assert(JSON.parse(await saved(page, LISTENING)).tracks['en-b1-listen-1'] === '2026-12-12', 'saved');
     assert(JSON.parse(await saved(page, WORDS)).cards['en-b1-listen-1:let him down'], 'card saved');
     await tid(page, 'button-next-track').click();

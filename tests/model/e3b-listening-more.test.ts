@@ -82,8 +82,8 @@ test('glossed words: each marked once, 7–10 per track; no headword glossed in 
 test('three questions per track, four options, Turkish explanations that never name a letter; answers spread, older ones unmoved', () => {
   const positions = new Map<number, number>();
   LISTENING.en.slice(42).forEach((t, i) => {
-    assert.equal(t.questions.length, 3, t.id);
-    t.questions.forEach((q, qi) => {
+    assert.ok(t.questions.length >= 3, t.id);
+    t.questions.slice(0, 3).forEach((q, qi) => { // Stage E8: the older three
       assert.equal(new Set(q.options).size, 4, `${t.id}: ${q.prompt}`);
       assert.ok(q.prompt.endsWith('?'), q.prompt);
       assert.match(q.explanation, /[çğıöşüÇĞİÖŞÜ]/, `${t.id}: Turkish`);
@@ -94,7 +94,7 @@ test('three questions per track, four options, Turkish explanations that never n
   });
   assert.deepEqual([...positions.keys()].sort(), [0, 1, 2, 3]);
   assert.ok(Math.max(...positions.values()) <= 9, JSON.stringify([...positions]));
-  assert.deepEqual(LISTENING.en[0].questions.map((q) => q.answer), [1, 0, 3], 'first track as before');
+  assert.deepEqual(LISTENING.en[0].questions.slice(0, 3).map((q) => q.answer), [1, 0, 3], 'first track as before');
 });
 
 test('every new track has both recordings and one timing per sentence, in order; slow is longer', () => {

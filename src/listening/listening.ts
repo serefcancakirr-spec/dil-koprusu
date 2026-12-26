@@ -10,13 +10,18 @@ import { EN_A2_LISTENING_MORE } from './en-a2-listening-more.ts';
 import { EN_B1_LISTENING_MORE } from './en-b1-listening-more.ts';
 import { EN_B2_LISTENING_MORE } from './en-b2-listening-more.ts';
 import { EN_C1_LISTENING_MORE } from './en-c1-listening-more.ts';
+import { EN_LISTENING_MORE_A1_B1 } from './en-questions-more-a1-b1.ts';
 import { arrangeTrack, type SourceTrack, type Speed, type Track } from './listening-types.ts';
+import type { SourceExercise } from '../grammar/grammar-types.ts';
+
+/** Stage E8: three more questions per track (E8a: A1–B1), after the three older ones; the older answer places stay the same. */
+export const MORE_QUESTIONS: Record<string, SourceExercise[]> = { ...EN_LISTENING_MORE_A1_B1 };
 
 function arrangeAll(tracks: SourceTrack[]): Track[] {
   const count: Partial<Record<Level, number>> = {};
   return tracks.map((t, seed) => {
     count[t.level] = (count[t.level] ?? 0) + 1;
-    return arrangeTrack(t, seed, count[t.level]!);
+    return arrangeTrack({ ...t, questions: [...t.questions, ...(MORE_QUESTIONS[t.id] ?? [])] }, seed, count[t.level]!);
   });
 }
 
