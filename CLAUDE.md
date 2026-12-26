@@ -358,7 +358,7 @@ Reply in the language the teacher writes in (usually Turkish).
   week card (title "Bu hafta" with 0 days), result and done messages, unreadable-data notes "açamadığımız", not found, error, delete, backup, install, about privacy
   sentences with the same promises). Button labels, test ids, design and saved data unchanged. `tests/model/e7a-plain-wording.test.ts`
   keeps the approved sentences and keeps old patterns out ("köprü kuralım", "Harika", "öneririz", "okunamayan eski", "göz atabilirsin" …).
-  Built and tested on branch `e7a-sade-dil`, backup tag `backup/before-stage-e7a` (local only); merged (PR #27), deployed. Next: listening questions (teacher: "dinleme
+  Built and tested on branch `e7a-sade-dil`, backup tag `backup/before-stage-e7a` (local only); merged (PR #27), deployed. Tested on the tablet and approved by the teacher. Next: listening questions (teacher: "dinleme
   soruları da az", plan and samples first), then E6b + E7b.
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
