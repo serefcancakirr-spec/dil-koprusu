@@ -1,10 +1,10 @@
-// The placement test (20 questions, stops early when a level is too hard) and its result screen.
+// The placement test (English 30 questions since Stage E4, 6 per level; stops early when a level is too hard) and its result screen.
 // Answers live in memory until the test ends; then the result is saved (level, date, correct answers per level).
 import { useEffect, useState } from 'react';
 import { Button, Card, Hero } from '../components/ui';
 import { LEVELS, type Language, type Level } from '../languages';
 import { PLACEMENT } from '../placement/placement';
-import { PASS, PER_LEVEL, finalCounts, isFinished, suggestedLevel, type Answer } from '../placement/placement-model';
+import { finalCounts, isFinished, rulesOf, suggestedLevel, type Answer } from '../placement/placement-model';
 
 interface Props {
   language: Language;
@@ -35,7 +35,7 @@ export function PlacementTest({ language, onDone, onQuit, quitRequest = 0 }: Pro
     window.scrollTo(0, 0);
     if (isFinished(questions, next)) {
       const counts = finalCounts(questions, next);
-      onDone(suggestedLevel(counts), counts);
+      onDone(suggestedLevel(counts, rulesOf(questions).pass), counts);
     }
     setAnswers(next);
   };
@@ -99,8 +99,9 @@ export function PlacementTest({ language, onDone, onQuit, quitRequest = 0 }: Pro
   );
 }
 
-export function PlacementResult({ level, counts, onStart, onPick }: { level: Level; counts: (number | null)[]; onStart: () => void; onPick: () => void }) {
-  const stoppedAt = counts.findIndex((c, i) => c !== null && c < 2 && counts[i + 1] === null && i < LEVELS.length - 1);
+export function PlacementResult({ language, level, counts, onStart, onPick }: { language: Language; level: Level; counts: (number | null)[]; onStart: () => void; onPick: () => void }) {
+  const { perLevel, pass: PASS, stopBelow } = rulesOf(PLACEMENT[language.id]);
+  const stoppedAt = counts.findIndex((c, i) => c !== null && c < stopBelow && counts[i + 1] === null && i < LEVELS.length - 1);
   return (
     <section data-testid="placement-result">
       <Hero pose={counts[0] !== null && counts[0] >= PASS ? 'cheer' : 'encourage'} title={`Önerilen seviyen: ${level}`} text="Testi bitirdin. İşte her seviyedeki doğru sayın." testId="result-hero" />
@@ -113,7 +114,7 @@ export function PlacementResult({ level, counts, onStart, onPick }: { level: Lev
                 <tr key={l} className="border-b border-[var(--line)] last:border-0" data-testid={`result-row-${l}`}>
                   <td className="py-2">{l}</td>
                   <td className={`py-2 text-right font-semibold ${c !== null && c >= PASS ? 'text-[#1d6b42]' : ''}`}>
-                    {c === null ? <span className="font-normal italic text-[var(--muted)]">sorulmadı</span> : `${c} / ${PER_LEVEL}${c >= PASS ? ' ✓' : ''}`}
+                    {c === null ? <span className="font-normal italic text-[var(--muted)]">sorulmadı</span> : `${c} / ${perLevel}${c >= PASS ? ' ✓' : ''}`}
                   </td>
                 </tr>
               );
@@ -121,7 +122,7 @@ export function PlacementResult({ level, counts, onStart, onPick }: { level: Lev
           </tbody>
         </table>
         <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]" data-testid="result-rule">
-          Bir seviyeyi geçmek için {PER_LEVEL} sorudan en az {PASS}’ü doğru olmalı.
+          Bir seviyeyi geçmek için {perLevel} sorudan en az {PASS}’ü doğru olmalı.
           {stoppedAt >= 0 && ` ${LEVELS[stoppedAt]}’de ${counts[stoppedAt]} doğru olduğu için test burada bitti.`}
         </p>
       </Card>

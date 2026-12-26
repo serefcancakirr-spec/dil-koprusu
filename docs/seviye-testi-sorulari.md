@@ -1,7 +1,8 @@
 # Dil Köprüsü – seviye testi soruları (D2)
 
-Her dilde 20 özgün soru, her seviyeden (A1–C1) 4 tane. Doğru cevap ✅ ile ilk sırada; uygulamada şıkların yeri karışık.
-Kural: bir seviyede 4 sorudan en az 3 doğru = o seviye geçildi; 2'den az doğru olunca test biter.
+İngilizce 30 özgün soru, her seviyeden (A1–C1) 6 tane (Aşama E4); Almanca 20 soru, her seviyeden 4 tane (gizli, Almanca öğretmeni kontrol edecek).
+Doğru cevap ✅ ile ilk sırada; uygulamada şıkların yeri karışık.
+Kural: İngilizce bir seviyede 6 sorudan en az 4 doğru = o seviye geçildi; 3'ten az doğru olunca test biter (Almanca: 4 sorudan 3, 2'den az olunca biter).
 Bir düzeltme varsa soru numarasını ve kodunu (ör. `en-b1-2`) yazmanız yeterli.
 
 ## İngilizce (yayında)
@@ -70,7 +71,39 @@ Açıklama: Tom on, Anna altı yaşında; daha büyük (older) olan Tom.
 
 ---
 
-### 5. A2 · Dil bilgisi (`en-a2-1`)
+### 5. A1 · Kelime (`en-a1-5`)
+
+*Boşluğa en uygun seçeneği seç.*
+
+**My grandmother is my mother’s ____.**
+
+- ✅ **mother**
+- sister
+- daughter
+- aunt
+
+Açıklama: Büyükanne, annenin annesidir (mother). “sister” annenin kız kardeşi, yani teyze olur; “daughter” kız çocuk, “aunt” teyze/hala demektir.
+
+---
+
+### 6. A1 · Okuma (`en-a1-6`)
+
+*Metni oku ve soruyu cevapla.*
+
+> Hi! I’m Lena. I get up at seven. I have breakfast with my family, and then I go to school by bus.
+
+**How does Lena go to school?**
+
+- ✅ **By bus**
+- On foot
+- By car
+- By bike
+
+Açıklama: Lena “I go to school by bus” diyor: okula otobüsle gidiyor.
+
+---
+
+### 7. A2 · Dil bilgisi (`en-a2-1`)
 
 *Boşluğa en uygun seçeneği seç.*
 
@@ -85,7 +118,7 @@ Açıklama: “last Saturday” geçmişte belli bir zamandır, bu yüzden Past 
 
 ---
 
-### 6. A2 · Kelime (`en-a2-2`)
+### 8. A2 · Kelime (`en-a2-2`)
 
 *Boşluğa en uygun seçeneği seç.*
 
@@ -100,7 +133,7 @@ Açıklama: “look after” birine bakmak, ilgilenmek demektir. “look for” 
 
 ---
 
-### 7. A2 · Dil bilgisi (`en-a2-3`)
+### 9. A2 · Dil bilgisi (`en-a2-3`)
 
 *Boşluğa en uygun seçeneği seç.*
 
@@ -115,7 +148,7 @@ Açıklama: “than” karşılaştırma ister. Tek heceli ya da -y ile biten k�
 
 ---
 
-### 8. A2 · Okuma (`en-a2-4`)
+### 10. A2 · Okuma (`en-a2-4`)
 
 *Metni oku ve soruyu cevapla.*
 
@@ -132,7 +165,39 @@ Açıklama: Cumartesi kütüphane 10:00–14:00 açık. Öğleden sonra yalnızc
 
 ---
 
-### 9. B1 · Kelime (`en-b1-1`)
+### 11. A2 · Kelime (`en-a2-5`)
+
+*Boşluğa en uygun seçeneği seç.*
+
+**The train was ____, so we waited on the platform for forty minutes.**
+
+- ✅ **delayed**
+- crowded
+- expensive
+- comfortable
+
+Açıklama: Peronda kırk dakika beklemelerinin nedeni trenin gecikmesidir (delayed). Kalabalık, pahalı ya da rahat olması beklemeyi açıklamaz.
+
+---
+
+### 12. A2 · Okuma (`en-a2-6`)
+
+*Metni oku ve soruyu cevapla.*
+
+> SWIMMING POOL – Children under 8 must swim with an adult. Please take a shower before you swim.
+
+**Who can swim without an adult?**
+
+- ✅ **A ten-year-old child**
+- A five-year-old child
+- Any child after a shower
+- Nobody
+
+Açıklama: Yalnızca 8 yaşından küçük çocuklar bir yetişkinle yüzmek zorunda. On yaşındaki bir çocuk tek başına yüzebilir; duş kuralı bunu değiştirmez.
+
+---
+
+### 13. B1 · Kelime (`en-b1-1`)
 
 *Boşluğa en uygun seçeneği seç.*
 
@@ -147,7 +212,7 @@ Açıklama: Bir şeyi gözle görebilmek “see” ile anlatılır. “look” t
 
 ---
 
-### 10. B1 · Dil bilgisi (`en-b1-2`)
+### 14. B1 · Dil bilgisi (`en-b1-2`)
 
 *Boşluğa en uygun seçeneği seç.*
 
@@ -162,7 +227,7 @@ Açıklama: “since 2020” geçmişte başlayıp hâlâ süren bir durumu gös
 
 ---
 
-### 11. B1 · Dil bilgisi (`en-b1-3`)
+### 15. B1 · Dil bilgisi (`en-b1-3`)
 
 *Boşluğa en uygun seçeneği seç.*
 
@@ -177,7 +242,7 @@ Açıklama: Köprü kendini inşa etmez; birileri onu inşa etmiştir. Geçmişt
 
 ---
 
-### 12. B1 · Okuma (`en-b1-4`)
+### 16. B1 · Okuma (`en-b1-4`)
 
 *Metni oku ve soruyu cevapla.*
 
@@ -194,7 +259,39 @@ Açıklama: Yazar cumartesi altıya kadar çalıştığını söylüyor ve “bi
 
 ---
 
-### 13. B2 · Dil bilgisi (`en-b2-1`)
+### 17. B1 · Kelime (`en-b1-5`)
+
+*Boşluğa en uygun seçeneği seç.*
+
+**I’d like to ____ this jacket. It’s too small, and I still have the receipt.**
+
+- ✅ **return**
+- borrow
+- lend
+- rent
+
+Açıklama: Fişi olan, küçük gelen bir ceketi mağazaya geri vermek “return” ile anlatılır. “borrow” ödünç almak, “lend” ödünç vermek, “rent” kiralamak demektir.
+
+---
+
+### 18. B1 · Okuma (`en-b1-6`)
+
+*Metni oku ve soruyu cevapla.*
+
+> Dear customers, from 1 March our shop will close at 6 p.m. instead of 8 p.m. on weekdays. Weekend opening hours will stay the same, and you can still order online at any time.
+
+**What is changing?**
+
+- ✅ **The shop will close earlier on weekdays.**
+- The shop will be closed at weekends.
+- Online orders will stop.
+- The shop will open later every day.
+
+Açıklama: Hafta içi kapanış saati 20:00’den 18:00’e çekiliyor. Hafta sonu saatleri ve internetten sipariş aynı kalıyor.
+
+---
+
+### 19. B2 · Dil bilgisi (`en-b2-1`)
 
 *Boşluğa en uygun seçeneği seç.*
 
@@ -209,7 +306,7 @@ Açıklama: Geçmişte olmamış bir durum için Third Conditional kullanılır:
 
 ---
 
-### 14. B2 · Kelime (`en-b2-2`)
+### 20. B2 · Kelime (`en-b2-2`)
 
 *Boşluğa en uygun seçeneği seç.*
 
@@ -224,7 +321,7 @@ Açıklama: “postpone” ertelemek demektir: teknik sorunlar yüzünden tanıt
 
 ---
 
-### 15. B2 · Dil bilgisi (`en-b2-3`)
+### 21. B2 · Dil bilgisi (`en-b2-3`)
 
 *Boşluğa en uygun seçeneği seç.*
 
@@ -239,7 +336,7 @@ Açıklama: Cümle “Not only” ile başlayınca özne ile yardımcı fiil yer
 
 ---
 
-### 16. B2 · Okuma (`en-b2-4`)
+### 22. B2 · Okuma (`en-b2-4`)
 
 *Metni oku ve soruyu cevapla.*
 
@@ -256,7 +353,39 @@ Açıklama: “the boundary … has become increasingly blurred” iş ile özel
 
 ---
 
-### 17. C1 · Kelime (`en-c1-1`)
+### 23. B2 · Kelime (`en-b2-5`)
+
+*Boşluğa en uygun seçeneği seç.*
+
+**After months of negotiations, the two sides finally ____ an agreement.**
+
+- ✅ **reached**
+- arrived
+- made up
+- came
+
+Açıklama: “reach an agreement” bir anlaşmaya varmak demektir. “arrive” “at” ister (arrive at an agreement), “come” “to” ister (come to an agreement); “make up” uydurmak ya da barışmak demektir.
+
+---
+
+### 24. B2 · Okuma (`en-b2-6`)
+
+*Metni oku ve soruyu cevapla.*
+
+> The town council had promised a new sports centre for years. When the plans were finally published, however, residents were surprised to learn that the project would replace the town’s only public park.
+
+**Why were residents surprised?**
+
+- ✅ **The sports centre would be built where the park is.**
+- The plans were never published.
+- The council cancelled the sports centre.
+- The park would be made bigger.
+
+Açıklama: Planlar yayımlanınca spor merkezinin kasabanın tek parkının yerine yapılacağı ortaya çıktı (“would replace the town’s only public park”).
+
+---
+
+### 25. C1 · Kelime (`en-c1-1`)
 
 *Boşluğa en uygun seçeneği seç.*
 
@@ -271,7 +400,7 @@ Açıklama: Eleştirmenler politikaya şüpheyle bakıyor, yani faydalarının a
 
 ---
 
-### 18. C1 · Dil bilgisi (`en-c1-2`)
+### 26. C1 · Dil bilgisi (`en-c1-2`)
 
 *Boşluğa en uygun seçeneği seç.*
 
@@ -286,7 +415,7 @@ Açıklama: “Had the warning been taken…” “If the warning had been taken
 
 ---
 
-### 19. C1 · Kelime (`en-c1-3`)
+### 27. C1 · Kelime (`en-c1-3`)
 
 *Boşluğa en uygun seçeneği seç.*
 
@@ -301,7 +430,7 @@ Açıklama: “compelling” ikna edici, güçlü demektir; rakipleri bile hakl�
 
 ---
 
-### 20. C1 · Okuma (`en-c1-4`)
+### 28. C1 · Okuma (`en-c1-4`)
 
 *Metni oku ve soruyu cevapla.*
 
@@ -315,6 +444,38 @@ Açıklama: “compelling” ikna edici, güçlü demektir; rakipleri bile hakl�
 - The data prove that the trend is temporary.
 
 Açıklama: “concedes” kabul eder (veriler eksik), “yet maintains” yine de savunur (genel eğilim açık). Yani verilerdeki boşluklara rağmen eğilim nettir.
+
+---
+
+### 29. C1 · Dil bilgisi (`en-c1-5`)
+
+*Boşluğa en uygun seçeneği seç.*
+
+**If she ____ the job in London, she would be living there now.**
+
+- ✅ **had taken**
+- took
+- has taken
+- would take
+
+Açıklama: Geçmişteki bir seçimin bugünkü sonucu anlatılıyor (karışık koşul cümlesi): if + had + V3 (geçmiş), would + be + V-ing (şimdi).
+
+---
+
+### 30. C1 · Okuma (`en-c1-6`)
+
+*Metni oku ve soruyu cevapla.*
+
+> While proponents hail the scheme as a long-overdue reform, sceptics point out that similar initiatives elsewhere have yielded only modest gains, often at a disproportionate cost.
+
+**What do the sceptics suggest?**
+
+- ✅ **The benefits may not justify the cost.**
+- The reform came too late to help.
+- Similar schemes have been very successful.
+- The scheme should be introduced elsewhere first.
+
+Açıklama: Şüpheciler benzer girişimlerin başka yerlerde yalnızca küçük kazançlar sağladığını, üstelik çoğu zaman orantısız bir maliyetle: yani faydanın maliyete değmeyebileceğini söylüyor. “long-overdue” (çoktan yapılması gereken) destekçilerin sözü.
 
 ## Almanca (gizli – Almanca öğretmeninin kontrolünü bekliyor)
 

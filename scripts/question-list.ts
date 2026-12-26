@@ -19,8 +19,9 @@ function section(title: string, note: string, qs: SourceQuestion[]): string {
 }
 const md = `# Dil Köprüsü – seviye testi soruları (D2)
 
-Her dilde 20 özgün soru, her seviyeden (A1–C1) 4 tane. Doğru cevap ✅ ile ilk sırada; uygulamada şıkların yeri karışık.
-Kural: bir seviyede 4 sorudan en az 3 doğru = o seviye geçildi; 2'den az doğru olunca test biter.
+İngilizce 30 özgün soru, her seviyeden (A1–C1) 6 tane (Aşama E4); Almanca 20 soru, her seviyeden 4 tane (gizli, Almanca öğretmeni kontrol edecek).
+Doğru cevap ✅ ile ilk sırada; uygulamada şıkların yeri karışık.
+Kural: İngilizce bir seviyede 6 sorudan en az 4 doğru = o seviye geçildi; 3'ten az doğru olunca test biter (Almanca: 4 sorudan 3, 2'den az olunca biter).
 Bir düzeltme varsa soru numarasını ve kodunu (ör. \`en-b1-2\`) yazmanız yeterli.
 
 ${section('İngilizce (yayında)', 'İngilizce öğretmenimizin kontrolü için.', PLACEMENT_EN)}

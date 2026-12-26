@@ -3,6 +3,7 @@
 // a language, finishes the placement test or picks a level — never by a visit. An unreadable value is never overwritten.
 // Pure functions, tested in tests/model/d2-profile.test.ts.
 import { LEVELS, type LanguageId, type Level } from '../languages.ts';
+import { MAX_PER_LEVEL } from '../placement/placement-model.ts';
 
 import { APP_STORAGE_KEYS, PROFILE_KEY } from '../storage-keys.ts';
 export { APP_STORAGE_KEYS, PROFILE_KEY };
@@ -44,7 +45,7 @@ function isProgress(v: unknown): v is LanguageProgress {
   if (p.testedAt !== undefined && !(typeof p.testedAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.testedAt))) return false;
   if (p.counts !== undefined) {
     if (!Array.isArray(p.counts) || p.counts.length !== LEVELS.length) return false;
-    if (!p.counts.every((c) => c === null || (Number.isInteger(c) && (c as number) >= 0 && (c as number) <= 4))) return false;
+    if (!p.counts.every((c) => c === null || (Number.isInteger(c) && (c as number) >= 0 && (c as number) <= MAX_PER_LEVEL))) return false;
   }
   return true;
 }

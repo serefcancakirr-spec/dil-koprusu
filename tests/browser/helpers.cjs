@@ -50,9 +50,15 @@ async function answerTest(page, perLevel) {
     'Had the warning been taken seriously, the damage ____.': 'could have been avoided',
     'Her argument was so ____ that even her opponents had to admit she had a point.': 'compelling',
     'Which statement best reflects the author’s position?': 'The trend is clear even though the data have gaps.',
+    // Stage E4: questions 5–6 of each level.
+    'My grandmother is my mother’s ____.': 'mother', 'How does Lena go to school?': 'By bus',
+    'The train was ____, so we waited on the platform for forty minutes.': 'delayed', 'Who can swim without an adult?': 'A ten-year-old child',
+    'I’d like to ____ this jacket. It’s too small, and I still have the receipt.': 'return', 'What is changing?': 'The shop will close earlier on weekdays.',
+    'After months of negotiations, the two sides finally ____ an agreement.': 'reached', 'Why were residents surprised?': 'The sports centre would be built where the park is.',
+    'If she ____ the job in London, she would be living there now.': 'had taken', 'What do the sceptics suggest?': 'The benefits may not justify the cost.',
   };
   for (let level = 0; level < perLevel.length; level += 1) {
-    for (let k = 0; k < 4; k += 1) {
+    for (let k = 0; k < 6; k += 1) { // 6 per level since Stage E4
       const prompt = (await tid(page, 'question-prompt').innerText()).trim();
       const right = RIGHT[prompt] ?? (prompt.startsWith('Despite the committee') ? 'overstated' : undefined);
       assert(right, `unknown prompt ${prompt}`);
