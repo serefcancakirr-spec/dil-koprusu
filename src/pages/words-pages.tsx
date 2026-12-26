@@ -61,7 +61,7 @@ export function WordsPage({ language, progress, today, due, week, unreadable, on
   const nextDate = deck.map((c) => progress.cards[c.id].due).filter((d) => d > today).sort()[0];
   return (
     <section data-testid="words-page">
-      <BackLink onClick={onBack} testId="button-words-back">← {language.name} sayfası</BackLink>
+      <BackLink onClick={onBack} testId="button-words-back">{language.name} sayfası</BackLink>
       <h1 className="mt-1 text-2xl font-bold">Kelime destem</h1>
       <p className="mt-1 text-[15px] text-[var(--muted)]">
         Hikâyelerden ve dinlemelerden eklediğin kelimeler. “Biliyorum” dediğin kelime {INTERVALS.slice(0, -1).join(', ')} ve {INTERVALS[INTERVALS.length - 1]} gün sonra yeniden sorulur. Günde en fazla {DAILY_LIMIT} tekrar.
@@ -145,6 +145,7 @@ export function ReviewPage({ language, progress, today, start, onAnswer, onDone 
     const limit = used >= DAILY_LIMIT;
     return (
       <section data-testid="review-finished">
+        <BackLink onClick={onDone} testId="button-review-top-back">Desteme dön</BackLink>
         <Card>
           <Menti
             pose={limit ? 'calm' : 'cheer'}
@@ -160,10 +161,8 @@ export function ReviewPage({ language, progress, today, start, onAnswer, onDone 
   const note = glossNote(card.key, card.gloss);
   return (
     <section data-testid="review-page">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-[var(--muted)]" data-testid="review-counter">Bugün: {used} / {DAILY_LIMIT} tekrar</p>
-        <BackLink onClick={onDone} testId="button-quit-review">Desteme dön</BackLink>
-      </div>
+      <BackLink onClick={onDone} testId="button-quit-review">Desteme dön</BackLink>
+      <p className="text-sm font-semibold text-[var(--muted)]" data-testid="review-counter">Bugün: {used} / {DAILY_LIMIT} tekrar</p>
       <Card className="mt-3 text-center sm:p-6" testId="review-card">
         <p className="text-3xl font-bold text-[var(--main)]" lang={language.id} data-testid="review-word">{headword(card.key, card.gloss)}</p>
         <p className="mx-auto mt-3 max-w-xl border-l-4 border-[var(--cta)] pl-3 text-left text-[18px] leading-relaxed" data-testid="review-sentence"><Sentence text={cardSentence(card)} language={language} /></p>

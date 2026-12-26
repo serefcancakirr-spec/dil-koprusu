@@ -1,6 +1,6 @@
 // Road map A1 → C1 for the chosen language, with the learner's level marked. No percentages: only the saved level.
 // D7a: the card under the map shows what the level has (real counts) with buttons to the four parts.
-import { Button, Card } from '../components/ui';
+import { BackLink, Button, Card } from '../components/ui';
 import { CAN_DO, LEVELS, type Language, type Level } from '../languages';
 import { topicsOf } from '../grammar/grammar';
 import { STORIES } from '../reading/stories';
@@ -28,6 +28,7 @@ export function Roadmap({ language, progress, onSection, onBack }: {
   const basis = progress.source === 'test' && progress.testedAt ? `Seviye testine göre (${turkishDate(progress.testedAt)}).` : progress.source === 'self' ? 'Seviyeni kendin seçtin.' : 'A1’den başladın.';
   return (
     <section data-testid="roadmap" aria-labelledby="roadmap-title">
+      <BackLink onClick={onBack} testId="button-roadmap-top-back">{language.name} sayfası</BackLink>
       <h1 id="roadmap-title" className="text-2xl font-bold">{language.name} yol haritan</h1>
       <p className="mt-1 text-[15px] text-[var(--muted)]" data-testid="roadmap-basis">{basis} İstediğin zaman değiştirebilirsin.</p>
       <ol className="mt-5">

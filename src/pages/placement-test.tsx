@@ -1,7 +1,7 @@
 // The placement test (English 30 questions since Stage E4, 6 per level; stops early when a level is too hard) and its result screen.
 // Answers live in memory until the test ends; then the result is saved (level, date, correct answers per level).
 import { useEffect, useState } from 'react';
-import { Button, Card, Hero } from '../components/ui';
+import { BackLink, Button, Card, Hero } from '../components/ui';
 import { LEVELS, type Language, type Level } from '../languages';
 import { PLACEMENT } from '../placement/placement';
 import { finalCounts, isFinished, rulesOf, suggestedLevel, type Answer } from '../placement/placement-model';
@@ -43,14 +43,10 @@ export function PlacementTest({ language, onDone, onQuit, quitRequest = 0 }: Pro
   if (!question) return null;
   return (
     <section data-testid="placement-test" aria-labelledby="question-prompt">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-[var(--muted)]" data-testid="question-counter">
-          Soru {index + 1} / {questions.length} · {question.level}
-        </p>
-        <button type="button" className="min-h-11 px-2 text-sm font-semibold text-[var(--main)] underline" onClick={() => setConfirmQuit(true)} data-testid="button-quit-test">
-          Testi bırak
-        </button>
-      </div>
+      <BackLink onClick={() => setConfirmQuit(true)} testId="button-quit-test">Testi bırak</BackLink>
+      <p className="text-sm font-semibold text-[var(--muted)]" data-testid="question-counter">
+        Soru {index + 1} / {questions.length} · {question.level}
+      </p>
       <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[var(--line)]" aria-hidden="true">
         <div className="h-full bg-[var(--main)]" style={{ width: `${(index / questions.length) * 100}%` }} />
       </div>
@@ -99,11 +95,12 @@ export function PlacementTest({ language, onDone, onQuit, quitRequest = 0 }: Pro
   );
 }
 
-export function PlacementResult({ language, level, counts, onStart, onPick }: { language: Language; level: Level; counts: (number | null)[]; onStart: () => void; onPick: () => void }) {
+export function PlacementResult({ language, level, counts, onStart, onPick, onHome }: { language: Language; level: Level; counts: (number | null)[]; onStart: () => void; onPick: () => void; onHome: () => void }) {
   const { perLevel, pass: PASS, stopBelow } = rulesOf(PLACEMENT[language.id]);
   const stoppedAt = counts.findIndex((c, i) => c !== null && c < stopBelow && counts[i + 1] === null && i < LEVELS.length - 1);
   return (
     <section data-testid="placement-result">
+      <BackLink onClick={onHome} testId="button-result-home">{language.name} sayfası</BackLink>
       <Hero pose={counts[0] !== null && counts[0] >= PASS ? 'cheer' : 'encourage'} title={`Önerilen seviyen: ${level}`} text="Testi bitirdin. İşte her seviyedeki doğru sayın." testId="result-hero" />
       <Card className="mt-4">
         <table className="w-full text-[15px]" data-testid="result-table">

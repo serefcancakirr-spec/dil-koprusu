@@ -261,7 +261,7 @@ export default function App() {
         )}
         {language && view.name === 'test' && <PlacementTest language={language} onDone={testDone} onQuit={() => setView({ name: 'language' })} quitRequest={quitRequest} />}
         {language && view.name === 'result' && (
-          <PlacementResult language={language} level={view.level} counts={view.counts} onStart={() => setView({ name: 'roadmap' })} onPick={() => setView({ name: 'pick' })} />
+          <PlacementResult language={language} level={view.level} counts={view.counts} onStart={() => setView({ name: 'roadmap' })} onPick={() => setView({ name: 'pick' })} onHome={() => setView({ name: 'language' })} />
         )}
         {language && view.name === 'pick' && (
           <LevelPicker language={language} current={progress?.level} onPick={(level) => setLevel(level, 'self')} onCancel={() => setView({ name: 'language' })} />

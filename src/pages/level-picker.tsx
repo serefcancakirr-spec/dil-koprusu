@@ -1,10 +1,11 @@
 // "Seviyemi kendim seçeyim": the five levels with what each means; tapping one saves it.
-import { Button } from '../components/ui';
+import { BackLink, Button } from '../components/ui';
 import { CAN_DO, LEVELS, type Language, type Level } from '../languages';
 
 export function LevelPicker({ language, current, onPick, onCancel }: { language: Language; current?: Level; onPick: (level: Level) => void; onCancel: () => void }) {
   return (
     <section data-testid="level-picker" aria-labelledby="picker-title">
+      <BackLink onClick={onCancel} testId="button-picker-top-back">{language.name} sayfası</BackLink>
       <h1 id="picker-title" className="text-2xl font-bold">{language.name}: seviyeni seç</h1>
       <p className="mt-1 text-[15px] text-[var(--muted)]">Hangisi sana daha yakın? Emin değilsen bir alttakini seç; sonra istediğin zaman değiştirebilirsin.</p>
       <div className="mt-4 grid gap-2.5">

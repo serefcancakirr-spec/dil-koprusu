@@ -2,7 +2,7 @@
 // page that is reachable at once). Every privacy sentence must stay true: `d7b-about` tests check the code (no other
 // site is contacted, no cookies, the same storage keys). Update the text and "Son güncelleme" if any of it changes.
 import type { ReactNode } from 'react';
-import { Button, Card, Hero } from '../components/ui';
+import { BackLink, Button, Card, Hero } from '../components/ui';
 import { BackupPanel } from '../backup/backup-ui';
 import { ABOUT_UPDATED, CONTACT_EMAIL, PRIVACY_POINTS, contentSummary } from './about-model';
 
@@ -18,6 +18,7 @@ function Part({ title, testId, children }: { title: string; testId: string; chil
 export function AboutPage({ backLabel, onBack, onInstallGuide, standalone }: { backLabel: string; onBack: () => void; onInstallGuide: () => void; standalone: boolean }) {
   return (
     <article data-testid="about-page">
+      <BackLink onClick={onBack} testId="button-about-top-back">{backLabel.replace(/ sayfasına dön$/, ' sayfası').replace(/ seçimine dön$/, ' seçimi')}</BackLink>
       <h1 className="text-3xl font-bold">Hakkında ve Gizlilik</h1>
       <p className="mt-1 text-[15px] text-[var(--muted)]" data-testid="about-updated">Son güncelleme: {ABOUT_UPDATED}</p>
       <div className="mt-4">

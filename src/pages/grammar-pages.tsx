@@ -1,7 +1,7 @@
 // Stage D3a: grammar topic list (level tabs), topic page, 5-question practice with Turkish explanations, and the result.
 // Progress is saved only when a practice is finished (dil-koprusu:grammar:v1).
 import { Fragment, useState, type ReactNode } from 'react';
-import { Button, Card, Hero } from '../components/ui';
+import { BackLink, Button, Card, Hero } from '../components/ui';
 import type { MentiPose } from '../components/menti';
 import { LEVELS, type Language, type Level } from '../languages';
 import { WHICH, GAP_INSTRUCTION, WHICH_INSTRUCTION, type Part, type Topic } from '../grammar/grammar-types';
@@ -16,13 +16,7 @@ export function Rich({ text }: { text: string }) {
   return <>{parts.map((p, i) => (i % 2 ? <strong key={i}>{p}</strong> : <Fragment key={i}>{p}</Fragment>))}</>;
 }
 
-export function BackLink({ onClick, testId, children }: { onClick: () => void; testId: string; children: ReactNode }) {
-  return (
-    <button type="button" className="min-h-11 shrink-0 whitespace-nowrap px-1 text-sm font-semibold text-[var(--main)] underline" onClick={onClick} data-testid={testId}>
-      {children}
-    </button>
-  );
-}
+export { BackLink };
 
 /** "C1 konuları sonraki aşamada eklenecek." for the levels that have no topics yet. */
 function laterNote(levels: Level[]): string {
@@ -45,7 +39,7 @@ export function GrammarList({ language, level, onLevel, progress, unreadable, on
   const topics = topicsOf(language.id, level);
   return (
     <section data-testid="grammar-list">
-      <BackLink onClick={onBack} testId="button-grammar-back">← {language.name} sayfası</BackLink>
+      <BackLink onClick={onBack} testId="button-grammar-back">{language.name} sayfası</BackLink>
       <h1 className="mt-1 text-2xl font-bold">Dil bilgisi</h1>
       <p className="mt-1 text-[15px] text-[var(--muted)]">Kısa Türkçe anlatım + iki alıştırma (5’er soru). İstediğin konudan başla.</p>
       {unreadable && (
@@ -114,7 +108,7 @@ export function GrammarTopic({ language, topic, number, count, onPractice, onBac
 }) {
   return (
     <article data-testid="grammar-topic">
-      <BackLink onClick={onBack} testId="button-topic-back">← Konular</BackLink>
+      <BackLink onClick={onBack} testId="button-topic-back">Konular</BackLink>
       <p className="mt-1 text-sm font-semibold text-[var(--muted)]" data-testid="topic-counter">{topic.level} · Konu {number} / {count}</p>
       <h1 className="text-2xl font-bold" data-testid="topic-title">{topic.title}</h1>
       <Card className="mt-3" testId="topic-when">
@@ -204,10 +198,8 @@ export function GrammarPractice({ language, topic, part = 1, onDone, onQuit }: {
 
   return (
     <section data-testid="grammar-practice" aria-labelledby="practice-prompt">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-[var(--muted)]" data-testid="practice-counter">{topic.title} · Alıştırma {part} · Soru {index + 1} / {topic.exercises.length}</p>
-        <BackLink onClick={onQuit} testId="button-quit-practice">Konuya dön</BackLink>
-      </div>
+      <BackLink onClick={onQuit} testId="button-quit-practice">Konuya dön</BackLink>
+      <p className="text-sm font-semibold text-[var(--muted)]" data-testid="practice-counter">{topic.title} · Alıştırma {part} · Soru {index + 1} / {topic.exercises.length}</p>
       <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[var(--line)]" aria-hidden="true">
         <div className="h-full bg-[var(--main)]" style={{ width: `${((index + (answered ? 1 : 0)) / topic.exercises.length) * 100}%` }} />
       </div>
@@ -282,6 +274,7 @@ export function GrammarResult({ topic, correct, part = 1, nextTopic, onTopics, o
         : 'Sorun değil, herkes böyle başlar. Konuyu yeniden oku, sonra tekrar dene.';
   return (
     <section data-testid="grammar-result">
+      <BackLink onClick={onTopics} testId="button-result-top-back">Konular</BackLink>
       <Hero pose={pose} title={`${total}’te ${correct} doğru`} text={text} testId="grammar-result-hero" />
       <p className="mt-3 text-center text-sm text-[var(--muted)]">{topic.title}: sonucun kaydedildi.</p>
       {nextTopic && (

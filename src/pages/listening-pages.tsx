@@ -44,7 +44,7 @@ export function ListeningList({ language, level, onLevel, progress, unreadable, 
   const tracks = tracksOf(language.id, level);
   return (
     <section data-testid="listening-list">
-      <BackLink onClick={onBack} testId="button-listening-back">← {language.name} sayfası</BackLink>
+      <BackLink onClick={onBack} testId="button-listening-back">{language.name} sayfası</BackLink>
       <h1 className="mt-1 text-2xl font-bold">Dinleme</h1>
       <p className="mt-1 text-[15px] text-[var(--muted)]">Kısa konuşmalar, mesajlar ve duyurular. Yavaş ya da doğal hızda dinle, soruları cevapla, sonra metne bak.</p>
       {unreadable && (
@@ -345,10 +345,8 @@ export function TrackView({ language, track, total, inDeck, onAdd, onFinish, onB
   };
   return (
     <section data-testid="track-view" className={gloss ? 'pb-56' : ''}>
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-[var(--muted)]" data-testid="track-counter">{track.level} · Dinleme {track.number} / {total}</p>
-        <BackLink onClick={onBack} testId="button-track-back">Dinlemeler</BackLink>
-      </div>
+      <BackLink onClick={onBack} testId="button-track-back">Dinlemeler</BackLink>
+      <p className="text-sm font-semibold text-[var(--muted)]" data-testid="track-counter">{track.level} · Dinleme {track.number} / {total}</p>
       <h1 className="mt-1 text-2xl font-bold" lang={language.id} data-testid="track-title">{track.title}</h1>
       <p className="mt-1 text-[15px] text-[var(--muted)]" data-testid="track-situation">
         {track.kind} · {track.situation} {speakers.length > 1 ? `Konuşanlar: ${speakers.join(', ')}.` : `Konuşan: ${speakers[0]}.`}
@@ -403,6 +401,7 @@ export function TrackDone({ language, track, next, correct, week, deckCount, onN
       : 'Bu sefer sorular zor geldi; sorun değil. “Yavaş” hızda bir kez daha dinleyebilirsin.';
   return (
     <section data-testid="track-done">
+      <BackLink onClick={onList} testId="button-done-top-back">Dinlemeler</BackLink>
       <Hero pose={pose} title="Dinlemeyi bitirdin!" text={text} testId="track-done-hero" />
       <p className="mt-3 text-center text-sm text-[var(--muted)]" data-testid="track-done-saved"><span lang={language.id}>{track.title}</span> · Dinleme {track.number}: kaydedildi.</p>
       <div className="mt-4"><WeekCard week={week} /></div>
