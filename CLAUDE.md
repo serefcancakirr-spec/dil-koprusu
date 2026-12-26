@@ -388,6 +388,6 @@ Reply in the language the teacher writes in (usually Turkish).
   drops notes in brackets), 6 words with 6 different meanings, seeded shuffle. A wrong pick only shakes (`game-shake`, none with
   reduced motion) and Menti says "Olmadı, bir daha dene."; no score, time, XP or hearts. The end lists the words with
   "Desteme ekle" / "Hepsini desteme ekle" (the deck's own key, only on a tap). No new storage key. Built and tested on branch
-  `f1a-kelime-eslestirme`, backup tag `backup/before-stage-f1a` (local only). Then F1b Cümle kur (grammar examples).
+  `f1a-kelime-eslestirme`, backup tag `backup/before-stage-f1a` (local only); merged (PR #32), deployed. Then F1b Cümle kur (grammar examples).
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
