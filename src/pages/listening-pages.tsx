@@ -371,7 +371,7 @@ export function TrackView({ language, track, total, inDeck, onAdd, onFinish, onB
           <Button kind="cta" className="mt-5 w-full" testId="button-finish-track" onClick={() => onFinish(correct)}>Dinlemeyi bitir</Button>
         </>
       ) : (
-        <p className="text-[15px] text-[var(--muted)]" data-testid="finish-hint">Üç soruyu da cevaplayınca metin ve “Dinlemeyi bitir” düğmesi açılır.</p>
+        <p className="text-[15px] text-[var(--muted)]" data-testid="finish-hint">Bütün soruları cevaplayınca metin ve “Dinlemeyi bitir” düğmesi açılır.</p>
       )}
 
       {gloss && selected && (

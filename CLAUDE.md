@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 185/185; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 190/190; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -360,5 +360,12 @@ Reply in the language the teacher writes in (usually Turkish).
   keeps the approved sentences and keeps old patterns out ("köprü kuralım", "Harika", "öneririz", "okunamayan eski", "göz atabilirsin" …).
   Built and tested on branch `e7a-sade-dil`, backup tag `backup/before-stage-e7a` (local only); merged (PR #27), deployed. Tested on the tablet and approved by the teacher. Next: listening questions (teacher: "dinleme
   soruları da az", plan and samples first), then E6b + E7b.
+- E8 listening questions (teacher: "dinleme soruları da az"; plan and samples approved; teacher chose A = 3 → 6 questions per track,
+  A = all on the same page, two parts: E8a A1–B1, E8b B2–C1). E8a: `src/listening/en-questions-more-a1-b1.ts` (3 new questions per
+  A1–B1 track: main idea, a phrase in context, an inference or "which is true?"; options[0] correct, Turkish explanations); joined in
+  `listening.ts` (`MORE_QUESTIONS`, appended before `arrangeTrack`, so the older three keep their answer places). Track files and
+  recordings unchanged; listening progress saves only dates, so no data change. "Bütün soruları cevaplayınca…" hint. Old tests check
+  the first three. `docs/dinleme-metinleri.md` marks new ones "(yeni)". Built and tested on branch `e8a-dinleme-sorulari`, backup tag
+  `backup/before-stage-e8a` (local only). Then E8b (B2–C1, 60 questions).
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.

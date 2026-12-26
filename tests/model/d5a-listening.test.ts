@@ -99,7 +99,7 @@ test('three questions per track: four different options, Turkish explanations th
 test('answers are spread over A–D and the correct option is the first source option', () => {
   const positions = new Map<number, number>();
   LISTENING.en.slice(0, SOURCE.length).forEach((t, i) => {
-    t.questions.forEach((q, qi) => {
+    t.questions.slice(0, 3).forEach((q, qi) => { // Stage E8: the older three
       assert.equal(q.options[q.answer], SOURCE[i].questions[qi].options[0], `${t.id} ${qi}`);
       positions.set(q.answer, (positions.get(q.answer) ?? 0) + 1);
     });
