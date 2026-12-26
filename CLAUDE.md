@@ -374,6 +374,6 @@ Reply in the language the teacher writes in (usually Turkish).
   approved): `src/grammar/en-explain-b2-c1.ts` (4 new examples + English explanation per B2–C1 topic; English tables have no Turkish terms),
   joined in `grammar.ts` `EXTRA`; now all 50 English topics have 8 examples and the "Türkçe | English" switch. E7b: the Turkish "Ne zaman?"
   (`when`) of the 20 B2–C1 topics rewritten in the "sınıftaki öğretmen" style in `en-b2.ts` / `en-c1.ts` (tables, warnings, exercises
-  unchanged; A1–B1 texts not touched). Built and tested on branch `e6b-konu-anlatimi`, backup tag `backup/before-stage-e6b` (local only).
+  unchanged; A1–B1 texts not touched). Built and tested on branch `e6b-konu-anlatimi`, backup tag `backup/before-stage-e6b` (local only); merged (PR #30), deployed.
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
