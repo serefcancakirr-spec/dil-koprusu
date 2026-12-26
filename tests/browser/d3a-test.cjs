@@ -45,7 +45,7 @@ async function practice(page, topicNumber, rightCount) {
     assert((await tile.evaluate((el) => el.tagName)) === 'BUTTON', 'tile is a button');
     const text = await tile.innerText();
     assert(text.includes('açık') && text.includes('A1–C1 · 50 konu'), text); // since D3c
-    assert((await tid(page, 'coming-soon').innerText()).includes('İngilizce dil bilgisi açıldı (A1–C1)'), 'section text');
+    assert((await tid(page, 'coming-soon').innerText()).includes('Bugün ne çalışmak istersin?'), 'section text');
     await context.close();
   });
 
@@ -178,7 +178,7 @@ async function practice(page, topicNumber, rightCount) {
   await check('"Bu cihazdaki verilerimi sil" also removes grammar progress', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A1'), [GRAMMAR]: JSON.stringify({ version: 1, topics: { 'en-a1-be': { correct: 5, total: 5, date: '2026-12-11' } } }), other: 'keep' } });
     await tid(page, 'button-delete-data').click();
-    assert((await tid(page, 'delete-confirm').innerText()).includes('alıştırma sonuçların'), 'confirm text');
+    assert((await tid(page, 'delete-confirm').innerText()).includes('sonuçların'), 'confirm text');
     await tid(page, 'button-delete-yes').click();
     assert(await saved(page) === null && await saved(page, PROFILE) === null, 'removed');
     assert(await saved(page, 'other') === 'keep', 'other key kept');

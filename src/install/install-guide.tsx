@@ -26,7 +26,7 @@ function PrintSheet({ qr }: { qr: string }) {
   return createPortal(
     <div className="install-print-sheet" data-testid="install-print" aria-hidden="true">
       <h1>Dil Köprüsü’nü telefonuna kur</h1>
-      <p className="lead">Ücretsiz, reklamsız İngilizce: A1’den C1’e, Türkçe açıklamalı. Hesap yok; kayıtlar yalnızca senin cihazında.</p>
+      <p className="lead">A1’den C1’e İngilizce, açıklamalar Türkçe. Ücretsiz, reklam yok, hesap açman da gerekmiyor. Kayıtların sadece senin cihazında kalır.</p>
       <div className="qr-box">
         <div className="qr" data-testid="install-print-qr" dangerouslySetInnerHTML={{ __html: qr }} />
         <div>

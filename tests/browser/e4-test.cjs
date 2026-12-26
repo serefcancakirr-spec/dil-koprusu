@@ -29,7 +29,7 @@ const settle = (page) => page.evaluate(() => document.fonts.ready.then(() => new
   await check('intro says about 15 minutes; question 5 of A1 is new; question 6 shows its reading text; counter "Soru 6 / 30 · A1"', async () => {
     const { context, page } = await open(browser);
     await tid(page, 'button-language-en').click();
-    assert((await page.locator('main').innerText()).includes('Yaklaşık 15 dakikalık bir test, süre yok.'), 'intro');
+    assert((await page.locator('main').innerText()).includes('15 dakikalık kısa bir test çöz'), 'intro');
     await tid(page, 'button-start-test').click();
     for (let i = 0; i < 4; i += 1) await tid(page, 'button-dont-know').click();
     assert((await tid(page, 'question-prompt').innerText()).trim() === 'My grandmother is my mother’s ____.', 'A1 question 5');

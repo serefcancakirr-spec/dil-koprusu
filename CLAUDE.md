@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 182/182; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 185/185; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -349,7 +349,16 @@ Reply in the language the teacher writes in (usually Turkish).
   English changes "Ne zaman? / Yapı / Örnekler / Dikkat!" to "When? / Form / Examples / Watch out!" and the texts; example meanings stay
   Turkish. The choice is App state only (stays for the visit, a refresh opens Turkish): no new storage key. `docs/dil-bilgisi-konulari.md`
   lists the new examples "(yeni)" and the English explanation. Built and tested on branch `e6a-konu-anlatimi`, backup tag
-  `backup/before-stage-e6a` (local only). Then E6b (B2–C1), and Google Play preparation (plan and samples shown: store texts,
-  feature graphic, 4 screenshots; decisions pending).
+  `backup/before-stage-e6a` (local only); merged (PR #26), deployed. Tested on the tablet and approved by the teacher. Then E6b (B2–C1), and Google Play preparation (plan and samples
+  shown: store texts, feature graphic, 4 screenshots; decisions pending).
+- E7 plain, human wording (a learner said the texts sound "AI-like"; samples shown, teacher chose A = "sınıftaki öğretmen": sen dili,
+  short and warm, like a teacher in class; no slogans, no long lists, little praise). Only Turkish display texts change; learning content in
+  English, design and saved data stay. Proposed split: E7a screen texts + Menti, E7b grammar explanations (with E6b).
+  E7a (approved): 77 Turkish screen texts rewritten in that style (language choice "Merhaba, ben Menti!", home "Bugün ne çalışmak istersin?",
+  week card (title "Bu hafta" with 0 days), result and done messages, unreadable-data notes "açamadığımız", not found, error, delete, backup, install, about privacy
+  sentences with the same promises). Button labels, test ids, design and saved data unchanged. `tests/model/e7a-plain-wording.test.ts`
+  keeps the approved sentences and keeps old patterns out ("köprü kuralım", "Harika", "öneririz", "okunamayan eski", "göz atabilirsin" …).
+  Built and tested on branch `e7a-sade-dil`, backup tag `backup/before-stage-e7a` (local only). Next: listening questions (teacher: "dinleme
+  soruları da az", plan and samples first), then E6b + E7b.
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.

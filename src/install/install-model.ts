@@ -33,7 +33,7 @@ export function stepsFor(device: Device, address: string): Step[] {
       ];
     case 'ios':
       return [
-        { title: 'Safari’de siteyi aç', text: `${address} · Başka bir tarayıcıda iPhone’da ekleme bazen çıkmaz; Safari kullan.` },
+        { title: 'Safari’de siteyi aç', text: `${address} · iPhone’da başka tarayıcılarda bu seçenek bazen çıkmıyor, Safari’yi kullan.` },
         { title: 'Paylaş düğmesine dokun', text: 'Alttaki ya da üstteki {key:□↑} simgesi.' },
         { title: '“Ana Ekrana Ekle”yi seç', text: 'Listede görmüyorsan biraz aşağı kaydır.' },
         { title: 'Sağ üstte “Ekle”ye dokun', text: 'Ana ekranında Menti simgesi çıkar.' },
@@ -42,14 +42,14 @@ export function stepsFor(device: Device, address: string): Step[] {
       return [
         { title: 'Chrome ya da Edge’de siteyi aç', text: address },
         { title: '“Yükle” simgesine tıkla', text: 'Adres çubuğunun sağındaki {key:⊕} simgesi. Görünmüyorsa {key:⋮} menüsünde “Yükle” ya da “Uygulamalar” bölümüne bak.' },
-        { title: '“Yükle”ye tıkla', text: 'Dil Köprüsü kendi penceresinde açılır; masaüstünde ya da başlat menüsünde simgesi olur.' },
+        { title: '“Yükle”ye tıkla', text: 'Dil Köprüsü kendi penceresinde açılır. Simgesi masaüstünde ya da başlat menüsünde durur.' },
       ];
   }
 }
 
 export const STORAGE_NOTE: Record<Device, string> = {
   android: 'Android’de Chrome’da çalıştığın kayıtlar kurduğun uygulamada da durur.',
-  ios: 'iPhone ve iPad’de ana ekrandaki uygulamanın kayıtları Safari’dekinden ayrıdır. Önce Safari’de çalıştıysan: Safari’de Hakkında sayfasından yedek al, sonra uygulamada geri yükle.',
+  ios: 'iPhone ve iPad’de ana ekrandaki uygulama, Safari’deki kayıtlarını görmez. Önce Safari’de çalıştıysan Hakkında sayfasından yedek al, sonra uygulamada geri yükle.',
   computer: 'Bilgisayarda kurduğun uygulama, aynı tarayıcıdaki kayıtlarını kullanır.',
 };
 

@@ -94,7 +94,7 @@ const audioCached = (page, level) => page.evaluate(async (l) => (await (await ca
     const { context, page } = await open(browser, { path: '/#/hakkinda', ready: 'keep-status', seed: { [PROFILE]: profile('A2') } });
     const kept = await page.evaluate(() => navigator.storage.persisted());
     const text = await tid(page, 'keep-status').innerText();
-    assert(kept ? text.startsWith('🔒 Kayıtların korunuyor.') : text.startsWith('Tarayıcı, yer azalınca kayıtlarını silebilir.'), `${kept}: ${text}`);
+    assert(kept ? text.startsWith('🔒 Kayıtların güvende.') : text.startsWith('Cihazda yer azalırsa tarayıcı kayıtlarını silebilir.'), `${kept}: ${text}`);
     const bad = await page.evaluate(contrast);
     assert(!bad.length, bad.join(' | '));
     await context.close();
@@ -106,7 +106,7 @@ const audioCached = (page, level) => page.evaluate(async (l) => (await (await ca
     await page.reload();
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
     await tid(page, 'section-listening').click();
-    assert((await tid(page, 'listening-audio-text').innerText()) === '10 dinleme ve 6 konuşma görevinin sesleri · 32 dosya · 6,5 MB. Wi-Fi’deyken indirmeni öneririz.', await tid(page, 'listening-audio-text').innerText());
+    assert((await tid(page, 'listening-audio-text').innerText()) === '10 dinleme ve 6 konuşma görevinin sesleri · 32 dosya · 6,5 MB. Wi-Fi’deyken indirmen daha iyi olur.', await tid(page, 'listening-audio-text').innerText());
     let bad = await page.evaluate(contrast);
     assert(!bad.length, bad.join(' | '));
     const before = await appData(page);
@@ -129,14 +129,14 @@ const audioCached = (page, level) => page.evaluate(async (l) => (await (await ca
     await context.close();
   });
 
-  await check('a cut connection keeps the files that came: "Bağlantı kesildi; N / 32", "Yeniden dene" finishes (no service worker)', async () => {
+  await check('a cut connection keeps the files that came: "Bağlantı kesildi. N / 32", "Yeniden dene" finishes (no service worker)', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('C1') }, serviceWorkers: 'block' });
     let served = 0;
     await context.route('**/audio/en/en-c1-*', (route) => (served++ < 5 ? route.continue() : route.abort()));
     await tid(page, 'section-listening').click();
     await tid(page, 'listening-audio-button').click();
     await page.waitForSelector('[data-testid="listening-audio-state"][data-state="failed"]');
-    assert((await tid(page, 'listening-audio-text').innerText()) === 'Bağlantı kesildi; 5 / 32 dosya indi.', await tid(page, 'listening-audio-text').innerText());
+    assert((await tid(page, 'listening-audio-text').innerText()) === 'Bağlantı kesildi. 5 / 32 dosya indi.', await tid(page, 'listening-audio-text').innerText());
     assert(await audioCached(page, 'c1') === 5, 'five kept');
     await context.unroute('**/audio/en/en-c1-*');
     await tid(page, 'listening-audio-button').click();

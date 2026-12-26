@@ -21,7 +21,7 @@ export function contentSummary(): string {
 export const PRIVACY_POINTS = [
   'Hesap yok, şifre yok. Adını, e-postanı veya yaşını hiç sormuyoruz.',
   'Reklam yok, çerez yok, ziyaretçi sayacı yok.',
-  'Seviyen, sonuçların ve kelime desten yalnızca bu cihazda, bu tarayıcıda durur. Bize gönderilmez; bizim bir sunucumuz yok.',
-  'Konuşma kaydın yalnızca o anda cihazının belleğinde durur. Hiçbir yere gönderilmez, kaydedilmez; ekrandan çıkınca silinir. Mikrofon yalnızca kayıt düğmesine dokununca açılır.',
-  'Uygulama dosyaları ile dinlediğin ya da indirdiğin ses kayıtları, internetsiz de çalışsın diye tarayıcının önbelleğinde tutulur. Yedek dosyası yalnızca sen indirince oluşur ve cihazında kalır.',
+  'Seviyen, sonuçların ve kelime desten yalnızca bu cihazda, bu tarayıcıda durur. Bize gelmez, zaten bir sunucumuz yok.',
+  'Ses kaydın sadece o an cihazının belleğinde durur. Hiçbir yere gönderilmez, saklanmaz, ekrandan çıkınca silinir. Mikrofon da sadece kayıt düğmesine dokununca açılır.',
+  'Uygulama internetsiz de çalışsın diye dosyaları ve dinlediğin ses kayıtları tarayıcının önbelleğinde durur. Yedek dosyası sadece sen indirince oluşur ve cihazında kalır.',
 ];

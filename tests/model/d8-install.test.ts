@@ -33,7 +33,7 @@ test('steps: Android 4, iPhone / iPad 4, computer 3; the address is the first st
   for (const d of DEVICES) assert.ok(stepsFor(d, 'site.example/dil-koprusu').some((s) => s.text.includes('site.example/dil-koprusu')), d);
   assert.ok(stepsFor('ios', 'x').some((s) => s.title === '“Ana Ekrana Ekle”yi seç'));
   assert.ok(STORAGE_NOTE.android.includes('kurduğun uygulamada da durur'));
-  assert.ok(STORAGE_NOTE.ios.includes('Safari’dekinden ayrıdır') && STORAGE_NOTE.ios.includes('yedek al'));
+  assert.ok(STORAGE_NOTE.ios.includes('Safari’deki kayıtlarını görmez') && STORAGE_NOTE.ios.includes('yedek al'));
 });
 
 test('site address at the github.io sub-folder and at a custom domain', () => {

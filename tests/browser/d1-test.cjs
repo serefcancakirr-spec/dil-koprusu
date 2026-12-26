@@ -62,7 +62,7 @@ const contrast = () => {
     assert(bg === 'rgb(31, 58, 104)', bg);
     assert(await tid(page, 'menti').locator('svg[role="img"]').count() === 1, 'hero Menti');
     assert(await tid(page, 'app-name').locator('svg').count() === 1, 'header face');
-    assert((await tid(page, 'hero').innerText()).includes('Ben Menti'), 'hero text');
+    assert((await tid(page, 'hero').innerText()).includes('ben Menti'), 'hero text');
     await context.close();
   });
 

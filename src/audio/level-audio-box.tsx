@@ -84,8 +84,8 @@ export function LevelAudioBox({ language, level, testId = 'level-audio' }: { lan
             <p className="font-bold">{level} seslerini internetsiz dinle</p>
             <p className="text-[15px] text-[var(--muted)]" data-testid={`${testId}-text`}>
               {status.name === 'failed'
-                ? `Bağlantı kesildi; ${status.have} / ${total} dosya indi.`
-                : `${levelAudioText(audio)}.${status.have ? ` ${status.have} dosya zaten var.` : ''} Wi-Fi’deyken indirmeni öneririz.`}
+                ? `Bağlantı kesildi. ${status.have} / ${total} dosya indi.`
+                : `${levelAudioText(audio)}.${status.have ? ` ${status.have} dosya zaten var.` : ''} Wi-Fi’deyken indirmen daha iyi olur.`}
             </p>
             <Button kind="cta" className="mt-3" testId={`${testId}-button`} onClick={() => void download()}>
               {status.name === 'failed' ? 'Yeniden dene' : 'İndir'}

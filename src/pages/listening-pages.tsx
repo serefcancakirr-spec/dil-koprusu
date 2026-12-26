@@ -20,7 +20,7 @@ function laterNote(levels: Level[]): string {
   const later = LEVELS.slice(LEVELS.indexOf(levels[levels.length - 1]) + 1);
   if (!later.length) return '';
   const names = later.length > 1 ? `${later.slice(0, -1).join(', ')} ve ${later[later.length - 1]}` : later[0];
-  return `${names} dinlemeleri sonraki ${later.length > 1 ? 'aşamalarda' : 'aşamada'} eklenecek.`;
+  return `${names} dinlemeleri de yakında gelecek.`;
 }
 
 /** "0:07", "1:05". */
@@ -46,10 +46,10 @@ export function ListeningList({ language, level, onLevel, progress, unreadable, 
     <section data-testid="listening-list">
       <BackLink onClick={onBack} testId="button-listening-back">{language.name} sayfası</BackLink>
       <h1 className="mt-1 text-2xl font-bold">Dinleme</h1>
-      <p className="mt-1 text-[15px] text-[var(--muted)]">Kısa konuşmalar, mesajlar ve duyurular. Yavaş ya da doğal hızda dinle, soruları cevapla, sonra metne bak.</p>
+      <p className="mt-1 text-[15px] text-[var(--muted)]">Kısa konuşmalar, sesli mesajlar, duyurular. İstersen yavaş dinle. Önce soruları cevapla, metne sonra bak.</p>
       {unreadable && (
         <Card className="mt-3 border-[#b3261e]" testId="listening-unreadable-note">
-          <p className="text-[15px] leading-relaxed">Bu cihazda okunamayan eski bir dinleme kaydı var. Ona dokunmadık; bu ziyarette bitirdiğin dinlemeler kaydedilmeyecek.</p>
+          <p className="text-[15px] leading-relaxed">Bu cihazda açamadığımız eski bir dinleme kaydı var. Ona dokunmadık ama bu ziyarette bitirdiğin dinlemeler kaydedilmeyecek.</p>
         </Card>
       )}
       <div className="mt-4 flex gap-2" role="tablist" aria-label="Seviye">
@@ -357,13 +357,13 @@ export function TrackView({ language, track, total, inDeck, onAdd, onFinish, onB
       <PlayerCard player={player} />
 
       <h2 className="mt-6 text-lg font-bold">Sorular</h2>
-      <p className="text-[15px] text-[var(--muted)]">Duyduğuna göre doğru seçeneğe dokun.</p>
+      <p className="text-[15px] text-[var(--muted)]">Ne duydun? Doğru cevaba dokun.</p>
       <QuestionList questions={track.questions} answers={answers} language={language} onChoose={choose} />
 
       <h2 className="mt-6 text-lg font-bold">Dinleme metni</h2>
       {allAnswered ? (
         <>
-          <p className="text-[15px] text-[var(--muted)]">Bir cümlenin başındaki ▶ düğmesine dokun: o cümle tekrar çalar. Altı noktalı çizili kelimeye dokun: anlamı çıkar.</p>
+          <p className="text-[15px] text-[var(--muted)]">Bir cümlenin başındaki ▶ düğmesine dokunursan o cümle yeniden çalar. Altı noktalı çizili bir kelimeye dokunursan anlamını görürsün.</p>
           <Button className="mt-2 w-full sm:w-auto" testId="button-show-transcript" onClick={() => setShowText(!showText)}>
             {showText ? 'Metni gizle' : '📄 Metni göster'}
           </Button>
@@ -371,7 +371,7 @@ export function TrackView({ language, track, total, inDeck, onAdd, onFinish, onB
           <Button kind="cta" className="mt-5 w-full" testId="button-finish-track" onClick={() => onFinish(correct)}>Dinlemeyi bitir</Button>
         </>
       ) : (
-        <p className="text-[15px] text-[var(--muted)]" data-testid="finish-hint">Üç soruyu da cevaplayınca dinleme metni ve “Dinlemeyi bitir” düğmesi çıkar.</p>
+        <p className="text-[15px] text-[var(--muted)]" data-testid="finish-hint">Üç soruyu da cevaplayınca metin ve “Dinlemeyi bitir” düğmesi açılır.</p>
       )}
 
       {gloss && selected && (
@@ -395,10 +395,10 @@ export function TrackDone({ language, track, next, correct, week, deckCount, onN
   const total = track.questions.length;
   const pose: MentiPose = correct === total ? 'cheer' : correct > 0 ? 'encourage' : 'comfort';
   const text = correct === total
-    ? `${total} sorunun ${total}’ü de doğru. Harika dinledin!`
+    ? `${total} sorunun hepsi doğru. Çok iyi dinlemişsin!`
     : correct > 0
-      ? `${total} sorudan ${correct} doğru. Metni açıp zor cümleleri bir kez daha dinleyebilirsin.`
-      : 'Bu sefer sorular zor geldi; sorun değil. “Yavaş” hızda bir kez daha dinleyebilirsin.';
+      ? `${total} sorudan ${correct} doğru. Zorlandığın cümleleri metinden bir daha dinle.`
+      : 'Bu sefer zor geldi, olur böyle. “Yavaş” hızda bir daha dinle.';
   return (
     <section data-testid="track-done">
       <BackLink onClick={onList} testId="button-done-top-back">Dinlemeler</BackLink>

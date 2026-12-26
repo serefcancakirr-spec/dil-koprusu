@@ -23,7 +23,7 @@ function laterNote(levels: Level[]): string {
   const later = LEVELS.slice(LEVELS.indexOf(levels[levels.length - 1]) + 1);
   if (!later.length) return '';
   const names = later.length > 1 ? `${later.slice(0, -1).join(', ')} ve ${later[later.length - 1]}` : later[0];
-  return `${names} konuları sonraki ${later.length > 1 ? 'aşamalarda' : 'aşamada'} eklenecek.`;
+  return `${names} konuları da yakında gelecek.`;
 }
 
 export function GrammarList({ language, level, onLevel, progress, unreadable, onOpen, onBack }: {
@@ -41,10 +41,10 @@ export function GrammarList({ language, level, onLevel, progress, unreadable, on
     <section data-testid="grammar-list">
       <BackLink onClick={onBack} testId="button-grammar-back">{language.name} sayfası</BackLink>
       <h1 className="mt-1 text-2xl font-bold">Dil bilgisi</h1>
-      <p className="mt-1 text-[15px] text-[var(--muted)]">Kısa Türkçe anlatım + iki alıştırma (5’er soru). İstediğin konudan başla.</p>
+      <p className="mt-1 text-[15px] text-[var(--muted)]">Her konuda kısa bir anlatım ve 5’er soruluk iki alıştırma var. İstediğin konudan başlayabilirsin.</p>
       {unreadable && (
         <Card className="mt-3 border-[#b3261e]" testId="grammar-unreadable-note">
-          <p className="text-[15px] leading-relaxed">Bu cihazda okunamayan eski bir dil bilgisi kaydı var. Ona dokunmadık; bu ziyaretteki sonuçların kaydedilmeyecek.</p>
+          <p className="text-[15px] leading-relaxed">Bu cihazda açamadığımız eski bir dil bilgisi kaydı var. Ona dokunmadık ama bu ziyaretteki sonuçların kaydedilmeyecek.</p>
         </Card>
       )}
       <div className="mt-4 flex gap-2" role="tablist" aria-label="Seviye">
@@ -188,7 +188,7 @@ export function GrammarTopic({ language, topic, number, count, onPractice, onBac
         )}
       </div>
       {topic.more.length > 0 && (
-        <p className="mt-2 text-center text-sm text-[var(--muted)]" data-testid="topic-practices-note">İkisi de konuyu çalışır; tekrar ederken diğerini dene.</p>
+        <p className="mt-2 text-center text-sm text-[var(--muted)]" data-testid="topic-practices-note">İkisi de aynı konuyu çalıştırır. Tekrar ederken öbürünü dene.</p>
       )}
     </article>
   );
@@ -275,7 +275,7 @@ export function GrammarPractice({ language, topic, part = 1, onDone, onQuit }: {
           </Button>
         </>
       )}
-      {!answered && <p className="mt-3 text-center text-sm text-[var(--muted)]">Bir seçeneğe dokun; doğru cevap ve açıklaması hemen görünür.</p>}
+      {!answered && <p className="mt-3 text-center text-sm text-[var(--muted)]">Bir cevaba dokun, doğrusunu ve nedenini hemen görürsün.</p>}
     </section>
   );
 }
@@ -295,12 +295,12 @@ export function GrammarResult({ topic, correct, part = 1, nextTopic, onTopics, o
   const total = topic.exercises.length;
   const pose: MentiPose = correct >= 4 ? 'cheer' : correct >= 2 ? 'encourage' : 'comfort';
   const text = correct === total
-    ? 'Hepsi doğru. Bu konu sende!'
+    ? 'Hepsi doğru, bu konuyu kapmışsın!'
     : correct >= 4
-      ? 'Çok iyi. Kaçırdığın soruya bir kez daha göz atabilirsin.'
+      ? 'Çok iyi! Kaçırdığın soruya bir daha bak.'
       : correct >= 2
-        ? 'Yolun yarısındasın. Konuyu bir kez daha okuyup yeniden dene.'
-        : 'Sorun değil, herkes böyle başlar. Konuyu yeniden oku, sonra tekrar dene.';
+        ? 'Yarısı tamam. Konuyu bir kez daha oku, sonra yeniden dene.'
+        : 'Olsun, herkes böyle başlar. Konuyu bir daha oku, sonra yeniden dene.';
   return (
     <section data-testid="grammar-result">
       <BackLink onClick={onTopics} testId="button-result-top-back">Konular</BackLink>

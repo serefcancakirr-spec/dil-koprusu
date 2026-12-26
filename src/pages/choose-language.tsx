@@ -7,9 +7,9 @@ import type { Profile } from '../profile/profile-model';
 export function ChooseLanguage({ profile, onChoose }: { profile: Profile | null; onChoose: (id: LanguageId) => void }) {
   return (
     <>
-      <Hero pose="wave" title="Merhaba! Ben Menti. Kartlardan gerçek dile köprü kuralım." text={`${LEVELS[0]}’den ileri seviyelere, Türkçe açıklamalarla. Ücretsiz ve reklamsız.`} />
+      <Hero pose="wave" title="Merhaba, ben Menti!" text={`${LEVELS[0]}’den C1’e kadar, açıklamalar Türkçe. Ücretsiz, reklam da yok.`} />
       <section className="mt-7" aria-labelledby="choose-title">
-        <h2 id="choose-title" className="text-xl font-bold">Hangi dili öğrenmek istiyorsun?</h2>
+        <h2 id="choose-title" className="text-xl font-bold">Hangi dili çalışmak istersin?</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           {LANGUAGES.filter((language) => LANGUAGE_PUBLISHED[language.id]).map((language) => {
             const level = profile?.languages[language.id]?.level;
@@ -32,7 +32,7 @@ export function ChooseLanguage({ profile, onChoose }: { profile: Profile | null;
           })}
         </div>
         {!LANGUAGE_PUBLISHED.de && (
-          <p className="mt-3 text-[15px] text-[var(--muted)]" data-testid="german-note">Almanca, bir Almanca öğretmeni içeriği kontrol ettikten sonra eklenecek.</p>
+          <p className="mt-3 text-[15px] text-[var(--muted)]" data-testid="german-note">Almanca da gelecek. Önce bir Almanca öğretmeni içeriği kontrol edecek.</p>
         )}
       </section>
     </>

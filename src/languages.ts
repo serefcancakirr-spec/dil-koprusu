@@ -29,7 +29,7 @@ export function languageById(id: string): Language | undefined {
 
 /** Text shown after a language is chosen while its lessons are not ready yet. */
 export function comingSoonText(language: Language): string {
-  return `${language.name} dersleri yakında burada olacak. Her bölüm kendi aşamasında açılacak.`;
+  return `${language.name} dersleri yakında burada. Bölümleri birer birer açacağız.`;
 }
 
 /** The six parts of the app (D1: shown as "yakında" tiles; each arrives in its own stage). */

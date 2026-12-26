@@ -22,7 +22,7 @@ import type { Week } from '../words/week';
 const KIND_ICON = { Konuşma: '💬', Mesaj: '📱', Duyuru: '📢', Anlatım: '🎙️' } as const;
 
 export const PRIVACY_TEXT =
-  'Yapay zekâ yok, puan yok. Dinle, kendi sesini kaydet, karşılaştır. Kayıtların yalnızca bu cihazda, bu sayfa açıkken durur; hiçbir yere gönderilmez ve kaydedilmez.';
+  'Burada puan yok, seni kimse değerlendirmiyor. Dinle, kendi sesini kaydet, ikisini karşılaştır. Ses kaydın sadece bu sayfa açıkken durur ve hiçbir yere gönderilmez.';
 
 function ListButton({ testId, done, icon, title, note, status, lang, onClick }: {
   testId: string;
@@ -74,7 +74,7 @@ export function SpeakingList({ language, level, onLevel, progress, unreadable, o
       <p className="mt-1 text-[15px] text-[var(--muted)]" data-testid="speaking-privacy">{PRIVACY_TEXT}</p>
       {unreadable && (
         <Card className="mt-3 border-[#b3261e]" testId="speaking-unreadable-note">
-          <p className="text-[15px] leading-relaxed">Bu cihazda okunamayan eski bir konuşma kaydı var. Ona dokunmadık; bu ziyarette bitirdiklerin kaydedilmeyecek.</p>
+          <p className="text-[15px] leading-relaxed">Bu cihazda açamadığımız eski bir konuşma kaydı var. Ona dokunmadık ama bu ziyarette bitirdiklerin kaydedilmeyecek.</p>
         </Card>
       )}
       <div className="mt-4 flex gap-2" role="tablist" aria-label="Seviye">
@@ -101,7 +101,7 @@ export function SpeakingList({ language, level, onLevel, progress, unreadable, o
       <LevelAudioBox language={language.id} level={level} testId="speaking-audio" />
 
       <h2 className="mt-6 text-xl font-bold">1. Gölge konuşma (dinle ve tekrar et)</h2>
-      <p className="text-[15px] text-[var(--muted)]">Bir dinlemeyi seç; cümle cümle dinle, aynısını söyle, kendi sesinle karşılaştır.</p>
+      <p className="text-[15px] text-[var(--muted)]">Bir dinleme seç. Her cümleyi dinle, aynısını sen de söyle, sonra kendi sesine kulak ver.</p>
       <ul className="mt-3 grid gap-3" data-testid="shadow-tracks">
         {tracks.map((track) => {
           const done = Boolean(progress.shadow[track.id]);
@@ -122,7 +122,7 @@ export function SpeakingList({ language, level, onLevel, progress, unreadable, o
       </ul>
 
       <h2 className="mt-7 text-xl font-bold">2. 30 saniye konuş</h2>
-      <p className="text-[15px] text-[var(--muted)]">Bir konu, yardımcı ifadeler ve 30 saniye. Konuşunca kendini dinle, sonra örnek cevabı dinle.</p>
+      <p className="text-[15px] text-[var(--muted)]">Bir konu ve birkaç yardımcı ifade alırsın, 30 saniye konuşursun. Sonra önce kendini, sonra örnek cevabı dinle.</p>
       {tasks.length ? (
         <ul className="mt-3 grid gap-3" data-testid="speaking-tasks">
           {tasks.map((task, i) => {
@@ -255,8 +255,8 @@ function MicNote({ status }: { status: RecorderStatus }) {
   return (
     <p className="mt-3 rounded-[10px] bg-[#fdf0cc] px-3 py-2.5 text-[15px] leading-relaxed text-[var(--ink)]" role="status" data-testid="mic-note" data-reason={status}>
       {status === 'denied'
-        ? 'Mikrofon izni verilmedi ya da mikrofon bulunamadı. İzin vermek için adres çubuğundaki kilit simgesine dokun, “Mikrofon”u “İzin ver” yap ve sayfayı yenile. Kayıt olmadan da sesli söyleyerek çalışabilirsin.'
-        : 'Bu tarayıcı ses kaydını desteklemiyor. Chrome ya da Safari’nin güncel sürümünü deneyebilirsin. Kayıt olmadan da sesli söyleyerek çalışabilirsin.'}
+        ? 'Mikrofona ulaşamadım. İzin vermek için adres çubuğundaki kilit simgesine dokun, “Mikrofon”u “İzin ver” yap ve sayfayı yenile. Kayıt olmadan da sesli söyleyerek çalışabilirsin.'
+        : 'Bu tarayıcı ses kaydı yapamıyor. Chrome ya da Safari’nin yeni sürümünü dene. Kayıt olmadan da sesli söyleyerek çalışabilirsin.'}
     </p>
   );
 }
@@ -450,7 +450,7 @@ export function TaskView({ language, task, number, total, onFinish, onBack }: {
             ? `Konuş! ${TASK_SECONDS} saniye dolunca ${silent ? 'süre' : 'kayıt'} kendiliğinden durur.`
             : over
               ? silent ? 'Süre doldu. Aferin, sesli söyledin!' : full ? 'Süre doldu. Kaydın hazır.' : 'Kaydın hazır.'
-              : `Hazır olunca başla. ${TASK_SECONDS} saniye boyunca konuş; düşünmek için durmak da olur.`}
+              : `Hazır olunca başla. ${TASK_SECONDS} saniye konuşacaksın, arada durup düşünebilirsin.`}
         </p>
         <div className="mt-3 flex flex-wrap justify-center gap-3">
           {!over && !noMic && (
@@ -503,7 +503,7 @@ export function TaskView({ language, task, number, total, onFinish, onBack }: {
             <AudioError show={model.failed} />
           </>
         ) : (
-          <p className="mt-1 text-[15px] text-[var(--muted)]" data-testid="model-locked">Önce kendin konuş; örnek cevap sonra açılır. Böylece kendi cümlelerini kurmayı denemiş olursun.</p>
+          <p className="mt-1 text-[15px] text-[var(--muted)]" data-testid="model-locked">Önce sen konuş, örnek cevap sonra açılır. Kendi cümlelerini kurmayı denemen önemli.</p>
         )}
         {model.element}
       </Card>
@@ -528,8 +528,8 @@ export function SpeakingDone({ language, title, saved, savedLang, nextLabel, wee
   return (
     <section data-testid="speaking-done">
       <BackLink onClick={onList} testId="button-done-top-back">Konuşma</BackLink>
-      <Hero pose="cheer" title={title} text="Sesli çalışmak en zor kısım; harika gidiyorsun! İstediğin zaman tekrar konuşabilirsin." testId="speaking-done-hero" />
-      <p className="mt-3 text-center text-sm text-[var(--muted)]" data-testid="speaking-done-saved"><span lang={savedLang ? language.id : undefined}>{saved}</span>: kaydedildi. Ses kaydın kaydedilmedi.</p>
+      <Hero pose="cheer" title={title} text="Sesli konuşmak en zoru, ama bak bitirdin. İstersen bir daha dene." testId="speaking-done-hero" />
+      <p className="mt-3 text-center text-sm text-[var(--muted)]" data-testid="speaking-done-saved"><span lang={savedLang ? language.id : undefined}>{saved}</span> bitti olarak işaretlendi. Ses kaydın saklanmadı.</p>
       <div className="mt-4"><WeekCard week={week} /></div>
       {nextLabel && (
         <Button kind="cta" className="mt-4 w-full" testId="button-speaking-next" onClick={onNext}>{nextLabel}</Button>

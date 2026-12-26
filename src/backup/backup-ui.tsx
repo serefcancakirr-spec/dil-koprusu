@@ -21,7 +21,7 @@ type Step =
   | { name: 'failed' };
 
 const REFUSED: Record<'too-big' | 'not-backup' | 'empty' | 'unreadable', string> = {
-  'too-big': 'Bu dosya bir Dil Köprüsü yedeği olamayacak kadar büyük. Hiçbir şey değişmedi.',
+  'too-big': 'Bu dosya bir Dil Köprüsü yedeği için fazla büyük. Hiçbir şey değişmedi.',
   'not-backup': 'Bu dosya bir Dil Köprüsü yedeği değil. Hiçbir şey değişmedi.',
   empty: 'Bu yedekte hiç kayıt yok. Hiçbir şey değişmedi.',
   unreadable: 'Dosya okunamadı. Hiçbir şey değişmedi.',
@@ -118,9 +118,9 @@ export function BackupPanel() {
         <Card className="mt-3" testId="keep-status">
           <p className="text-[15px]" data-state={keep}>
             {keep === 'kept' ? (
-              <><b>🔒 Kayıtların korunuyor.</b> <span className="text-[var(--muted)]">Tarayıcı, yer azalınca bile Dil Köprüsü’nün kayıtlarını silmeyecek.</span></>
+              <><b>🔒 Kayıtların güvende.</b> <span className="text-[var(--muted)]">Cihazda yer azalsa bile tarayıcı onları silmez.</span></>
             ) : (
-              <><b>Tarayıcı, yer azalınca kayıtlarını silebilir.</b> <span className="text-[var(--muted)]">Yedek almanı öneririz.</span></>
+              <><b>Cihazda yer azalırsa tarayıcı kayıtlarını silebilir.</b> <span className="text-[var(--muted)]">Arada bir yedek al.</span></>
             )}
           </p>
         </Card>
