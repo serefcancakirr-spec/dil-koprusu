@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 194/194; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, e8b-test 5/5, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 198/198; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, e8b-test 5/5, e6b-test 6/6, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -370,5 +370,10 @@ Reply in the language the teacher writes in (usually Turkish).
   E8b: `src/listening/en-questions-more-b2-c1.ts` (3 new per B2–C1 track: main idea or detail, a phrase in context, the speaker's
   purpose or attitude), joined the same way; now every English track has 6 questions (150 new). Built and tested on branch
   `e8b-dinleme-sorulari`, backup tag `backup/before-stage-e8b` (local only); merged (PR #29), deployed.
+- E6b + E7b (teacher: "Uygun, E6b'ye başla, E7b B2–C1 ile birlikte onaylandı"; samples B2 Present Perfect Continuous and C1 inversion
+  approved): `src/grammar/en-explain-b2-c1.ts` (4 new examples + English explanation per B2–C1 topic; English tables have no Turkish terms),
+  joined in `grammar.ts` `EXTRA`; now all 50 English topics have 8 examples and the "Türkçe | English" switch. E7b: the Turkish "Ne zaman?"
+  (`when`) of the 20 B2–C1 topics rewritten in the "sınıftaki öğretmen" style in `en-b2.ts` / `en-c1.ts` (tables, warnings, exercises
+  unchanged; A1–B1 texts not touched). Built and tested on branch `e6b-konu-anlatimi`, backup tag `backup/before-stage-e6b` (local only).
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.

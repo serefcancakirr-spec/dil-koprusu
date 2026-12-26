@@ -6,7 +6,7 @@ import type { SourceTopic } from './grammar-types.ts';
 export const EN_B2: SourceTopic[] = [
   {
     id: 'en-b2-present-perfect-continuous', level: 'B2', title: 'Present Perfect Continuous', hint: 'Altı yıldır İngilizce öğreniyorum.',
-    when: 'Geçmişte başlayıp şu ana kadar süren ve süresini vurguladığımız eylemler için (How long…?) ve az önce bitip etkisi hâlâ görülen eylemler için (Nefes nefesesin, koşuyor muydun?).',
+    when: 'Bir iş geçmişte başladı ve hâlâ sürüyorsa, ne kadar zamandır sürdüğünü anlatmak için bunu kullanırız (How long…?). Bir de az önce biten ama izi hâlâ belli olan işler için: nefes nefese kalmış bir arkadaşına “Koşuyor muydun?” diye sorarken.',
     table: {
       head: ['', 'Olumlu', 'Olumsuz', 'Soru'],
       rows: [
@@ -36,7 +36,7 @@ export const EN_B2: SourceTopic[] = [
   },
   {
     id: 'en-b2-future-forms', level: 'B2', title: 'Future Continuous ve Future Perfect', hint: 'Yarın bu saatte uçuyor olacağım.',
-    when: 'Future Continuous: gelecekte belli bir anda sürmekte olacak eylemler (Yarın bu saatte uçuyor olacağım). Future Perfect: gelecekte belli bir zamana kadar bitmiş olacak eylemler (Hazirana kadar okulu bitirmiş olacağım).',
+    when: 'Future Continuous ile gelecekte belli bir anda yapıyor olacağın şeyi anlatırsın (Yarın bu saatte uçuyor olacağım). Future Perfect ile de gelecekte bir zamana kadar bitirmiş olacağın şeyi (Hazirana kadar okulu bitirmiş olacağım).',
     table: {
       head: ['', 'Yapı', 'Örnek'],
       rows: [
@@ -67,7 +67,7 @@ export const EN_B2: SourceTopic[] = [
   },
   {
     id: 'en-b2-third-conditional', level: 'B2', title: 'Third ve karışık conditional', hint: 'Erken çıksaydık treni kaçırmazdık.',
-    when: 'Geçmişte olmamış bir şeyi hayal edip sonucunu söylerken (Daha erken çıksaydık treni kaçırmazdık); pişmanlık ve eleştiri için de kullanılır. Karışık conditional: geçmişteki bir durumun bugünkü sonucu.',
+    when: 'Geçmişte olmamış bir şeyi hayal edip “Öyle olsaydı ne olurdu?” diye düşünürken kullanırız (Daha erken çıksaydık treni kaçırmazdık). Pişmanlığını ya da birinin hatasını söylerken de işine yarar. Karışık conditional ise geçmişteki bir şeyin bugüne etkisini anlatır.',
     table: {
       head: ['', 'If kısmı', 'Sonuç kısmı', 'Örnek'],
       rows: [
@@ -97,7 +97,7 @@ export const EN_B2: SourceTopic[] = [
   },
   {
     id: 'en-b2-wish', level: 'B2', title: 'wish / if only', hint: 'Keşke …',
-    when: 'Bir şeyin farklı olmasını istediğimizi, pişmanlığımızı ya da şikâyetimizi söylerken. Türkçedeki “Keşke …” yapısının karşılığıdır.',
+    when: 'Türkçedeki “Keşke …” demenin İngilizcesi. Bir şeyin farklı olmasını istediğinde, bir şeye pişman olduğunda ya da birinden yakınırken kullanırsın.',
     table: {
       head: ['Ne hakkında?', 'Yapı', 'Örnek'],
       rows: [
@@ -128,7 +128,7 @@ export const EN_B2: SourceTopic[] = [
   },
   {
     id: 'en-b2-reported-speech', level: 'B2', title: 'Reported speech', hint: 'Acıktığını söyledi, nerede yaşadığımı sordu.',
-    when: 'Birinin söylediğini ya da sorduğunu kendi cümlemizle aktarırken. Türkçedeki “… dediğini söyledi, … diye sordu” yapılarının karşılığıdır. Aktarırken zaman genellikle bir adım geriye gider.',
+    when: 'Birinin ne dediğini ya da ne sorduğunu başkasına anlatırken kullanırız; Türkçedeki “… dedi, … diye sordu” gibi. Aktarırken zaman genellikle bir adım geriye gider.',
     table: {
       head: ['Doğrudan', 'Aktarılan'],
       rows: [
@@ -162,7 +162,7 @@ export const EN_B2: SourceTopic[] = [
   },
   {
     id: 'en-b2-passive-all', level: 'B2', title: 'Passive: bütün zamanlar ve have something done', hint: 'Yol onarılıyor, saçımı kestirdim.',
-    when: 'Edilgen yapı her zamanda kurulur: “be” fiili zamana göre değişir, ana fiil hep 3. hâlde kalır. **have something done**: bir işi başkasına yaptırdığımızı söylerken (Saçımı kestirdim).',
+    when: 'Edilgen yapıyı her zamanda kurabilirsin: “be” fiili zamana göre değişir, ana fiil hep 3. hâlde kalır. Bir işi kendin yapmayıp başkasına yaptırdığında da **have something done** dersin (Saçımı kestirdim).',
     table: {
       head: ['Zaman', 'Edilgen', 'Örnek'],
       rows: [
@@ -195,7 +195,7 @@ export const EN_B2: SourceTopic[] = [
   },
   {
     id: 'en-b2-deduction', level: 'B2', title: 'Tahmin: must, might, can’t (have)', hint: 'Unutmuş olmalı, evde olabilir',
-    when: 'Kesin bilmediğimiz bir şey hakkında, elimizdeki ipuçlarına göre tahmin yürütürken. Türkçedeki “-iyor olmalı, -mış olabilir, -mış olamaz” yapılarının karşılığıdır.',
+    when: 'Bir şeyi kesin bilmiyorsun ama elinde ipuçları var; işte o zaman tahmin yürütürken kullanırsın. Türkçedeki “-iyor olmalı, -mış olabilir, -mış olamaz” gibi.',
     table: {
       head: ['Ne kadar emin?', 'Şimdi', 'Geçmiş'],
       rows: [
@@ -226,7 +226,7 @@ export const EN_B2: SourceTopic[] = [
   },
   {
     id: 'en-b2-relative-non-defining', level: 'B2', title: 'Virgüllü ve virgülsüz relative clauses', hint: 'My brother, who lives in Ankara, …',
-    when: 'Virgülsüz (defining): hangi kişi ya da şeyden söz ettiğimizi belirler; çıkarılırsa cümle eksik kalır. Virgüllü (non-defining): zaten bilinen bir şey hakkında ek bilgi verir; çıkarılsa da cümle anlamlıdır.',
+    when: 'Virgülsüz olan, kimden ya da neden söz ettiğini belirler; onu çıkarırsan cümle eksik kalır. Virgüllü olan ise zaten bilinen bir şeye ek bilgi katar; çıkarsan da cümle anlamını korur.',
     table: {
       head: ['', 'Virgülsüz', 'Virgüllü'],
       rows: [
@@ -258,7 +258,7 @@ export const EN_B2: SourceTopic[] = [
   },
   {
     id: 'en-b2-linking', level: 'B2', title: 'although, despite, however, whereas', hint: 'Zıtlık bildiren bağlaçlar',
-    when: 'Zıt iki fikri bağlarken. Hangi kelimeden sonra cümle (özne + fiil), hangisinden sonra isim ya da -ing geldiği önemlidir.',
+    when: 'Birbirine zıt iki fikri bağlarken kullanırız. Burada dikkat etmen gereken şey şu: bazı kelimelerden sonra cümle (özne + fiil), bazılarından sonra isim ya da -ing gelir.',
     table: {
       head: ['Bağlaç', 'Ardından ne gelir?', 'Örnek'],
       rows: [
@@ -290,7 +290,7 @@ export const EN_B2: SourceTopic[] = [
   },
   {
     id: 'en-b2-be-used-to', level: 'B2', title: 'be used to / get used to', hint: 'Erken kalkmaya alışkınım.',
-    when: '**be used to + -ing / isim**: bir şeye alışkın olmak. **get used to + -ing / isim**: bir şeye alışmak (süreç). B1’deki **used to + yalın fiil** (eskiden …-ırdım) ile karıştırılmamalıdır.',
+    when: '**be used to + -ing / isim**: bir şeye alışkınsın. **get used to + -ing / isim**: bir şeye yavaş yavaş alışıyorsun. Bunları B1’de gördüğün **used to + yalın fiil** (eskiden …-ırdım) ile karıştırma.',
     table: {
       head: ['Yapı', 'Anlamı', 'Örnek'],
       rows: [

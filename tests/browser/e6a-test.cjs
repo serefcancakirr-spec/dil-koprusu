@@ -1,6 +1,6 @@
 // Stage E6a browser tests: A1–B1 grammar topics show 8 examples and a "Türkçe | English" switch (teacher's choice:
 // always opens in Turkish, "English" stays chosen for the visit, a refresh opens Turkish again, nothing is saved).
-// B2–C1 topics have no switch yet (E6b). Readable text and no sideways scrolling on tablet and phone, also in English.
+// B2–C1 topics got theirs in E6b. Readable text and no sideways scrolling on tablet and phone, also in English.
 // Usage: node tests/browser/e6a-test.cjs <siteUrl>
 const { chromium } = require('playwright');
 const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
@@ -69,7 +69,7 @@ const text = async (page, id) => (await tid(page, id).innerText()).replace(/\s+/
   await check('all 30 A1–B1 topics have 8 examples and the switch; B2 and C1 topics have 4 and no switch', async () => {
     const { context, page } = await open(browser, '#/konu/en-a1-be');
     const bad = [];
-    for (const [level, n, sw] of [['A1', 8, 1], ['A2', 8, 1], ['B1', 8, 1], ['B2', 4, 0], ['C1', 4, 0]]) {
+    for (const [level, n, sw] of [['A1', 8, 1], ['A2', 8, 1], ['B1', 8, 1], ['B2', 8, 1], ['C1', 8, 1]]) {
       await page.goto(`${SITE}/#/dil-bilgisi`);
       await tid(page, `grammar-tab-${level}`).click();
       const ids = await tid(page, 'grammar-topics').locator('[data-testid^="topic-en-"]').evaluateAll((els) => els.map((e) => e.dataset.testid.slice(6)));
