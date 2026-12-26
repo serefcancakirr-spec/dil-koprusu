@@ -6,7 +6,7 @@ import type { SourceTopic } from './grammar-types.ts';
 export const EN_B1: SourceTopic[] = [
   {
     id: 'en-b1-present-perfect', level: 'B1', title: 'Present Perfect: for, since, just, already, yet', hint: 'Beş yıldır burada yaşıyorum.',
-    when: 'Geçmişte başlayıp hâlâ süren durumlar (for / since), az önce olan şeyler (just) ve beklenen bir şeyin olup olmadığı (already / yet) için. A2’de deneyimleri görmüştük; burada şimdiyle bağlantıyı çalışıyoruz.',
+    when: 'Geçmişte başlayıp hâlâ süren durumlar (for / since), az önce olan şeyler (just) ve beklediğin bir şeyin olup olmadığı (already / yet) için kullanırız. A2’de deneyimleri görmüştük; şimdi işin bugünle bağlantısına bakıyoruz.',
     table: {
       head: ['Kelime', 'Anlamı', 'Örnek'],
       rows: [
@@ -38,7 +38,7 @@ export const EN_B1: SourceTopic[] = [
     ],
   },  {
     id: 'en-b1-past-continuous', level: 'B1', title: 'Past Continuous', hint: 'Yağmur yağıyordu, ben yürüyordum.',
-    when: 'Geçmişte belli bir anda sürmekte olan olaylar için ve bir olay başka bir olayı kestiğinde (uzun olan Past Continuous, kısa olan Past Simple). Türkçedeki “-iyordu” yapısının karşılığıdır.',
+    when: 'Geçmişte belli bir anda sürmekte olan şeyleri anlatırken kullanırız. Bir olay başka bir olayı kestiğinde de: uzun süren Past Continuous, araya giren kısa olay Past Simple olur. Türkçedeki “-iyordu” gibi.',
     table: {
       head: ['', 'Olumlu', 'Olumsuz', 'Soru'],
       rows: [
@@ -68,7 +68,7 @@ export const EN_B1: SourceTopic[] = [
   },
   {
     id: 'en-b1-used-to', level: 'B1', title: 'used to', hint: 'Eskiden okula yürürdüm.',
-    when: 'Geçmişte düzenli yapılan ama artık yapılmayan alışkanlıklar ve eskiden doğru olan ama artık doğru olmayan durumlar için. Türkçedeki “eskiden …-ırdım” yapısının karşılığıdır.',
+    when: 'Eskiden düzenli yaptığın ama artık yapmadığın şeyleri ve eskiden doğru olup artık doğru olmayan durumları anlatırken kullanırsın. Türkçedeki “eskiden …-ırdım” gibi.',
     table: {
       head: ['', 'Yapı', 'Örnek'],
       rows: [
@@ -99,7 +99,7 @@ export const EN_B1: SourceTopic[] = [
   },
   {
     id: 'en-b1-past-perfect', level: 'B1', title: 'Past Perfect', hint: 'Vardığımızda film başlamıştı.',
-    when: 'Geçmişteki iki olaydan daha önce olanı göstermek için. Türkçedeki “-mıştı” yapısının karşılığıdır.',
+    when: 'Geçmişteki iki olaydan hangisinin daha önce olduğunu göstermek için kullanırız. Türkçedeki “-mıştı” gibi.',
     table: {
       head: ['', 'Yapı', 'Örnek'],
       rows: [
@@ -130,7 +130,7 @@ export const EN_B1: SourceTopic[] = [
   },
   {
     id: 'en-b1-conditionals-0-1', level: 'B1', title: 'Zero ve First Conditional', hint: 'Yağmur yağarsa evde kalırız.',
-    when: 'Zero: her zaman doğru olan sonuçlar (Buz ısıtılırsa erir). First: gelecekte olması mümkün bir durum ve sonucu (Yağmur yağarsa evde kalacağız).',
+    when: 'Zero ile her zaman doğru olan sonuçları anlatırız (Buz ısıtılırsa erir). First ile de gelecekte olabilecek bir durumu ve sonucunu (Yağmur yağarsa evde kalacağız).',
     table: {
       head: ['', 'If kısmı', 'Sonuç kısmı', 'Örnek'],
       rows: [
@@ -160,7 +160,7 @@ export const EN_B1: SourceTopic[] = [
   },
   {
     id: 'en-b1-second-conditional', level: 'B1', title: 'Second Conditional', hint: 'Zengin olsam dünyayı gezerdim.',
-    when: 'Şu an gerçek olmayan ya da olma ihtimali düşük, hayalî durumlar ve sonuçları için (Çok param olsa…). Tavsiye verirken de kullanılır: **If I were you…** (Yerinde olsam…).',
+    when: 'Şu an gerçek olmayan ya da olması pek mümkün görünmeyen, hayal ettiğin durumları ve sonuçlarını anlatırken kullanırsın (Çok param olsa…). Tavsiye verirken de işe yarar: **If I were you…** (Yerinde olsam…).',
     table: {
       head: ['', 'If kısmı', 'Sonuç kısmı', 'Örnek'],
       rows: [
@@ -190,7 +190,7 @@ export const EN_B1: SourceTopic[] = [
   },
   {
     id: 'en-b1-obligation', level: 'B1', title: 'must / have to / should', hint: 'Zorunluluk, yasak ve tavsiye',
-    when: 'Zorunluluk (must, have to), gereksizlik (don’t have to), yasak (mustn’t) ve tavsiye (should) bildirirken.',
+    when: 'Bir şeyin zorunlu olduğunu (must, have to), gerekmediğini (don’t have to), yasak olduğunu (mustn’t) ya da iyi bir fikir olduğunu (should) söylerken kullanırız.',
     table: {
       head: ['', 'Anlamı', 'Örnek'],
       rows: [
@@ -223,7 +223,7 @@ export const EN_B1: SourceTopic[] = [
   },
   {
     id: 'en-b1-gerund-infinitive', level: 'B1', title: '-ing mi, to mu?', hint: 'enjoy reading, want to read',
-    when: 'Bir fiilden sonra ikinci bir fiil geldiğinde. Bazı fiillerden sonra -ing, bazılarından sonra to + yalın fiil gelir; en sık kullanılanlar öğrenilir.',
+    when: 'Bir fiilden sonra ikinci bir fiil geldiğinde karşına çıkar. Bazı fiillerden sonra -ing, bazılarından sonra to + yalın fiil gelir; en sık kullanılanları öğrenmen yeterli.',
     table: {
       head: ['', 'Ne zaman?', 'Örnek'],
       rows: [
@@ -255,7 +255,7 @@ export const EN_B1: SourceTopic[] = [
   },
   {
     id: 'en-b1-relative-clauses', level: 'B1', title: 'who, which, that, where, whose', hint: 'Yanımda oturan kız, aldığım kitap',
-    when: 'Bir isim hakkında bilgi eklerken ya da iki cümleyi birleştirirken. Türkçedeki “-an, -dığı” ekli yapıların karşılığıdır (kitap okuyan kız, aldığım telefon).',
+    when: 'Bir isim hakkında bilgi eklerken ya da iki cümleyi birleştirirken kullanırız. Türkçedeki “-an, -dığı” ekli yapılar gibi (kitap okuyan kız, aldığım telefon).',
     table: {
       head: ['Kelime', 'Ne için?', 'Örnek'],
       rows: [
@@ -288,7 +288,7 @@ export const EN_B1: SourceTopic[] = [
   },
   {
     id: 'en-b1-passive', level: 'B1', title: 'Passive: Present ve Past Simple', hint: 'Çay Rize’de yetiştirilir.',
-    when: 'İşi kimin yaptığı önemli değilse ya da bilinmiyorsa, asıl önemli olan iş ya da sonuçsa. Türkçedeki edilgen yapının (“yapılır, yapıldı”) karşılığıdır.',
+    when: 'İşi kimin yaptığı önemli değilse ya da bilinmiyorsa, yani asıl önemli olan iş ya da sonuçsa kullanırız. Türkçedeki edilgen yapı (“yapılır, yapıldı”) gibi.',
     table: {
       head: ['', 'Yapı', 'Örnek'],
       rows: [

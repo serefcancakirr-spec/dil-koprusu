@@ -28,7 +28,7 @@ const text = async (page, id) => (await tid(page, id).innerText()).replace(/\s+/
     const { context, page } = await open(browser, '#/konu/en-a1-be');
     await tid(page, 'explain-switch').waitFor();
     assert(await tid(page, 'button-explain-tr').getAttribute('aria-pressed') === 'true', 'Turkish pressed');
-    assert((await text(page, 'topic-when')).startsWith('Ne zaman? Kim ya da ne'), 'Turkish when');
+    assert((await text(page, 'topic-when')).startsWith('Ne zaman? Birinin kim olduğunu'), 'Turkish when (E7c wording)');
     assert(await tid(page, 'topic-examples').locator(':scope > div').count() === 8, '8 examples');
     const ex = await text(page, 'topic-examples');
     assert(ex.includes('Where are my keys?') && ex.includes('Anahtarlarım nerede?'), 'new example');

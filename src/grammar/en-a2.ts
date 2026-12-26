@@ -6,7 +6,7 @@ import type { SourceTopic } from './grammar-types.ts';
 export const EN_A2: SourceTopic[] = [
   {
     id: 'en-a2-past-be', level: 'A2', title: 'was / were', hint: 'Dün evdeydim.',
-    when: 'Geçmişte kim ya da ne olduğunu, nerede ve nasıl olduğunu söylerken. “to be”nin geçmiş hâlidir; Türkçedeki “-(y)dim, -(y)di” eklerinin karşılığıdır.',
+    when: 'Geçmişte kimin ya da neyin nerede ve nasıl olduğunu söylerken kullanırız. Aslında “to be”nin geçmiş hâli; Türkçedeki “-(y)dim, -(y)di” eklerine benzer.',
     table: {
       head: ['', 'Olumlu', 'Olumsuz', 'Soru'],
       rows: [
@@ -36,7 +36,7 @@ export const EN_A2: SourceTopic[] = [
   },
   {
     id: 'en-a2-past-simple', level: 'A2', title: 'Past Simple', hint: 'Geçmişte bitmiş olaylar',
-    when: 'Geçmişte bitmiş, zamanı belli olaylar için (yesterday, last week, in 2020, two days ago). Türkçedeki “-di”li geçmişin karşılığıdır.',
+    when: 'Geçmişte olup bitmiş ve ne zaman olduğu belli olan şeyleri anlatırken kullanırız (yesterday, last week, in 2020, two days ago). Türkçedeki “-di”li geçmiş gibi.',
     table: {
       head: ['', 'Yapı', 'Örnek'],
       rows: [
@@ -68,7 +68,7 @@ export const EN_A2: SourceTopic[] = [
   },
   {
     id: 'en-a2-going-to', level: 'A2', title: 'be going to', hint: 'Planlar: I’m going to…',
-    when: 'Önceden karar verdiğin planlar için (yarın ne yapacaksın?) ve şu an gördüğün bir işarete göre olacak şeyler için (Bak, bulutlar! Yağmur yağacak.).',
+    when: 'Önceden karar verdiğin planları anlatırken (yarın ne yapacaksın?) ve şu an gördüğün bir işarete bakıp ne olacağını söylerken kullanırsın (Bak, bulutlar! Yağmur yağacak.).',
     table: {
       head: ['', 'Olumlu', 'Olumsuz', 'Soru'],
       rows: [
@@ -99,7 +99,7 @@ export const EN_A2: SourceTopic[] = [
   },
   {
     id: 'en-a2-will', level: 'A2', title: 'will / won’t', hint: 'Tahminler ve anlık kararlar',
-    when: 'Gelecekle ilgili tahminler (I think…), o anda verilen kararlar, sözler ve teklifler için. Türkçedeki “-ecek” ekinin bir karşılığıdır.',
+    when: 'Gelecekle ilgili tahminlerde (I think…), o an verdiğin kararlarda, söz verirken ve yardım teklif ederken kullanırsın. Türkçedeki “-ecek” ekinin karşılıklarından biri.',
     table: {
       head: ['', 'Olumlu', 'Olumsuz', 'Soru'],
       rows: [['Bütün kişiler', 'will help (’ll help)', 'will not (won’t) help', 'Will you help…?']],
@@ -126,7 +126,7 @@ export const EN_A2: SourceTopic[] = [
   },
   {
     id: 'en-a2-comparatives', level: 'A2', title: 'Karşılaştırma ve en üstünlük', hint: 'bigger than, the biggest',
-    when: 'İki şeyi karşılaştırırken (daha büyük) ya da bir şeyin bir grubun içinde en … olduğunu söylerken (en büyük).',
+    when: 'İki şeyi karşılaştırırken (daha büyük) ya da bir şeyin bir grubun içinde en … olduğunu söylerken (en büyük) kullanırız.',
     table: {
       head: ['Sıfat', 'Daha …', 'En …'],
       rows: [
@@ -160,7 +160,7 @@ export const EN_A2: SourceTopic[] = [
   },
   {
     id: 'en-a2-quantifiers', level: 'A2', title: 'some, any, much, many', hint: 'Ne kadar? Kaç tane?',
-    when: 'Bir şeyin miktarını söylerken. Önce ismin sayılabilen (apple → apples) mı yoksa sayılamayan (water, money, bread) mı olduğuna bakılır.',
+    when: 'Bir şeyin ne kadar olduğunu söylerken kullanırız. Önce şuna bak: isim sayılabiliyor mu (apple → apples), yoksa sayılamıyor mu (water, money, bread)?',
     table: {
       head: ['', 'Sayılabilen (çoğul)', 'Sayılamayan'],
       rows: [
@@ -193,7 +193,7 @@ export const EN_A2: SourceTopic[] = [
   },
   {
     id: 'en-a2-frequency', level: 'A2', title: 'Sıklık zarfları', hint: 'always, usually, never…',
-    when: 'Bir şeyi ne sıklıkla yaptığını söylerken. Genellikle Present Simple ile kullanılır.',
+    when: 'Bir şeyi ne sıklıkla yaptığını söylerken kullanırsın. Çoğunlukla Present Simple ile birlikte gelirler.',
     table: {
       head: ['Zarf', 'Anlamı'],
       rows: [
@@ -227,7 +227,7 @@ export const EN_A2: SourceTopic[] = [
   },
   {
     id: 'en-a2-time-prepositions', level: 'A2', title: 'in / on / at (zaman)', hint: 'at 5 o’clock, on Monday, in May',
-    when: 'Bir şeyin ne zaman olduğunu söylerken. Türkçede hepsi için “-de” kullanırız; İngilizcede zamanın türüne göre değişir.',
+    when: 'Bir şeyin ne zaman olduğunu söylerken kullanırız. Türkçede hepsine “-de” deriz; İngilizcede ise hangisinin geleceği zamanın türüne bağlı.',
     table: {
       head: ['', 'Ne için?', 'Örnek'],
       rows: [
@@ -258,7 +258,7 @@ export const EN_A2: SourceTopic[] = [
   },
   {
     id: 'en-a2-object-pronouns', level: 'A2', title: 'me, him, her, them…', hint: 'Beni, onu, onları',
-    when: 'Fiilden ya da edattan (with, for, to…) sonra kişiyi ya da şeyi söylerken. Türkçedeki “beni, bana, onu, onlarla” gibi hâllerin karşılığıdır.',
+    when: 'Fiilden ya da with, for, to gibi edatlardan sonra bir kişiyi ya da şeyi söylerken kullanırız. Türkçedeki “beni, bana, onu, onlarla” gibi.',
     table: {
       head: ['Özne', 'Nesne', 'Örnek'],
       rows: [
@@ -293,7 +293,7 @@ export const EN_A2: SourceTopic[] = [
   },
   {
     id: 'en-a2-present-perfect-intro', level: 'A2', title: 'Present Perfect (giriş)', hint: 'Hiç … yaptın mı?',
-    when: 'Hayatındaki deneyimler için, zaman söylemeden (Hiç Paris’e gittin mi?). Ne zaman olduğu önemli değildir; söylenirse Past Simple kullanılır.',
+    when: 'Hayatındaki deneyimleri, ne zaman olduğunu söylemeden anlatırken kullanırsın (Hiç Paris’e gittin mi?). Burada ne zaman olduğu önemli değil; zamanı söylersen Past Simple’a geçersin.',
     table: {
       head: ['', 'Olumlu', 'Olumsuz', 'Soru'],
       rows: [

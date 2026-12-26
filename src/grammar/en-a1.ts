@@ -6,7 +6,7 @@ import type { SourceTopic } from './grammar-types.ts';
 export const EN_A1: SourceTopic[] = [
   {
     id: 'en-a1-be', level: 'A1', title: 'to be (am / is / are)', hint: 'Ben öğrenciyim, o evde.',
-    when: 'Kim ya da ne olduğunu, nerede olduğunu, yaşını ve nasıl olduğunu söylerken. Türkçedeki “-(y)im, -sin, -dir” eklerinin karşılığıdır.',
+    when: 'Birinin kim olduğunu, nerede olduğunu, kaç yaşında olduğunu ya da nasıl hissettiğini söylerken kullanırız. Türkçedeki “-(y)im, -sin, -dir” eklerine benzer.',
     table: {
       head: ['', 'Olumlu', 'Olumsuz', 'Soru'],
       rows: [
@@ -37,7 +37,7 @@ export const EN_A1: SourceTopic[] = [
   },
   {
     id: 'en-a1-have-got', level: 'A1', title: 'have got / has got', hint: 'Sahip olmak: I’ve got a cat.',
-    when: 'Sahip olduğun şeyleri, aileni ve görünüşünü anlatırken (bir kedim var, kahverengi gözleri var). Türkçedeki “-im var” yapısının karşılığıdır.',
+    when: 'Nelerin olduğunu, aileni ve nasıl göründüğünü anlatırken kullanırsın (bir kedim var, kahverengi gözleri var). Türkçedeki “-im var” gibi.',
     table: {
       head: ['', 'Olumlu', 'Olumsuz', 'Soru'],
       rows: [
@@ -67,7 +67,7 @@ export const EN_A1: SourceTopic[] = [
   },
   {
     id: 'en-a1-present-simple', level: 'A1', title: 'Present Simple', hint: 'Her gün yaptıkların',
-    when: 'Her zaman, her gün ya da genellikle olan şeyler, alışkanlıklar ve değişmeyen gerçekler için. Türkçedeki geniş zamanın (“-ir”) karşılığıdır.',
+    when: 'Her zaman, her gün ya da genellikle olan şeyleri, alışkanlıklarını ve değişmeyen gerçekleri anlatırken kullanırız. Türkçedeki geniş zamana (“-ir”) benzer.',
     table: {
       head: ['', 'Olumlu', 'Olumsuz', 'Soru'],
       rows: [
@@ -97,7 +97,7 @@ export const EN_A1: SourceTopic[] = [
   },
   {
     id: 'en-a1-present-continuous', level: 'A1', title: 'Present Continuous', hint: 'Şu an olanlar',
-    when: 'Konuştuğumuz anda olan şeyler için (now, at the moment, Look!, Listen!). Türkçedeki şimdiki zamanın (“-yor”) karşılığıdır.',
+    when: 'Tam şu anda, konuşurken olan şeyleri anlatırken kullanırız (now, at the moment, Look!, Listen!). Türkçedeki şimdiki zaman (“-yor”) gibi.',
     table: {
       head: ['', 'Olumlu', 'Olumsuz', 'Soru'],
       rows: [
@@ -128,7 +128,7 @@ export const EN_A1: SourceTopic[] = [
   },
   {
     id: 'en-a1-there-is', level: 'A1', title: 'there is / there are', hint: 'Bir yerde bir şey var',
-    when: 'Bir yerde bir şeyin var olduğunu ya da olmadığını söylerken. Türkçedeki “… var / … yok” yapısının karşılığıdır.',
+    when: 'Bir yerde bir şeyin olduğunu ya da olmadığını söylerken kullanırız. Türkçedeki “… var / … yok” gibi.',
     table: {
       head: ['', 'Olumlu', 'Olumsuz', 'Soru'],
       rows: [
@@ -158,7 +158,7 @@ export const EN_A1: SourceTopic[] = [
   },
   {
     id: 'en-a1-articles', level: 'A1', title: 'a / an / the', hint: 'Tanımlıklar',
-    when: 'İsimlerden önce. “a / an” sayılabilen tekil bir şeyden ilk kez söz ederken (“bir”), “the” konuşan ve dinleyenin bildiği belli bir şey için kullanılır.',
+    when: 'İsimlerden önce gelirler. Sayılabilen tek bir şeyden ilk kez söz ederken “a / an” dersin (“bir”). Sen de karşındaki de hangi şeyden söz ettiğinizi biliyorsanız “the” dersin.',
     table: {
       head: ['', 'Ne zaman?', 'Örnek'],
       rows: [
@@ -189,7 +189,7 @@ export const EN_A1: SourceTopic[] = [
   },
   {
     id: 'en-a1-plurals', level: 'A1', title: 'Çoğul isimler', hint: 'book → books, child → children',
-    when: 'Birden fazla şeyden söz ederken. Türkçedeki “-ler / -lar” ekinin karşılığıdır. Ama sayıdan sonra da çoğul kullanılır: **two books** (Türkçede “iki kitap”).',
+    when: 'Birden fazla şeyden söz ederken kullanırız; Türkçedeki “-ler / -lar” gibi. Ama dikkat: İngilizcede sayıdan sonra da çoğul gelir: **two books** (Türkçede “iki kitap” deriz).',
     table: {
       head: ['Kural', 'Örnek'],
       rows: [
@@ -222,7 +222,7 @@ export const EN_A1: SourceTopic[] = [
   },
   {
     id: 'en-a1-possessives', level: 'A1', title: 'my, your, his… ve ’s', hint: 'Benim, senin, Ali’nin',
-    when: 'Bir şeyin kime ait olduğunu söylerken. Türkçede iyelik eki kullanırız (kitabım), İngilizcede isimden önce “my, your…” gelir. Kişi adlarında **’s** eklenir: **Ali’s bag**.',
+    when: 'Bir şeyin kime ait olduğunu söylerken kullanırız. Türkçede iyelik eki ekleriz (kitabım), İngilizcede ise isimden önce “my, your…” gelir. Kişi adlarına **’s** eklenir: **Ali’s bag**.',
     table: {
       head: ['Kişi', 'İyelik', 'Örnek'],
       rows: [
@@ -257,7 +257,7 @@ export const EN_A1: SourceTopic[] = [
   },
   {
     id: 'en-a1-can', level: 'A1', title: 'can / can’t', hint: 'Yapabilirim, yapamam',
-    when: 'Yeteneklerini söylerken (yüzebilirim) ve izin isterken (girebilir miyim?). Türkçedeki “-ebil” ekinin karşılığıdır.',
+    when: 'Neler yapabildiğini söylerken (yüzebilirim) ve izin isterken (girebilir miyim?) kullanırsın. Türkçedeki “-ebil” eki gibi.',
     table: {
       head: ['', 'Olumlu', 'Olumsuz', 'Soru'],
       rows: [['Bütün kişiler', 'can swim', 'can’t (cannot) swim', 'Can you swim?']],
@@ -284,7 +284,7 @@ export const EN_A1: SourceTopic[] = [
   },
   {
     id: 'en-a1-imperatives', level: 'A1', title: 'Emir cümleleri', hint: 'Open your books. Don’t run!',
-    when: 'Birine bir şey yapmasını ya da yapmamasını söylerken: talimatlar, kurallar, uyarılar. Türkçedeki “Aç! / Koşma!” gibi emir kipinin karşılığıdır.',
+    when: 'Birine bir şeyi yapmasını ya da yapmamasını söylerken kullanırız: talimat verirken, kuralları ya da uyarıları söylerken. Türkçedeki “Aç! / Koşma!” gibi.',
     table: {
       head: ['', 'Yapı', 'Örnek'],
       rows: [
