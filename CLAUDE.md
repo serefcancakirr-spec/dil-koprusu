@@ -397,5 +397,6 @@ Reply in the language the teacher writes in (usually Turkish).
   orange (Menti: "Neredeyse oldu! N kelime yerinde…"); "Tekrar dene" keeps the right start; "İlk kelimeyi göster" (fixed words),
   "Cevabı göster"; the end lists the sentences with Turkish and topic. Only the example's word order counts (said on the page).
   No score, nothing saved, no new storage key. Built and tested on branch `f1b-cumle-kur`, backup tag `backup/before-stage-f1b` (local only); merged (PR #33), deployed.
+  Tested on the tablet and approved by the teacher. Stage F1 (games) is done.
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
