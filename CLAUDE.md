@@ -425,6 +425,6 @@ Reply in the language the teacher writes in (usually Turkish).
   3A = topics). `src/speaking/en-chats-b2-c1.ts`: 8 original chats (B2: Okul gazetesi röportajı, Takım projesinde anlaşmazlık,
   Bir filmi eleştir, Yarı zamanlı iş görüşmesi; C1: Yaz okulu mülakatı, Münazara: yapay zekâ ve ödev, Gönüllü proje sunumu,
   Gelecek planları); approved samples (B2 and C1 chat 1) word for word. 20 chats in all, 40 recordings. Built and tested on
-  branch `f3b-sira-sende`, backup tag `backup/before-stage-f3b` (local only).
+  branch `f3b-sira-sende`, backup tag `backup/before-stage-f3b` (local only); merged (PR #36), deployed.
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
