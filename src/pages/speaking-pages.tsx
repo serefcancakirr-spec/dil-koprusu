@@ -3,6 +3,7 @@
 // 30-second task (helper phrases, timer, listen to yourself, self-check, then the model answer), and the "finished"
 // screen. The learner's recordings stay in memory on this device only; progress is saved only when "bitir" is tapped.
 import { LevelAudioBox } from '../audio/level-audio-box';
+import { chatsOf } from '../speaking/chats';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Button, Card, Hero } from '../components/ui';
 import type { Language, Level } from '../languages';
@@ -54,7 +55,7 @@ function ListButton({ testId, done, icon, title, note, status, lang, onClick }: 
   );
 }
 
-export function SpeakingList({ language, level, onLevel, progress, unreadable, onShadow, onTask, onBack }: {
+export function SpeakingList({ language, level, onLevel, progress, unreadable, onShadow, onTask, onChats, onBack }: {
   language: Language;
   level: Level;
   onLevel: (level: Level) => void;
@@ -62,9 +63,12 @@ export function SpeakingList({ language, level, onLevel, progress, unreadable, o
   unreadable: boolean;
   onShadow: (trackId: string) => void;
   onTask: (taskId: string) => void;
+  /** Stage F3a: the "Sıra sende" chats of a level (Oyunlar page). */
+  onChats: (level: Level) => void;
   onBack: () => void;
 }) {
   const levels = speakingLevels(language.id);
+  const chats = chatsOf(language.id, level);
   const tracks = tracksOf(language.id, level);
   const tasks = tasksOf(language.id, level);
   return (
@@ -99,6 +103,12 @@ export function SpeakingList({ language, level, onLevel, progress, unreadable, o
         })}
       </div>
       <LevelAudioBox language={language.id} level={level} testId="speaking-audio" />
+      {chats.length > 0 && (
+        <Card className="mt-3 flex flex-wrap items-center justify-between gap-3" testId="speaking-chat-link">
+          <p className="text-[15px]"><b><span aria-hidden="true">💬 </span>Sohbet oyunu: Sıra sende</b><br /><span className="text-[var(--muted)]">Biri sana soru sorsun, sen sesli cevap ver. {level} için {chats.length} sohbet var.</span></p>
+          <Button testId="button-speaking-chats" onClick={() => onChats(level)}>Sohbetlere git</Button>
+        </Card>
+      )}
 
       <h2 className="mt-6 text-xl font-bold">1. Gölge konuşma (dinle ve tekrar et)</h2>
       <p className="text-[15px] text-[var(--muted)]">Bir dinleme seç. Her cümleyi dinle, aynısını sen de söyle, sonra kendi sesine kulak ver.</p>

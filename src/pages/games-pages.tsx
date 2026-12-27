@@ -10,6 +10,7 @@ import {
   type MatchMode, type MatchSource, type MatchWord,
 } from '../games/match-model';
 import { DICTATION_ROUND } from '../games/dictation-model';
+import { chatsOf } from '../speaking/chats';
 import { SENTENCE_ROUND, isRight, mixedChips, placesRight, type BuildSentence, type Chip } from '../games/sentence-model';
 
 export interface GameChoice {
@@ -19,9 +20,11 @@ export interface GameChoice {
   sentenceLevel: Level;
   /** Stage F2: the level for "Dinle ve yaz". */
   dictationLevel: Level;
+  /** Stage F3a: the level for "Sıra sende". */
+  chatLevel: Level;
 }
 
-export function GamesPage({ language, choice, onChoice, deckCount, deckReady, levels, sentenceLevels, onPlay, onPlaySentences, dictationLevels, onPlayDictation, onBack }: {
+export function GamesPage({ language, choice, onChoice, deckCount, deckReady, levels, sentenceLevels, onPlay, onPlaySentences, dictationLevels, onPlayDictation, chatLevels, onChat, onBack }: {
   language: Language;
   choice: GameChoice;
   onChoice: (choice: GameChoice) => void;
@@ -37,6 +40,9 @@ export function GamesPage({ language, choice, onChoice, deckCount, deckReady, le
   /** Stage F2: levels that have listening sentences, and starting a "Dinle ve yaz" round. */
   dictationLevels: Level[];
   onPlayDictation: () => void;
+  /** Stage F3a: levels with chats, and opening one. */
+  chatLevels: Level[];
+  onChat: (chatId: string) => void;
   onBack: () => void;
 }) {
   const pill = (on: boolean) =>
@@ -114,6 +120,32 @@ export function GamesPage({ language, choice, onChoice, deckCount, deckReady, le
           ))}
         </div>
         <Button kind="cta" className="mt-4 w-full" testId="button-play-dictation" onClick={onPlayDictation}>Oyna</Button>
+      </Card>
+
+      <Card className="mt-3 sm:p-5" testId="game-chat">
+        <h2 className="text-xl font-bold"><span aria-hidden="true">💬 </span>Sıra sende</h2>
+        <p className="mt-1 text-[15px] text-[var(--muted)]">Biri sana sorular soruyor, sen sesli cevap veriyorsun. Sonra örnek cevabı dinleyip karşılaştırıyorsun. Sesin cihazından çıkmaz, kaydedilmez.</p>
+        <h3 className="mt-4 font-bold">Hangi seviye?</h3>
+        <div className="mt-2 grid grid-cols-5 gap-2" role="group" aria-label="Sohbet seviyesi">
+          {LEVELS.filter((l) => chatLevels.includes(l)).map((level) => (
+            <button key={level} type="button" aria-pressed={choice.chatLevel === level} className={pill(choice.chatLevel === level)}
+              onClick={() => onChoice({ ...choice, chatLevel: level })} data-testid={`button-chat-level-${level}`}>
+              {level}
+            </button>
+          ))}
+        </div>
+        <ul className="mt-3 grid gap-2" data-testid="chat-list">
+          {chatsOf(language.id, choice.chatLevel).map((chat) => (
+            <li key={chat.id}>
+              <button type="button" className="flex min-h-14 w-full items-center gap-3 rounded-[12px] border-[1.5px] border-[var(--line)] bg-[var(--card)] px-3 py-2 text-left hover:border-[var(--main)]"
+                onClick={() => onChat(chat.id)} data-testid={`button-chat-${chat.id}`}>
+                <span className="text-2xl" aria-hidden="true">{chat.icon}</span>
+                <span className="flex-1"><b className="block">{chat.title}</b><span className="block text-sm text-[var(--muted)]">{chat.about} · {chat.turns.length} soru</span></span>
+                <span className="font-bold text-[var(--main)]">Başla</span>
+              </button>
+            </li>
+          ))}
+        </ul>
       </Card>
     </section>
   );

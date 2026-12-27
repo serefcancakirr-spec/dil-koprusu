@@ -49,7 +49,7 @@ async function answerOf(page) {
 
   await check('the Oyunlar page shows "Dinle ve yaz" on the learner’s level; Oyna opens #/dinle-yaz/A2', async () => {
     const { context, page } = await open(browser, '#/');
-    assert((await tid(page, 'games-tile-note').innerText()) === '3 oyun · süre yok, puan yok', 'tile');
+    assert((await tid(page, 'games-tile-note').innerText()) === '4 oyun · süre yok, puan yok', 'tile');
     await tid(page, 'section-games').click();
     assert(await tid(page, 'button-dictation-level-A2').getAttribute('aria-pressed') === 'true', 'learner level');
     await tid(page, 'button-play-dictation').click();

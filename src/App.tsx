@@ -46,6 +46,8 @@ import { GamesPage, MatchGame, SentenceGame, type GameChoice } from './pages/gam
 import { pickSentences, sentencePool } from './games/sentence-model';
 import { dictationPool, pickDictation } from './games/dictation-model';
 import { DictationGame } from './pages/dictation-game';
+import { ChatGame } from './pages/chat-game';
+import { chatById, chatLevels as chatLevelsOf, chatsOf } from './speaking/chats';
 import { LEVELS } from './languages';
 import { deckPlayable, levelWords, matchWord, pickRound, type MatchWord } from './games/match-model';
 
@@ -167,12 +169,14 @@ export default function App() {
   const gameLevels = language ? LEVELS.filter((l) => levelWords(language.id, l).length >= 6) : [];
   const sentenceLevels = language ? LEVELS.filter((l) => sentencePool(language.id, l).length >= 5) : [];
   const dictationLevels = language ? LEVELS.filter((l) => dictationPool(language.id, l).length >= 5) : [];
+  const chatLevels = language ? chatLevelsOf(language.id) : [];
   const learnerLevel = progress?.level;
   const choice: GameChoice = gameChoice ?? {
     mode: 'columns',
     source: learnerLevel && gameLevels.includes(learnerLevel) ? learnerLevel : gameLevels[0] ?? 'A1',
     sentenceLevel: learnerLevel && sentenceLevels.includes(learnerLevel) ? learnerLevel : sentenceLevels[0] ?? 'A1',
     dictationLevel: learnerLevel && dictationLevels.includes(learnerLevel) ? learnerLevel : dictationLevels[0] ?? 'A1',
+    chatLevel: learnerLevel && chatLevels.includes(learnerLevel) ? learnerLevel : chatLevels[chatLevels.length - 1] ?? 'A1',
   };
 
   const choose = (id: LanguageId) => {
@@ -462,6 +466,7 @@ export default function App() {
               unreadable={speaking.state.status === 'unreadable'}
               onShadow={(shadowId) => setView({ name: 'shadow', shadowId })}
               onTask={(taskId) => setView({ name: 'task', taskId })}
+              onChats={(l) => { setGameChoice({ ...choice, chatLevel: l }); setView({ name: 'games' }); }}
               onBack={() => setView({ name: 'language' })}
             />
           );
@@ -548,6 +553,8 @@ export default function App() {
             onPlaySentences={() => setView({ name: 'sentences', level: choice.sentenceLevel, run: Date.now() })}
             dictationLevels={dictationLevels}
             onPlayDictation={() => setView({ name: 'dictation', level: choice.dictationLevel, run: Date.now() })}
+            chatLevels={chatLevels}
+            onChat={(chatId) => setView({ name: 'chat', chatId })}
             onPlay={() => setView({ name: 'match', mode: choice.mode, source: choice.source === 'deck' && !deckPlayable(deckWords) ? gameLevels[0] : choice.source, run: Date.now() })}
             onBack={() => setView({ name: 'language' })}
           />
@@ -575,6 +582,22 @@ export default function App() {
               onAdd={(w) => words.add(w.id, today)}
               onAgain={() => setView({ name: 'match', mode: view.mode, source: view.source, run: Date.now() }, true)}
               onBack={() => setView({ name: 'games' })}
+            />
+          );
+        })()}
+        {language && view.name === 'chat' && (() => {
+          const chat = chatById(view.chatId);
+          if (!chat) return null;
+          const list = chatsOf(language.id, chat.level);
+          const next = list[list.findIndex((c) => c.id === chat.id) + 1];
+          return (
+            <ChatGame
+              key={chat.id}
+              language={language}
+              chat={chat}
+              next={next}
+              onNext={() => next && setView({ name: 'chat', chatId: next.id }, true)}
+              onBack={() => { setGameChoice({ ...choice, chatLevel: chat.level }); setView({ name: 'games' }); }}
             />
           );
         })()}

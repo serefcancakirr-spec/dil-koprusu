@@ -41,3 +41,14 @@ node scripts/speaking-audio/make-docs.ts  # only after changing a speaking task 
 ```
 
 The D7c and D7b model tests fail while either file is out of date.
+
+## "Sıra sende" chats (Stage F3)
+
+One recording per chat (questions and sample answers in turn). The app plays one line at a time, so it needs these timings:
+
+```
+node scripts/chat-audio/export.ts > /tmp/chats.json            # or: export.ts en-b1  /  export.ts en-a1-chat-2
+./venv/bin/python scripts/listening-audio/generate.py /tmp/chats.json kokoro-v1.0.onnx voices-v1.0.bin public/audio/en src/speaking/chat-timings.ts
+```
+
+The F3a model test checks both recordings of every chat and one timing per sentence.
