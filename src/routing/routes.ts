@@ -39,7 +39,9 @@ export type View =
   /** Stage F1a: a word-matching round (a new round on every visit or refresh; nothing is saved). */
   | { name: 'match'; mode: MatchMode; source: MatchSource; run: number }
   /** Stage F1b: a "Cümle kur" round (new on every visit or refresh; nothing is saved). */
-  | { name: 'sentences'; level: Level; run: number };
+  | { name: 'sentences'; level: Level; run: number }
+  /** Stage F2: a "Dinle ve yaz" round (new on every visit or refresh; nothing is saved). */
+  | { name: 'dictation'; level: Level; run: number };
 
 const withLevel = (path: string, level?: Level) => (level ? `${path}/${level}` : path);
 
@@ -66,6 +68,7 @@ export function hashOf(view: View): string {
     case 'review': return '#/tekrar';
     case 'games': return '#/oyunlar';
     case 'sentences': return `#/cumle-kur/${view.level}`;
+    case 'dictation': return `#/dinle-yaz/${view.level}`;
     case 'match': return `#/${view.mode === 'memory' ? 'hafiza' : 'eslestir'}/${view.source === 'deck' ? 'deste' : view.source}`;
     case 'listening': return withLevel('#/dinleme', view.level);
     case 'track': return `#/dinle/${view.trackId}`;
@@ -98,6 +101,7 @@ export function viewOf(hash: string, now = 0): View {
     case 'kelimeler':
     case 'tekrar': return parts.length === 1 ? { name: 'words' } : { name: 'not-found' }; // a review starts from the deck
     case 'oyunlar': return parts.length === 1 ? { name: 'games' } : { name: 'not-found' };
+    case 'dinle-yaz': return one && isLevel(a) ? { name: 'dictation', level: a, run: now } : { name: 'not-found' };
     case 'cumle-kur': return one && isLevel(a) ? { name: 'sentences', level: a, run: now } : { name: 'not-found' };
     case 'eslestir':
     case 'hafiza': {

@@ -9,6 +9,7 @@ import {
   MODE_NAMES, ROUND_SIZE, columnsOf, isPair, memoryCards,
   type MatchMode, type MatchSource, type MatchWord,
 } from '../games/match-model';
+import { DICTATION_ROUND } from '../games/dictation-model';
 import { SENTENCE_ROUND, isRight, mixedChips, placesRight, type BuildSentence, type Chip } from '../games/sentence-model';
 
 export interface GameChoice {
@@ -16,9 +17,11 @@ export interface GameChoice {
   source: MatchSource;
   /** Stage F1b: the level for "Cümle kur". */
   sentenceLevel: Level;
+  /** Stage F2: the level for "Dinle ve yaz". */
+  dictationLevel: Level;
 }
 
-export function GamesPage({ language, choice, onChoice, deckCount, deckReady, levels, sentenceLevels, onPlay, onPlaySentences, onBack }: {
+export function GamesPage({ language, choice, onChoice, deckCount, deckReady, levels, sentenceLevels, onPlay, onPlaySentences, dictationLevels, onPlayDictation, onBack }: {
   language: Language;
   choice: GameChoice;
   onChoice: (choice: GameChoice) => void;
@@ -31,6 +34,9 @@ export function GamesPage({ language, choice, onChoice, deckCount, deckReady, le
   /** Stage F1b: levels that have sentences, and starting a "Cümle kur" round. */
   sentenceLevels: Level[];
   onPlaySentences: () => void;
+  /** Stage F2: levels that have listening sentences, and starting a "Dinle ve yaz" round. */
+  dictationLevels: Level[];
+  onPlayDictation: () => void;
   onBack: () => void;
 }) {
   const pill = (on: boolean) =>
@@ -94,11 +100,26 @@ export function GamesPage({ language, choice, onChoice, deckCount, deckReady, le
         </div>
         <Button kind="cta" className="mt-4 w-full" testId="button-play-sentence" onClick={onPlaySentences}>Oyna</Button>
       </Card>
+
+      <Card className="mt-3 sm:p-5" testId="game-dictation">
+        <h2 className="text-xl font-bold"><span aria-hidden="true">🎧 </span>Dinle ve yaz</h2>
+        <p className="mt-1 text-[15px] text-[var(--muted)]">Dinlemelerden kısa bir cümleyi dinle, eksik kelimeyi yaz. Bir turda {DICTATION_ROUND} cümle var.</p>
+        <h3 className="mt-4 font-bold">Hangi seviye?</h3>
+        <div className="mt-2 grid grid-cols-5 gap-2" role="group" aria-label="Dinleme seviyesi">
+          {LEVELS.filter((l) => dictationLevels.includes(l)).map((level) => (
+            <button key={level} type="button" aria-pressed={choice.dictationLevel === level} className={pill(choice.dictationLevel === level)}
+              onClick={() => onChoice({ ...choice, dictationLevel: level })} data-testid={`button-dictation-level-${level}`}>
+              {level}
+            </button>
+          ))}
+        </div>
+        <Button kind="cta" className="mt-4 w-full" testId="button-play-dictation" onClick={onPlayDictation}>Oyna</Button>
+      </Card>
     </section>
   );
 }
 
-function Bubble({ pose = 'point', children }: { pose?: 'point' | 'cheer' | 'encourage' | 'think'; children: ReactNode }) {
+export function Bubble({ pose = 'point', children }: { pose?: 'point' | 'cheer' | 'encourage' | 'think'; children: ReactNode }) {
   return (
     <div className="mt-3 flex items-center gap-3">
       <div className="menti-figure w-16 shrink-0" data-testid="menti" data-pose={pose}><MentiArt pose={pose} title="Menti" /></div>

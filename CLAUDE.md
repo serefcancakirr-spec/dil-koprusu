@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 212/212; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, e8b-test 5/5, e6b-test 6/6, f1a-test 8/8, f1b-test 7/7, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 217/217; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, e8b-test 5/5, e6b-test 6/6, f1a-test 8/8, f1b-test 7/7, f2-test 8/8, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -398,5 +398,17 @@ Reply in the language the teacher writes in (usually Turkish).
   "Cevabı göster"; the end lists the sentences with Turkish and topic. Only the example's word order counts (said on the page).
   No score, nothing saved, no new storage key. Built and tested on branch `f1b-cumle-kur`, backup tag `backup/before-stage-f1b` (local only); merged (PR #33), deployed.
   Tested on the tablet and approved by the teacher. Stage F1 (games) is done.
+- F2 "Dinle ve yaz" (third game; samples approved; teacher chose 1B = the gap is a glossed word when the sentence has one, else
+  its longest meaningful word, and 2A = one missing word). Card on the Oyunlar page (level A1–C1, default the learner's level;
+  tile note "3 oyun · süre yok, puan yok") → `#/dinle-yaz/<level>` (`DictationGame` in `src/pages/dictation-game.tsx`).
+  `src/games/dictation-model.ts` (pure, tested): sentences of the level's listening recordings, 3 to 12–20 words (`MAX_WORDS`),
+  108–137 a level; a round = 5 sentences from 5 recordings. Only that sentence plays (its [start, end] in `TIMINGS`; no new
+  recordings), as often as wanted, Yavaş (first) or Doğal. Input without autocorrect/capitals/spellcheck. `checkWord`: case and
+  ’/' do not matter; 1 letter off (2 for 6+ letters, a swap of two neighbours = 1) = "Çok yakın". Hints: İlk harfi göster (never
+  the whole word), Türkçesini göster (glossed words), Cevabı göster (after a try). Right/shown: speaker, meaning, "Desteme ekle"
+  (deck key, only on a tap). The end lists the sentences. No score, nothing saved, no new storage key.
+  First visit: when the offline helper takes over in the middle of loading, the browser can drop the recording; the page then
+  says "Ses açılamadı…" and "Bir daha dinle" loads it again (`el.load()`). `tests/browser/pages-server.cjs` now answers byte
+  ranges like GitHub Pages. Built and tested on branch `f2-dinle-yaz`, backup tag `backup/before-stage-f2` (local only).
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
