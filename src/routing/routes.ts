@@ -8,6 +8,7 @@ import { chapterById } from '../reading/stories.ts';
 import { trackById } from '../listening/listening.ts';
 import { taskById } from '../speaking/speaking.ts';
 import type { MatchMode, MatchSource } from '../games/match-model.ts';
+import { chatById } from '../speaking/chats.ts';
 
 export type View =
   | { name: 'choose' }
@@ -41,7 +42,9 @@ export type View =
   /** Stage F1b: a "Cümle kur" round (new on every visit or refresh; nothing is saved). */
   | { name: 'sentences'; level: Level; run: number }
   /** Stage F2: a "Dinle ve yaz" round (new on every visit or refresh; nothing is saved). */
-  | { name: 'dictation'; level: Level; run: number };
+  | { name: 'dictation'; level: Level; run: number }
+  /** Stage F3a: a "Sıra sende" chat (starts again on a refresh; nothing is saved). */
+  | { name: 'chat'; chatId: string };
 
 const withLevel = (path: string, level?: Level) => (level ? `${path}/${level}` : path);
 
@@ -69,6 +72,7 @@ export function hashOf(view: View): string {
     case 'games': return '#/oyunlar';
     case 'sentences': return `#/cumle-kur/${view.level}`;
     case 'dictation': return `#/dinle-yaz/${view.level}`;
+    case 'chat': return `#/sohbet/${view.chatId}`;
     case 'match': return `#/${view.mode === 'memory' ? 'hafiza' : 'eslestir'}/${view.source === 'deck' ? 'deste' : view.source}`;
     case 'listening': return withLevel('#/dinleme', view.level);
     case 'track': return `#/dinle/${view.trackId}`;
@@ -101,6 +105,7 @@ export function viewOf(hash: string, now = 0): View {
     case 'kelimeler':
     case 'tekrar': return parts.length === 1 ? { name: 'words' } : { name: 'not-found' }; // a review starts from the deck
     case 'oyunlar': return parts.length === 1 ? { name: 'games' } : { name: 'not-found' };
+    case 'sohbet': return one && chatById(a) ? { name: 'chat', chatId: a } : { name: 'not-found' };
     case 'dinle-yaz': return one && isLevel(a) ? { name: 'dictation', level: a, run: now } : { name: 'not-found' };
     case 'cumle-kur': return one && isLevel(a) ? { name: 'sentences', level: a, run: now } : { name: 'not-found' };
     case 'eslestir':

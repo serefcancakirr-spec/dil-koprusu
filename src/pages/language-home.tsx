@@ -132,7 +132,7 @@ export function LanguageHome({ language, progress, onTest, onPick, onStartA1, on
                     : section.id === 'speaking'
                       ? `Gölge konuşma · ${SPEAKING[language.id].length} görev${speakingDone ? ` · ${speakingDone} bitti` : ''}`
                     : section.id === 'games'
-                      ? '3 oyun · süre yok, puan yok'
+                      ? '4 oyun · süre yok, puan yok'
                     : deckCount
                       ? `${deckCount} kelime · bugün ${dueCount} tekrar sırada`
                       : 'Hikâye ve dinlemelerden kelime ekle'}

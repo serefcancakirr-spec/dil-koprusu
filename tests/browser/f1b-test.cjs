@@ -55,7 +55,7 @@ async function solve(page) {
 
   await check('the Oyunlar page shows "Cümle kur" on the learner’s level; Oyna opens #/cumle-kur/B1 with a Turkish sentence', async () => {
     const { context, page } = await open(browser, '#/');
-    assert((await tid(page, 'games-tile-note').innerText()) === '3 oyun · süre yok, puan yok', 'tile');
+    assert((await tid(page, 'games-tile-note').innerText()) === '4 oyun · süre yok, puan yok', 'tile');
     await tid(page, 'section-games').click();
     assert(await tid(page, 'button-sentence-level-B1').getAttribute('aria-pressed') === 'true', 'learner level');
     await tid(page, 'button-sentence-level-A2').click();

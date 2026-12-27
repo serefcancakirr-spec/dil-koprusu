@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 217/217; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, e8b-test 5/5, e6b-test 6/6, f1a-test 8/8, f1b-test 7/7, f2-test 8/8, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 221/221; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, e8b-test 5/5, e6b-test 6/6, f1a-test 8/8, f1b-test 7/7, f2-test 8/8, f3a-test 6/6, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -410,5 +410,16 @@ Reply in the language the teacher writes in (usually Turkish).
   First visit: when the offline helper takes over in the middle of loading, the browser can drop the recording; the page then
   says "Ses açılamadı…" and "Bir daha dinle" loads it again (`el.load()`). `tests/browser/pages-server.cjs` now answers byte
   ranges like GitHub Pages. Built and tested on branch `f2-dinle-yaz`, backup tag `backup/before-stage-f2` (local only); merged (PR #34), deployed. Tested on the tablet and approved by the teacher.
+- F3a "Sıra sende" (fourth game, a speaking chat; samples approved; teacher chose 1A = on the Oyunlar page + a link box on the
+  Konuşma page (`speaking-chat-link`), 2A = 4 chats a level, 3A = question text hidden until "Yazılı göster", 4A = F3a A1–B1 now,
+  F3b B2–C1 later). `src/speaking/en-chats-a1-b1.ts` (12 original chats × 5 turns: question, Turkish hint, 2–3 helper phrases,
+  sample answer, Menti's Turkish check question), `chats.ts` (pure: `chatsOf`, `chatLines`, `chatSentences`, `lineRange`).
+  One Kokoro recording per chat and speed (question 1, sample 1, question 2, …; asker and answer voices differ), timings in
+  `src/speaking/chat-timings.ts` (`scripts/chat-audio/export.ts`, README). `src/pages/chat-game.tsx` + `src/audio/use-range-player.ts`:
+  "Soruyu dinle" plays only that question; "Cevabımı kaydet" (max 15 s, `useRecorder`, in memory only, never uploaded or
+  saved, no speech recognition = no check of the learner's voice, no score); "Mikrofonsuz: sesli söyledim, devam"; then the
+  sample answer and Menti's check; end = the whole chat, "Baştan dinle", next chat. Route `#/sohbet/<chat id>`; the level is
+  kept in memory (`GameChoice.chatLevel`). No new storage key. Approved samples (A1 "Yeni sınıf arkadaşı", B1 "Hafta sonu planı")
+  word for word (`f3a-chats` test). Built and tested on branch `f3a-sira-sende`, backup tag `backup/before-stage-f3a` (local only).
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
