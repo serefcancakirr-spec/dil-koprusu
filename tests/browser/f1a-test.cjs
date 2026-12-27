@@ -38,7 +38,7 @@ async function partner(page, i) {
 
   await check('home shows the "Oyunlar" tile; the page opens on the learner’s level, two columns first; Destem waits for 6 words', async () => {
     const { context, page } = await open(browser, '#/');
-    assert((await tid(page, 'games-tile-note').innerText()) === 'Kelime eşleştirme · süre yok', await tid(page, 'games-tile-note').innerText());
+    assert((await tid(page, 'games-tile-note').innerText()) === 'Kelime eşleştirme, cümle kur · süre yok', await tid(page, 'games-tile-note').innerText());
     await tid(page, 'section-games').click();
     await tid(page, 'games-page').waitFor();
     assert(page.url().endsWith('#/oyunlar'), page.url());
@@ -46,7 +46,7 @@ async function partner(page, i) {
     assert(await tid(page, 'button-source-A2').getAttribute('aria-pressed') === 'true', 'learner level');
     assert(await tid(page, 'button-source-deck').isDisabled(), 'deck closed');
     assert((await tid(page, 'game-source-note').innerText()).includes('en az 6 farklı kelime'), 'deck note');
-    assert(await tid(page, 'game-sentence-soon').isVisible(), 'Cümle kur coming');
+    assert(await tid(page, 'game-sentence').isVisible(), 'Cümle kur card (F1b)');
     await context.close();
   });
 

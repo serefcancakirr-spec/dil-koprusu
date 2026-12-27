@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 207/207; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, e8b-test 5/5, e6b-test 6/6, f1a-test 8/8, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 212/212; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, e8b-test 5/5, e6b-test 6/6, f1a-test 8/8, f1b-test 7/7, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -388,6 +388,14 @@ Reply in the language the teacher writes in (usually Turkish).
   drops notes in brackets), 6 words with 6 different meanings, seeded shuffle. A wrong pick only shakes (`game-shake`, none with
   reduced motion) and Menti says "Olmadı, bir daha dene."; no score, time, XP or hearts. The end lists the words with
   "Desteme ekle" / "Hepsini desteme ekle" (the deck's own key, only on a tap). No new storage key. Built and tested on branch
-  `f1a-kelime-eslestirme`, backup tag `backup/before-stage-f1a` (local only). Then F1b Cümle kur (grammar examples).
+  `f1a-kelime-eslestirme`, backup tag `backup/before-stage-f1a` (local only); merged (PR #32), deployed.
+  Tested on the tablet and approved by the teacher. 
+  F1b "Cümle kur" (card on the Oyunlar page, level A1–C1, default the learner's level) → `#/cumle-kur/<level>` (`SentenceGame`):
+  `src/games/sentence-model.ts` (pure, tested): sentences = the grammar topics' examples of the level without "—" dialogues,
+  3 to 8–12 words (63–73 a level), a round = 5 sentences from 5 different topics; words mixed, never in their own order; the end
+  mark stays fixed. Tap a word to place it, tap a placed word to take it back; "Kontrol et" marks right places green, wrong ones
+  orange (Menti: "Neredeyse oldu! N kelime yerinde…"); "Tekrar dene" keeps the right start; "İlk kelimeyi göster" (fixed words),
+  "Cevabı göster"; the end lists the sentences with Turkish and topic. Only the example's word order counts (said on the page).
+  No score, nothing saved, no new storage key. Built and tested on branch `f1b-cumle-kur`, backup tag `backup/before-stage-f1b` (local only).
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.

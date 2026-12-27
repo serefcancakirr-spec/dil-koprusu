@@ -37,7 +37,9 @@ export type View =
   | { name: 'review'; start: string[] }
   | { name: 'games' }
   /** Stage F1a: a word-matching round (a new round on every visit or refresh; nothing is saved). */
-  | { name: 'match'; mode: MatchMode; source: MatchSource; run: number };
+  | { name: 'match'; mode: MatchMode; source: MatchSource; run: number }
+  /** Stage F1b: a "Cümle kur" round (new on every visit or refresh; nothing is saved). */
+  | { name: 'sentences'; level: Level; run: number };
 
 const withLevel = (path: string, level?: Level) => (level ? `${path}/${level}` : path);
 
@@ -63,6 +65,7 @@ export function hashOf(view: View): string {
     case 'words': return '#/kelimeler';
     case 'review': return '#/tekrar';
     case 'games': return '#/oyunlar';
+    case 'sentences': return `#/cumle-kur/${view.level}`;
     case 'match': return `#/${view.mode === 'memory' ? 'hafiza' : 'eslestir'}/${view.source === 'deck' ? 'deste' : view.source}`;
     case 'listening': return withLevel('#/dinleme', view.level);
     case 'track': return `#/dinle/${view.trackId}`;
@@ -95,6 +98,7 @@ export function viewOf(hash: string, now = 0): View {
     case 'kelimeler':
     case 'tekrar': return parts.length === 1 ? { name: 'words' } : { name: 'not-found' }; // a review starts from the deck
     case 'oyunlar': return parts.length === 1 ? { name: 'games' } : { name: 'not-found' };
+    case 'cumle-kur': return one && isLevel(a) ? { name: 'sentences', level: a, run: now } : { name: 'not-found' };
     case 'eslestir':
     case 'hafiza': {
       const source: MatchSource | undefined = a === 'deste' ? 'deck' : isLevel(a) ? a : undefined;

@@ -42,7 +42,8 @@ import { useListening } from './listening/use-listening';
 import { ShadowView, SpeakingDone, SpeakingList, TaskView } from './pages/speaking-pages';
 import { SPEAKING, defaultSpeakingLevel, taskById, tasksOf } from './speaking/speaking';
 import { useSpeaking } from './speaking/use-speaking';
-import { GamesPage, MatchGame, type GameChoice } from './pages/games-pages';
+import { GamesPage, MatchGame, SentenceGame, type GameChoice } from './pages/games-pages';
+import { pickSentences, sentencePool } from './games/sentence-model';
 import { LEVELS } from './languages';
 import { deckPlayable, levelWords, matchWord, pickRound, type MatchWord } from './games/match-model';
 
@@ -162,7 +163,13 @@ export default function App() {
   const inDeckWord = (word: string) => deck.some((c) => headword(c.key, c.gloss) === word);
   const deckWords: MatchWord[] = deck.map((c) => matchWord(c.id, c.key, c.gloss));
   const gameLevels = language ? LEVELS.filter((l) => levelWords(language.id, l).length >= 6) : [];
-  const choice: GameChoice = gameChoice ?? { mode: 'columns', source: progress && gameLevels.includes(progress.level) ? progress.level : gameLevels[0] ?? 'A1' };
+  const sentenceLevels = language ? LEVELS.filter((l) => sentencePool(language.id, l).length >= 5) : [];
+  const learnerLevel = progress?.level;
+  const choice: GameChoice = gameChoice ?? {
+    mode: 'columns',
+    source: learnerLevel && gameLevels.includes(learnerLevel) ? learnerLevel : gameLevels[0] ?? 'A1',
+    sentenceLevel: learnerLevel && sentenceLevels.includes(learnerLevel) ? learnerLevel : sentenceLevels[0] ?? 'A1',
+  };
 
   const choose = (id: LanguageId) => {
     save(chooseLanguage(profile, id));
@@ -533,6 +540,8 @@ export default function App() {
             deckCount={deck.length}
             deckReady={deckPlayable(deckWords)}
             levels={gameLevels}
+            sentenceLevels={sentenceLevels}
+            onPlaySentences={() => setView({ name: 'sentences', level: choice.sentenceLevel, run: Date.now() })}
             onPlay={() => setView({ name: 'match', mode: choice.mode, source: choice.source === 'deck' && !deckPlayable(deckWords) ? gameLevels[0] : choice.source, run: Date.now() })}
             onBack={() => setView({ name: 'language' })}
           />
@@ -563,6 +572,17 @@ export default function App() {
             />
           );
         })()}
+        {language && view.name === 'sentences' && (
+          <SentenceGame
+            key={view.run}
+            language={language}
+            level={view.level}
+            round={pickSentences(sentencePool(language.id, view.level), view.run)}
+            seed={view.run}
+            onAgain={() => setView({ name: 'sentences', level: view.level, run: Date.now() }, true)}
+            onBack={() => setView({ name: 'games' })}
+          />
+        )}
         {language && view.name === 'words' && (
           <WordsPage
             language={language}
