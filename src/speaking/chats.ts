@@ -4,9 +4,10 @@ import { LEVELS, type LanguageId, type Level } from '../languages.ts';
 import { lineSentences } from '../listening/listening-types.ts';
 import type { Chat } from './chat-types.ts';
 import { EN_CHATS_A1_B1 } from './en-chats-a1-b1.ts';
+import { EN_CHATS_B2_C1 } from './en-chats-b2-c1.ts';
 
 export const CHATS: Record<LanguageId, Chat[]> = {
-  en: [...EN_CHATS_A1_B1],
+  en: [...EN_CHATS_A1_B1, ...EN_CHATS_B2_C1],
   de: [],
 };
 

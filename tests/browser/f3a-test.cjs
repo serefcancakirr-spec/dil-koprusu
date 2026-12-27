@@ -39,8 +39,7 @@ const timeOf = (page) => page.evaluate(() => document.querySelector('[data-testi
     const { context, page } = await open(browser, '#/oyunlar');
     await tid(page, 'game-chat').waitFor();
     assert(await tid(page, 'button-chat-level-A2').getAttribute('aria-pressed') === 'true', 'learner level');
-    for (const l of ['A1', 'A2', 'B1']) assert(await tid(page, `button-chat-level-${l}`).count() === 1, l);
-    assert(await tid(page, 'button-chat-level-B2').count() === 0, 'B2 later');
+    for (const l of ['A1', 'A2', 'B1', 'B2', 'C1']) assert(await tid(page, `button-chat-level-${l}`).count() === 1, l);
     assert(await page.locator('[data-testid="chat-list"] li').count() === 4, 'four');
     await tid(page, 'button-chat-level-A1').click();
     assert((await tid(page, 'chat-list').innerText()).includes('Yeni sınıf arkadaşı'), 'A1 list');
@@ -49,6 +48,7 @@ const timeOf = (page) => page.evaluate(() => document.querySelector('[data-testi
     assert(page.url().endsWith('#/sohbet/en-a1-chat-1'), page.url());
     assert((await tid(page, 'chat-counter').innerText()) === 'A1 · Yeni sınıf arkadaşı · Soru 1 / 5', 'counter');
     assert(await tid(page, 'chat-question-text').count() === 0, 'hidden first');
+    assert((await page.getByText('En çok 15 saniye').count()) === 1, '15 s up to B1');
     await tid(page, 'button-chat-show-text').click();
     assert((await tid(page, 'chat-question-text').innerText()) === 'Hi! I’m Lily. I’m new here. What’s your name?', 'text');
     assert((await tid(page, 'chat-hint').innerText()).includes('Ne diyebilirsin?'), 'hint');

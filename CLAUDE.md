@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 221/221; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, e8b-test 5/5, e6b-test 6/6, f1a-test 8/8, f1b-test 7/7, f2-test 8/8, f3a-test 6/6, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 222/222; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, e8b-test 5/5, e6b-test 6/6, f1a-test 8/8, f1b-test 7/7, f2-test 8/8, f3a-test 6/6, f3b-test 3/3, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -420,6 +420,11 @@ Reply in the language the teacher writes in (usually Turkish).
   saved, no speech recognition = no check of the learner's voice, no score); "Mikrofonsuz: sesli söyledim, devam"; then the
   sample answer and Menti's check; end = the whole chat, "Baştan dinle", next chat. Route `#/sohbet/<chat id>`; the level is
   kept in memory (`GameChoice.chatLevel`). No new storage key. Approved samples (A1 "Yeni sınıf arkadaşı", B1 "Hafta sonu planı")
-  word for word (`f3a-chats` test). Built and tested on branch `f3a-sira-sende`, backup tag `backup/before-stage-f3a` (local only).
+  word for word (`f3a-chats` test). Built and tested on branch `f3a-sira-sende`, backup tag `backup/before-stage-f3a` (local only); merged (PR #35), deployed. Tested on the tablet and approved by the teacher.
+- F3b "Sıra sende" B2–C1 (samples approved; teacher chose 2A = answers up to 25 seconds at B2–C1 (`answerSeconds`; 15 up to B1),
+  3A = topics). `src/speaking/en-chats-b2-c1.ts`: 8 original chats (B2: Okul gazetesi röportajı, Takım projesinde anlaşmazlık,
+  Bir filmi eleştir, Yarı zamanlı iş görüşmesi; C1: Yaz okulu mülakatı, Münazara: yapay zekâ ve ödev, Gönüllü proje sunumu,
+  Gelecek planları); approved samples (B2 and C1 chat 1) word for word. 20 chats in all, 40 recordings. Built and tested on
+  branch `f3b-sira-sende`, backup tag `backup/before-stage-f3b` (local only).
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.

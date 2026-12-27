@@ -34,5 +34,7 @@ export interface Chat {
 }
 
 export const CHAT_TURNS = 5;
-/** The longest answer recording. */
-export const ANSWER_SECONDS = 15;
+/** The longest answer recording: 15 seconds up to B1, 25 at B2–C1 (Stage F3b, teacher chose 2A: longer answers). */
+export function answerSeconds(level: Level): number {
+  return level === 'B2' || level === 'C1' ? 25 : 15;
+}
