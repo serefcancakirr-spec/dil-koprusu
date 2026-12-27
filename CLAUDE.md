@@ -396,6 +396,6 @@ Reply in the language the teacher writes in (usually Turkish).
   mark stays fixed. Tap a word to place it, tap a placed word to take it back; "Kontrol et" marks right places green, wrong ones
   orange (Menti: "Neredeyse oldu! N kelime yerinde…"); "Tekrar dene" keeps the right start; "İlk kelimeyi göster" (fixed words),
   "Cevabı göster"; the end lists the sentences with Turkish and topic. Only the example's word order counts (said on the page).
-  No score, nothing saved, no new storage key. Built and tested on branch `f1b-cumle-kur`, backup tag `backup/before-stage-f1b` (local only).
+  No score, nothing saved, no new storage key. Built and tested on branch `f1b-cumle-kur`, backup tag `backup/before-stage-f1b` (local only); merged (PR #33), deployed.
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
