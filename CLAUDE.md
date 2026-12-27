@@ -369,7 +369,7 @@ Reply in the language the teacher writes in (usually Turkish).
   `backup/before-stage-e8a` (local only); merged (PR #28), deployed. Tested on the tablet and approved by the teacher.
   E8b: `src/listening/en-questions-more-b2-c1.ts` (3 new per B2–C1 track: main idea or detail, a phrase in context, the speaker's
   purpose or attitude), joined the same way; now every English track has 6 questions (150 new). Built and tested on branch
-  `e8b-dinleme-sorulari`, backup tag `backup/before-stage-e8b` (local only); merged (PR #29), deployed.
+  `e8b-dinleme-sorulari`, backup tag `backup/before-stage-e8b` (local only); merged (PR #29), deployed. Tested on the tablet and approved by the teacher.
 - E6b + E7b (teacher: "Uygun, E6b'ye başla, E7b B2–C1 ile birlikte onaylandı"; samples B2 Present Perfect Continuous and C1 inversion
   approved): `src/grammar/en-explain-b2-c1.ts` (4 new examples + English explanation per B2–C1 topic; English tables have no Turkish terms),
   joined in `grammar.ts` `EXTRA`; now all 50 English topics have 8 examples and the "Türkçe | English" switch. E7b: the Turkish "Ne zaman?"
@@ -378,7 +378,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - E7c (teacher: "Uygun, E7c'ye başla"; samples to be, Past Simple, B1 Present Perfect approved): the Turkish "Ne zaman?" (`when`) of the
   30 A1–B1 topics rewritten in the same plain style in `en-a1.ts` / `en-a2.ts` / `en-b1.ts` (keywords, bold words, tables, warnings,
   examples and exercises unchanged), so all 50 topics now use it. `e7c-grammar-wording` checks the samples, banned textbook phrases on
-  all 50 and the kept keywords. Built and tested on branch `e7c-sade-anlatim`, backup tag `backup/before-stage-e7c` (local only); merged (PR #31), deployed.
+  all 50 and the kept keywords. Built and tested on branch `e7c-sade-anlatim`, backup tag `backup/before-stage-e7c` (local only); merged (PR #31), deployed. Tested on the tablet and approved by the teacher.
 - F1 games (a learner: "sınav gibi boğucu, oyun ekleyelim"; samples approved; teacher chose both ways to play, nothing saved,
   two parts: F1a Kelime eşleştirme, F1b Cümle kur). F1a: section "Oyunlar" (🎲, `SECTIONS` id `games`, stage F1) → `#/oyunlar`
   (`GamesPage` in `src/pages/games-pages.tsx`): way to play (İki sütun = open columns, Hafıza kartları = 12 closed cards) and words
