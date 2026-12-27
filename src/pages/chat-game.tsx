@@ -9,7 +9,7 @@ import { BackLink } from './grammar-pages';
 import { Bubble } from './games-pages';
 import { useRecorder } from '../speaking/use-recorder';
 import { useRangePlayer } from '../audio/use-range-player';
-import { ANSWER_SECONDS, type Chat } from '../speaking/chat-types';
+import { answerSeconds, type Chat } from '../speaking/chat-types';
 import { lineRange } from '../speaking/chats';
 import { TIMINGS } from '../speaking/chat-timings';
 import { audioPath, type Speed } from '../listening/listening-types';
@@ -32,7 +32,8 @@ export function ChatGame({ language, chat, next, onNext, onBack }: {
   const [sample, setSample] = useState(false);
   const [speed, setSpeed] = useState<Speed>(defaultSpeed(chat.level));
   const player = useRangePlayer();
-  const recorder = useRecorder(ANSWER_SECONDS);
+  const maxSeconds = answerSeconds(chat.level);
+  const recorder = useRecorder(maxSeconds);
   const mine = useRangePlayer();
   const timings = TIMINGS[chat.id]?.[speed] ?? [];
   const turn = chat.turns[at];
@@ -177,7 +178,7 @@ export function ChatGame({ language, chat, next, onNext, onBack }: {
           <>
             {recorder.status === 'recording' ? (
               <button type="button" className="mt-4 flex min-h-[60px] w-full items-center justify-center gap-2 rounded-[14px] bg-[#8f1d16] text-lg font-bold text-white" onClick={recorder.stop} data-testid="button-chat-stop">
-                <span aria-hidden="true">■</span>Durdur · {seconds(recorder.elapsed)} / {seconds(ANSWER_SECONDS)}
+                <span aria-hidden="true">■</span>Durdur · {seconds(recorder.elapsed)} / {seconds(maxSeconds)}
               </button>
             ) : !noMic && (
               <button type="button" className="mt-4 flex min-h-[60px] w-full items-center justify-center gap-2 rounded-[14px] bg-[#b3261e] text-lg font-bold text-white hover:bg-[#8f1d16] disabled:opacity-60"
@@ -189,7 +190,7 @@ export function ChatGame({ language, chat, next, onNext, onBack }: {
               <p className="mt-3 text-[15px]" data-testid="chat-no-mic">Mikrofon açılamadı. Sorun değil: cevabını sesli söyle, sonra devam et.</p>
             )}
             <p className="mt-2 text-center text-sm text-[var(--muted)]">
-              {noMic ? null : `En çok ${ANSWER_SECONDS} saniye · `}
+              {noMic ? null : `En çok ${maxSeconds} saniye · `}
               <button type="button" className="min-h-11 font-bold text-[var(--main)] underline" onClick={() => setSaidAloud(true)} data-testid="button-chat-said">
                 {noMic ? 'Sesli söyledim, devam' : 'Mikrofonsuz: sesli söyledim, devam'}
               </button>
