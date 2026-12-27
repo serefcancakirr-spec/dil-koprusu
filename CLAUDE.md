@@ -409,6 +409,6 @@ Reply in the language the teacher writes in (usually Turkish).
   (deck key, only on a tap). The end lists the sentences. No score, nothing saved, no new storage key.
   First visit: when the offline helper takes over in the middle of loading, the browser can drop the recording; the page then
   says "Ses açılamadı…" and "Bir daha dinle" loads it again (`el.load()`). `tests/browser/pages-server.cjs` now answers byte
-  ranges like GitHub Pages. Built and tested on branch `f2-dinle-yaz`, backup tag `backup/before-stage-f2` (local only); merged (PR #34), deployed.
+  ranges like GitHub Pages. Built and tested on branch `f2-dinle-yaz`, backup tag `backup/before-stage-f2` (local only); merged (PR #34), deployed. Tested on the tablet and approved by the teacher.
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
