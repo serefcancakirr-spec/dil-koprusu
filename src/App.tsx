@@ -44,6 +44,8 @@ import { SPEAKING, defaultSpeakingLevel, taskById, tasksOf } from './speaking/sp
 import { useSpeaking } from './speaking/use-speaking';
 import { GamesPage, MatchGame, SentenceGame, type GameChoice } from './pages/games-pages';
 import { pickSentences, sentencePool } from './games/sentence-model';
+import { dictationPool, pickDictation } from './games/dictation-model';
+import { DictationGame } from './pages/dictation-game';
 import { LEVELS } from './languages';
 import { deckPlayable, levelWords, matchWord, pickRound, type MatchWord } from './games/match-model';
 
@@ -164,11 +166,13 @@ export default function App() {
   const deckWords: MatchWord[] = deck.map((c) => matchWord(c.id, c.key, c.gloss));
   const gameLevels = language ? LEVELS.filter((l) => levelWords(language.id, l).length >= 6) : [];
   const sentenceLevels = language ? LEVELS.filter((l) => sentencePool(language.id, l).length >= 5) : [];
+  const dictationLevels = language ? LEVELS.filter((l) => dictationPool(language.id, l).length >= 5) : [];
   const learnerLevel = progress?.level;
   const choice: GameChoice = gameChoice ?? {
     mode: 'columns',
     source: learnerLevel && gameLevels.includes(learnerLevel) ? learnerLevel : gameLevels[0] ?? 'A1',
     sentenceLevel: learnerLevel && sentenceLevels.includes(learnerLevel) ? learnerLevel : sentenceLevels[0] ?? 'A1',
+    dictationLevel: learnerLevel && dictationLevels.includes(learnerLevel) ? learnerLevel : dictationLevels[0] ?? 'A1',
   };
 
   const choose = (id: LanguageId) => {
@@ -542,6 +546,8 @@ export default function App() {
             levels={gameLevels}
             sentenceLevels={sentenceLevels}
             onPlaySentences={() => setView({ name: 'sentences', level: choice.sentenceLevel, run: Date.now() })}
+            dictationLevels={dictationLevels}
+            onPlayDictation={() => setView({ name: 'dictation', level: choice.dictationLevel, run: Date.now() })}
             onPlay={() => setView({ name: 'match', mode: choice.mode, source: choice.source === 'deck' && !deckPlayable(deckWords) ? gameLevels[0] : choice.source, run: Date.now() })}
             onBack={() => setView({ name: 'language' })}
           />
@@ -572,6 +578,18 @@ export default function App() {
             />
           );
         })()}
+        {language && view.name === 'dictation' && (
+          <DictationGame
+            key={view.run}
+            language={language}
+            level={view.level}
+            round={pickDictation(dictationPool(language.id, view.level), view.run)}
+            inDeck={(x) => Boolean(x.cardId && deck.some((c) => c.id === x.cardId))}
+            onAdd={(x) => { if (x.cardId) words.add(x.cardId, today); }}
+            onAgain={() => setView({ name: 'dictation', level: view.level, run: Date.now() }, true)}
+            onBack={() => setView({ name: 'games' })}
+          />
+        )}
         {language && view.name === 'sentences' && (
           <SentenceGame
             key={view.run}
