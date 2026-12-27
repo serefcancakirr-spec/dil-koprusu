@@ -420,6 +420,6 @@ Reply in the language the teacher writes in (usually Turkish).
   saved, no speech recognition = no check of the learner's voice, no score); "Mikrofonsuz: sesli söyledim, devam"; then the
   sample answer and Menti's check; end = the whole chat, "Baştan dinle", next chat. Route `#/sohbet/<chat id>`; the level is
   kept in memory (`GameChoice.chatLevel`). No new storage key. Approved samples (A1 "Yeni sınıf arkadaşı", B1 "Hafta sonu planı")
-  word for word (`f3a-chats` test). Built and tested on branch `f3a-sira-sende`, backup tag `backup/before-stage-f3a` (local only); merged (PR #35), deployed.
+  word for word (`f3a-chats` test). Built and tested on branch `f3a-sira-sende`, backup tag `backup/before-stage-f3a` (local only); merged (PR #35), deployed. Tested on the tablet and approved by the teacher.
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
