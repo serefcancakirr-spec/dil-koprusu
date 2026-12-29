@@ -438,6 +438,6 @@ Reply in the language the teacher writes in (usually Turkish).
   upload key's SHA-256 (B1:12:…:5B:3F); add the Play App Signing SHA-256 from Play Console after the first upload (then the
   address bar disappears). The offline helper skips `.well-known` (`pwa/vite-plugin.ts`). The web manifest still says
   "reklamsız": change it (and About) if ads are ever added (teacher mentioned ads later: separate stage, plan first).
-  Built and tested on branch `g2-android`, backup tag `backup/before-stage-g2` (local only).
+  Built and tested on branch `g2-android`, backup tag `backup/before-stage-g2` (local only); merged (PR #37), deployed. The teacher keeps the upload key and password (Google Drive); the session copies were deleted.
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
