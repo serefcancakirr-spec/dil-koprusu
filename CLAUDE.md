@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 226/226; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, e8b-test 5/5, e6b-test 6/6, f1a-test 8/8, f1b-test 7/7, f2-test 8/8, f3a-test 6/6, f3b-test 3/3, g2-test 2/2, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 229/229; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, e8b-test 5/5, e6b-test 6/6, f1a-test 8/8, f1b-test 7/7, f2-test 8/8, f3a-test 6/6, f3b-test 3/3, g2-test 2/2, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -439,5 +439,11 @@ Reply in the language the teacher writes in (usually Turkish).
   address bar disappears). The offline helper skips `.well-known` (`pwa/vite-plugin.ts`). The web manifest still says
   "reklamsız": change it (and About) if ads are ever added (teacher mentioned ads later: separate stage, plan first).
   Built and tested on branch `g2-android`, backup tag `backup/before-stage-g2` (local only); merged (PR #37), deployed. The teacher keeps the upload key and password (Google Drive); the session copies were deleted.
+- G3 Google Play store listing (samples approved; teacher chose the name "Dil Köprüsü: İngilizce Öğren" and 6 phone screenshots):
+  `store/tr-TR/` = name, short and full description (no "reklamsız": ads may come later), icon 512, feature graphic 1024×500
+  (icon, title, Menti), 6 screenshots 1080×1920 (real screens at level A2 in a titled frame: home, grammar, reading with a word,
+  listening, games, Sıra sende), `store/README.md`. `tests/model/g3-store.test.ts` checks Play's limits, sizes and that every
+  number in the description matches the content (update the text when content grows). Not part of the site.
+  Built and tested on branch `g3-magaza`, backup tag `backup/before-stage-g3` (local only).
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
