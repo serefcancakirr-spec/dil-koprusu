@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "tr.com.dilkoprusu.app",
+      "sha256_cert_fingerprints": [
+        "B1:12:D0:28:8C:87:D8:BF:22:64:78:39:78:54:CF:0B:AF:F2:D0:1B:74:C9:4E:40:87:66:68:CB:06:9C:5B:3F"
+      ]
+    }
+  }
+]
