@@ -1,0 +1,9 @@
+# Build outputs and the local SDK path; the signing key (*.jks / *.keystore) never goes into the repository.
+build/
+app/build/
+.gradle/
+local.properties
+*.jks
+*.keystore
+*.aab
+*.apk

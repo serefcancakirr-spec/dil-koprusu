@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 222/222; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, e8b-test 5/5, e6b-test 6/6, f1a-test 8/8, f1b-test 7/7, f2-test 8/8, f3a-test 6/6, f3b-test 3/3, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 226/226; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, e8b-test 5/5, e6b-test 6/6, f1a-test 8/8, f1b-test 7/7, f2-test 8/8, f3a-test 6/6, f3b-test 3/3, g2-test 2/2, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -426,5 +426,18 @@ Reply in the language the teacher writes in (usually Turkish).
   Bir filmi eleştir, Yarı zamanlı iş görüşmesi; C1: Yaz okulu mülakatı, Münazara: yapay zekâ ve ödev, Gönüllü proje sunumu,
   Gelecek planları); approved samples (B2 and C1 chat 1) word for word. 20 chats in all, 40 recordings. Built and tested on
   branch `f3b-sira-sende`, backup tag `backup/before-stage-f3b` (local only); merged (PR #36), deployed. Tested on the tablet and approved by the teacher.
+- G2 Google Play package (teacher: Play Console personal account (already made for another app; same account is fine), target
+  age 13+, package name `tr.com.dilkoprusu.app` (permanent), Claude builds the package). `android/`: Trusted Web Activity project
+  made with Bubblewrap (`@bubblewrap/core` 1.28; `twa-manifest.json`; jcenter → mavenCentral), opens https://dil-koprusu.com.tr/,
+  targetSdk 36, minSdk 24, no Android permissions (the microphone is asked by Chrome as on the site), fallback Custom Tabs.
+  The site's content reaches the app by itself; a new package is needed only for app changes (raise `appVersionCode`).
+  Build: Android SDK (build-tools 35.0.0, platform 36; from dl.google.com, allowed in the environment), `local.properties`
+  with `sdk.dir`, `./gradlew bundleRelease`, then `jarsigner -sigalg SHA256withRSA -digestalg SHA-256 <aab> upload`.
+  Upload key (PKCS12, alias `upload`, 10,000 days) and its password are kept by the teacher (Google Drive), NEVER in the
+  repository (`android/.gitignore`); Play App Signing re-signs the app. `public/.well-known/assetlinks.json` lists the
+  upload key's SHA-256 (B1:12:…:5B:3F); add the Play App Signing SHA-256 from Play Console after the first upload (then the
+  address bar disappears). The offline helper skips `.well-known` (`pwa/vite-plugin.ts`). The web manifest still says
+  "reklamsız": change it (and About) if ads are ever added (teacher mentioned ads later: separate stage, plan first).
+  Built and tested on branch `g2-android`, backup tag `backup/before-stage-g2` (local only).
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
