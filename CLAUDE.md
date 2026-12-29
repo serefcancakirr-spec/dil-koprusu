@@ -444,6 +444,6 @@ Reply in the language the teacher writes in (usually Turkish).
   (icon, title, Menti), 6 screenshots 1080×1920 (real screens at level A2 in a titled frame: home, grammar, reading with a word,
   listening, games, Sıra sende), `store/README.md`. `tests/model/g3-store.test.ts` checks Play's limits, sizes and that every
   number in the description matches the content (update the text when content grows). Not part of the site.
-  Built and tested on branch `g3-magaza`, backup tag `backup/before-stage-g3` (local only).
+  Built and tested on branch `g3-magaza`, backup tag `backup/before-stage-g3` (local only); merged (PR #38).
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
