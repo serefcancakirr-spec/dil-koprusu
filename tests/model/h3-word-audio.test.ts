@@ -8,7 +8,7 @@ import { LEVELS } from '../../src/languages.ts';
 import { wordAudioPath, wordSlug } from '../../src/audio/word-audio.ts';
 import { levelAudio, levelAudioText } from '../../src/audio/level-audio-model.ts';
 import { AUDIO_SIZES } from '../../src/audio/audio-sizes.ts';
-import { PHONEME_FIXES, englishHeadwords } from '../../scripts/word-audio/words.ts';
+import { PHONEME_FIXES, VOICE_FIXES, englishHeadwords } from '../../scripts/word-audio/words.ts';
 
 const DIR = 'public/audio/en/words';
 
@@ -34,6 +34,7 @@ test('every English headword has one recording and there is no extra file', () =
 
 test('pronunciation fixes: only "tear" (yırtmak) and "close" (kapanmak), and they are verbs in the texts', () => {
   assert.deepEqual(Object.keys(PHONEME_FIXES).sort(), ['close', 'tear']);
+  assert.deepEqual(VOICE_FIXES, { ache: { voice: 'af_heart', lang: 'en-us' } }); // teacher's choice 7 for "ache"
   const src = readFileSync('scripts/word-audio/generate.py', 'utf8');
   assert.ok(src.includes("VOICE, SPEED, LANG = 'bf_emma', 0.9, 'en-gb'") && src.includes('is_phonemes=True'), 'voice and fixes used');
 });

@@ -193,6 +193,7 @@ Reply in the language the teacher writes in (usually Turkish).
   about 5 MB, 40 kbit mono), made once offline with Kokoro (voice bf_emma, speed 0.9, en-gb): `scripts/word-audio/` (README in
   generate.py). `wordSlug` / `wordAudioPath` in `src/audio/word-audio.ts`. Homographs: "tear" (verb, yırtmak) and "close" (verb,
   kapanmak) are read from phonemes (`PHONEME_FIXES`), the other six (refuse, contract, lead, subject, live, record) were right as they are.
+  "ache" sounded like "like" in every British try; the teacher chose the American female voice af_heart for it (`VOICE_FIXES`).
   After a content change: `node scripts/word-audio/words.ts > words.json`, generate.py (keeps existing files), `node scripts/audio-sizes.ts`.
 - `WordAudioButton` (🔊, `aria-label` "<word> kelimesini dinle") in the word panel of stories and listening texts (`button-word-audio`),
   on the review card (`button-review-audio`) and in the deck list (`button-deck-audio-<card id>`); shown only when the file exists

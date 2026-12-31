@@ -18,10 +18,11 @@ def main():
         target = os.path.join(out, item['file'])
         if os.path.exists(target):
             continue
+        voice, lang = item.get('voice', VOICE), item.get('lang', LANG)  # VOICE_FIXES in words.ts
         if item['phonemes']:
-            audio, rate = kokoro.create(item['phonemes'], voice=VOICE, speed=SPEED, lang=LANG, is_phonemes=True)
+            audio, rate = kokoro.create(item['phonemes'], voice=voice, speed=SPEED, lang=lang, is_phonemes=True)
         else:
-            audio, rate = kokoro.create(item['word'], voice=VOICE, speed=SPEED, lang=LANG)
+            audio, rate = kokoro.create(item['word'], voice=voice, speed=SPEED, lang=lang)
         with tempfile.NamedTemporaryFile(suffix='.wav') as wav:
             sf.write(wav.name, audio, rate)
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav.name, '-ac', '1', '-b:a', '40k', target], check=True)

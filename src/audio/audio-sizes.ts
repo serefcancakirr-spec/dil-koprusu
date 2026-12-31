@@ -207,7 +207,7 @@ export const AUDIO_SIZES: Record<string, number> = {
   'audio/en/words/accompany.mp3': 4917,
   'audio/en/words/accuracy.mp3': 5037,
   'audio/en/words/accuse.mp3': 4437,
-  'audio/en/words/ache.mp3': 3357,
+  'audio/en/words/ache.mp3': 4317,
   'audio/en/words/acknowledge.mp3': 4437,
   'audio/en/words/across.mp3': 4317,
   'audio/en/words/adapt.mp3': 4317,
