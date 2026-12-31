@@ -9,6 +9,10 @@ import { wordSlug } from '../../src/audio/word-audio.ts';
  * "tear" is the verb (yırtmak, "torn" in the B2 lighthouse story), "close" the verb (kapanmak, "closes" in A1 listening 4). */
 export const PHONEME_FIXES: Record<string, string> = { tear: 'tˈeə', close: 'klˈəʊz' };
 
+/** Words the British voice read wrongly whatever we tried ("ache" sounded like "like"); the teacher chose the American
+ * female voice af_heart for them (31 Dec 2026). */
+export const VOICE_FIXES: Record<string, { voice: string; lang: string }> = { ache: { voice: 'af_heart', lang: 'en-us' } };
+
 /** Every English headword with the levels it appears in (content order). */
 export function englishHeadwords(): Map<string, string[]> {
   const words = new Map<string, string[]>();
@@ -23,6 +27,6 @@ export function englishHeadwords(): Map<string, string[]> {
 }
 
 if (process.argv[1]?.endsWith('words.ts')) {
-  const list = [...englishHeadwords().keys()].map((word) => ({ word, file: `${wordSlug(word)}.mp3`, phonemes: PHONEME_FIXES[word] ?? null }));
+  const list = [...englishHeadwords().keys()].map((word) => ({ word, file: `${wordSlug(word)}.mp3`, phonemes: PHONEME_FIXES[word] ?? null, ...VOICE_FIXES[word] }));
   process.stdout.write(JSON.stringify(list, null, 1));
 }
