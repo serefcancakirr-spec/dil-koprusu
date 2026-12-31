@@ -4,7 +4,8 @@
 import type { ReactNode } from 'react';
 import { BackLink, Button, Card, Hero } from '../components/ui';
 import { BackupPanel } from '../backup/backup-ui';
-import { ABOUT_UPDATED, CONTACT_EMAIL, PRIVACY_POINTS, contentSummary } from './about-model';
+import { ABOUT_UPDATED, CONTACT_EMAIL, FEEDBACK_URL, PRIVACY_POINTS, contentSummary } from './about-model';
+import { FeedbackLink } from '../components/feedback-link';
 
 function Part({ title, testId, children }: { title: string; testId: string; children: ReactNode }) {
   return (
@@ -39,6 +40,11 @@ export function AboutPage({ backLabel, onBack, onInstallGuide, standalone }: { b
       <Part title="Bir hata mı buldun?" testId="about-contact">
         Yanlış bir cevap, yazım hatası ya da çalışmayan bir şey gördüysen bize yaz:{' '}
         <a className="font-semibold text-[var(--main)] underline" href={`mailto:${CONTACT_EMAIL}`} data-testid="about-email">{CONTACT_EMAIL}</a>
+        {FEEDBACK_URL && (
+          <p className="mt-2" data-testid="about-feedback">
+            Uygulama hakkında ne düşündüğünü de merak ediyoruz. Adını yazmadan anlatabilirsin:<FeedbackLink testId="link-about-feedback" />
+          </p>
+        )}
       </Part>
 
       {!standalone && (
