@@ -4,7 +4,7 @@ import { idsOf } from '../content/content-model.ts';
 export const CONTACT_EMAIL = 'dilkoprusu.ai@gmail.com';
 export const ABOUT_UPDATED = 'Aralık 2026';
 /** Stage H2: the teacher's Google Form for opinions and mistakes (anonymous; the app only links to it, it sends nothing). */
-export const FEEDBACK_URL = '';
+export const FEEDBACK_URL = 'https://forms.gle/NbYAGtCPv4WLYqvz6';
 export const FEEDBACK_PRIVACY = 'Görüşünü yaz bağlantısı Google Formlar’ı açar. Orada yazdıkların Google’a ve öğretmenimize gider; adını yazmana gerek yok. Uygulama oraya senin hakkında hiçbir şey göndermez.';
 
 /** The real counts of the English content ("50 dil bilgisi konusu · 20 hikâye · …"). */
