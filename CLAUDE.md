@@ -488,6 +488,6 @@ Reply in the language the teacher writes in (usually Turkish).
   nothing. Form: https://forms.gle/NbYAGtCPv4WLYqvz6 (sent by the teacher on 31 Dec 2026). Built and tested on branch `h2-gorus`,
   backup tag `backup/before-stage-h2` (local only); merged (PR #40), deployed. Tested on the tablet and approved by the teacher.
 - H3 word audio (plan approved; teacher chose 1A = female voice Emma, 2A = words only): see "Word audio" above. Built and tested on
-  branch `h3-kelime-sesi`, backup tag `backup/before-stage-h3` (local only).
+  branch `h3-kelime-sesi`, backup tag `backup/before-stage-h3` (local only); merged (PR #41), deployed. The teacher heard "ache" wrong; fixed with voice 7 (PR #42). Tested on the tablet and approved by the teacher.
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
