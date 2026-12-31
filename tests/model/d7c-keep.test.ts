@@ -75,22 +75,22 @@ test('readAll reads only the six keys; no new storage key', () => {
   assert.deepEqual(Object.keys(readAll(store)), [...APP_STORAGE_KEYS]);
 });
 
-test('level audio: every listening track and speaking task of the level (slow and natural), real sizes, every file exists', () => {
-  // Stage E3: every level has 10 listening tracks (32 files).
-  const expected = { A1: [10, '5,6 MB'], A2: [10, '6,5 MB'], B1: [10, '7,8 MB'], B2: [10, '9,8 MB'], C1: [10, '11,4 MB'] } as const;
+test('level audio: every listening track and speaking task of the level (slow and natural) and its words, real sizes, every file exists', () => {
+  // Stage E3: every level has 10 listening tracks (32 files); Stage H3 adds the words of the level's stories and listening texts.
+  const expected = { A1: [190, '6,4 MB'], A2: [200, '7,4 MB'], B1: [208, '8,8 MB'], B2: [219, '10,9 MB'], C1: [243, '12,7 MB'] } as const;
   let all = 0;
   for (const level of LEVELS) {
-    const [tracks, size] = expected[level];
-    const files = (tracks + 6) * 2;
+    const [words, size] = expected[level];
+    const files = 32 + words;
     const a = levelAudio('en', level);
     assert.equal(a.files.length, files, level);
     assert.equal(new Set(a.files).size, files, level);
     for (const f of a.files) assert.ok(existsSync(`public/${f}`), f);
     assert.equal(megabytes(a.bytes), size, level);
-    assert.equal(levelAudioText(a), `${tracks} dinleme ve 6 konuşma görevinin sesleri · ${files} dosya · ${size}`);
+    assert.equal(levelAudioText(a), `10 dinleme, 6 konuşma görevi ve ${words} kelimenin sesleri · ${files} dosya · ${size}`);
     all += a.files.length;
   }
-  assert.equal(all, 160);
+  assert.equal(all, 160 + 1060);
   assert.equal(levelAudio('de', 'A1').files.length, 0);
 });
 

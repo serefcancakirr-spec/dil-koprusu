@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 234/234; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, e8b-test 5/5, e6b-test 6/6, f1a-test 8/8, f1b-test 7/7, f2-test 8/8, f3a-test 6/6, f3b-test 3/3, g2-test 2/2, h1-test 7/7, h2-test 5/5, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 239/239; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, e8b-test 5/5, e6b-test 6/6, f1a-test 8/8, f1b-test 7/7, f2-test 8/8, f3a-test 6/6, f3b-test 3/3, g2-test 2/2, h1-test 7/7, h2-test 5/5, h3-test 6/6, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -187,6 +187,18 @@ Reply in the language the teacher writes in (usually Turkish).
   `tests/browser/h1-test.cjs` runs axe-core (dev dependency 4.10.3) on 18 screens, phone and tablet: no serious or critical problem.
 - Measured with Lighthouse 12 (phone, slow 4G, compressed like GitHub Pages, local copy): performance 87–90 → 99–100,
   first paint 3.1 s → 1.5 s. No change in look, texts, addresses or saved data; no new storage key.
+
+## Word audio (Stage H3; teacher chose 1A = British female voice bf_emma, 2A = words only, no sentences)
+- `public/audio/en/words/<slug>.mp3`: one recording per English headword a learner can tap (stories and listening texts, 999 words,
+  about 5 MB, 40 kbit mono), made once offline with Kokoro (voice bf_emma, speed 0.9, en-gb): `scripts/word-audio/` (README in
+  generate.py). `wordSlug` / `wordAudioPath` in `src/audio/word-audio.ts`. Homographs: "tear" (verb, yırtmak) and "close" (verb,
+  kapanmak) are read from phonemes (`PHONEME_FIXES`), the other six (refuse, contract, lead, subject, live, record) were right as they are.
+  After a content change: `node scripts/word-audio/words.ts > words.json`, generate.py (keeps existing files), `node scripts/audio-sizes.ts`.
+- `WordAudioButton` (🔊, `aria-label` "<word> kelimesini dinle") in the word panel of stories and listening texts (`button-word-audio`),
+  on the review card (`button-review-audio`) and in the deck list (`button-deck-audio-<card id>`); shown only when the file exists
+  (`AUDIO_SIZES`), "Ses açılamadı" when it cannot load. The service worker keeps a played word (audio cache); the level box
+  "<level> seslerini internetsiz dinle" downloads the level's words too ("10 dinleme, 6 konuşma görevi ve N kelimenin sesleri").
+  Nothing is saved; no new storage key.
 
 ## About and Privacy (Stage D7b; contact address chosen by the teacher)
 - `src/pages/about-page.tsx` at `#/hakkinda` (opens with or without a chosen language; Google Play needs a reachable privacy page), texts and
@@ -473,6 +485,8 @@ Reply in the language the teacher writes in (usually Turkish).
   in a new tab (`link-footer-feedback`, `link-about-feedback`), "(internet gerekiyor)" when offline, hidden while the URL is empty.
   Privacy point 6 (`FEEDBACK_PRIVACY`) says what the form is; `d7b-about` allows only that form address. The app sends and saves
   nothing. Form: https://forms.gle/NbYAGtCPv4WLYqvz6 (sent by the teacher on 31 Dec 2026). Built and tested on branch `h2-gorus`,
-  backup tag `backup/before-stage-h2` (local only).
+  backup tag `backup/before-stage-h2` (local only); merged (PR #40), deployed. Tested on the tablet and approved by the teacher.
+- H3 word audio (plan approved; teacher chose 1A = female voice Emma, 2A = words only): see "Word audio" above. Built and tested on
+  branch `h3-kelime-sesi`, backup tag `backup/before-stage-h3` (local only).
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.

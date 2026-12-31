@@ -130,11 +130,11 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
     await context.close();
   });
 
-  await check('level audio box on C1: "10 dinleme ve 6 konuşma görevinin sesleri · 32 dosya"', async () => {
+  await check('level audio box on C1: "10 dinleme, 6 konuşma görevi ve 243 kelimenin sesleri · 275 dosya" (H3: words too)', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('C1') } });
     await tid(page, 'section-listening').click();
     await settled(page);
-    assert((await tid(page, 'listening-audio-text').innerText()).startsWith('10 dinleme ve 6 konuşma görevinin sesleri · 32 dosya · '), await tid(page, 'listening-audio-text').innerText());
+    assert((await tid(page, 'listening-audio-text').innerText()).startsWith('10 dinleme, 6 konuşma görevi ve 243 kelimenin sesleri · 275 dosya · '), await tid(page, 'listening-audio-text').innerText());
     await context.close();
   });
 

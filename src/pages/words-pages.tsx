@@ -1,6 +1,7 @@
 // Stage D4a: "Kelime destem". The deck page (real counts only: words in the deck, reviews used today out of 20,
 // cards due today, this week's days) and the review: front = word + its story sentence and source,
 // "Anlamını göster", then "Tekrar göster" (back later today) or "Biliyorum" (back after 1, 3, 7, 14, 30 days).
+import { WordAudioButton } from '../audio/word-audio-button';
 import { Fragment, useState } from 'react';
 import { Button, Card } from '../components/ui';
 import { Menti } from '../components/menti';
@@ -110,7 +111,10 @@ export function WordsPage({ language, progress, today, due, week, unreadable, on
                   <span className="font-bold" lang={language.id}>{headword(c.key, c.gloss)}</span>
                   <span className="text-[var(--muted)]"> · {c.gloss.tr}</span>
                 </span>
-                <span className="shrink-0 text-sm text-[var(--muted)]">{dueText(progress.cards[c.id].due, today)}</span>
+                <span className="flex shrink-0 items-center gap-2">
+                  <span className="text-sm text-[var(--muted)]">{dueText(progress.cards[c.id].due, today)}</span>
+                  <WordAudioButton language={language.id} word={headword(c.key, c.gloss)} testId={`button-deck-audio-${c.id}`} />
+                </span>
               </li>
             ))}
           </ul>
@@ -164,7 +168,10 @@ export function ReviewPage({ language, progress, today, start, onAnswer, onDone 
       <BackLink onClick={onDone} testId="button-quit-review">Desteme dön</BackLink>
       <p className="text-sm font-semibold text-[var(--muted)]" data-testid="review-counter">Bugün: {used} / {DAILY_LIMIT} tekrar</p>
       <Card className="mt-3 text-center sm:p-6" testId="review-card">
-        <p className="text-3xl font-bold text-[var(--main)]" lang={language.id} data-testid="review-word">{headword(card.key, card.gloss)}</p>
+        <div className="flex items-center justify-center gap-2">
+          <p className="text-3xl font-bold text-[var(--main)]" lang={language.id} data-testid="review-word">{headword(card.key, card.gloss)}</p>
+          <WordAudioButton language={language.id} word={headword(card.key, card.gloss)} testId="button-review-audio" big />
+        </div>
         <p className="mx-auto mt-3 max-w-xl border-l-4 border-[var(--cta)] pl-3 text-left text-[18px] leading-relaxed" data-testid="review-sentence"><Sentence text={cardSentence(card)} language={language} /></p>
         <p className="mt-2 text-sm text-[var(--muted)]" data-testid="review-source"><span lang={language.id}>{card.source.slice(0, card.source.lastIndexOf(' · '))}</span>{card.source.slice(card.source.lastIndexOf(' · '))}</p>
         {shown && (

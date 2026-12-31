@@ -1,5 +1,6 @@
 // Stage D4a: reading. Story list (level tabs), a chapter with tappable glossed words ("Desteme ekle") and two
 // comprehension questions, and the "chapter finished" screen. Saved only when "Bölümü bitir" is tapped.
+import { WordAudioButton } from '../audio/word-audio-button';
 import { Fragment, useState } from 'react';
 import { Button, Card, Hero } from '../components/ui';
 import type { MentiPose } from '../components/menti';
@@ -205,7 +206,10 @@ export function WordPanel({ language, wordKey, gloss, inDeck, onAdd, onClose }: 
       <div className="mx-auto max-w-3xl rounded-[16px] border border-[var(--line)] bg-[var(--card)] p-4 shadow-[0_-6px_30px_rgba(27,36,56,.18)]" role="dialog" aria-label={`${headword(wordKey, gloss)} kelimesi`}>
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-2xl font-bold text-[var(--main)]" lang={language.id} data-testid="word-panel-word">{headword(wordKey, gloss)}</p>
+            <div className="flex items-center gap-2">
+              <p className="text-2xl font-bold text-[var(--main)]" lang={language.id} data-testid="word-panel-word">{headword(wordKey, gloss)}</p>
+              <WordAudioButton language={language.id} word={headword(wordKey, gloss)} testId="button-word-audio" />
+            </div>
             <p className="text-sm font-semibold text-[var(--muted)]">{gloss.pos}</p>
           </div>
           <button type="button" onClick={onClose} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--soft)] text-lg font-bold text-[var(--main)]" aria-label="Kapat" data-testid="button-close-word">✕</button>
