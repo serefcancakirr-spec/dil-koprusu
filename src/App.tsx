@@ -38,6 +38,8 @@ import { LEVELS } from './languages';
 import { deckIdsOf, idsOf } from './content/content-model';
 import { useSections, type SectionName, type Sections } from './sections/use-sections';
 import { SectionLoading } from './sections/section-loading';
+import { FeedbackLink } from './components/feedback-link';
+import { FEEDBACK_URL } from './pages/about-model';
 
 const LISTS = ['grammar', 'reading', 'listening', 'speaking'];
 /** Stage H1: the parts of the app a screen needs (none for the first screens, About, install guide, road map). */
@@ -719,6 +721,7 @@ export default function App() {
               Hakkında · Gizlilik
             </button>
             <span aria-hidden="true">·</span>
+            {FEEDBACK_URL && <><FeedbackLink testId="link-footer-feedback" /><span aria-hidden="true">·</span></>}
             <button type="button" className="min-h-11 px-2 font-semibold text-[var(--main)] underline" onClick={() => setConfirmDelete(true)} data-testid="button-delete-data">
               Bu cihazdaki verilerimi sil
             </button>

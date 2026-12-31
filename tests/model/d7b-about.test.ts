@@ -26,14 +26,15 @@ test('real counts and the approved contact address', async () => {
   const { contentSummary, CONTACT_EMAIL, PRIVACY_POINTS } = await import('../../src/pages/about-model.ts');
   assert.equal(contentSummary(), '50 dil bilgisi konusu · 20 hikâye · 50 dinleme · 30 konuşma görevi · seviye testi');
   assert.equal(CONTACT_EMAIL, 'dilkoprusu.ai@gmail.com');
-  assert.equal(PRIVACY_POINTS.length, 5);
+  assert.equal(PRIVACY_POINTS.length, 6); // H2: the sixth says what the "Görüşünü yaz" form is
 });
 
 test('privacy stays true: no request to another site, no cookies, no analytics, no live AI', () => {
   for (const p of APP_CODE) {
     const c = code(p);
     for (const [what, re] of [
-      ['another site', /https?:\/\/(?!www\.w3\.org\/)/],
+      // H2: the only other address is the teacher's Google Form, a plain link in about-model.ts (nothing is sent to it).
+      ['another site', p === 'src/pages/about-model.ts' ? /https?:\/\/(?!forms\.gle\/[\w-]+'|docs\.google\.com\/forms\/[\w/-]+')/ : /https?:\/\/(?!www\.w3\.org\/)/],
       ['cookies', /document\.cookie/],
       ['sendBeacon / WebSocket / XMLHttpRequest', /sendBeacon|WebSocket|XMLHttpRequest|EventSource/],
       ['analytics', /goatcounter|google-analytics|gtag\(|plausible/i],

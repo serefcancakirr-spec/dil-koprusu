@@ -62,7 +62,7 @@ const allData = (page) => page.evaluate(() => JSON.stringify(Object.entries(loca
     assert((await tid(page, 'about-email').getAttribute('href')) === 'mailto:dilkoprusu.ai@gmail.com', 'mailto');
     assert((await tid(page, 'about-email').innerText()) === 'dilkoprusu.ai@gmail.com', 'email');
     assert((await tid(page, 'privacy-4').innerText()).includes('Ses kaydın sadece o an cihazının belleğinde durur'), 'audio');
-    assert(await page.locator('[data-testid^="privacy-"]').count() === 5, 'five points');
+    assert(await page.locator('[data-testid^="privacy-"]').count() === 6, 'six points'); // H2: the form
     assert((await tid(page, 'about-hosting').innerText()).includes('GitHub Pages'), 'hosting');
     assert((await tid(page, 'about-german').innerText()).includes('Almanca öğretmeni'), 'german');
     assert((await tid(page, 'button-about-back').innerText()).includes('İngilizce sayfasına dön'), 'back label');
