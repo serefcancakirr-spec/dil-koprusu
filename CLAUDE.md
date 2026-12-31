@@ -465,7 +465,7 @@ Reply in the language the teacher writes in (usually Turkish).
   number in the description matches the content (update the text when content grows). Not part of the site.
   Built and tested on branch `g3-magaza`, backup tag `backup/before-stage-g3` (local only); merged (PR #38).
 - H1 speed and accessibility (audit of 31 Dec 2026: overall 8.5/10; plan approved, teacher chose 1A, 2B): see "Speed and
-  accessibility". Built and tested on branch `h1-hiz`, backup tag `backup/before-stage-h1` (local only). Next ideas from the audit
+  accessibility". Built and tested on branch `h1-hiz`, backup tag `backup/before-stage-h1` (local only); merged (PR #39), deployed. Next ideas from the audit
   (each needs a plan): H2 feedback link, H3 word audio for deck cards, H4 writing tasks.
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
