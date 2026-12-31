@@ -30,7 +30,7 @@ test('8 new stories (2 per level A1–B2), 3 chapters each, after the 12 older o
   assert.equal(storiesOf('en', 'C1').length, 4);
   assert.equal(chapterById('en-b2-lighthouse-3')?.chapter.title, 'What the Island Remembered');
   assert.equal(STORIES.de.length, 0, 'German stories wait for a German teacher');
-  assert.equal(contentSummary(), '50 dil bilgisi konusu · 20 hikâye · 50 dinleme · 30 konuşma görevi · seviye testi');
+  assert.equal(contentSummary(), '50 dil bilgisi konusu · 20 hikâye · 50 dinleme · 30 konuşma görevi · 30 yazma görevi · seviye testi');
 });
 
 test('the approved samples are kept word for word', () => {
@@ -112,5 +112,5 @@ test('word cards from the new chapters work and nothing new is saved', () => {
   assert.equal(info?.source, 'The Volunteer · Bölüm 1');
   const scarf = cardInfo(cardId('en-a2-snow-day-1', 'scarves'))!;
   assert.equal(headword(scarf.key, scarf.gloss), 'scarf');
-  assert.equal(APP_STORAGE_KEYS.length, 6, 'no new storage key');
+  assert.equal(APP_STORAGE_KEYS.length, 7, 'no new storage key'); // H4: writing:v1 (teacher approved)
 });

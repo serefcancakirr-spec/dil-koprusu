@@ -79,6 +79,8 @@ const audioCached = (page, level) => page.evaluate(async (l) => (await (await ca
       [JSON.stringify({ app: 'ai-exam-survival', version: 1, createdAt: '2026-12-20T10:00:00.000Z', data: {} }), 'bir Dil Köprüsü yedeği değil'],
       [JSON.stringify({ app: 'dil-koprusu', version: 1, createdAt: '2026-12-20T10:00:00.000Z', data: {} }), 'hiç kayıt yok']]) {
       await tid(page, 'input-backup-file').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from(content) });
+      // wait for this file's note (the note of the file before can still be on the screen for a moment)
+      await page.waitForFunction((n) => document.querySelector('[data-testid="backup-note"]')?.textContent.includes(n), note, { timeout: 5000 }).catch(() => undefined);
       assert((await tid(page, 'backup-note').innerText()).includes(note), note);
     }
     assert(await appData(page) === JSON.stringify([[PROFILE, profile('A2')]]), 'unchanged');

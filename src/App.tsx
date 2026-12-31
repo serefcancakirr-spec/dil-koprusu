@@ -32,6 +32,7 @@ import { dueCards } from './words/words-model';
 import { weekOf } from './words/week';
 import { useListening } from './listening/use-listening';
 import { useSpeaking } from './speaking/use-speaking';
+import { useWriting } from './writing/use-writing';
 import type { GameChoice } from './pages/games-pages';
 import type { MatchWord } from './games/match-model';
 import { LEVELS } from './languages';
@@ -41,7 +42,7 @@ import { SectionLoading } from './sections/section-loading';
 import { FeedbackLink } from './components/feedback-link';
 import { FEEDBACK_URL } from './pages/about-model';
 
-const LISTS = ['grammar', 'reading', 'listening', 'speaking'];
+const LISTS = ['grammar', 'reading', 'listening', 'speaking', 'writing'];
 /** Stage H1: the parts of the app a screen needs (none for the first screens, About, install guide, road map). */
 export function sectionsFor(name: View['name']): SectionName[] {
   switch (name) {
@@ -50,6 +51,7 @@ export function sectionsFor(name: View['name']): SectionName[] {
     case 'reading': case 'chapter': case 'chapter-done': return ['reading', 'words'];
     case 'listening': case 'track': case 'track-done': return ['listening', 'words'];
     case 'speaking': case 'shadow': case 'task': case 'speaking-done': return ['speaking'];
+    case 'writing': case 'write': case 'writing-done': return ['writing'];
     case 'games': case 'match': case 'sentences': case 'dictation': case 'chat': return ['games', 'words'];
     case 'words': case 'review': return ['words'];
     default: return [];
@@ -68,6 +70,7 @@ export default function App() {
   const words = useWords();
   const listening = useListening();
   const speaking = useSpeaking();
+  const writing = useWriting();
   // D7a: the screen comes from the address (#/…), so "back" and a refresh work. Without a saved language (or with a
   // language that is not published, e.g. German until a German teacher's check) the language choice opens.
   const hasLanguage = Boolean(profile && LANGUAGE_PUBLISHED[profile.current]);
@@ -163,7 +166,7 @@ export default function App() {
   const deckIds = language ? deckIdsOf(words.state.progress.cards, language.id) : [];
   const deckIdSet = new Set(deckIds);
   const due = dueCards(words.state.progress, today, (id) => deckIdSet.has(id));
-  const week = weekOf(today, reading.state.progress.days, words.state.progress.days, listening.state.progress.days, speaking.state.progress.days);
+  const week = weekOf(today, reading.state.progress.days, words.state.progress.days, listening.state.progress.days, speaking.state.progress.days, writing.state.progress.days);
   const needs = language ? sectionsFor(view.name) : [];
   const loaded = useSections(needs);
 
@@ -189,6 +192,7 @@ export default function App() {
     words.reset();
     listening.reset();
     speaking.reset();
+    writing.reset();
     setConfirmDelete(false);
     setDeleted(true);
     setView({ name: 'choose' }, true);
@@ -375,6 +379,55 @@ export default function App() {
           }}
           onList={() => setView({ name: 'listening', level: track.level })}
           onDeck={() => setView({ name: 'words' })}
+        />
+      );
+    }
+
+    if (view.name === 'writing' || view.name === 'write' || view.name === 'writing-done') {
+      const W = S.writing;
+      if (view.name === 'writing') {
+        const level = view.level ?? W.defaultWritingLevel(language.id, progress?.level);
+        if (!level) return null;
+        return (
+          <W.WritingList
+            language={language}
+            level={level}
+            onLevel={(l) => setView({ name: 'writing', level: l })}
+            progress={writing.state.progress}
+            unreadable={writing.state.status === 'unreadable'}
+            onTask={(writeId) => setView({ name: 'write', writeId })}
+            onBack={() => setView({ name: 'language' })}
+          />
+        );
+      }
+      const id = view.name === 'write' ? view.writeId : view.doneId;
+      const task = W.writingById(id);
+      if (!task) return null;
+      const list = W.writingOf(language.id, task.level);
+      if (view.name === 'write') {
+        return (
+          <W.WritingView
+            key={task.id}
+            language={language}
+            task={task}
+            number={list.indexOf(task) + 1}
+            total={list.length}
+            onFinish={() => {
+              writing.finish(task.id, today);
+              setView({ name: 'writing-done', doneId: task.id });
+            }}
+            onBack={() => setView({ name: 'writing', level: task.level })}
+          />
+        );
+      }
+      const next = list[list.indexOf(task) + 1];
+      return (
+        <W.WritingDone
+          title={task.title}
+          nextLabel={next ? `Sonraki görev: ${next.title}` : undefined}
+          week={week}
+          onNext={() => next && setView({ name: 'write', writeId: next.id })}
+          onList={() => setView({ name: 'writing', level: task.level })}
         />
       );
     }
@@ -674,6 +727,8 @@ export default function App() {
             onListening={() => setView({ name: 'listening' })}
             tracksDone={idsOf(language.id, 'tracks').filter((id) => listening.state.progress.tracks[id]).length}
             onSpeaking={() => setView({ name: 'speaking' })}
+            onWriting={() => setView({ name: 'writing' })}
+            writingDone={idsOf(language.id, 'writing').filter((id) => writing.state.progress.tasks[id]).length}
             onGames={() => setView({ name: 'games' })}
             speakingDone={
               idsOf(language.id, 'tasks').filter((id) => speaking.state.progress.tasks[id]).length

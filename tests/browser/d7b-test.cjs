@@ -58,7 +58,7 @@ const allData = (page) => page.evaluate(() => JSON.stringify(Object.entries(loca
     await tid(page, 'section-reading').click();
     await settled(page);
     await tid(page, 'link-footer-about').click();
-    assert((await tid(page, 'about-counts').innerText()) === '50 dil bilgisi konusu · 20 hikâye · 50 dinleme · 30 konuşma görevi · seviye testi', 'counts');
+    assert((await tid(page, 'about-counts').innerText()) === '50 dil bilgisi konusu · 20 hikâye · 50 dinleme · 30 konuşma görevi · 30 yazma görevi · seviye testi', 'counts');
     assert((await tid(page, 'about-email').getAttribute('href')) === 'mailto:dilkoprusu.ai@gmail.com', 'mailto');
     assert((await tid(page, 'about-email').innerText()) === 'dilkoprusu.ai@gmail.com', 'email');
     assert((await tid(page, 'privacy-4').innerText()).includes('Ses kaydın sadece o an cihazının belleğinde durur'), 'audio');

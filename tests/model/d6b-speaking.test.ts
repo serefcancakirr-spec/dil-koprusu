@@ -19,7 +19,7 @@ test('6 B1 and 6 B2 tasks after A1–A2; ids saved (never rename); no new key', 
   assert.deepEqual(SPEAKING.en.slice(12, 24).map((t) => t.id), B.map((t) => t.id));
   assert.deepEqual(taskLevels('en').slice(0, 4), ['A1', 'A2', 'B1', 'B2']); // D6c adds C1
   assert.equal(SPEAKING.de.length, 0);
-  assert.equal(APP_STORAGE_KEYS.length, 6, 'speaking:v1 from D6a, nothing new');
+  assert.equal(APP_STORAGE_KEYS.length, 7, 'speaking:v1 from D6a; H4 adds writing:v1 (teacher approved)');
   assert.equal(taskById('en-b2-speak-5')?.title, 'Bir günlüğüne belediye başkanı');
 });
 

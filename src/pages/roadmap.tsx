@@ -5,7 +5,7 @@ import { CAN_DO, LEVELS, type Language, type Level } from '../languages';
 import { idsOf } from '../content/content-model';
 import { turkishDate, type LanguageProgress } from '../profile/profile-model';
 
-type Section = 'grammar' | 'reading' | 'listening' | 'speaking';
+type Section = 'grammar' | 'reading' | 'listening' | 'speaking' | 'writing';
 
 export function Roadmap({ language, progress, onSection, onBack }: {
   language: Language;
@@ -19,6 +19,7 @@ export function Roadmap({ language, progress, onSection, onBack }: {
     { id: 'reading', icon: '📖', name: 'Okuma', count: idsOf(language.id, 'stories', level).length, unit: 'hikâye' },
     { id: 'listening', icon: '🎧', name: 'Dinleme', count: idsOf(language.id, 'tracks', level).length, unit: 'dinleme' },
     { id: 'speaking', icon: '🗣️', name: 'Konuşma', count: idsOf(language.id, 'tasks', level).length, unit: 'konuşma görevi' },
+    { id: 'writing', icon: '✍️', name: 'Yazma', count: idsOf(language.id, 'writing', level).length, unit: 'yazma görevi' },
   ];
   const open = parts.filter((p) => p.count > 0);
   const now = LEVELS.indexOf(progress.level);

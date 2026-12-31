@@ -70,7 +70,7 @@ test('bad files are refused: not JSON, another app, unknown key, non-text value,
 });
 
 test('readAll reads only the six keys; no new storage key', () => {
-  assert.equal(APP_STORAGE_KEYS.length, 6);
+  assert.equal(APP_STORAGE_KEYS.length, 7); // H4: writing:v1 (teacher approved)
   const store = new Store(Object.fromEntries([...APP_STORAGE_KEYS.map((k) => [k, 'v']), ['x', 'y']]));
   assert.deepEqual(Object.keys(readAll(store)), [...APP_STORAGE_KEYS]);
 });

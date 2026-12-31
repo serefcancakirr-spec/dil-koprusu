@@ -3,7 +3,7 @@
 import { LEVELS, type LanguageId, type Level } from '../languages.ts';
 import { CONTENT_INDEX } from './content-index.ts';
 
-export type ContentKind = 'topics' | 'stories' | 'chapters' | 'tracks' | 'tasks' | 'chats';
+export type ContentKind = 'topics' | 'stories' | 'chapters' | 'tracks' | 'tasks' | 'chats' | 'writing';
 
 function rowsOf(language: LanguageId, kind: ContentKind): [string, Level, ...unknown[]][] {
   return CONTENT_INDEX[language][kind];

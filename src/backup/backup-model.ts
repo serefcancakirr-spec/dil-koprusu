@@ -2,12 +2,13 @@
 // saved text of every key in APP_STORAGE_KEYS, so the shapes never change:
 // {app: "dil-koprusu", version: 1, createdAt, data: {key: raw text}}. Restoring replaces this device's Dil Köprüsü data;
 // if the browser refuses a write, everything is put back. Nothing is sent anywhere.
-import { APP_STORAGE_KEYS, GRAMMAR_KEY, LISTENING_KEY, PROFILE_KEY, READING_KEY, SPEAKING_KEY, WORDS_KEY } from '../storage-keys.ts';
+import { APP_STORAGE_KEYS, GRAMMAR_KEY, LISTENING_KEY, PROFILE_KEY, READING_KEY, SPEAKING_KEY, WORDS_KEY, WRITING_KEY } from '../storage-keys.ts';
 import { parseProfile, type KeyStore } from '../profile/profile-model.ts';
 import { parseGrammar } from '../grammar/grammar-progress.ts';
 import { parseReading } from '../reading/reading-progress.ts';
 import { parseListening } from '../listening/listening-progress.ts';
 import { parseSpeaking } from '../speaking/speaking-progress.ts';
+import { parseWriting } from '../writing/writing-progress.ts';
 import { parseWords } from '../words/words-model.ts';
 
 export const BACKUP_APP = 'dil-koprusu';
@@ -77,6 +78,7 @@ export function summaryOf(data: Backup['data']): string[] {
   const speaking = parseSpeaking(data[SPEAKING_KEY] ?? null).progress;
   n(Object.keys(speaking.shadow).length, 'gölge konuşma');
   n(Object.keys(speaking.tasks).length, 'konuşma görevi');
+  n(Object.keys(parseWriting(data[WRITING_KEY] ?? null).progress.tasks).length, 'yazma görevi');
   n(Object.keys(parseWords(data[WORDS_KEY] ?? null).progress.cards).length, 'kelime');
   if (!out.length && profile) out.push('dil seçimin');
   return out;

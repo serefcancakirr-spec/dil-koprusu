@@ -63,7 +63,7 @@ test('empty, unknown, mistyped addresses and unknown ids', () => {
 test('German hidden until a German teacher’s check; no new storage key; addresses are not saved', () => {
   assert.deepEqual(LANGUAGE_PUBLISHED, { en: true, de: false });
   assert.equal(PLACEMENT_PUBLISHED.de, false);
-  assert.equal(APP_STORAGE_KEYS.length, 6);
+  assert.equal(APP_STORAGE_KEYS.length, 7); // H4: writing:v1 (teacher approved)
   const src = readFileSync('src/routing/routes.ts', 'utf8') + readFileSync('src/App.tsx', 'utf8');
   assert.ok(!/sessionStorage|localStorage/.test(src.replace(/\/\/.*$/gm, '')), 'routing saves nothing');
 });

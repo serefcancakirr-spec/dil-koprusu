@@ -1,6 +1,6 @@
 // Stage H1 browser tests: the first screen loads only a small file (no content), each part of the app loads when it
 // opens (thinking Menti + "Yükleniyor…" when it is slow, a note + "Bir daha dene" when it fails), every part opens
-// offline after the first visit, and axe finds no serious accessibility problem on 18 screens (phone and tablet).
+// offline after the first visit, and axe finds no serious accessibility problem on 20 screens (phone and tablet; H4 adds writing).
 // Usage: node tests/browser/h1-test.cjs <siteUrl>
 const { chromium } = require('playwright');
 const zlib = require('zlib');
@@ -24,6 +24,8 @@ const SCREENS = [
   ['#/konusma/A2', 'speaking-list'],
   ['#/gorev/en-a1-speak-1', 'task-timer'],
   ['#/golge/en-a1-listen-1', 'shadow-sentence-card'],
+  ['#/yazma/A2', 'writing-list'], // H4
+  ['#/yaz/en-a2-write-1', 'writing-box'],
   ['#/oyunlar', 'games-page'],
   ['#/eslestir/A2', 'match-game'],
   ['#/cumle-kur/A2', 'sentence-game'],
@@ -121,11 +123,11 @@ async function shows(page, hash, testId) {
     await context.close();
   });
 
-  await check('axe: no serious or critical problem on 18 screens, phone and tablet', async () => {
+  await check('axe: no serious or critical problem on 20 screens, phone and tablet', async () => {
     const problems = [];
     for (const viewport of [{ width: 390, height: 844 }, { width: 800, height: 1280 }]) {
       const { context, page } = await open(browser, { viewport });
-      for (const [hash, id] of SCREENS.slice(0, 18)) {
+      for (const [hash, id] of SCREENS.slice(0, 20)) {
         await shows(page, hash, id);
         await page.addScriptTag({ content: axe.source });
         const found = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] }))

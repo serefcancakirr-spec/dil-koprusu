@@ -63,7 +63,7 @@ test('addresses still open the same screens (and unknown ids are "not found")', 
 });
 
 // The files the first screen loads, followed from src/main.tsx through static imports (not `import()`).
-const CONTENT = ['grammar/grammar.ts', 'reading/stories.ts', 'listening/listening.ts', 'speaking/speaking.ts', 'speaking/chats.ts',
+const CONTENT = ['grammar/grammar.ts', 'reading/stories.ts', 'listening/listening.ts', 'speaking/speaking.ts', 'speaking/chats.ts', 'writing/writing.ts',
   'placement/placement.ts', 'listening/timings.ts', 'speaking/chat-timings.ts'];
 test('the first screen imports no content file', () => {
   const root = new URL('../../src/', import.meta.url);

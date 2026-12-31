@@ -14,6 +14,7 @@ export function contentSummary(): string {
     `${idsOf('en', 'stories').length} hikâye`,
     `${idsOf('en', 'tracks').length} dinleme`,
     `${idsOf('en', 'tasks').length} konuşma görevi`,
+    `${idsOf('en', 'writing').length} yazma görevi`,
     'seviye testi',
   ].join(' · ');
 }

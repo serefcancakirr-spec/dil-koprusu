@@ -7,6 +7,7 @@ const LOADERS = {
   reading: () => import('./reading'),
   listening: () => import('./listening'),
   speaking: () => import('./speaking'),
+  writing: () => import('./writing'),
   games: () => import('./games'),
   words: () => import('./words'),
   placement: () => import('./placement'),

@@ -11,4 +11,6 @@ export const WORDS_KEY = 'dil-koprusu:words:v1';
 export const LISTENING_KEY = 'dil-koprusu:listening:v1';
 /** Stage D6a (teacher approved, option A): finished shadowing tracks and speaking tasks and their days; never audio. */
 export const SPEAKING_KEY = 'dil-koprusu:speaking:v1';
-export const APP_STORAGE_KEYS = [PROFILE_KEY, GRAMMAR_KEY, READING_KEY, WORDS_KEY, LISTENING_KEY, SPEAKING_KEY] as const;
+/** Stage H4 (teacher approved, option 2A): finished writing tasks and their days; never the learner's text. */
+export const WRITING_KEY = 'dil-koprusu:writing:v1';
+export const APP_STORAGE_KEYS = [PROFILE_KEY, GRAMMAR_KEY, READING_KEY, WORDS_KEY, LISTENING_KEY, SPEAKING_KEY, WRITING_KEY] as const;
