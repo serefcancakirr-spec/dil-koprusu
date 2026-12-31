@@ -107,7 +107,7 @@ const audioCached = (page, level) => page.evaluate(async (l) => (await (await ca
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
     await tid(page, 'section-listening').click();
     await settled(page);
-    assert((await tid(page, 'listening-audio-text').innerText()) === '10 dinleme ve 6 konuşma görevinin sesleri · 32 dosya · 6,5 MB. Wi-Fi’deyken indirmen daha iyi olur.', await tid(page, 'listening-audio-text').innerText());
+    assert((await tid(page, 'listening-audio-text').innerText()) === '10 dinleme, 6 konuşma görevi ve 200 kelimenin sesleri · 232 dosya · 7,4 MB. Wi-Fi’deyken indirmen daha iyi olur.', await tid(page, 'listening-audio-text').innerText());
     let bad = await page.evaluate(contrast);
     assert(!bad.length, bad.join(' | '));
     const before = await appData(page);
@@ -115,6 +115,8 @@ const audioCached = (page, level) => page.evaluate(async (l) => (await (await ca
     await page.waitForSelector('[data-testid="listening-audio-state"][data-state="done"]', { timeout: 60000 });
     assert((await tid(page, 'listening-audio').innerText()).includes('A2 sesleri bu cihazda.'), 'done');
     assert(await audioCached(page, 'a2') === 32, `cached ${await audioCached(page, 'a2')}`); // 10 tracks since E3a
+    const words = await page.evaluate(async () => (await (await caches.open('dil-koprusu-audio-v1')).keys()).filter((r) => r.url.includes('/audio/en/words/')).length);
+    assert(words === 200, `H3: the 200 A2 words too (${words})`);
     assert(await appData(page) === before, 'nothing in localStorage');
     await tid(page, 'listening-tab-B1').click();
     await page.waitForSelector('[data-testid="listening-audio-state"][data-state="idle"]');
@@ -131,7 +133,7 @@ const audioCached = (page, level) => page.evaluate(async (l) => (await (await ca
     await context.close();
   });
 
-  await check('a cut connection keeps the files that came: "Bağlantı kesildi. N / 32", "Yeniden dene" finishes (no service worker)', async () => {
+  await check('a cut connection keeps the files that came: "Bağlantı kesildi. N / 275", "Yeniden dene" finishes (no service worker)', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('C1') }, serviceWorkers: 'block' });
     let served = 0;
     await context.route('**/audio/en/en-c1-*', (route) => (served++ < 5 ? route.continue() : route.abort()));
@@ -139,7 +141,7 @@ const audioCached = (page, level) => page.evaluate(async (l) => (await (await ca
     await settled(page);
     await tid(page, 'listening-audio-button').click();
     await page.waitForSelector('[data-testid="listening-audio-state"][data-state="failed"]');
-    assert((await tid(page, 'listening-audio-text').innerText()) === 'Bağlantı kesildi. 5 / 32 dosya indi.', await tid(page, 'listening-audio-text').innerText());
+    assert((await tid(page, 'listening-audio-text').innerText()) === 'Bağlantı kesildi. 5 / 275 dosya indi.', await tid(page, 'listening-audio-text').innerText());
     assert(await audioCached(page, 'c1') === 5, 'five kept');
     await context.unroute('**/audio/en/en-c1-*');
     await tid(page, 'listening-audio-button').click();
