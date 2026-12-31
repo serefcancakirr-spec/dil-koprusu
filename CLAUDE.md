@@ -508,6 +508,6 @@ Reply in the language the teacher writes in (usually Turkish).
 - H3 word audio (plan approved; teacher chose 1A = female voice Emma, 2A = words only): see "Word audio" above. Built and tested on
   branch `h3-kelime-sesi`, backup tag `backup/before-stage-h3` (local only); merged (PR #41), deployed. The teacher heard "ache" wrong; fixed with voice 7 (PR #42). Tested on the tablet and approved by the teacher.
 - H4 writing tasks (plan 1A 2A 3A and samples approved): see "Writing" above. Built and tested on branch `h4-yazma`, backup tag
-  `backup/before-stage-h4` (local only).
+  `backup/before-stage-h4` (local only); merged (PR #43), deployed.
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
