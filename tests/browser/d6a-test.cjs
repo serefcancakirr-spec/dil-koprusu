@@ -4,7 +4,7 @@
 // supported: Turkish note, silent timer), the key dil-koprusu:speaking:v1 (only ids and dates, never sound), readable text.
 // Usage: node tests/browser/d6a-test.cjs <siteUrl>
 const { chromium } = require('playwright');
-const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
+const { errors, check, assert, tid, report, contrast, settled } = require('./helpers.cjs');
 
 const SITE = (process.argv[2] || 'http://127.0.0.1:4290/dil-koprusu').replace(/\/$/, '');
 const PROFILE = 'dil-koprusu:profile:v1';
@@ -62,6 +62,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(30
   await check('shadowing "Lunch at the Canteen": sentence by sentence, Dinle plays only that sentence, record → my voice / example then me / record again; finishing saves the track and the day', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A1') } });
     await tid(page, 'section-speaking').click();
+    await settled(page);
     await tid(page, 'shadow-en-a1-listen-1').click();
     const total = Number((await tid(page, 'shadow-position').innerText()).split('/ ')[1]);
     assert((await tid(page, 'shadow-position').innerText()) === `Cümle 1 / ${total}` && total > 10, 'position');
@@ -108,6 +109,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(30
   await check('approved task "Kendini tanıt": model answer locked until trying, 30 seconds stop the recording by themselves, then my voice, model (Yavaş/Doğal, text), self-check not saved, finishing saves', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A1') } });
     await tid(page, 'section-speaking').click();
+    await settled(page);
     await tid(page, 'task-en-a1-speak-1').click();
     assert((await tid(page, 'task-counter').innerText()) === 'A1 · 30 saniye konuş · 1 / 6', 'counter');
     assert((await tid(page, 'task-title').innerText()) === 'Kendini tanıt', 'title');
@@ -159,6 +161,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(30
   await check('microphone refused: Turkish note on both pages, record button off, the silent 30-second timer still opens the model answer and finishing', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A2') }, init: NO_MIC });
     await tid(page, 'section-speaking').click();
+    await settled(page);
     await tid(page, 'task-en-a2-speak-5').click();
     await tid(page, 'button-record').click();
     await page.waitForSelector('[data-testid="mic-note"][data-reason="denied"]');
@@ -181,6 +184,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(30
   await check('no recording in the browser: "unsupported" note at once, the silent timer and "Bitirdim" work', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A1') }, init: NO_RECORDER });
     await tid(page, 'section-speaking').click();
+    await settled(page);
     await tid(page, 'task-en-a1-speak-3').click();
     assert((await tid(page, 'mic-note').getAttribute('data-reason')) === 'unsupported', 'unsupported');
     await tid(page, 'button-silent-start').click();
@@ -195,6 +199,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(30
     const bad = '{"version":1,"shadow":{},"tasks":{},"days":[],"audio":"x"}';
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A1'), [SPEAKING]: bad } });
     await tid(page, 'section-speaking').click();
+    await settled(page);
     assert(await tid(page, 'speaking-unreadable-note').isVisible(), 'note');
     await tid(page, 'task-en-a1-speak-2').click();
     await tid(page, 'button-record').click();
@@ -214,6 +219,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(30
     for (const viewport of [{ width: 360, height: 740 }, { width: 800, height: 1280 }]) {
       const { context, page } = await open(browser, { viewport, seed: { [PROFILE]: profile('A1') } });
       await tid(page, 'section-speaking').click();
+      await settled(page);
       await settle(page);
       let bad = await page.evaluate(contrast);
       assert(!bad.length && await noSideways(page), `list ${viewport.width}: ${bad.join('; ')}`);

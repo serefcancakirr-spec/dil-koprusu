@@ -2,7 +2,7 @@
 // 30 tasks; the approved C1 sample (natural speed, model text, finishing saves, next task); every C1 task opens; readable text.
 // Usage: node tests/browser/d6c-test.cjs <siteUrl>
 const { chromium } = require('playwright');
-const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
+const { errors, check, assert, tid, report, contrast, settled } = require('./helpers.cjs');
 
 const SITE = (process.argv[2] || 'http://127.0.0.1:4290/dil-koprusu').replace(/\/$/, '');
 const PROFILE = 'dil-koprusu:profile:v1';
@@ -32,6 +32,7 @@ const taskIds = (page) => page.locator('[data-testid^="task-en-"]:not([data-test
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('C1') } });
     assert((await tid(page, 'speaking-tile-note').innerText()) === 'Gölge konuşma · 30 görev', 'tile');
     await tid(page, 'section-speaking').click();
+    await settled(page);
     assert((await tid(page, 'speaking-tab-C1').getAttribute('aria-selected')) === 'true', 'C1');
     assert((await taskIds(page)).join() === [1, 2, 3, 4, 5, 6].map((n) => `en-c1-speak-${n}`).join(), 'C1 tasks');
     for (const level of ['A1', 'A2', 'B1', 'B2', 'C1']) {
@@ -46,6 +47,7 @@ const taskIds = (page) => page.locator('[data-testid^="task-en-"]:not([data-test
   await check('approved C1 sample "Yapay zekâ ve öğrenme": model after a try, natural speed, its text, finishing saves, next "Başarı nedir?"', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('C1') } });
     await tid(page, 'section-speaking').click();
+    await settled(page);
     await tid(page, 'task-en-c1-speak-1').click();
     assert((await tid(page, 'task-counter').innerText()) === 'C1 · 30 saniye konuş · 1 / 6', 'counter');
     assert(await tid(page, 'model-locked').isVisible(), 'locked');
@@ -68,6 +70,7 @@ const taskIds = (page) => page.locator('[data-testid^="task-en-"]:not([data-test
   await check('every C1 task opens with its title and phrases, both recordings reachable; the last task has no "next"', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('C1') } });
     await tid(page, 'section-speaking').click();
+    await settled(page);
     for (let n = 1; n <= 6; n += 1) {
       await tid(page, `task-en-c1-speak-${n}`).click();
       assert((await tid(page, 'task-title').innerText()) === TITLES[n - 1], `${n}`);
@@ -91,6 +94,7 @@ const taskIds = (page) => page.locator('[data-testid^="task-en-"]:not([data-test
     for (const viewport of [{ width: 360, height: 740 }, { width: 800, height: 1280 }]) {
       const { context, page } = await open(browser, { viewport, seed: { [PROFILE]: profile('C1') } });
       await tid(page, 'section-speaking').click();
+      await settled(page);
       await page.mouse.move(1, 1);
       let bad = await page.evaluate(contrast);
       assert(!bad.length, `list: ${bad.join('; ')}`);

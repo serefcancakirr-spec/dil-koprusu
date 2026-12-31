@@ -2,7 +2,7 @@
 // lands on C1, a sample chapter, a C1 word in the deck, every chapter's words open, readable text, no sideways scrolling.
 // Usage: node tests/browser/d4c-test.cjs <siteUrl>
 const { chromium } = require('playwright');
-const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
+const { errors, check, assert, tid, report, contrast, settled } = require('./helpers.cjs');
 
 const SITE = (process.argv[2] || 'http://127.0.0.1:4290/dil-koprusu').replace(/\/$/, '');
 const PROFILE = 'dil-koprusu:profile:v1';
@@ -34,6 +34,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
     const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('C1') } });
     assert((await tid(page, 'reading-tile-note').innerText()) === 'A1–C1 · 20 hikâye', 'tile');
     await tid(page, 'section-reading').click();
+    await settled(page);
     assert((await tid(page, 'reading-tab-C1').getAttribute('aria-selected')) === 'true', 'C1 selected');
     const ids = await page.locator('[data-testid^="story-en-"]').evaluateAll((els) => els.map((e) => e.dataset.testid));
     assert(ids.join() === 'story-en-c1-interpreter,story-en-c1-algorithm,story-en-c1-restoration,story-en-c1-off-the-grid', ids.join());
@@ -48,6 +49,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
   await check('C1 sample "A Last-Minute Call": approved text, word panel, a wrong answer shows red and the explanation; finish saves', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('C1') } });
     await tid(page, 'section-reading').click();
+    await settled(page);
     await tid(page, 'button-story-en-c1-interpreter').click();
     assert((await tid(page, 'chapter-counter').innerText()) === 'C1 · The Interpreter · Bölüm 1 / 3', 'counter');
     assert((await tid(page, 'chapter-text').innerText()).startsWith('The call came at half past six on a Sunday morning.'), 'text');
@@ -74,6 +76,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
     const cards = { 'en-c1-off-the-grid-3:catching up on': { added: '2026-12-11', due: '2026-12-12', step: 0 } };
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('C1'), [WORDS]: JSON.stringify({ version: 1, cards, reviews: { date: '2026-12-11', count: 0 }, days: [] }) } });
     await tid(page, 'section-words').click();
+    await settled(page);
     await tid(page, 'button-start-review').click();
     assert((await tid(page, 'review-word').innerText()) === 'catch up on', 'word');
     assert((await tid(page, 'review-sentence').innerText()).includes('at the time she used to spend catching up on messages.'), 'sentence');
@@ -86,6 +89,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
   await check('every C1 chapter: each marked word opens its meaning; no sideways scrolling on a phone', async () => {
     const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('C1') } });
     await tid(page, 'section-reading').click();
+    await settled(page);
     const bad = [];
     const chapters = await page.locator('[data-testid^="chapter-en-"]').evaluateAll((els) => els.map((e) => e.dataset.testid));
     for (const ch of chapters) {
@@ -116,6 +120,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
         if (wide > 0) bad.push(`${where}: page ${wide}px too wide`);
       };
       await tid(page, 'section-reading').click();
+      await settled(page);
       await look('C1 list');
       await tid(page, 'chapter-en-c1-off-the-grid-3').click();
       await look('C1 chapter');

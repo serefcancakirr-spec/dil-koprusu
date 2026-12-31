@@ -3,7 +3,7 @@
 // readable text and no sideways scrolling.
 // Usage: node tests/browser/d5c-test.cjs <siteUrl>
 const { chromium } = require('playwright');
-const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
+const { errors, check, assert, tid, report, contrast, settled } = require('./helpers.cjs');
 
 const SITE = (process.argv[2] || 'http://127.0.0.1:4290/dil-koprusu').replace(/\/$/, '');
 const PROFILE = 'dil-koprusu:profile:v1';
@@ -43,6 +43,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
     assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–C1 · 50 dinleme', 'tile');
     assert((await tid(page, 'coming-soon').innerText()).includes('Bugün ne çalışmak istersin?'), 'section text');
     await tid(page, 'section-listening').click();
+    await settled(page);
     for (const level of ['A1', 'A2', 'B1', 'B2', 'C1']) assert(await tid(page, `listening-tab-${level}`).count(), `${level} tab`);
     assert((await tid(page, 'listening-tab-C1').getAttribute('aria-selected')) === 'true', 'C1 selected');
     assert((await listIds(page)).slice(0, 6).join() === IDS.join(), (await listIds(page)).join()); // C1 has 10 since E3b
@@ -54,6 +55,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
   await check('sample "The Four-Day Week": natural speed first, Yavaş switches the recording, wrong answer red, real score, saved', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('C1') } });
     await tid(page, 'section-listening').click();
+    await settled(page);
     await tid(page, 'track-en-c1-listen-1').click();
     assert((await tid(page, 'track-counter').innerText()) === 'C1 · Dinleme 1 / 10', 'counter');
     assert((await tid(page, 'track-situation').innerText()).includes('Konuşanlar: Host, Professor Clarke.'), 'speakers');
@@ -87,6 +89,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
   await check('sample "The Myth of Multitasking": one speaker, natural speed, 17 sentences; a sentence plays from the transcript', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('C1') } });
     await tid(page, 'section-listening').click();
+    await settled(page);
     await tid(page, 'track-en-c1-listen-2').click();
     assert((await tid(page, 'track-situation').innerText()).includes('Konuşan: Nadia.'), 'speaker');
     assert((await tid(page, 'button-speed-natural').getAttribute('aria-pressed')) === 'true', 'natural first');
@@ -105,6 +108,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
   await check('every C1 track: both recordings load, 10+ words open their meaning after the answers; no sideways scrolling on a phone', async () => {
     const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('C1') } });
     await tid(page, 'section-listening').click();
+    await settled(page);
     const bad = [];
     for (const [i, id] of IDS.entries()) {
       await tid(page, `track-${id}`).click();
@@ -140,6 +144,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
         if (wide > 0) bad.push(`${where}: page ${wide}px too wide`);
       };
       await tid(page, 'section-listening').click();
+      await settled(page);
       await look('C1 list');
       await tid(page, 'track-en-c1-listen-5').click();
       await look('track');

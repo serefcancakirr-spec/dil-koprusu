@@ -4,7 +4,7 @@
 // nothing saved; readable text (WCAG AA) and no sideways scrolling on tablet and phone.
 // Usage: node tests/browser/f1b-test.cjs <siteUrl>
 const { chromium } = require('playwright');
-const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
+const { errors, check, assert, tid, report, contrast, settled } = require('./helpers.cjs');
 
 const SITE = (process.argv[2] || 'http://127.0.0.1:4290/dil-koprusu').replace(/\/$/, '');
 const profile = JSON.stringify({ version: 1, current: 'en', languages: { en: { level: 'B1', source: 'self' } } });
@@ -57,6 +57,7 @@ async function solve(page) {
     const { context, page } = await open(browser, '#/');
     assert((await tid(page, 'games-tile-note').innerText()) === '4 oyun · süre yok, puan yok', 'tile');
     await tid(page, 'section-games').click();
+    await settled(page);
     assert(await tid(page, 'button-sentence-level-B1').getAttribute('aria-pressed') === 'true', 'learner level');
     await tid(page, 'button-sentence-level-A2').click();
     await tid(page, 'button-play-sentence').click();

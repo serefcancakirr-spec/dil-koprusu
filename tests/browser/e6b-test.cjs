@@ -33,7 +33,7 @@ const text = async (page, id) => (await tid(page, id).innerText()).replace(/\s+/
     await tid(page, 'button-explain-en').click();
     assert((await text(page, 'topic-when')).startsWith('When? Use the present perfect continuous'), 'English when');
     assert((await text(page, 'topic-warning')).includes('I’ve known her'), 'English warning');
-    const head = await tid(page, 'topic-table').locator('th').allInnerTexts();
+    const head = await tid(page, 'topic-table').locator('thead th, thead td').allInnerTexts(); // H1: an empty head cell is a td
     assert(head.join('|') === '|Positive|Negative|Question', head.join('|'));
     await context.close();
   });

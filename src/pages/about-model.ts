@@ -1,8 +1,5 @@
 // Stage D7b: the About and Privacy page's contact address, real content counts and privacy sentences (pure, tested).
-import { GRAMMAR } from '../grammar/grammar.ts';
-import { STORIES } from '../reading/stories.ts';
-import { LISTENING } from '../listening/listening.ts';
-import { SPEAKING } from '../speaking/speaking.ts';
+import { idsOf } from '../content/content-model.ts';
 
 export const CONTACT_EMAIL = 'dilkoprusu.ai@gmail.com';
 export const ABOUT_UPDATED = 'Aralık 2026';
@@ -10,10 +7,10 @@ export const ABOUT_UPDATED = 'Aralık 2026';
 /** The real counts of the English content ("50 dil bilgisi konusu · 20 hikâye · …"). */
 export function contentSummary(): string {
   return [
-    `${GRAMMAR.en.length} dil bilgisi konusu`,
-    `${STORIES.en.length} hikâye`,
-    `${LISTENING.en.length} dinleme`,
-    `${SPEAKING.en.length} konuşma görevi`,
+    `${idsOf('en', 'topics').length} dil bilgisi konusu`,
+    `${idsOf('en', 'stories').length} hikâye`,
+    `${idsOf('en', 'tracks').length} dinleme`,
+    `${idsOf('en', 'tasks').length} konuşma görevi`,
     'seviye testi',
   ].join(' · ');
 }

@@ -3,7 +3,7 @@
 // unreadable data left alone, delete my data, readable text and no sideways scrolling.
 // Usage: node tests/browser/d4a-test.cjs <siteUrl>
 const { chromium } = require('playwright');
-const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
+const { errors, check, assert, tid, report, contrast, settled } = require('./helpers.cjs');
 
 const SITE = (process.argv[2] || 'http://127.0.0.1:4290/dil-koprusu').replace(/\/$/, '');
 const PROFILE = 'dil-koprusu:profile:v1';
@@ -52,6 +52,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A2'), [READING]: JSON.stringify({ version: 1, chapters: { 'en-a2-lost-phone-1': '2026-12-10' }, days: ['2026-12-10'] }) } });
     assert((await tid(page, 'reading-tile-note').innerText()) === 'A1–C1 · 20 hikâye · 1 bölüm bitti', 'tile count');
     await tid(page, 'section-reading').click();
+    await settled(page);
     assert((await tid(page, 'reading-tab-A2').getAttribute('aria-selected')) === 'true', 'A2 selected');
     const ids = await page.locator('[data-testid^="story-en-"]').evaluateAll((els) => els.map((e) => e.dataset.testid));
     assert(ids.join() === 'story-en-a2-lost-phone,story-en-a2-cooking-contest,story-en-a2-snow-day,story-en-a2-new-player', ids.join());
@@ -70,6 +71,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
   await check('chapter: tap a word → Turkish meaning; "Desteme ekle" saves the card; finish only after both questions; saved and continued', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A1') } });
     await tid(page, 'section-reading').click();
+    await settled(page);
     await tid(page, 'button-story-en-a1-new-neighbour').click();
     assert((await tid(page, 'chapter-title').innerText()) === 'A Truck Next Door', 'approved sample');
     assert((await tid(page, 'chapter-text').innerText()).includes('We are your new neighbours,” the girl says.'), 'text');
@@ -126,6 +128,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
     assert((await tid(page, 'words-tile-note').innerText()) === '3 kelime · bugün 2 tekrar sırada', 'tile');
     assert((await tid(page, 'week-title').innerText()) === 'Bu hafta 1 gün çalıştın', 'deck day counts');
     await tid(page, 'section-words').click();
+    await settled(page);
     assert((await tid(page, 'deck-count').innerText()).startsWith('3'), 'deck count');
     assert((await tid(page, 'reviews-today').innerText()).startsWith('0 / 20'), 'yesterday’s reviews do not count today');
     assert((await tid(page, 'due-count').innerText()).startsWith('2'), 'due');
@@ -159,14 +162,17 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
     const cards = { 'en-a1-new-neighbour-1:truck': { added: '2026-12-10', due: '2026-12-12', step: 0 } };
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A1'), [WORDS]: deckOf(cards, { date: '2026-12-12', count: 20 }, ['2026-12-12']) } });
     await tid(page, 'section-words').click();
+    await settled(page);
     assert((await tid(page, 'reviews-today').innerText()).startsWith('20 / 20'), 'count');
     assert((await tid(page, 'deck-limit').innerText()).includes('bugünlük yeter'), 'limit');
     assert(!(await tid(page, 'button-start-review').count()), 'no review button');
     await context.close();
     const second = await open(browser, { seed: { [PROFILE]: profile('A1') } });
     await tid(second.page, 'section-words').click();
+    await settled(second.page);
     assert(await tid(second.page, 'deck-empty').isVisible(), 'empty deck');
     await tid(second.page, 'button-go-reading').click();
+    await settled(second.page);
     assert(await tid(second.page, 'reading-list').isVisible(), 'to the stories');
     await second.context.close();
   });
@@ -175,6 +181,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
     const cards = { 'en-a1-new-neighbour-1:truck': { added: '2026-12-10', due: '2026-12-12', step: 0 } };
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A1'), [WORDS]: deckOf(cards) } });
     await tid(page, 'section-reading').click();
+    await settled(page);
     await tid(page, 'button-story-en-a1-new-neighbour').click();
     await tid(page, 'gloss-truck').click();
     assert(await tid(page, 'word-in-deck').isVisible(), 'in deck');
@@ -200,6 +207,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
     const bad = '{"version":1,"chapters":"oops"}';
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A1'), [READING]: bad, [WORDS]: bad } });
     await tid(page, 'section-reading').click();
+    await settled(page);
     assert(await tid(page, 'reading-unreadable-note').isVisible(), 'reading note');
     await tid(page, 'button-story-en-a1-new-neighbour').click();
     await tid(page, 'gloss-truck').click();
@@ -235,6 +243,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
   await check('every chapter: each marked word opens its meaning; no sideways scrolling on a phone', async () => {
     const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('A1') } });
     await tid(page, 'section-reading').click();
+    await settled(page);
     const bad = [];
     for (const level of ['A1', 'A2']) {
       await tid(page, `reading-tab-${level}`).click();
@@ -269,6 +278,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
       };
       await look('language page with weekly view');
       await tid(page, 'section-reading').click();
+      await settled(page);
       await look('story list');
       await tid(page, 'chapter-en-a1-new-neighbour-2').click();
       await look('chapter');

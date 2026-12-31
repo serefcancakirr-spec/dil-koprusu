@@ -3,7 +3,7 @@
 // word in the review, every track, unreadable saved data, readable text and no sideways scrolling.
 // Usage: node tests/browser/d5a-test.cjs <siteUrl>
 const { chromium } = require('playwright');
-const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
+const { errors, check, assert, tid, report, contrast, settled } = require('./helpers.cjs');
 
 const SITE = (process.argv[2] || 'http://127.0.0.1:4290/dil-koprusu').replace(/\/$/, '');
 const PROFILE = 'dil-koprusu:profile:v1';
@@ -45,6 +45,7 @@ async function answerAll(page, g, wrongFirst = false) {
     assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–C1 · 50 dinleme', 'tile');
     assert((await tid(page, 'coming-soon').innerText()).includes('Bugün ne çalışmak istersin?'), 'section text');
     await tid(page, 'section-listening').click();
+    await settled(page);
     assert((await tid(page, 'listening-tab-A2').getAttribute('aria-selected')) === 'true', 'A2 selected');
     const ids = await page.locator('[data-testid^="track-en-"]').evaluateAll((els) => els.map((e) => e.dataset.testid));
     assert(ids.length === 10 && ids.slice(0, 6).join() === IDS.slice(6).map((id) => `track-${id}`).join(), ids.join()); // E3a adds 7–10
@@ -56,6 +57,7 @@ async function answerAll(page, g, wrongFirst = false) {
   await check('sample "Lunch at the Canteen": plays (slow first), Doğal switches the recording, transcript only after the answers', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A1') } });
     await tid(page, 'section-listening').click();
+    await settled(page);
     await tid(page, 'track-en-a1-listen-1').click();
     assert((await tid(page, 'track-counter').innerText()) === 'A1 · Dinleme 1 / 10', 'counter');
     assert((await tid(page, 'track-situation').innerText()).includes('Konuşanlar: Mrs Green, Deniz.'), 'speakers');
@@ -80,6 +82,7 @@ async function answerAll(page, g, wrongFirst = false) {
   await check('sample: wrong answer red with the explanation; transcript, one sentence plays and stops; a word to the deck; finish saves', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A1') } });
     await tid(page, 'section-listening').click();
+    await settled(page);
     await tid(page, 'track-en-a1-listen-1').click();
     const g = 0;
     await answerAll(page, g, true);
@@ -119,6 +122,7 @@ async function answerAll(page, g, wrongFirst = false) {
     const cards = { 'en-a2-listen-6:Shall we': { added: '2026-12-11', due: '2026-12-12', step: 0 } };
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A2'), [WORDS]: JSON.stringify({ version: 1, cards, reviews: { date: '2026-12-11', count: 0 }, days: [] }) } });
     await tid(page, 'section-words').click();
+    await settled(page);
     await tid(page, 'button-start-review').click();
     assert((await tid(page, 'review-word').innerText()) === 'shall we', 'word');
     assert((await tid(page, 'review-sentence').innerText()).includes('meet in front of the library at two?'), 'sentence');
@@ -129,6 +133,7 @@ async function answerAll(page, g, wrongFirst = false) {
   await check('every track: both recordings load, its words open their meaning after the answers; no sideways scrolling on a phone', async () => {
     const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('A1') } });
     await tid(page, 'section-listening').click();
+    await settled(page);
     const bad = [];
     for (const [g, id] of IDS.entries()) {
       if (g === 6) await tid(page, 'listening-tab-A2').click();
@@ -158,6 +163,7 @@ async function answerAll(page, g, wrongFirst = false) {
     const bad = '{"version":9}';
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A1'), [LISTENING]: bad } });
     await tid(page, 'section-listening').click();
+    await settled(page);
     assert(await tid(page, 'listening-unreadable-note').isVisible(), 'note');
     await tid(page, 'track-en-a1-listen-2').click();
     await answerAll(page, 1);
@@ -180,6 +186,7 @@ async function answerAll(page, g, wrongFirst = false) {
       };
       await look('home');
       await tid(page, 'section-listening').click();
+      await settled(page);
       await look('A2 list');
       await tid(page, 'track-en-a2-listen-2').click();
       await look('track');

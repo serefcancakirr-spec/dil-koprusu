@@ -2,7 +2,7 @@
 // saving a C1 practice, readable text and whole tables on every C1 topic page.
 // Usage: node tests/browser/d3c-test.cjs <siteUrl>
 const { chromium } = require('playwright');
-const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
+const { errors, check, assert, tid, report, contrast, settled } = require('./helpers.cjs');
 
 const SITE = (process.argv[2] || 'http://127.0.0.1:4290/dil-koprusu').replace(/\/$/, '');
 const PROFILE = 'dil-koprusu:profile:v1';
@@ -33,6 +33,7 @@ const saved = (page) => page.evaluate((k) => localStorage.getItem(k), GRAMMAR);
     assert((await tid(page, 'coming-soon').innerText()).includes('Bugün ne çalışmak istersin?'), 'section text');
     assert((await tid(page, 'grammar-tile-note').innerText()).includes('A1–C1 · 50 konu'), 'tile');
     await tid(page, 'section-grammar').click();
+    await settled(page);
     assert((await tid(page, 'grammar-tab-C1').getAttribute('aria-selected')) === 'true', 'C1 selected');
     const ids = await page.locator('[data-testid^="topic-en-"]').evaluateAll((els) => els.map((e) => e.dataset.testid));
     assert(ids.join() === C1.map((n) => `topic-en-c1-${n}`).join(), ids.join());
@@ -47,6 +48,7 @@ const saved = (page) => page.evaluate((k) => localStorage.getItem(k), GRAMMAR);
   await check('sample topic "Devrik yapı": counter, 5-row table, a wrong answer shows red, green and the explanation', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('C1') } });
     await tid(page, 'section-grammar').click();
+    await settled(page);
     await tid(page, 'topic-en-c1-inversion').click();
     assert((await tid(page, 'topic-counter').innerText()) === 'C1 · Konu 1 / 10', 'counter');
     assert((await tid(page, 'topic-table').locator('tbody tr').count()) === 5, 'table');
@@ -62,6 +64,7 @@ const saved = (page) => page.evaluate((k) => localStorage.getItem(k), GRAMMAR);
   await check('the last C1 topic: 5 right → "5’te 5 doğru", saved, no "Sonraki konu"', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('C1') } });
     await tid(page, 'section-grammar').click();
+    await settled(page);
     await tid(page, 'topic-en-c1-ellipsis-substitution').click();
     await tid(page, 'button-start-practice').click();
     for (let i = 0; i < 5; i += 1) {
@@ -78,6 +81,7 @@ const saved = (page) => page.evaluate((k) => localStorage.getItem(k), GRAMMAR);
     await check(`readable text (WCAG AA), no sideways page scroll and whole tables on ${label}: all 10 C1 topic pages`, async () => {
       const { context, page } = await open(browser, { viewport, seed: { [PROFILE]: profile('C1') } });
       await tid(page, 'section-grammar').click();
+      await settled(page);
       const bad = [];
       for (const name of C1) {
         await tid(page, `topic-en-c1-${name}`).click();

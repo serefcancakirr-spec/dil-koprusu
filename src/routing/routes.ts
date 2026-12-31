@@ -3,12 +3,8 @@
 // history. Screens that are the end of something (a result, a "finished" screen) and half-done practice go back to a
 // sensible place on refresh, so nothing is saved twice. Pure, tested in tests/model.
 import { LEVELS, type Level } from '../languages.ts';
-import { topicById } from '../grammar/grammar.ts';
-import { chapterById } from '../reading/stories.ts';
-import { trackById } from '../listening/listening.ts';
-import { taskById } from '../speaking/speaking.ts';
+import { exists, levelOf, topicHasMore } from '../content/content-model.ts';
 import type { MatchMode, MatchSource } from '../games/match-model.ts';
-import { chatById } from '../speaking/chats.ts';
 
 export type View =
   | { name: 'choose' }
@@ -105,7 +101,7 @@ export function viewOf(hash: string, now = 0): View {
     case 'kelimeler':
     case 'tekrar': return parts.length === 1 ? { name: 'words' } : { name: 'not-found' }; // a review starts from the deck
     case 'oyunlar': return parts.length === 1 ? { name: 'games' } : { name: 'not-found' };
-    case 'sohbet': return one && chatById(a) ? { name: 'chat', chatId: a } : { name: 'not-found' };
+    case 'sohbet': return one && exists('chats', a) ? { name: 'chat', chatId: a } : { name: 'not-found' };
     case 'dinle-yaz': return one && isLevel(a) ? { name: 'dictation', level: a, run: now } : { name: 'not-found' };
     case 'cumle-kur': return one && isLevel(a) ? { name: 'sentences', level: a, run: now } : { name: 'not-found' };
     case 'eslestir':
@@ -117,28 +113,28 @@ export function viewOf(hash: string, now = 0): View {
     case 'okuma': return list('reading');
     case 'dinleme': return list('listening');
     case 'konusma': return list('speaking');
-    case 'konu': return one && topicById(a) ? { name: 'topic', id: a } : { name: 'not-found' };
+    case 'konu': return one && exists('topics', a) ? { name: 'topic', id: a } : { name: 'not-found' };
     case 'alistirma': {
-      const topic = parts.length <= 3 ? topicById(a) : undefined;
+      const topic = parts.length <= 3 && exists('topics', a);
       if (topic && one) return { name: 'practice', id: a, run: now };
-      if (topic && parts.length === 3 && b === '2' && topic.more.length) return { name: 'practice', id: a, run: now, part: 2 };
+      if (topic && parts.length === 3 && b === '2' && topicHasMore(a)) return { name: 'practice', id: a, run: now, part: 2 };
       return { name: 'not-found' };
     }
-    case 'alistirma-sonucu': return one && topicById(a) ? { name: 'topic', id: a } : { name: 'not-found' };
-    case 'bolum': return one && chapterById(a) ? { name: 'chapter', chapterId: a } : { name: 'not-found' };
+    case 'alistirma-sonucu': return one && exists('topics', a) ? { name: 'topic', id: a } : { name: 'not-found' };
+    case 'bolum': return one && exists('chapters', a) ? { name: 'chapter', chapterId: a } : { name: 'not-found' };
     case 'bolum-bitti': {
-      const found = one ? chapterById(a) : undefined;
-      return found ? { name: 'reading', level: found.story.level } : { name: 'not-found' };
+      const level = one ? levelOf('chapters', a) : undefined;
+      return level ? { name: 'reading', level } : { name: 'not-found' };
     }
-    case 'dinle': return one && trackById(a) ? { name: 'track', trackId: a } : { name: 'not-found' };
+    case 'dinle': return one && exists('tracks', a) ? { name: 'track', trackId: a } : { name: 'not-found' };
     case 'dinleme-bitti': {
-      const track = one ? trackById(a) : undefined;
-      return track ? { name: 'listening', level: track.level } : { name: 'not-found' };
+      const level = one ? levelOf('tracks', a) : undefined;
+      return level ? { name: 'listening', level } : { name: 'not-found' };
     }
-    case 'golge': return one && trackById(a) ? { name: 'shadow', shadowId: a } : { name: 'not-found' };
-    case 'gorev': return one && taskById(a) ? { name: 'task', taskId: a } : { name: 'not-found' };
+    case 'golge': return one && exists('tracks', a) ? { name: 'shadow', shadowId: a } : { name: 'not-found' };
+    case 'gorev': return one && exists('tasks', a) ? { name: 'task', taskId: a } : { name: 'not-found' };
     case 'konusma-bitti': {
-      const level = parts.length === 3 ? (a === 'golge' ? trackById(b)?.level : a === 'gorev' ? taskById(b)?.level : undefined) : undefined;
+      const level = parts.length === 3 ? (a === 'golge' ? levelOf('tracks', b) : a === 'gorev' ? levelOf('tasks', b) : undefined) : undefined;
       return level ? { name: 'speaking', level } : { name: 'not-found' };
     }
     default: return { name: 'not-found' };

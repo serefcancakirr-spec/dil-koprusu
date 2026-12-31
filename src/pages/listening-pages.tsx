@@ -60,11 +60,11 @@ export function ListeningList({ language, level, onLevel, progress, unreadable, 
             role="tab"
             aria-selected={l === level}
             onClick={() => onLevel(l)}
-            aria-label={`${l}, ${tracksOf(language.id, l).length} dinleme`}
             className={`min-h-12 flex-1 basis-0 rounded-[12px] px-2 py-1 text-center sm:max-w-36 ${l === level ? 'bg-[var(--main)] text-white' : 'border-[1.5px] border-[var(--line)] bg-[var(--card)] text-[var(--main)] hover:border-[var(--main)]'}`}
             data-testid={`listening-tab-${l}`}
           >
             <span className="block text-base font-bold leading-tight">{l}</span>
+            {' '}
             <span className="block text-xs leading-tight">{tracksOf(language.id, l).length} dinleme</span>
           </button>
         ))}

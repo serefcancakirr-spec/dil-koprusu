@@ -2,10 +2,7 @@
 // D7a: the card under the map shows what the level has (real counts) with buttons to the four parts.
 import { BackLink, Button, Card } from '../components/ui';
 import { CAN_DO, LEVELS, type Language, type Level } from '../languages';
-import { topicsOf } from '../grammar/grammar';
-import { STORIES } from '../reading/stories';
-import { tracksOf } from '../listening/listening';
-import { tasksOf } from '../speaking/speaking';
+import { idsOf } from '../content/content-model';
 import { turkishDate, type LanguageProgress } from '../profile/profile-model';
 
 type Section = 'grammar' | 'reading' | 'listening' | 'speaking';
@@ -18,10 +15,10 @@ export function Roadmap({ language, progress, onSection, onBack }: {
 }) {
   const level = progress.level;
   const parts: { id: Section; icon: string; name: string; count: number; unit: string }[] = [
-    { id: 'grammar', icon: '📘', name: 'Dil bilgisi', count: topicsOf(language.id, level).length, unit: 'dil bilgisi konusu' },
-    { id: 'reading', icon: '📖', name: 'Okuma', count: STORIES[language.id].filter((s) => s.level === level).length, unit: 'hikâye' },
-    { id: 'listening', icon: '🎧', name: 'Dinleme', count: tracksOf(language.id, level).length, unit: 'dinleme' },
-    { id: 'speaking', icon: '🗣️', name: 'Konuşma', count: tasksOf(language.id, level).length, unit: 'konuşma görevi' },
+    { id: 'grammar', icon: '📘', name: 'Dil bilgisi', count: idsOf(language.id, 'topics', level).length, unit: 'dil bilgisi konusu' },
+    { id: 'reading', icon: '📖', name: 'Okuma', count: idsOf(language.id, 'stories', level).length, unit: 'hikâye' },
+    { id: 'listening', icon: '🎧', name: 'Dinleme', count: idsOf(language.id, 'tracks', level).length, unit: 'dinleme' },
+    { id: 'speaking', icon: '🗣️', name: 'Konuşma', count: idsOf(language.id, 'tasks', level).length, unit: 'konuşma görevi' },
   ];
   const open = parts.filter((p) => p.count > 0);
   const now = LEVELS.indexOf(progress.level);

@@ -2,7 +2,7 @@
 // "later"; the approved B2 sample (natural speed first, model text, finishing saves), every B1–B2 task opens, readable text.
 // Usage: node tests/browser/d6b-test.cjs <siteUrl>
 const { chromium } = require('playwright');
-const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
+const { errors, check, assert, tid, report, contrast, settled } = require('./helpers.cjs');
 
 const SITE = (process.argv[2] || 'http://127.0.0.1:4290/dil-koprusu').replace(/\/$/, '');
 const PROFILE = 'dil-koprusu:profile:v1';
@@ -36,6 +36,7 @@ const taskIds = (page) => page.locator('[data-testid^="task-en-"]:not([data-test
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('B2') } });
     assert((await tid(page, 'speaking-tile-note').innerText()) === 'Gölge konuşma · 30 görev', 'tile');
     await tid(page, 'section-speaking').click();
+    await settled(page);
     assert((await tid(page, 'speaking-tab-B2').getAttribute('aria-selected')) === 'true', 'B2');
     assert((await tid(page, 'speaking-tab-B2').innerText()).includes('6 görev'), 'tab count');
     assert((await taskIds(page)).join() === [1, 2, 3, 4, 5, 6].map((n) => `en-b2-speak-${n}`).join(), 'B2 tasks');
@@ -51,6 +52,7 @@ const taskIds = (page) => page.locator('[data-testid^="task-en-"]:not([data-test
   await check('approved B2 sample "Ödevler kaldırılmalı mı?": natural speed first, model after a try, its text, finishing saves', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('B2') } });
     await tid(page, 'section-speaking').click();
+    await settled(page);
     await tid(page, 'task-en-b2-speak-1').click();
     assert((await tid(page, 'task-counter').innerText()) === 'B2 · 30 saniye konuş · 1 / 6', 'counter');
     assert(await tid(page, 'model-locked').isVisible(), 'locked');
@@ -74,6 +76,7 @@ const taskIds = (page) => page.locator('[data-testid^="task-en-"]:not([data-test
   await check('every B1–B2 task opens with its title, phrases and both recordings reachable', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('B1') } });
     await tid(page, 'section-speaking').click();
+    await settled(page);
     for (const level of ['B1', 'B2']) {
       for (let n = 1; n <= 6; n += 1) {
         await tid(page, `speaking-tab-${level}`).click();
@@ -94,6 +97,7 @@ const taskIds = (page) => page.locator('[data-testid^="task-en-"]:not([data-test
     for (const viewport of [{ width: 360, height: 740 }, { width: 800, height: 1280 }]) {
       const { context, page } = await open(browser, { viewport, seed: { [PROFILE]: profile('B2') } });
       await tid(page, 'section-speaking').click();
+      await settled(page);
       await page.mouse.move(1, 1);
       let bad = await page.evaluate(contrast);
       assert(!bad.length, `list: ${bad.join('; ')}`);

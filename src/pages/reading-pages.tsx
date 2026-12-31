@@ -53,11 +53,11 @@ export function ReadingList({ language, level, onLevel, progress, unreadable, on
             role="tab"
             aria-selected={l === level}
             onClick={() => onLevel(l)}
-            aria-label={`${l}, ${storiesOf(language.id, l).length} hikâye`}
             className={`min-h-12 flex-1 basis-0 rounded-[12px] px-2 py-1 text-center sm:max-w-36 ${l === level ? 'bg-[var(--main)] text-white' : 'border-[1.5px] border-[var(--line)] bg-[var(--card)] text-[var(--main)] hover:border-[var(--main)]'}`}
             data-testid={`reading-tab-${l}`}
           >
             <span className="block text-base font-bold leading-tight">{l}</span>
+            {' '}
             <span className="block text-xs leading-tight">{storiesOf(language.id, l).length} hikâye</span>
           </button>
         ))}

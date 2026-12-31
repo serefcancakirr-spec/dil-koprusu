@@ -3,7 +3,7 @@
 // delete link is still there, nothing is saved by a visit, readable text on tablet and phone.
 // Usage: node tests/browser/d7b-test.cjs <siteUrl>
 const { chromium } = require('playwright');
-const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
+const { errors, check, assert, tid, report, contrast, settled } = require('./helpers.cjs');
 
 const SITE = (process.argv[2] || 'http://127.0.0.1:4290/dil-koprusu').replace(/\/$/, '');
 const PROFILE = 'dil-koprusu:profile:v1';
@@ -56,6 +56,7 @@ const allData = (page) => page.evaluate(() => JSON.stringify(Object.entries(loca
   await check('with a language: real counts, contact address, five privacy points, hosting, delete, parents; back button returns', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('B1') } });
     await tid(page, 'section-reading').click();
+    await settled(page);
     await tid(page, 'link-footer-about').click();
     assert((await tid(page, 'about-counts').innerText()) === '50 dil bilgisi konusu · 20 hikâye · 50 dinleme · 30 konuşma görevi · seviye testi', 'counts');
     assert((await tid(page, 'about-email').getAttribute('href')) === 'mailto:dilkoprusu.ai@gmail.com', 'mailto');

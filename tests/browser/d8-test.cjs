@@ -4,7 +4,7 @@
 // readable text on tablet and phone.
 // Usage: node tests/browser/d8-test.cjs <siteUrl>
 const { chromium } = require('playwright');
-const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
+const { errors, check, assert, tid, report, contrast, settled } = require('./helpers.cjs');
 
 const SITE = (process.argv[2] || 'http://127.0.0.1:4290/dil-koprusu').replace(/\/$/, '');
 const PROFILE = 'dil-koprusu:profile:v1';
@@ -68,6 +68,7 @@ const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebK
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A2') } });
     assert(await tid(page, 'link-install-guide').isVisible(), 'language page');
     await tid(page, 'section-listening').click();
+    await settled(page);
     assert(!(await tid(page, 'link-install-guide').count()), 'not on the listening list');
     await tid(page, 'link-footer-about').click();
     await tid(page, 'link-about-install').click();

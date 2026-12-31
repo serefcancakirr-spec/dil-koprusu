@@ -2,7 +2,7 @@
 // two approved samples, every new track's recordings and words, the level audio box, readable text, no sideways scrolling.
 // Usage: node tests/browser/e3b-test.cjs <siteUrl>
 const { chromium } = require('playwright');
-const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
+const { errors, check, assert, tid, report, contrast, settled } = require('./helpers.cjs');
 
 const SITE = (process.argv[2] || 'http://127.0.0.1:4290/dil-koprusu').replace(/\/$/, '');
 const PROFILE = 'dil-koprusu:profile:v1';
@@ -41,6 +41,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
     const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('C1') } });
     assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–C1 · 50 dinleme', 'tile');
     await tid(page, 'section-listening').click();
+    await settled(page);
     for (const level of ['A1', 'A2', 'B1', 'B2', 'C1']) {
       await tid(page, `listening-tab-${level}`).click();
       const ids = await listIds(page);
@@ -54,6 +55,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
   await check('sample "Should Homework Be Banned?": three speakers, natural first, Yavaş switches, wrong answer red, transcript, word, saved', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('B2') } });
     await tid(page, 'section-listening').click();
+    await settled(page);
     await tid(page, 'track-en-b2-listen-7').click();
     assert((await tid(page, 'track-counter').innerText()) === 'B2 · Dinleme 7 / 10', 'counter');
     assert((await tid(page, 'track-situation').innerText()).includes('Konuşanlar: Ms Carter, Arda, Lily.'), 'speakers');
@@ -84,6 +86,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
   await check('sample "Why Cities Plant Trees": one speaker, 15 sentences; a sentence plays from the transcript; last C1 track ends the list', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('C1') } });
     await tid(page, 'section-listening').click();
+    await settled(page);
     await tid(page, 'track-en-c1-listen-8').click();
     assert((await tid(page, 'track-situation').innerText()).includes('Konuşan: Dr Kaplan.'), 'speaker');
     await answerAll(page, 47);
@@ -101,6 +104,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
   await check('every new track (8): both recordings load, 7+ words open their meaning after the answers; no sideways scrolling on a phone', async () => {
     const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('B2') } });
     await tid(page, 'section-listening').click();
+    await settled(page);
     const bad = [];
     for (const [i, id] of NEW.entries()) {
       await tid(page, `listening-tab-${id.slice(3, 5).toUpperCase()}`).click();
@@ -129,6 +133,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
   await check('level audio box on C1: "10 dinleme ve 6 konuşma görevinin sesleri · 32 dosya"', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('C1') } });
     await tid(page, 'section-listening').click();
+    await settled(page);
     assert((await tid(page, 'listening-audio-text').innerText()).startsWith('10 dinleme ve 6 konuşma görevinin sesleri · 32 dosya · '), await tid(page, 'listening-audio-text').innerText());
     await context.close();
   });
@@ -144,6 +149,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
         if (wide > 0) bad.push(`${where}: page ${wide}px too wide`);
       };
       await tid(page, 'section-listening').click();
+      await settled(page);
       await look('C1 list');
       await tid(page, 'track-en-c1-listen-9').click();
       await look('C1 track');

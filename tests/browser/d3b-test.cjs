@@ -2,7 +2,7 @@
 // readable text and no sideways scrolling on every new topic page; progress saved like D3a.
 // Usage: node tests/browser/d3b-test.cjs <siteUrl>
 const { chromium } = require('playwright');
-const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
+const { errors, check, assert, tid, report, contrast, settled } = require('./helpers.cjs');
 
 const SITE = (process.argv[2] || 'http://127.0.0.1:4290/dil-koprusu').replace(/\/$/, '');
 const PROFILE = 'dil-koprusu:profile:v1';
@@ -33,8 +33,9 @@ const saved = (page) => page.evaluate((k) => localStorage.getItem(k), GRAMMAR);
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('B1') } });
     assert((await tid(page, 'grammar-tile-note').innerText()).includes('A1–C1 · 50 konu'), 'tile'); // since D3c
     await tid(page, 'section-grammar').click();
+    await settled(page);
     assert((await tid(page, 'grammar-tab-B1').getAttribute('aria-selected')) === 'true', 'B1 selected');
-    assert((await page.locator('[role="tab"]').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')))).join('|') === 'A1, 10 konu|A2, 10 konu|B1, 10 konu|B2, 10 konu|C1, 10 konu', 'tabs'); // C1 since D3c
+    assert((await page.locator('[role="tab"]').evaluateAll((els) => els.map((e) => e.textContent))).join('|') === 'A1 10 konu|A2 10 konu|B1 10 konu|B2 10 konu|C1 10 konu', 'tabs'); // C1 since D3c
     const tops = await page.locator('[role="tab"]').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
     assert(new Set(tops).size === 1, 'tabs on one row');
     const ids = await page.locator('[data-testid^="topic-en-"]').evaluateAll((els) => els.map((e) => e.dataset.testid));
@@ -49,6 +50,7 @@ const saved = (page) => page.evaluate((k) => localStorage.getItem(k), GRAMMAR);
   await check('B2 sample topic "Tahmin": counter, table, Dikkat!, a wrong answer shows red, green and the explanation', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('B2') } });
     await tid(page, 'section-grammar').click();
+    await settled(page);
     assert((await tid(page, 'grammar-tab-B2').getAttribute('aria-selected')) === 'true', 'B2 selected');
     await tid(page, 'topic-en-b2-deduction').click();
     assert((await tid(page, 'topic-counter').innerText()) === 'B2 · Konu 7 / 10', 'counter');
@@ -67,6 +69,7 @@ const saved = (page) => page.evaluate((k) => localStorage.getItem(k), GRAMMAR);
     const old = { 'en-a1-be': { correct: 5, total: 5, date: '2026-12-11' } };
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('B1'), [GRAMMAR]: JSON.stringify({ version: 1, topics: old }) } });
     await tid(page, 'section-grammar').click();
+    await settled(page);
     await tid(page, 'topic-en-b1-past-perfect').click();
     await tid(page, 'button-start-practice').click();
     for (let i = 0; i < 5; i += 1) {
@@ -88,6 +91,7 @@ const saved = (page) => page.evaluate((k) => localStorage.getItem(k), GRAMMAR);
     await check(`readable text (WCAG AA), no sideways page scroll and whole tables on ${label}: all 20 B1–B2 topic pages`, async () => {
       const { context, page } = await open(browser, { viewport, seed: { [PROFILE]: profile('B2') } });
       await tid(page, 'section-grammar').click();
+      await settled(page);
       const bad = [];
       for (const [level, names] of [['B1', B1], ['B2', B2]]) {
         for (const name of names) {

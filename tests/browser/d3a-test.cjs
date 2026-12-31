@@ -2,7 +2,7 @@
 // dil-koprusu:grammar:v1 only when a practice is finished, unreadable data left alone, delete my data, readable text.
 // Usage: node tests/browser/d3a-test.cjs <siteUrl>
 const { chromium } = require('playwright');
-const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
+const { errors, check, assert, tid, report, contrast, settled } = require('./helpers.cjs');
 
 const SITE = (process.argv[2] || 'http://127.0.0.1:4290/dil-koprusu').replace(/\/$/, '');
 const PROFILE = 'dil-koprusu:profile:v1';
@@ -52,8 +52,9 @@ async function practice(page, topicNumber, rightCount) {
   await check('topic list: tabs A1 · 10 konu / A2 · 10 konu; first tab follows the level (none → A1, A2 → A2); a visit saves nothing', async () => {
     let { context, page } = await open(browser, { seed: { [PROFILE]: profile() } });
     await tid(page, 'section-grammar').click();
+    await settled(page);
     assert((await tid(page, 'grammar-tab-A1').getAttribute('aria-selected')) === 'true', 'A1 selected');
-    assert((await tid(page, 'grammar-tab-A2').getAttribute('aria-label')) === 'A2, 10 konu', 'A2 tab');
+    assert((await tid(page, 'grammar-tab-A2').textContent()) === 'A2 10 konu', 'A2 tab'); // H1: the visible text is the name
     assert((await page.locator('[data-testid^="topic-en-a1-"]').count()) === 10, '10 A1 topics');
     await tid(page, 'grammar-tab-A2').click();
     assert((await page.locator('[data-testid^="topic-en-a2-"]').count()) === 10, '10 A2 topics');
@@ -62,6 +63,7 @@ async function practice(page, topicNumber, rightCount) {
     await context.close();
     ({ context, page } = await open(browser, { seed: { [PROFILE]: profile('A2') } }));
     await tid(page, 'section-grammar').click();
+    await settled(page);
     assert((await tid(page, 'grammar-tab-A2').getAttribute('aria-selected')) === 'true', 'A2 for A2');
     await tid(page, 'button-grammar-back').click();
     assert(await tid(page, 'level-actions').isVisible(), 'back to the language page');
@@ -71,6 +73,7 @@ async function practice(page, topicNumber, rightCount) {
   await check('topic page "to be": when, table, 4 examples, Dikkat!, start button', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A1') } });
     await tid(page, 'section-grammar').click();
+    await settled(page);
     await tid(page, 'topic-en-a1-be').click();
     assert((await tid(page, 'topic-counter').innerText()) === 'A1 · Konu 1 / 10', await tid(page, 'topic-counter').innerText());
     assert((await tid(page, 'topic-title').innerText()) === 'to be (am / is / are)', 'title');
@@ -85,6 +88,7 @@ async function practice(page, topicNumber, rightCount) {
   await check('practice: a wrong answer turns red, the right one green, the Turkish explanation shows; options lock', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A1') } });
     await tid(page, 'section-grammar').click();
+    await settled(page);
     await tid(page, 'topic-en-a1-be').click();
     await tid(page, 'button-start-practice').click();
     assert((await tid(page, 'practice-counter').innerText()).includes('Soru 1 / 5'), 'counter');
@@ -112,6 +116,7 @@ async function practice(page, topicNumber, rightCount) {
   await check('finishing saves {correct, total, date}; list shows ✓ and "5’te 4 doğru" after a refresh; next topic', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A1') } });
     await tid(page, 'section-grammar').click();
+    await settled(page);
     await tid(page, 'topic-en-a1-be').click();
     await tid(page, 'button-start-practice').click();
     await practice(page, 0, 4);
@@ -136,6 +141,7 @@ async function practice(page, topicNumber, rightCount) {
   await check('retry replaces the result; 0–1 correct → comfort, 2–3 → encourage', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A2') } });
     await tid(page, 'section-grammar').click();
+    await settled(page);
     await tid(page, 'topic-en-a2-will').click();
     await tid(page, 'button-start-practice').click();
     await practice(page, 13, 1);
@@ -153,6 +159,7 @@ async function practice(page, topicNumber, rightCount) {
   await check('the last topic of a level has no "Sonraki konu"', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A1') } });
     await tid(page, 'section-grammar').click();
+    await settled(page);
     await tid(page, 'topic-en-a1-imperatives').click();
     await tid(page, 'button-start-practice').click();
     await practice(page, 9, 5);
@@ -165,6 +172,8 @@ async function practice(page, topicNumber, rightCount) {
     const bad = '{"version":1,"topics":"oops"}';
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A1'), [GRAMMAR]: bad } });
     await tid(page, 'section-grammar').click();
+    await settled(page);
+    await tid(page, 'grammar-list').waitFor(); // H1: the grammar part loads when it opens
     assert(await tid(page, 'grammar-unreadable-note').isVisible(), 'note');
     await tid(page, 'topic-en-a1-be').click();
     await tid(page, 'button-start-practice').click();
@@ -185,6 +194,7 @@ async function practice(page, topicNumber, rightCount) {
     await tid(page, 'button-language-en').click();
     await tid(page, 'button-start-a1').click();
     await tid(page, 'section-grammar').click();
+    await settled(page);
     assert((await tid(page, 'topic-en-a1-be').getAttribute('data-done')) === 'no', 'list cleared');
     await context.close();
   });
@@ -201,6 +211,7 @@ async function practice(page, topicNumber, rightCount) {
       };
       await look('language page');
       await tid(page, 'section-grammar').click();
+      await settled(page);
       await look('list');
       await tid(page, 'topic-en-a1-plurals').click();
       await look('topic (5-row table)');
