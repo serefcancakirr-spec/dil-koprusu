@@ -31,6 +31,10 @@ export type View =
   | { name: 'shadow'; shadowId: string }
   | { name: 'task'; taskId: string }
   | { name: 'speaking-done'; kind: 'shadow' | 'tasks'; doneId: string }
+  /** Stage H4: writing tasks (what the learner writes is never saved; a refresh starts the task again). */
+  | { name: 'writing'; level?: Level }
+  | { name: 'write'; writeId: string }
+  | { name: 'writing-done'; doneId: string }
   | { name: 'review'; start: string[] }
   | { name: 'games' }
   /** Stage F1a: a word-matching round (a new round on every visit or refresh; nothing is saved). */
@@ -77,6 +81,9 @@ export function hashOf(view: View): string {
     case 'shadow': return `#/golge/${view.shadowId}`;
     case 'task': return `#/gorev/${view.taskId}`;
     case 'speaking-done': return `#/konusma-bitti/${view.kind === 'shadow' ? 'golge' : 'gorev'}/${view.doneId}`;
+    case 'writing': return withLevel('#/yazma', view.level);
+    case 'write': return `#/yaz/${view.writeId}`;
+    case 'writing-done': return `#/yazma-bitti/${view.doneId}`;
   }
 }
 
@@ -86,7 +93,7 @@ const isLevel = (v: string | undefined): v is Level => (LEVELS as readonly strin
 export function viewOf(hash: string, now = 0): View {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
   const [head, a, b] = parts;
-  const list = (name: 'grammar' | 'reading' | 'listening' | 'speaking'): View =>
+  const list = (name: 'grammar' | 'reading' | 'listening' | 'speaking' | 'writing'): View =>
     parts.length === 1 ? { name } : parts.length === 2 && isLevel(a) ? { name, level: a } : { name: 'not-found' };
   const one = parts.length === 2;
   switch (head) {
@@ -113,6 +120,12 @@ export function viewOf(hash: string, now = 0): View {
     case 'okuma': return list('reading');
     case 'dinleme': return list('listening');
     case 'konusma': return list('speaking');
+    case 'yazma': return list('writing');
+    case 'yaz': return one && exists('writing', a) ? { name: 'write', writeId: a } : { name: 'not-found' };
+    case 'yazma-bitti': {
+      const level = one ? levelOf('writing', a) : undefined;
+      return level ? { name: 'writing', level } : { name: 'not-found' };
+    }
     case 'konu': return one && exists('topics', a) ? { name: 'topic', id: a } : { name: 'not-found' };
     case 'alistirma': {
       const topic = parts.length <= 3 && exists('topics', a);
@@ -143,5 +156,5 @@ export function viewOf(hash: string, now = 0): View {
 
 /** Screens that replace the one before in the history (so "back" from a result skips the finished practice). */
 export function replacesPrevious(view: View): boolean {
-  return ['result', 'grammar-result', 'chapter-done', 'track-done', 'speaking-done'].includes(view.name);
+  return ['result', 'grammar-result', 'chapter-done', 'track-done', 'speaking-done', 'writing-done'].includes(view.name);
 }

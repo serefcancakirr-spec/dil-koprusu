@@ -4,12 +4,12 @@ import assert from 'node:assert/strict';
 import { SECTIONS } from '../../src/languages.ts';
 
 test('the sections in the approved order (Stage F1a added Oyunlar)', () => {
-  assert.deepEqual(SECTIONS.map((s) => s.name), ['Dil bilgisi', 'Okuma', 'Dinleme', 'Konuşma', 'Oyunlar', 'Kelime destem', 'Yol haritası']);
+  assert.deepEqual(SECTIONS.map((s) => s.name), ['Dil bilgisi', 'Okuma', 'Dinleme', 'Konuşma', 'Yazma', 'Oyunlar', 'Kelime destem', 'Yol haritası']); // H4 added Yazma
 });
 
 test('section ids are unique and every section names its planned stage', () => {
   assert.equal(new Set(SECTIONS.map((s) => s.id)).size, SECTIONS.length);
-  for (const s of SECTIONS) assert.match(s.stage, /^(D[2-6]|F1)$/);
+  for (const s of SECTIONS) assert.match(s.stage, /^(D[2-6]|F1|H4)$/);
 });
 
 test('no gamification words in the section texts (no hearts, streaks, leagues, XP)', () => {

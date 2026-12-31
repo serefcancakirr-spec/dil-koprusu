@@ -9,6 +9,7 @@ import { STORIES } from '../src/reading/stories.ts';
 import { LISTENING } from '../src/listening/listening.ts';
 import { SPEAKING } from '../src/speaking/speaking.ts';
 import { CHATS } from '../src/speaking/chats.ts';
+import { WRITING } from '../src/writing/writing.ts';
 
 export const INDEX_FILE = fileURLToPath(new URL('../src/content/content-index.ts', import.meta.url));
 
@@ -26,6 +27,7 @@ export function contentIndexSource(): string {
     tracks: [${LISTENING[lang].map((t) => row(t.id, t.level)).join(', ')}],
     tasks: [${SPEAKING[lang].map((t) => row(t.id, t.level)).join(', ')}],
     chats: [${CHATS[lang].map((c) => row(c.id, c.level)).join(', ')}],
+    writing: [${WRITING[lang].map((t) => row(t.id, t.level)).join(', ')}],
     cards: {
 ${cards.map((l) => `  ${l}`).join('\n')}
     },
@@ -42,6 +44,7 @@ export interface LanguageIndex {
   tracks: [string, Level][];
   tasks: [string, Level][];
   chats: [string, Level][];
+  writing: [string, Level][];
   /** Word card keys per chapter or listening track (a card id is "<source id>:<key>"). */
   cards: Record<string, string[]>;
 }

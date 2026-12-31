@@ -24,7 +24,7 @@ test('About page address', () => {
 
 test('real counts and the approved contact address', async () => {
   const { contentSummary, CONTACT_EMAIL, PRIVACY_POINTS } = await import('../../src/pages/about-model.ts');
-  assert.equal(contentSummary(), '50 dil bilgisi konusu · 20 hikâye · 50 dinleme · 30 konuşma görevi · seviye testi');
+  assert.equal(contentSummary(), '50 dil bilgisi konusu · 20 hikâye · 50 dinleme · 30 konuşma görevi · 30 yazma görevi · seviye testi');
   assert.equal(CONTACT_EMAIL, 'dilkoprusu.ai@gmail.com');
   assert.equal(PRIVACY_POINTS.length, 6); // H2: the sixth says what the "Görüşünü yaz" form is
 });
@@ -48,8 +48,8 @@ test('privacy stays true: no request to another site, no cookies, no analytics, 
   assert.ok(/fetch\(url\)/.test(box) && /new URL\(`\$\{import\.meta\.env\.BASE_URL\}\$\{file\}`, window\.location\.origin\)/.test(box), 'own files only');
 });
 
-test('privacy stays true: the same six storage keys, microphone only from the recorder', () => {
-  assert.equal(APP_STORAGE_KEYS.length, 6);
+test('privacy stays true: the same seven storage keys (H4 added writing:v1), microphone only from the recorder', () => {
+  assert.equal(APP_STORAGE_KEYS.length, 7); // H4: writing:v1 (teacher approved)
   const mic = APP_CODE.filter((p) => /getUserMedia/.test(code(p)));
   assert.deepEqual(mic, ['src/speaking/use-recorder.ts'], mic.join());
 });

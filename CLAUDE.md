@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 239/239; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, e8b-test 5/5, e6b-test 6/6, f1a-test 8/8, f1b-test 7/7, f2-test 8/8, f3a-test 6/6, f3b-test 3/3, g2-test 2/2, h1-test 7/7, h2-test 5/5, h3-test 6/6, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 246/246; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, e8b-test 5/5, e6b-test 6/6, f1a-test 8/8, f1b-test 7/7, f2-test 8/8, f3a-test 6/6, f3b-test 3/3, g2-test 2/2, h1-test 7/7, h2-test 5/5, h3-test 6/6, h4-test 8/8, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -188,6 +188,21 @@ Reply in the language the teacher writes in (usually Turkish).
 - Measured with Lighthouse 12 (phone, slow 4G, compressed like GitHub Pages, local copy): performance 87–90 → 99–100,
   first paint 3.1 s → 1.5 s. No change in look, texts, addresses or saved data; no new storage key.
 
+## Writing (Stage H4; teacher chose 1A = its own "Yazma" part, 2A = only finish dates saved, 3A = 6 tasks per level; samples approved)
+- No live AI, no scores. `src/writing/writing-types.ts` (pure, tested): `WORD_RANGE` A1 25–40, A2 40–60, B1 70–100, B2 100–130, C1 120–160;
+  `wordCount` (words with a letter), `phrasesUsed` (fixed parts of a helper phrase in order, 1–12 words where "…" is; case, punctuation
+  and ’/' ignored), `checkSentences` (small first letter, no . ! ? at the end; greeting/closing lines ending with a comma (≤ 6 words) and
+  short signature lines (≤ 4 words) are left out), `checkWriting`. Tasks: `src/writing/en-a1-writing.ts` … `en-c1-writing.ts` (6 per level,
+  30; id `<lang>-<level>-write-<n>`, saved, never rename; `writing.ts`: `WRITING` {en, de: []}, `writingOf`, `defaultWritingLevel`).
+  Approved samples, keep word for word: A1 task 1 "Hafta sonu planım", B2 task 1 "Okul kantini hakkında öneri". Every model text is in its
+  range, uses all its helper phrases and passes its own sentence check (`h4-writing` test). Written for the app; the teacher may correct them.
+- `src/pages/writing-pages.tsx` (section `writing`, H1 loading): tile "Yazma" (✍️, after Konuşma; "30 görev · A1–C1 · N bitti"), list
+  `#/yazma[/<level>]` (tabs, privacy line), task `#/yaz/<id>`: helper phrases, textarea (`writing-text`, spellcheck off, live word count),
+  "Kontrol et" (counts only: length, helper phrases used, sentences; note that it cannot find grammar mistakes), "Metni kopyala"
+  (clipboard; the learner may send it to the teacher themselves), "Kendine sor" (3 task-specific ticks, not saved), the model text only
+  after a check with at least half the level's lower limit (`tryWords`), "Görevi bitir" then; done screen `#/yazma-bitti/<id>` (shown once).
+  The text is kept in the page only (gone on refresh or leaving). Road map row "Yazma", About counts "30 yazma görevi", backup summary.
+
 ## Word audio (Stage H3; teacher chose 1A = British female voice bf_emma, 2A = words only, no sentences)
 - `public/audio/en/words/<slug>.mp3`: one recording per English headword a learner can tap (stories and listening texts, 999 words,
   about 5 MB, 40 kbit mono), made once offline with Kokoro (voice bf_emma, speed 0.9, en-gb): `scripts/word-audio/` (README in
@@ -297,6 +312,9 @@ Reply in the language the teacher writes in (usually Turkish).
 - `dil-koprusu:speaking:v1` (Stage D6a, teacher approved, option A): `{version: 1, shadow: {<track id>: 'YYYY-MM-DD'}, tasks: {<task id>:
   'YYYY-MM-DD'}, days: [...]}` (finished shadowing tracks and "30 saniye konuş" tasks, days counted in the weekly view). NEVER audio.
   Written only on "Gölge konuşmayı bitir" / "Görevi bitir". Code: `src/speaking/speaking-progress.ts`, `use-speaking.ts` (same unreadable rule).
+- `dil-koprusu:writing:v1` (Stage H4, teacher approved, option 2A): `{version: 1, tasks: {<writing task id>: 'YYYY-MM-DD'}, days: [...]}`
+  (finished writing tasks, days counted in the weekly view). NEVER the learner's text. Written only on "Görevi bitir". Last in
+  `APP_STORAGE_KEYS` (delete and backup include it). Code: `src/writing/writing-progress.ts`, `use-writing.ts` (same unreadable rule).
 - `dil-koprusu:words:v1` (Stage D4a, teacher approved): `{version: 1, cards: {<chapter id>:<gloss key>: {added, due, step}},
   reviews: {date, count}, days: [...]}`. Written only on "Desteme ekle", "Tekrar göster" and "Biliyorum". Code:
   `src/words/words-model.ts`, `use-words.ts` (same unreadable rule).
@@ -488,6 +506,8 @@ Reply in the language the teacher writes in (usually Turkish).
   nothing. Form: https://forms.gle/NbYAGtCPv4WLYqvz6 (sent by the teacher on 31 Dec 2026). Built and tested on branch `h2-gorus`,
   backup tag `backup/before-stage-h2` (local only); merged (PR #40), deployed. Tested on the tablet and approved by the teacher.
 - H3 word audio (plan approved; teacher chose 1A = female voice Emma, 2A = words only): see "Word audio" above. Built and tested on
-  branch `h3-kelime-sesi`, backup tag `backup/before-stage-h3` (local only).
+  branch `h3-kelime-sesi`, backup tag `backup/before-stage-h3` (local only); merged (PR #41), deployed. The teacher heard "ache" wrong; fixed with voice 7 (PR #42). Tested on the tablet and approved by the teacher.
+- H4 writing tasks (plan 1A 2A 3A and samples approved): see "Writing" above. Built and tested on branch `h4-yazma`, backup tag
+  `backup/before-stage-h4` (local only).
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.

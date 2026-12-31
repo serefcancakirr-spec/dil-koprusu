@@ -87,7 +87,7 @@ test('shadowing: every level with listening tracks, each sentence has a timing i
 
 test('the new key: last in the list, so "verilerimi sil" removes it', () => {
   assert.equal(SPEAKING_KEY, 'dil-koprusu:speaking:v1');
-  assert.deepEqual([...APP_STORAGE_KEYS], ['dil-koprusu:profile:v1', 'dil-koprusu:grammar:v1', 'dil-koprusu:reading:v1', 'dil-koprusu:words:v1', 'dil-koprusu:listening:v1', SPEAKING_KEY]);
+  assert.deepEqual([...APP_STORAGE_KEYS], ['dil-koprusu:profile:v1', 'dil-koprusu:grammar:v1', 'dil-koprusu:reading:v1', 'dil-koprusu:words:v1', 'dil-koprusu:listening:v1', SPEAKING_KEY, 'dil-koprusu:writing:v1']); // H4: writing:v1 (teacher approved) last
 });
 
 test('progress: empty, finishing writes only ids and dates (never audio), days feed the weekly view', () => {

@@ -25,9 +25,9 @@ test('8 new tracks (7–10 for B2, C1) after the E3a tracks; every level has 10;
   assert.deepEqual(LISTENING.en.slice(42).map((t) => t.id), NEW.map((t) => t.id));
   for (const level of ['A1', 'A2', 'B1', 'B2', 'C1'] as const) assert.deepEqual(tracksOf('en', level).map((t) => t.number), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   assert.equal(trackById('en-c1-listen-10')?.title, 'Welcome to the Robotics Final');
-  assert.equal(contentSummary(), '50 dil bilgisi konusu · 20 hikâye · 50 dinleme · 30 konuşma görevi · seviye testi');
+  assert.equal(contentSummary(), '50 dil bilgisi konusu · 20 hikâye · 50 dinleme · 30 konuşma görevi · 30 yazma görevi · seviye testi');
   assert.equal(LISTENING.de.length, 0);
-  assert.equal(APP_STORAGE_KEYS.length, 6, 'no new storage key');
+  assert.equal(APP_STORAGE_KEYS.length, 7, 'no new storage key'); // H4: writing:v1 (teacher approved)
 });
 
 test('the approved samples are kept word for word', () => {

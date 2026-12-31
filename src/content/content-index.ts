@@ -9,6 +9,7 @@ export interface LanguageIndex {
   tracks: [string, Level][];
   tasks: [string, Level][];
   chats: [string, Level][];
+  writing: [string, Level][];
   /** Word card keys per chapter or listening track (a card id is "<source id>:<key>"). */
   cards: Record<string, string[]>;
 }
@@ -21,6 +22,7 @@ export const CONTENT_INDEX: Record<LanguageId, LanguageIndex> = {
     tracks: [['en-a1-listen-1', 'A1'], ['en-a1-listen-2', 'A1'], ['en-a1-listen-3', 'A1'], ['en-a1-listen-4', 'A1'], ['en-a1-listen-5', 'A1'], ['en-a1-listen-6', 'A1'], ['en-a2-listen-1', 'A2'], ['en-a2-listen-2', 'A2'], ['en-a2-listen-3', 'A2'], ['en-a2-listen-4', 'A2'], ['en-a2-listen-5', 'A2'], ['en-a2-listen-6', 'A2'], ['en-b1-listen-1', 'B1'], ['en-b1-listen-2', 'B1'], ['en-b1-listen-3', 'B1'], ['en-b1-listen-4', 'B1'], ['en-b1-listen-5', 'B1'], ['en-b1-listen-6', 'B1'], ['en-b2-listen-1', 'B2'], ['en-b2-listen-2', 'B2'], ['en-b2-listen-3', 'B2'], ['en-b2-listen-4', 'B2'], ['en-b2-listen-5', 'B2'], ['en-b2-listen-6', 'B2'], ['en-c1-listen-1', 'C1'], ['en-c1-listen-2', 'C1'], ['en-c1-listen-3', 'C1'], ['en-c1-listen-4', 'C1'], ['en-c1-listen-5', 'C1'], ['en-c1-listen-6', 'C1'], ['en-a1-listen-7', 'A1'], ['en-a1-listen-8', 'A1'], ['en-a1-listen-9', 'A1'], ['en-a1-listen-10', 'A1'], ['en-a2-listen-7', 'A2'], ['en-a2-listen-8', 'A2'], ['en-a2-listen-9', 'A2'], ['en-a2-listen-10', 'A2'], ['en-b1-listen-7', 'B1'], ['en-b1-listen-8', 'B1'], ['en-b1-listen-9', 'B1'], ['en-b1-listen-10', 'B1'], ['en-b2-listen-7', 'B2'], ['en-b2-listen-8', 'B2'], ['en-b2-listen-9', 'B2'], ['en-b2-listen-10', 'B2'], ['en-c1-listen-7', 'C1'], ['en-c1-listen-8', 'C1'], ['en-c1-listen-9', 'C1'], ['en-c1-listen-10', 'C1']],
     tasks: [['en-a1-speak-1', 'A1'], ['en-a1-speak-2', 'A1'], ['en-a1-speak-3', 'A1'], ['en-a1-speak-4', 'A1'], ['en-a1-speak-5', 'A1'], ['en-a1-speak-6', 'A1'], ['en-a2-speak-1', 'A2'], ['en-a2-speak-2', 'A2'], ['en-a2-speak-3', 'A2'], ['en-a2-speak-4', 'A2'], ['en-a2-speak-5', 'A2'], ['en-a2-speak-6', 'A2'], ['en-b1-speak-1', 'B1'], ['en-b1-speak-2', 'B1'], ['en-b1-speak-3', 'B1'], ['en-b1-speak-4', 'B1'], ['en-b1-speak-5', 'B1'], ['en-b1-speak-6', 'B1'], ['en-b2-speak-1', 'B2'], ['en-b2-speak-2', 'B2'], ['en-b2-speak-3', 'B2'], ['en-b2-speak-4', 'B2'], ['en-b2-speak-5', 'B2'], ['en-b2-speak-6', 'B2'], ['en-c1-speak-1', 'C1'], ['en-c1-speak-2', 'C1'], ['en-c1-speak-3', 'C1'], ['en-c1-speak-4', 'C1'], ['en-c1-speak-5', 'C1'], ['en-c1-speak-6', 'C1']],
     chats: [['en-a1-chat-1', 'A1'], ['en-a1-chat-2', 'A1'], ['en-a1-chat-3', 'A1'], ['en-a1-chat-4', 'A1'], ['en-a2-chat-1', 'A2'], ['en-a2-chat-2', 'A2'], ['en-a2-chat-3', 'A2'], ['en-a2-chat-4', 'A2'], ['en-b1-chat-1', 'B1'], ['en-b1-chat-2', 'B1'], ['en-b1-chat-3', 'B1'], ['en-b1-chat-4', 'B1'], ['en-b2-chat-1', 'B2'], ['en-b2-chat-2', 'B2'], ['en-b2-chat-3', 'B2'], ['en-b2-chat-4', 'B2'], ['en-c1-chat-1', 'C1'], ['en-c1-chat-2', 'C1'], ['en-c1-chat-3', 'C1'], ['en-c1-chat-4', 'C1']],
+    writing: [['en-a1-write-1', 'A1'], ['en-a1-write-2', 'A1'], ['en-a1-write-3', 'A1'], ['en-a1-write-4', 'A1'], ['en-a1-write-5', 'A1'], ['en-a1-write-6', 'A1'], ['en-a2-write-1', 'A2'], ['en-a2-write-2', 'A2'], ['en-a2-write-3', 'A2'], ['en-a2-write-4', 'A2'], ['en-a2-write-5', 'A2'], ['en-a2-write-6', 'A2'], ['en-b1-write-1', 'B1'], ['en-b1-write-2', 'B1'], ['en-b1-write-3', 'B1'], ['en-b1-write-4', 'B1'], ['en-b1-write-5', 'B1'], ['en-b1-write-6', 'B1'], ['en-b2-write-1', 'B2'], ['en-b2-write-2', 'B2'], ['en-b2-write-3', 'B2'], ['en-b2-write-4', 'B2'], ['en-b2-write-5', 'B2'], ['en-b2-write-6', 'B2'], ['en-c1-write-1', 'C1'], ['en-c1-write-2', 'C1'], ['en-c1-write-3', 'C1'], ['en-c1-write-4', 'C1'], ['en-c1-write-5', 'C1'], ['en-c1-write-6', 'C1']],
     cards: {
       'en-a1-new-neighbour-1': ["hears","noise","outside","truck","next door","carrying","sofa","standing","neighbours","jumps","licks","laughs"],
       'en-a1-new-neighbour-2': ["throws","runs after","bench","Suddenly","everywhere","pond","worried","snore","asleep"],
@@ -141,6 +143,7 @@ export const CONTENT_INDEX: Record<LanguageId, LanguageIndex> = {
     tracks: [],
     tasks: [],
     chats: [],
+    writing: [],
     cards: {
 
     },

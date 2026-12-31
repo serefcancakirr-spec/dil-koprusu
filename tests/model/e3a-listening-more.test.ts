@@ -27,7 +27,7 @@ test('12 new tracks (7–10 for A1, A2, B1) after the 30 older ones; ids are sav
   for (const level of ['A1', 'A2', 'B1'] as const) assert.deepEqual(tracksOf('en', level).map((t) => t.number), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   assert.equal(trackById('en-b1-listen-10')?.title, 'A Problem with an Online Order');
   assert.equal(LISTENING.de.length, 0);
-  assert.equal(APP_STORAGE_KEYS.length, 6, 'no new storage key');
+  assert.equal(APP_STORAGE_KEYS.length, 7, 'no new storage key'); // H4: writing:v1 (teacher approved)
 });
 
 test('the approved samples are kept word for word', () => {

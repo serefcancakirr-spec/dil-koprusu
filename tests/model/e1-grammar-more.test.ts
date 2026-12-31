@@ -105,5 +105,5 @@ test('saved data: same key and shape; a practice 2 result (5 questions) is saved
   assert.equal(next.status, 'ok');
   assert.equal(data.get(GRAMMAR_KEY), JSON.stringify({ version: 1, topics: { 'en-a1-be': { correct: 4, total: 5, date: '2026-12-24' } } }));
   assert.equal(parseGrammar(data.get(GRAMMAR_KEY)!).status, 'ok');
-  assert.equal(APP_STORAGE_KEYS.length, 6);
+  assert.equal(APP_STORAGE_KEYS.length, 7); // H4: writing:v1 (teacher approved)
 });

@@ -69,5 +69,5 @@ test('saved counts: up to 6 are readable now, older results (out of 4) still are
   assert.equal(parseProfile(profile([6, 6, 4, 2, null])).status, 'ok');
   assert.equal(parseProfile(profile([4, 4, 3, 1, null])).status, 'ok');
   assert.equal(parseProfile(profile([7, 4, 3, 1, null])).status, 'unreadable');
-  assert.equal(APP_STORAGE_KEYS.length, 6);
+  assert.equal(APP_STORAGE_KEYS.length, 7); // H4: writing:v1 (teacher approved)
 });

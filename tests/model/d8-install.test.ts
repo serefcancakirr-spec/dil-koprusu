@@ -48,5 +48,5 @@ test('the QR code holds exactly the site address (byte mode, error correction M)
   const qr = QRCode.create(address, { errorCorrectionLevel: 'M' });
   const text = qr.segments.map((s) => Buffer.from((s as unknown as { data: Uint8Array }).data).toString('utf8')).join('');
   assert.equal(text, address);
-  assert.equal(APP_STORAGE_KEYS.length, 6, 'no new storage key');
+  assert.equal(APP_STORAGE_KEYS.length, 7, 'no new storage key since H4 (writing:v1)');
 });

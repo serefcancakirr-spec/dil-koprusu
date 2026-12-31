@@ -20,7 +20,7 @@ test('6 C1 tasks last; every level has 6 tasks (30); ids saved (never rename); n
   assert.deepEqual(taskLevels('en'), [...LEVELS]);
   for (const level of LEVELS) assert.equal(tasksOf('en', level).length, 6, level);
   assert.equal(SPEAKING.de.length, 0);
-  assert.equal(APP_STORAGE_KEYS.length, 6);
+  assert.equal(APP_STORAGE_KEYS.length, 7); // H4: writing:v1 (teacher approved)
   assert.equal(taskById('en-c1-speak-4')?.title, 'Bir sözü yorumla');
 });
 
