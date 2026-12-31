@@ -72,4 +72,9 @@ async function answerTest(page, perLevel) {
   }
 }
 
-module.exports = { results, errors, check, assert, tid, report, contrast, answerTest };
+/** Stage H1: waits until a part of the app that is loading ("Yükleniyor…") has opened. */
+async function settled(page) {
+  await page.locator('[data-testid="section-loading"]').waitFor({ state: 'detached', timeout: 15000 });
+}
+
+module.exports = { results, errors, check, assert, tid, report, contrast, answerTest, settled };

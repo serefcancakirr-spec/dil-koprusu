@@ -4,7 +4,7 @@
 // a cut connection keeps what came and offers "Yeniden dene". Nothing new in localStorage. Readable text.
 // Usage: node tests/browser/d7c-test.cjs <siteUrl>
 const { chromium } = require('playwright');
-const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
+const { errors, check, assert, tid, report, contrast, settled } = require('./helpers.cjs');
 
 const SITE = (process.argv[2] || 'http://127.0.0.1:4290/dil-koprusu').replace(/\/$/, '');
 const PROFILE = 'dil-koprusu:profile:v1';
@@ -106,6 +106,7 @@ const audioCached = (page, level) => page.evaluate(async (l) => (await (await ca
     await page.reload();
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
     await tid(page, 'section-listening').click();
+    await settled(page);
     assert((await tid(page, 'listening-audio-text').innerText()) === '10 dinleme ve 6 konuşma görevinin sesleri · 32 dosya · 6,5 MB. Wi-Fi’deyken indirmen daha iyi olur.', await tid(page, 'listening-audio-text').innerText());
     let bad = await page.evaluate(contrast);
     assert(!bad.length, bad.join(' | '));
@@ -119,6 +120,7 @@ const audioCached = (page, level) => page.evaluate(async (l) => (await (await ca
     await page.waitForSelector('[data-testid="listening-audio-state"][data-state="idle"]');
     await tid(page, 'button-listening-back').click();
     await tid(page, 'section-speaking').click();
+    await settled(page);
     await page.waitForSelector('[data-testid="speaking-audio-state"][data-state="done"]');
     await context.setOffline(true);
     const ok = await page.evaluate(async () => {
@@ -134,6 +136,7 @@ const audioCached = (page, level) => page.evaluate(async (l) => (await (await ca
     let served = 0;
     await context.route('**/audio/en/en-c1-*', (route) => (served++ < 5 ? route.continue() : route.abort()));
     await tid(page, 'section-listening').click();
+    await settled(page);
     await tid(page, 'listening-audio-button').click();
     await page.waitForSelector('[data-testid="listening-audio-state"][data-state="failed"]');
     assert((await tid(page, 'listening-audio-text').innerText()) === 'Bağlantı kesildi. 5 / 32 dosya indi.', await tid(page, 'listening-audio-text').innerText());

@@ -5,7 +5,7 @@
 // with a note (a saved German choice is kept), the road map shows the level's real counts. Readable text everywhere.
 // Usage: node tests/browser/d7a-test.cjs <siteUrl>
 const { chromium } = require('playwright');
-const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
+const { errors, check, assert, tid, report, contrast, settled } = require('./helpers.cjs');
 
 const SITE = (process.argv[2] || 'http://127.0.0.1:4290/dil-koprusu').replace(/\/$/, '');
 const PROFILE = 'dil-koprusu:profile:v1';
@@ -36,6 +36,7 @@ const allData = (page) => page.evaluate(() => JSON.stringify(Object.entries(loca
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A2') } });
     assert(await hash(page) === '#/', await hash(page));
     await tid(page, 'section-listening').click();
+    await settled(page);
     assert(await hash(page) === '#/dinleme', await hash(page));
     await tid(page, 'track-en-a2-listen-1').click();
     assert(await hash(page) === '#/dinle/en-a2-listen-1', await hash(page));
@@ -51,6 +52,7 @@ const allData = (page) => page.evaluate(() => JSON.stringify(Object.entries(loca
   await check('"Geri" buttons step back in the history: after list → task → Geri → Geri the phone back button leaves the app', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('B1') } });
     await tid(page, 'section-speaking').click();
+    await settled(page);
     await tid(page, 'task-en-b1-speak-2').click();
     await tid(page, 'button-task-back').click();
     await tid(page, 'button-speaking-back').click();

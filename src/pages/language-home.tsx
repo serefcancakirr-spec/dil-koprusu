@@ -1,11 +1,8 @@
 // The chosen language's page: find your level (test, pick, or start at A1) or, once known, the level and the road map.
 import { Button, Card, Hero } from '../components/ui';
-import { GRAMMAR, grammarLevels } from '../grammar/grammar';
+import { idsOf, levelsOf } from '../content/content-model';
 import { PLACEMENT_PUBLISHED, SECTIONS, comingSoonText, type Language } from '../languages';
 import { turkishDate, type LanguageProgress } from '../profile/profile-model';
-import { STORIES, readingLevels } from '../reading/stories';
-import { LISTENING, listeningLevels } from '../listening/listening';
-import { SPEAKING } from '../speaking/speaking';
 import type { Week } from '../words/week';
 import { WeekCard } from './week-card';
 
@@ -58,14 +55,14 @@ const SOURCE_TEXT = { test: 'seviye testine göre', self: 'kendi seçimin', star
 
 export function LanguageHome({ language, progress, onTest, onPick, onStartA1, onRoadmap, onGrammar, grammarDone, onReading, onWords, chaptersDone, deckCount, dueCount, week, onListening, tracksDone, onSpeaking, speakingDone, onGames }: Props) {
   const testOpen = PLACEMENT_PUBLISHED[language.id];
-  const grammarCount = GRAMMAR[language.id].length;
-  const grammarRange = grammarLevels(language.id);
+  const grammarCount = idsOf(language.id, 'topics').length;
+  const grammarRange = levelsOf(language.id, 'topics');
   const grammarRangeText = grammarRange.length > 1 ? `${grammarRange[0]}–${grammarRange[grammarRange.length - 1]}` : grammarRange[0];
-  const stories = STORIES[language.id];
-  const readingRange = readingLevels(language.id);
+  const stories = idsOf(language.id, 'stories');
+  const readingRange = levelsOf(language.id, 'stories');
   const readingRangeText = readingRange.length > 1 ? `${readingRange[0]}–${readingRange[readingRange.length - 1]}` : readingRange[0];
-  const tracks = LISTENING[language.id];
-  const listeningRange = listeningLevels(language.id);
+  const tracks = idsOf(language.id, 'tracks');
+  const listeningRange = levelsOf(language.id, 'tracks');
   const listeningRangeText = listeningRange.length > 1 ? `${listeningRange[0]}–${listeningRange[listeningRange.length - 1]}` : listeningRange[0];
   const openNow = (id: string) =>
     id === 'grammar' ? grammarCount > 0 : id === 'reading' || id === 'words' ? stories.length > 0 : id === 'listening' ? tracks.length > 0 : id === 'speaking' || id === 'games' ? tracks.length > 0 : false;
@@ -130,7 +127,7 @@ export function LanguageHome({ language, progress, onTest, onPick, onStartA1, on
                     : section.id === 'listening'
                       ? `${listeningRangeText} · ${tracks.length} dinleme${tracksDone ? ` · ${tracksDone} bitti` : ''}`
                     : section.id === 'speaking'
-                      ? `Gölge konuşma · ${SPEAKING[language.id].length} görev${speakingDone ? ` · ${speakingDone} bitti` : ''}`
+                      ? `Gölge konuşma · ${idsOf(language.id, 'tasks').length} görev${speakingDone ? ` · ${speakingDone} bitti` : ''}`
                     : section.id === 'games'
                       ? '4 oyun · süre yok, puan yok'
                     : deckCount

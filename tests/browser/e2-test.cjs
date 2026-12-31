@@ -2,7 +2,7 @@
 // approved sample, every new chapter's words open, a new word in the deck, readable text, no sideways scrolling.
 // Usage: node tests/browser/e2-test.cjs <siteUrl>
 const { chromium } = require('playwright');
-const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
+const { errors, check, assert, tid, report, contrast, settled } = require('./helpers.cjs');
 
 const SITE = (process.argv[2] || 'http://127.0.0.1:4290/dil-koprusu').replace(/\/$/, '');
 const PROFILE = 'dil-koprusu:profile:v1';
@@ -38,6 +38,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
     const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('A1') } });
     assert((await tid(page, 'reading-tile-note').innerText()) === 'A1–C1 · 20 hikâye', 'tile');
     await tid(page, 'section-reading').click();
+    await settled(page);
     assert((await tid(page, 'reading-tab-A1').getAttribute('aria-selected')) === 'true', 'A1 selected');
     for (const level of ['A1', 'A2', 'B1', 'B2']) {
       await tid(page, `reading-tab-${level}`).click();
@@ -52,6 +53,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
   await check('sample "An Early Start": approved text, a word to the deck, two right answers; finish saves; next chapter', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A1') } });
     await tid(page, 'section-reading').click();
+    await settled(page);
     await tid(page, 'button-story-en-a1-market').click();
     assert((await tid(page, 'chapter-counter').innerText()) === 'A1 · A Day at the Market · Bölüm 1 / 3', 'counter');
     assert((await tid(page, 'chapter-text').innerText()).startsWith('It is Sunday morning, and it is only six o’clock.'), 'text');
@@ -77,6 +79,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
     const cards = { 'en-b1-volunteer-1:shelter': { added: '2026-12-25', due: '2026-12-26', step: 0 } };
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('B1'), [WORDS]: JSON.stringify({ version: 1, cards, reviews: { date: '2026-12-25', count: 0 }, days: [] }) } });
     await tid(page, 'section-words').click();
+    await settled(page);
     await tid(page, 'button-start-review').click();
     assert((await tid(page, 'review-word').innerText()) === 'shelter', 'word');
     assert((await tid(page, 'review-sentence').innerText()).includes('he took two buses to the animal shelter'), 'sentence');
@@ -87,6 +90,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
   await check('every new chapter (24): each marked word opens its meaning; no sideways scrolling on a phone', async () => {
     const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('A1') } });
     await tid(page, 'section-reading').click();
+    await settled(page);
     const bad = [];
     let count = 0;
     for (const level of ['A1', 'A2', 'B1', 'B2']) {
@@ -124,6 +128,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
         if (wide > 0) bad.push(`${where}: page ${wide}px too wide`);
       };
       await tid(page, 'section-reading').click();
+      await settled(page);
       await look('B2 list');
       await tid(page, 'chapter-en-b2-lighthouse-3').click();
       await look('B2 chapter');

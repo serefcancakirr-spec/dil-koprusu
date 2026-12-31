@@ -3,55 +3,56 @@
 // (`dil-koprusu:grammar:v1`). D4a: English A1–A2 stories (`dil-koprusu:reading:v1`), the word deck
 // (`dil-koprusu:words:v1`) and the weekly view. D5a–D5c: English A1–C1 listening (`dil-koprusu:listening:v1`).
 // D6a: speaking without AI (shadowing, "30 saniye konuş"; `dil-koprusu:speaking:v1`, never audio).
-// No account, no server, no live AI.
+// H1: the content screens and their content load only when needed (`src/sections`); the first screens use the
+// small generated index `src/content/content-index.ts`. No account, no server, no live AI.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MentiArt } from './components/menti';
 import { Button, Card } from './components/ui';
-import { LANGUAGE_PUBLISHED, languageById, type LanguageId, type Level } from './languages';
+import { LANGUAGE_PUBLISHED, languageById, type Language, type LanguageId, type Level } from './languages';
 import { hashOf, replacesPrevious, viewOf, type View } from './routing/routes';
 import { NotFound } from './pages/not-found';
 import { AboutPage } from './pages/about-page';
 import { askToKeep } from './backup/keep';
 import { InstallGuide, InstallGuideLink } from './install/install-guide';
 import { usePwa } from './pwa/pwa';
-import { GRAMMAR, defaultGrammarLevel, topicById, topicsOf } from './grammar/grammar';
-import { practiceOf } from './grammar/grammar-types';
 import { doneCount } from './grammar/grammar-progress';
 import { useGrammar } from './grammar/use-grammar';
 import { ChooseLanguage } from './pages/choose-language';
-import { GrammarList, GrammarPractice, GrammarResult, GrammarTopic, type ExplainIn } from './pages/grammar-pages';
+import type { ExplainIn } from './pages/grammar-pages';
 import { LanguageHome } from './pages/language-home';
 import { LevelPicker } from './pages/level-picker';
-import { PlacementResult, PlacementTest } from './pages/placement-test';
 import { Roadmap } from './pages/roadmap';
 import { chooseLanguage, localDate, setProgress } from './profile/profile-model';
 import { useProfile } from './profile/use-profile';
 import { InstallAppButton, UpdateNotice } from './pwa/pwa-ui';
-import { ChapterDone, ChapterView, ReadingList } from './pages/reading-pages';
-import { ReviewPage, WordsPage, deckOf } from './pages/words-pages';
-import { STORIES, chapterById, defaultReadingLevel } from './reading/stories';
 import { finishedCount } from './reading/reading-progress';
 import { useReading } from './reading/use-reading';
-import { headword } from './reading/reading-types';
 import { useWords } from './words/use-words';
 import { dueCards } from './words/words-model';
 import { weekOf } from './words/week';
-import { ListeningList, TrackDone, TrackView } from './pages/listening-pages';
-import { LISTENING, defaultListeningLevel, trackById, tracksOf } from './listening/listening';
 import { useListening } from './listening/use-listening';
-import { ShadowView, SpeakingDone, SpeakingList, TaskView } from './pages/speaking-pages';
-import { SPEAKING, defaultSpeakingLevel, taskById, tasksOf } from './speaking/speaking';
 import { useSpeaking } from './speaking/use-speaking';
-import { GamesPage, MatchGame, SentenceGame, type GameChoice } from './pages/games-pages';
-import { pickSentences, sentencePool } from './games/sentence-model';
-import { dictationPool, pickDictation } from './games/dictation-model';
-import { DictationGame } from './pages/dictation-game';
-import { ChatGame } from './pages/chat-game';
-import { chatById, chatLevels as chatLevelsOf, chatsOf } from './speaking/chats';
+import type { GameChoice } from './pages/games-pages';
+import type { MatchWord } from './games/match-model';
 import { LEVELS } from './languages';
-import { deckPlayable, levelWords, matchWord, pickRound, type MatchWord } from './games/match-model';
+import { deckIdsOf, idsOf } from './content/content-model';
+import { useSections, type SectionName, type Sections } from './sections/use-sections';
+import { SectionLoading } from './sections/section-loading';
 
 const LISTS = ['grammar', 'reading', 'listening', 'speaking'];
+/** Stage H1: the parts of the app a screen needs (none for the first screens, About, install guide, road map). */
+export function sectionsFor(name: View['name']): SectionName[] {
+  switch (name) {
+    case 'test': case 'result': return ['placement'];
+    case 'grammar': case 'topic': case 'practice': case 'grammar-result': return ['grammar'];
+    case 'reading': case 'chapter': case 'chapter-done': return ['reading', 'words'];
+    case 'listening': case 'track': case 'track-done': return ['listening', 'words'];
+    case 'speaking': case 'shadow': case 'task': case 'speaking-done': return ['speaking'];
+    case 'games': case 'match': case 'sentences': case 'dictation': case 'chat': return ['games', 'words'];
+    case 'words': case 'review': return ['words'];
+    default: return [];
+  }
+}
 /** Two addresses of the same part's list (with or without a level). */
 function sameList(a: View, b: View): boolean {
   return a.name === b.name && LISTS.includes(a.name);
@@ -82,7 +83,7 @@ export default function App() {
   // Stage E6: grammar explanations open in Turkish; "English" stays chosen for this visit only (nothing is saved).
   const [explainIn, setExplainIn] = useState<ExplainIn>('tr');
   // Stage F1a: the game choice (way to play, which words) is kept for this visit only.
-  const [gameChoice, setGameChoice] = useState<GameChoice | null>(null);
+  const [gameChoice, setGameChoice] = useState<Partial<GameChoice>>({});
   const viewRef = useRef(view);
   viewRef.current = view;
   // The addresses of this visit's history steps (in memory only), so an on-screen "Geri" to the screen before is the
@@ -155,29 +156,14 @@ export default function App() {
 
   const language = profile && view.name !== 'choose' && LANGUAGE_PUBLISHED[profile.current] ? languageById(profile.current) ?? null : null;
   const progress = language ? profile?.languages[language.id] : undefined;
-  const topic = 'id' in view ? topicById(view.id) : undefined;
   const today = localDate(new Date());
-  const found = 'chapterId' in view ? chapterById(view.chapterId) : undefined;
-  const deck = language ? deckOf(words.state.progress, language) : [];
-  const deckIds = new Set(deck.map((c) => c.id));
-  const due = dueCards(words.state.progress, today, (id) => deckIds.has(id));
+  // H1: the deck's cards and today's reviews come from the saved cards and the small index (no content needed).
+  const deckIds = language ? deckIdsOf(words.state.progress.cards, language.id) : [];
+  const deckIdSet = new Set(deckIds);
+  const due = dueCards(words.state.progress, today, (id) => deckIdSet.has(id));
   const week = weekOf(today, reading.state.progress.days, words.state.progress.days, listening.state.progress.days, speaking.state.progress.days);
-  const track = 'trackId' in view ? trackById(view.trackId) : undefined;
-  const levelTracks = track ? tracksOf(track.id.slice(0, 2) as LanguageId, track.level) : [];
-  const inDeckWord = (word: string) => deck.some((c) => headword(c.key, c.gloss) === word);
-  const deckWords: MatchWord[] = deck.map((c) => matchWord(c.id, c.key, c.gloss));
-  const gameLevels = language ? LEVELS.filter((l) => levelWords(language.id, l).length >= 6) : [];
-  const sentenceLevels = language ? LEVELS.filter((l) => sentencePool(language.id, l).length >= 5) : [];
-  const dictationLevels = language ? LEVELS.filter((l) => dictationPool(language.id, l).length >= 5) : [];
-  const chatLevels = language ? chatLevelsOf(language.id) : [];
-  const learnerLevel = progress?.level;
-  const choice: GameChoice = gameChoice ?? {
-    mode: 'columns',
-    source: learnerLevel && gameLevels.includes(learnerLevel) ? learnerLevel : gameLevels[0] ?? 'A1',
-    sentenceLevel: learnerLevel && sentenceLevels.includes(learnerLevel) ? learnerLevel : sentenceLevels[0] ?? 'A1',
-    dictationLevel: learnerLevel && dictationLevels.includes(learnerLevel) ? learnerLevel : dictationLevels[0] ?? 'A1',
-    chatLevel: learnerLevel && chatLevels.includes(learnerLevel) ? learnerLevel : chatLevels[chatLevels.length - 1] ?? 'A1',
-  };
+  const needs = language ? sectionsFor(view.name) : [];
+  const loaded = useSections(needs);
 
   const choose = (id: LanguageId) => {
     save(chooseLanguage(profile, id));
@@ -206,6 +192,414 @@ export default function App() {
     setView({ name: 'choose' }, true);
   };
 
+  /** Stage H1: the screens that need a loaded part of the app (`sectionsFor`); called only when every part is there. */
+  function renderSection(S: Sections, language: Language) {
+    const W = S.words;
+    const deck = W ? W.deckOf(words.state.progress, language) : [];
+    const inDeckWord = (word: string) => Boolean(W && deck.some((c) => W.headword(c.key, c.gloss) === word));
+
+    if (view.name === 'test') return <S.placement.PlacementTest language={language} onDone={testDone} onQuit={() => setView({ name: 'language' })} quitRequest={quitRequest} />;
+    if (view.name === 'result') {
+      return <S.placement.PlacementResult language={language} level={view.level} counts={view.counts} onStart={() => setView({ name: 'roadmap' })} onPick={() => setView({ name: 'pick' })} onHome={() => setView({ name: 'language' })} />;
+    }
+
+    if (view.name === 'grammar' || view.name === 'topic' || view.name === 'practice' || view.name === 'grammar-result') {
+      const G = S.grammar;
+      if (view.name === 'grammar') {
+        const level = view.level ?? G.defaultGrammarLevel(language.id, progress?.level);
+        if (!level) return null;
+        return (
+          <G.GrammarList
+            language={language}
+            level={level}
+            onLevel={(l) => setView({ name: 'grammar', level: l })}
+            progress={grammar.state.progress}
+            unreadable={grammar.state.status === 'unreadable'}
+            onOpen={(id) => setView({ name: 'topic', id })}
+            onBack={() => setView({ name: 'language' })}
+          />
+        );
+      }
+      const topic = G.topicById(view.id);
+      if (!topic) return null;
+      if (view.name === 'topic') {
+        return (
+          <G.GrammarTopic
+            language={language}
+            topic={topic}
+            number={G.topicsOf(language.id, topic.level).indexOf(topic) + 1}
+            count={G.topicsOf(language.id, topic.level).length}
+            onPractice={(part) => setView({ name: 'practice', id: topic.id, run: Date.now(), ...(part === 2 ? { part: 2 as const } : {}) })}
+            onBack={() => setView({ name: 'grammar', level: topic.level })}
+            explainIn={explainIn}
+            onExplainIn={setExplainIn}
+          />
+        );
+      }
+      if (view.name === 'practice') {
+        return (
+          <G.GrammarPractice
+            key={view.run}
+            language={language}
+            topic={G.practiceOf(topic, view.part ?? 1)}
+            part={view.part ?? 1}
+            onQuit={() => setView({ name: 'topic', id: topic.id })}
+            onDone={(correct) => {
+              const total = G.practiceOf(topic, view.part ?? 1).exercises.length;
+              grammar.record(topic.id, { correct, total, date: localDate(new Date()) });
+              setView({ name: 'grammar-result', id: topic.id, correct, ...(view.part === 2 ? { part: 2 as const } : {}) });
+            }}
+          />
+        );
+      }
+      const list = G.topicsOf(language.id, topic.level);
+      const nextTopic = list[list.indexOf(topic) + 1];
+      return (
+        <G.GrammarResult
+          topic={G.practiceOf(topic, view.part ?? 1)}
+          correct={view.correct}
+          part={view.part ?? 1}
+          onOther={topic.more.length ? () => setView({ name: 'practice', id: topic.id, run: Date.now(), ...(view.part === 2 ? {} : { part: 2 as const }) }) : undefined}
+          nextTopic={nextTopic}
+          onTopics={() => setView({ name: 'grammar', level: topic.level })}
+          onRetry={() => setView({ name: 'topic', id: topic.id })}
+          onNext={() => nextTopic && setView({ name: 'topic', id: nextTopic.id })}
+        />
+      );
+    }
+
+    if (view.name === 'reading' || view.name === 'chapter' || view.name === 'chapter-done') {
+      const R = S.reading;
+      if (view.name === 'reading') {
+        const level = view.level ?? R.defaultReadingLevel(language.id, progress?.level);
+        if (!level) return null;
+        return (
+          <R.ReadingList
+            language={language}
+            level={level}
+            onLevel={(l) => setView({ name: 'reading', level: l })}
+            progress={reading.state.progress}
+            unreadable={reading.state.status === 'unreadable'}
+            onOpen={(chapterId) => setView({ name: 'chapter', chapterId })}
+            onBack={() => setView({ name: 'language' })}
+          />
+        );
+      }
+      const found = R.chapterById(view.chapterId);
+      if (!found) return null;
+      if (view.name === 'chapter') {
+        return (
+          <R.ChapterView
+            key={found.chapter.id}
+            language={language}
+            story={found.story}
+            chapter={found.chapter}
+            inDeck={(key) => inDeckWord(W.headword(key, found.chapter.glosses[key]))}
+            onAdd={(key) => words.add(`${found.chapter.id}:${key}`, today)}
+            onFinish={(correct) => {
+              reading.finish(found.chapter.id, today);
+              setView({ name: 'chapter-done', chapterId: found.chapter.id, correct });
+            }}
+            onBack={() => setView({ name: 'reading', level: found.story.level })}
+          />
+        );
+      }
+      return (
+        <R.ChapterDone
+          language={language}
+          story={found.story}
+          chapter={found.chapter}
+          correct={view.correct}
+          week={week}
+          deckCount={deck.length}
+          onNext={() => {
+            const next = found.story.chapters[found.chapter.number];
+            if (next) setView({ name: 'chapter', chapterId: next.id });
+          }}
+          onStories={() => setView({ name: 'reading', level: found.story.level })}
+          onDeck={() => setView({ name: 'words' })}
+        />
+      );
+    }
+
+    if (view.name === 'listening' || view.name === 'track' || view.name === 'track-done') {
+      const L = S.listening;
+      if (view.name === 'listening') {
+        const level = view.level ?? L.defaultListeningLevel(language.id, progress?.level);
+        if (!level) return null;
+        return (
+          <L.ListeningList
+            language={language}
+            level={level}
+            onLevel={(l) => setView({ name: 'listening', level: l })}
+            progress={listening.state.progress}
+            unreadable={listening.state.status === 'unreadable'}
+            onOpen={(trackId) => setView({ name: 'track', trackId })}
+            onBack={() => setView({ name: 'language' })}
+          />
+        );
+      }
+      const track = L.trackById(view.trackId);
+      if (!track) return null;
+      const levelTracks = L.tracksOf(track.id.slice(0, 2) as LanguageId, track.level);
+      if (view.name === 'track') {
+        return (
+          <L.TrackView
+            key={track.id}
+            language={language}
+            track={track}
+            total={levelTracks.length}
+            inDeck={(key) => inDeckWord(W.headword(key, track.glosses[key]))}
+            onAdd={(key) => words.add(`${track.id}:${key}`, today)}
+            onFinish={(correct) => {
+              listening.finish(track.id, today);
+              setView({ name: 'track-done', trackId: track.id, correct });
+            }}
+            onBack={() => setView({ name: 'listening', level: track.level })}
+          />
+        );
+      }
+      return (
+        <L.TrackDone
+          language={language}
+          track={track}
+          next={levelTracks[track.number]}
+          correct={view.correct}
+          week={week}
+          deckCount={deck.length}
+          onNext={() => {
+            const next = levelTracks[track.number];
+            if (next) setView({ name: 'track', trackId: next.id });
+          }}
+          onList={() => setView({ name: 'listening', level: track.level })}
+          onDeck={() => setView({ name: 'words' })}
+        />
+      );
+    }
+
+    if (view.name === 'speaking' || view.name === 'shadow' || view.name === 'task' || view.name === 'speaking-done') {
+      const K = S.speaking;
+      if (view.name === 'speaking') {
+        const level = view.level ?? K.defaultSpeakingLevel(language.id, progress?.level);
+        if (!level) return null;
+        return (
+          <K.SpeakingList
+            language={language}
+            level={level}
+            onLevel={(l) => setView({ name: 'speaking', level: l })}
+            progress={speaking.state.progress}
+            unreadable={speaking.state.status === 'unreadable'}
+            onShadow={(shadowId) => setView({ name: 'shadow', shadowId })}
+            onTask={(taskId) => setView({ name: 'task', taskId })}
+            onChats={(l) => { setGameChoice((c) => ({ ...c, chatLevel: l })); setView({ name: 'games' }); }}
+            onBack={() => setView({ name: 'language' })}
+          />
+        );
+      }
+      if (view.name === 'shadow') {
+        const shadowTrack = K.trackById(view.shadowId);
+        if (!shadowTrack) return null;
+        return (
+          <K.ShadowView
+            key={shadowTrack.id}
+            language={language}
+            track={shadowTrack}
+            onFinish={() => {
+              speaking.finish('shadow', shadowTrack.id, today);
+              setView({ name: 'speaking-done', kind: 'shadow', doneId: shadowTrack.id });
+            }}
+            onBack={() => setView({ name: 'speaking', level: shadowTrack.level })}
+          />
+        );
+      }
+      if (view.name === 'task') {
+        const task = K.taskById(view.taskId);
+        if (!task) return null;
+        const list = K.tasksOf(language.id, task.level);
+        return (
+          <K.TaskView
+            key={task.id}
+            language={language}
+            task={task}
+            number={list.indexOf(task) + 1}
+            total={list.length}
+            onFinish={() => {
+              speaking.finish('tasks', task.id, today);
+              setView({ name: 'speaking-done', kind: 'tasks', doneId: task.id });
+            }}
+            onBack={() => setView({ name: 'speaking', level: task.level })}
+          />
+        );
+      }
+      if (view.kind === 'shadow') {
+        const done = K.trackById(view.doneId);
+        if (!done) return null;
+        const next = K.tracksOf(language.id, done.level)[done.number];
+        return (
+          <K.SpeakingDone
+            language={language}
+            title="Gölge konuşmayı bitirdin!"
+            saved={done.title}
+            savedLang
+            nextLabel={next ? 'Sonraki dinlemeyle devam et' : undefined}
+            week={week}
+            onNext={() => next && setView({ name: 'shadow', shadowId: next.id })}
+            onList={() => setView({ name: 'speaking', level: done.level })}
+          />
+        );
+      }
+      const done = K.taskById(view.doneId);
+      if (!done) return null;
+      const list = K.tasksOf(language.id, done.level);
+      const next = list[list.indexOf(done) + 1];
+      return (
+        <K.SpeakingDone
+          language={language}
+          title="Görevi bitirdin!"
+          saved={`30 saniye konuş · ${done.title}`}
+          savedLang={false}
+          nextLabel={next ? `Sonraki görev: ${next.title}` : undefined}
+          week={week}
+          onNext={() => next && setView({ name: 'task', taskId: next.id })}
+          onList={() => setView({ name: 'speaking', level: done.level })}
+        />
+      );
+    }
+
+    if (view.name === 'games' || view.name === 'match' || view.name === 'chat' || view.name === 'dictation' || view.name === 'sentences') {
+      const M = S.games;
+      const deckWords: MatchWord[] = deck.map((c) => M.matchWord(c.id, c.key, c.gloss));
+      const gameLevels = LEVELS.filter((l) => M.levelWords(language.id, l).length >= 6);
+      const sentenceLevels = LEVELS.filter((l) => M.sentencePool(language.id, l).length >= 5);
+      const dictationLevels = LEVELS.filter((l) => M.dictationPool(language.id, l).length >= 5);
+      const chatLevels = M.chatLevels(language.id);
+      const learnerLevel = progress?.level;
+      const choice: GameChoice = {
+        mode: gameChoice.mode ?? 'columns',
+        source: gameChoice.source ?? (learnerLevel && gameLevels.includes(learnerLevel) ? learnerLevel : gameLevels[0] ?? 'A1'),
+        sentenceLevel: gameChoice.sentenceLevel ?? (learnerLevel && sentenceLevels.includes(learnerLevel) ? learnerLevel : sentenceLevels[0] ?? 'A1'),
+        dictationLevel: gameChoice.dictationLevel ?? (learnerLevel && dictationLevels.includes(learnerLevel) ? learnerLevel : dictationLevels[0] ?? 'A1'),
+        chatLevel: gameChoice.chatLevel ?? (learnerLevel && chatLevels.includes(learnerLevel) ? learnerLevel : chatLevels[chatLevels.length - 1] ?? 'A1'),
+      };
+      if (view.name === 'games') {
+        return (
+          <M.GamesPage
+            language={language}
+            choice={choice}
+            onChoice={setGameChoice}
+            deckCount={deck.length}
+            deckReady={M.deckPlayable(deckWords)}
+            levels={gameLevels}
+            sentenceLevels={sentenceLevels}
+            onPlaySentences={() => setView({ name: 'sentences', level: choice.sentenceLevel, run: Date.now() })}
+            dictationLevels={dictationLevels}
+            onPlayDictation={() => setView({ name: 'dictation', level: choice.dictationLevel, run: Date.now() })}
+            chatLevels={chatLevels}
+            onChat={(chatId) => setView({ name: 'chat', chatId })}
+            onPlay={() => setView({ name: 'match', mode: choice.mode, source: choice.source === 'deck' && !M.deckPlayable(deckWords) ? gameLevels[0] : choice.source, run: Date.now() })}
+            onBack={() => setView({ name: 'language' })}
+          />
+        );
+      }
+      if (view.name === 'match') {
+        const pool = view.source === 'deck' ? deckWords : M.levelWords(language.id, view.source);
+        const round = M.pickRound(pool, view.run);
+        if (round.length < 6) {
+          return (
+            <Card testId="match-not-enough">
+              <p className="text-[15px]">Bu oyun için destende en az 6 farklı kelime olmalı. Hikâye ve dinlemelerden kelime ekleyebilir ya da bir seviyenin kelimeleriyle oynayabilirsin.</p>
+              <Button className="mt-3" testId="button-match-not-enough-back" onClick={() => setView({ name: 'games' })}>Oyunlara dön</Button>
+            </Card>
+          );
+        }
+        return (
+          <M.MatchGame
+            key={view.run}
+            language={language}
+            mode={view.mode}
+            sourceLabel={view.source === 'deck' ? 'Destem' : view.source}
+            round={round}
+            seed={view.run}
+            inDeck={(w) => inDeckWord(w.word)}
+            onAdd={(w) => words.add(w.id, today)}
+            onAgain={() => setView({ name: 'match', mode: view.mode, source: view.source, run: Date.now() }, true)}
+            onBack={() => setView({ name: 'games' })}
+          />
+        );
+      }
+      if (view.name === 'chat') {
+        const chat = M.chatById(view.chatId);
+        if (!chat) return null;
+        const list = M.chatsOf(language.id, chat.level);
+        const next = list[list.findIndex((c) => c.id === chat.id) + 1];
+        return (
+          <M.ChatGame
+            key={chat.id}
+            language={language}
+            chat={chat}
+            next={next}
+            onNext={() => next && setView({ name: 'chat', chatId: next.id }, true)}
+            onBack={() => { setGameChoice((c) => ({ ...c, chatLevel: chat.level })); setView({ name: 'games' }); }}
+          />
+        );
+      }
+      if (view.name === 'dictation') {
+        return (
+          <M.DictationGame
+            key={view.run}
+            language={language}
+            level={view.level}
+            round={M.pickDictation(M.dictationPool(language.id, view.level), view.run)}
+            inDeck={(x) => Boolean(x.cardId && deck.some((c) => c.id === x.cardId))}
+            onAdd={(x) => { if (x.cardId) words.add(x.cardId, today); }}
+            onAgain={() => setView({ name: 'dictation', level: view.level, run: Date.now() }, true)}
+            onBack={() => setView({ name: 'games' })}
+          />
+        );
+      }
+      return (
+        <M.SentenceGame
+          key={view.run}
+          language={language}
+          level={view.level}
+          round={M.pickSentences(M.sentencePool(language.id, view.level), view.run)}
+          seed={view.run}
+          onAgain={() => setView({ name: 'sentences', level: view.level, run: Date.now() }, true)}
+          onBack={() => setView({ name: 'games' })}
+        />
+      );
+    }
+
+    if (view.name === 'words') {
+      return (
+        <W.WordsPage
+          language={language}
+          progress={words.state.progress}
+          today={today}
+          due={due}
+          week={week}
+          unreadable={words.state.status === 'unreadable'}
+          onReview={() => setView({ name: 'review', start: due })}
+          onReading={() => setView({ name: 'reading' })}
+          onBack={() => setView({ name: 'language' })}
+        />
+      );
+    }
+    if (view.name === 'review') {
+      return (
+        <W.ReviewPage
+          language={language}
+          progress={words.state.progress}
+          today={today}
+          start={view.start}
+          onAnswer={(id, known) => words.answer(id, known, today)}
+          onDone={() => setView({ name: 'words' })}
+        />
+      );
+    }
+    return null;
+  }
+
   return (
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-[var(--line)] bg-[var(--card)]">
@@ -221,7 +615,7 @@ export default function App() {
               type="button"
               onClick={() => setView({ name: 'choose' })}
               className="min-h-10 rounded-full bg-[var(--soft)] px-3 text-sm font-semibold text-[var(--main)] hover:bg-[var(--line)]"
-              aria-label={`Dili değiştir (şu an ${language.name}${progress ? `, ${progress.level}` : ''})`}
+              aria-label={`${language.name}${progress ? ` · ${progress.level}` : ''}, dili değiştir`}
               data-testid="language-chip"
             >
               {language.flag} {language.name}{progress ? ` · ${progress.level}` : ''} <span aria-hidden="true">⇄</span>
@@ -268,26 +662,22 @@ export default function App() {
             onStartA1={() => setLevel('A1', 'start')}
             onRoadmap={() => setView({ name: 'roadmap' })}
             onGrammar={() => setView({ name: 'grammar' })}
-            grammarDone={doneCount(grammar.state.progress, GRAMMAR[language.id].map((t) => t.id))}
+            grammarDone={doneCount(grammar.state.progress, idsOf(language.id, 'topics'))}
             onReading={() => setView({ name: 'reading' })}
             onWords={() => setView({ name: 'words' })}
-            chaptersDone={finishedCount(reading.state.progress, STORIES[language.id].flatMap((s) => s.chapters.map((c) => c.id)))}
-            deckCount={deck.length}
+            chaptersDone={finishedCount(reading.state.progress, idsOf(language.id, 'chapters'))}
+            deckCount={deckIds.length}
             dueCount={due.length}
             week={week}
             onListening={() => setView({ name: 'listening' })}
-            tracksDone={LISTENING[language.id].filter((t) => listening.state.progress.tracks[t.id]).length}
+            tracksDone={idsOf(language.id, 'tracks').filter((id) => listening.state.progress.tracks[id]).length}
             onSpeaking={() => setView({ name: 'speaking' })}
             onGames={() => setView({ name: 'games' })}
             speakingDone={
-              SPEAKING[language.id].filter((t) => speaking.state.progress.tasks[t.id]).length
-              + LISTENING[language.id].filter((t) => speaking.state.progress.shadow[t.id]).length
+              idsOf(language.id, 'tasks').filter((id) => speaking.state.progress.tasks[id]).length
+              + idsOf(language.id, 'tracks').filter((id) => speaking.state.progress.shadow[id]).length
             }
           />
-        )}
-        {language && view.name === 'test' && <PlacementTest language={language} onDone={testDone} onQuit={() => setView({ name: 'language' })} quitRequest={quitRequest} />}
-        {language && view.name === 'result' && (
-          <PlacementResult language={language} level={view.level} counts={view.counts} onStart={() => setView({ name: 'roadmap' })} onPick={() => setView({ name: 'pick' })} onHome={() => setView({ name: 'language' })} />
         )}
         {language && view.name === 'pick' && (
           <LevelPicker language={language} current={progress?.level} onPick={(level) => setLevel(level, 'self')} onCancel={() => setView({ name: 'language' })} />
@@ -301,352 +691,9 @@ export default function App() {
           />
         )}
 
-        {language && view.name === 'grammar' && (() => {
-          const level = view.level ?? defaultGrammarLevel(language.id, progress?.level);
-          if (!level) return null;
-          return (
-            <GrammarList
-              language={language}
-              level={level}
-              onLevel={(l) => setView({ name: 'grammar', level: l })}
-              progress={grammar.state.progress}
-              unreadable={grammar.state.status === 'unreadable'}
-              onOpen={(id) => setView({ name: 'topic', id })}
-              onBack={() => setView({ name: 'language' })}
-            />
-          );
-        })()}
-        {language && view.name === 'topic' && topic && (
-          <GrammarTopic
-            language={language}
-            topic={topic}
-            number={topicsOf(language.id, topic.level).indexOf(topic) + 1}
-            count={topicsOf(language.id, topic.level).length}
-            onPractice={(part) => setView({ name: 'practice', id: topic.id, run: Date.now(), ...(part === 2 ? { part: 2 as const } : {}) })}
-            onBack={() => setView({ name: 'grammar', level: topic.level })}
-            explainIn={explainIn}
-            onExplainIn={setExplainIn}
-          />
-        )}
-        {language && view.name === 'practice' && topic && (
-          <GrammarPractice
-            key={view.run}
-            language={language}
-            topic={practiceOf(topic, view.part ?? 1)}
-            part={view.part ?? 1}
-            onQuit={() => setView({ name: 'topic', id: topic.id })}
-            onDone={(correct) => {
-              const total = practiceOf(topic, view.part ?? 1).exercises.length;
-              grammar.record(topic.id, { correct, total, date: localDate(new Date()) });
-              setView({ name: 'grammar-result', id: topic.id, correct, ...(view.part === 2 ? { part: 2 as const } : {}) });
-            }}
-          />
-        )}
-        {language && view.name === 'grammar-result' && topic && (() => {
-          const list = topicsOf(language.id, topic.level);
-          const nextTopic = list[list.indexOf(topic) + 1];
-          return (
-            <GrammarResult
-              topic={practiceOf(topic, view.part ?? 1)}
-              correct={view.correct}
-              part={view.part ?? 1}
-              onOther={topic.more.length ? () => setView({ name: 'practice', id: topic.id, run: Date.now(), ...(view.part === 2 ? {} : { part: 2 as const }) }) : undefined}
-              nextTopic={nextTopic}
-              onTopics={() => setView({ name: 'grammar', level: topic.level })}
-              onRetry={() => setView({ name: 'topic', id: topic.id })}
-              onNext={() => nextTopic && setView({ name: 'topic', id: nextTopic.id })}
-            />
-          );
-        })()}
-
-        {language && view.name === 'reading' && (() => {
-          const level = view.level ?? defaultReadingLevel(language.id, progress?.level);
-          if (!level) return null;
-          return (
-            <ReadingList
-              language={language}
-              level={level}
-              onLevel={(l) => setView({ name: 'reading', level: l })}
-              progress={reading.state.progress}
-              unreadable={reading.state.status === 'unreadable'}
-              onOpen={(chapterId) => setView({ name: 'chapter', chapterId })}
-              onBack={() => setView({ name: 'language' })}
-            />
-          );
-        })()}
-        {language && view.name === 'chapter' && found && (
-          <ChapterView
-            key={found.chapter.id}
-            language={language}
-            story={found.story}
-            chapter={found.chapter}
-            inDeck={(key) => {
-              const word = headword(key, found.chapter.glosses[key]);
-              return deck.some((c) => headword(c.key, c.gloss) === word);
-            }}
-            onAdd={(key) => words.add(`${found.chapter.id}:${key}`, today)}
-            onFinish={(correct) => {
-              reading.finish(found.chapter.id, today);
-              setView({ name: 'chapter-done', chapterId: found.chapter.id, correct });
-            }}
-            onBack={() => setView({ name: 'reading', level: found.story.level })}
-          />
-        )}
-        {language && view.name === 'chapter-done' && found && (
-          <ChapterDone
-            language={language}
-            story={found.story}
-            chapter={found.chapter}
-            correct={view.correct}
-            week={week}
-            deckCount={deck.length}
-            onNext={() => {
-              const next = found.story.chapters[found.chapter.number];
-              if (next) setView({ name: 'chapter', chapterId: next.id });
-            }}
-            onStories={() => setView({ name: 'reading', level: found.story.level })}
-            onDeck={() => setView({ name: 'words' })}
-          />
-        )}
-        {language && view.name === 'listening' && (() => {
-          const level = view.level ?? defaultListeningLevel(language.id, progress?.level);
-          if (!level) return null;
-          return (
-            <ListeningList
-              language={language}
-              level={level}
-              onLevel={(l) => setView({ name: 'listening', level: l })}
-              progress={listening.state.progress}
-              unreadable={listening.state.status === 'unreadable'}
-              onOpen={(trackId) => setView({ name: 'track', trackId })}
-              onBack={() => setView({ name: 'language' })}
-            />
-          );
-        })()}
-        {language && view.name === 'track' && track && (
-          <TrackView
-            key={track.id}
-            language={language}
-            track={track}
-            total={levelTracks.length}
-            inDeck={(key) => inDeckWord(headword(key, track.glosses[key]))}
-            onAdd={(key) => words.add(`${track.id}:${key}`, today)}
-            onFinish={(correct) => {
-              listening.finish(track.id, today);
-              setView({ name: 'track-done', trackId: track.id, correct });
-            }}
-            onBack={() => setView({ name: 'listening', level: track.level })}
-          />
-        )}
-        {language && view.name === 'track-done' && track && (
-          <TrackDone
-            language={language}
-            track={track}
-            next={levelTracks[track.number]}
-            correct={view.correct}
-            week={week}
-            deckCount={deck.length}
-            onNext={() => {
-              const next = levelTracks[track.number];
-              if (next) setView({ name: 'track', trackId: next.id });
-            }}
-            onList={() => setView({ name: 'listening', level: track.level })}
-            onDeck={() => setView({ name: 'words' })}
-          />
-        )}
-        {language && view.name === 'speaking' && (() => {
-          const level = view.level ?? defaultSpeakingLevel(language.id, progress?.level);
-          if (!level) return null;
-          return (
-            <SpeakingList
-              language={language}
-              level={level}
-              onLevel={(l) => setView({ name: 'speaking', level: l })}
-              progress={speaking.state.progress}
-              unreadable={speaking.state.status === 'unreadable'}
-              onShadow={(shadowId) => setView({ name: 'shadow', shadowId })}
-              onTask={(taskId) => setView({ name: 'task', taskId })}
-              onChats={(l) => { setGameChoice({ ...choice, chatLevel: l }); setView({ name: 'games' }); }}
-              onBack={() => setView({ name: 'language' })}
-            />
-          );
-        })()}
-        {language && view.name === 'shadow' && (() => {
-          const shadowTrack = trackById(view.shadowId);
-          if (!shadowTrack) return null;
-          return (
-            <ShadowView
-              key={shadowTrack.id}
-              language={language}
-              track={shadowTrack}
-              onFinish={() => {
-                speaking.finish('shadow', shadowTrack.id, today);
-                setView({ name: 'speaking-done', kind: 'shadow', doneId: shadowTrack.id });
-              }}
-              onBack={() => setView({ name: 'speaking', level: shadowTrack.level })}
-            />
-          );
-        })()}
-        {language && view.name === 'task' && (() => {
-          const task = taskById(view.taskId);
-          if (!task) return null;
-          const list = tasksOf(language.id, task.level);
-          return (
-            <TaskView
-              key={task.id}
-              language={language}
-              task={task}
-              number={list.indexOf(task) + 1}
-              total={list.length}
-              onFinish={() => {
-                speaking.finish('tasks', task.id, today);
-                setView({ name: 'speaking-done', kind: 'tasks', doneId: task.id });
-              }}
-              onBack={() => setView({ name: 'speaking', level: task.level })}
-            />
-          );
-        })()}
-        {language && view.name === 'speaking-done' && (() => {
-          if (view.kind === 'shadow') {
-            const done = trackById(view.doneId);
-            if (!done) return null;
-            const next = tracksOf(language.id, done.level)[done.number];
-            return (
-              <SpeakingDone
-                language={language}
-                title="Gölge konuşmayı bitirdin!"
-                saved={done.title}
-                savedLang
-                nextLabel={next ? 'Sonraki dinlemeyle devam et' : undefined}
-                week={week}
-                onNext={() => next && setView({ name: 'shadow', shadowId: next.id })}
-                onList={() => setView({ name: 'speaking', level: done.level })}
-              />
-            );
-          }
-          const done = taskById(view.doneId);
-          if (!done) return null;
-          const list = tasksOf(language.id, done.level);
-          const next = list[list.indexOf(done) + 1];
-          return (
-            <SpeakingDone
-              language={language}
-              title="Görevi bitirdin!"
-              saved={`30 saniye konuş · ${done.title}`}
-              savedLang={false}
-              nextLabel={next ? `Sonraki görev: ${next.title}` : undefined}
-              week={week}
-              onNext={() => next && setView({ name: 'task', taskId: next.id })}
-              onList={() => setView({ name: 'speaking', level: done.level })}
-            />
-          );
-        })()}
-        {language && view.name === 'games' && (
-          <GamesPage
-            language={language}
-            choice={choice}
-            onChoice={setGameChoice}
-            deckCount={deck.length}
-            deckReady={deckPlayable(deckWords)}
-            levels={gameLevels}
-            sentenceLevels={sentenceLevels}
-            onPlaySentences={() => setView({ name: 'sentences', level: choice.sentenceLevel, run: Date.now() })}
-            dictationLevels={dictationLevels}
-            onPlayDictation={() => setView({ name: 'dictation', level: choice.dictationLevel, run: Date.now() })}
-            chatLevels={chatLevels}
-            onChat={(chatId) => setView({ name: 'chat', chatId })}
-            onPlay={() => setView({ name: 'match', mode: choice.mode, source: choice.source === 'deck' && !deckPlayable(deckWords) ? gameLevels[0] : choice.source, run: Date.now() })}
-            onBack={() => setView({ name: 'language' })}
-          />
-        )}
-        {language && view.name === 'match' && (() => {
-          const pool = view.source === 'deck' ? deckWords : levelWords(language.id, view.source);
-          const round = pickRound(pool, view.run);
-          if (round.length < 6) {
-            return (
-              <Card testId="match-not-enough">
-                <p className="text-[15px]">Bu oyun için destende en az 6 farklı kelime olmalı. Hikâye ve dinlemelerden kelime ekleyebilir ya da bir seviyenin kelimeleriyle oynayabilirsin.</p>
-                <Button className="mt-3" testId="button-match-not-enough-back" onClick={() => setView({ name: 'games' })}>Oyunlara dön</Button>
-              </Card>
-            );
-          }
-          return (
-            <MatchGame
-              key={view.run}
-              language={language}
-              mode={view.mode}
-              sourceLabel={view.source === 'deck' ? 'Destem' : view.source}
-              round={round}
-              seed={view.run}
-              inDeck={(w) => inDeckWord(w.word)}
-              onAdd={(w) => words.add(w.id, today)}
-              onAgain={() => setView({ name: 'match', mode: view.mode, source: view.source, run: Date.now() }, true)}
-              onBack={() => setView({ name: 'games' })}
-            />
-          );
-        })()}
-        {language && view.name === 'chat' && (() => {
-          const chat = chatById(view.chatId);
-          if (!chat) return null;
-          const list = chatsOf(language.id, chat.level);
-          const next = list[list.findIndex((c) => c.id === chat.id) + 1];
-          return (
-            <ChatGame
-              key={chat.id}
-              language={language}
-              chat={chat}
-              next={next}
-              onNext={() => next && setView({ name: 'chat', chatId: next.id }, true)}
-              onBack={() => { setGameChoice({ ...choice, chatLevel: chat.level }); setView({ name: 'games' }); }}
-            />
-          );
-        })()}
-        {language && view.name === 'dictation' && (
-          <DictationGame
-            key={view.run}
-            language={language}
-            level={view.level}
-            round={pickDictation(dictationPool(language.id, view.level), view.run)}
-            inDeck={(x) => Boolean(x.cardId && deck.some((c) => c.id === x.cardId))}
-            onAdd={(x) => { if (x.cardId) words.add(x.cardId, today); }}
-            onAgain={() => setView({ name: 'dictation', level: view.level, run: Date.now() }, true)}
-            onBack={() => setView({ name: 'games' })}
-          />
-        )}
-        {language && view.name === 'sentences' && (
-          <SentenceGame
-            key={view.run}
-            language={language}
-            level={view.level}
-            round={pickSentences(sentencePool(language.id, view.level), view.run)}
-            seed={view.run}
-            onAgain={() => setView({ name: 'sentences', level: view.level, run: Date.now() }, true)}
-            onBack={() => setView({ name: 'games' })}
-          />
-        )}
-        {language && view.name === 'words' && (
-          <WordsPage
-            language={language}
-            progress={words.state.progress}
-            today={today}
-            due={due}
-            week={week}
-            unreadable={words.state.status === 'unreadable'}
-            onReview={() => setView({ name: 'review', start: due })}
-            onReading={() => setView({ name: 'reading' })}
-            onBack={() => setView({ name: 'language' })}
-          />
-        )}
-        {language && view.name === 'review' && (
-          <ReviewPage
-            language={language}
-            progress={words.state.progress}
-            today={today}
-            start={view.start}
-            onAnswer={(id, known) => words.answer(id, known, today)}
-            onDone={() => setView({ name: 'words' })}
-          />
-        )}
+        {language && needs.length > 0 && (loaded.status === 'ready'
+          ? renderSection(loaded.sections as Sections, language)
+          : <SectionLoading failed={loaded.status === 'failed'} />)}
 
         <div className="mt-7 flex flex-wrap items-center gap-3 empty:hidden">
           <InstallAppButton testId="button-install-app" />

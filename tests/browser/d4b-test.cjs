@@ -2,7 +2,7 @@
 // a B2 word goes into the same deck, every chapter's words open, readable text and no sideways scrolling.
 // Usage: node tests/browser/d4b-test.cjs <siteUrl>
 const { chromium } = require('playwright');
-const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
+const { errors, check, assert, tid, report, contrast, settled } = require('./helpers.cjs');
 
 const SITE = (process.argv[2] || 'http://127.0.0.1:4290/dil-koprusu').replace(/\/$/, '');
 const PROFILE = 'dil-koprusu:profile:v1';
@@ -33,6 +33,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
   await check('B2 learner: list opens on B2 with its two stories, tabs in one row on a phone', async () => {
     const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('B2') } });
     await tid(page, 'section-reading').click();
+    await settled(page);
     assert((await tid(page, 'reading-tab-B2').getAttribute('aria-selected')) === 'true', 'B2 selected');
     const ids = await page.locator('[data-testid^="story-en-"]').evaluateAll((els) => els.map((e) => e.dataset.testid));
     assert(ids.join() === 'story-en-b2-viral-video,story-en-b2-debate,story-en-b2-the-app,story-en-b2-lighthouse', ids.join());
@@ -48,6 +49,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
   await check('B1 sample "The Missed Bus": approved text, word panel, a wrong answer shows red and the explanation; finish saves', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('B1') } });
     await tid(page, 'section-reading').click();
+    await settled(page);
     await tid(page, 'button-story-en-b1-last-bus').click();
     assert((await tid(page, 'chapter-counter').innerText()) === 'B1 · The Last Bus · Bölüm 1 / 3', 'counter');
     assert((await tid(page, 'chapter-text').innerText()).startsWith('Kerem had never missed the last bus before.'), 'text');
@@ -74,6 +76,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
     const cards = { 'en-b2-viral-video-1:by eye': { added: '2026-12-11', due: '2026-12-12', step: 0 } };
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('B2'), [WORDS]: JSON.stringify({ version: 1, cards, reviews: { date: '2026-12-11', count: 0 }, days: [] }) } });
     await tid(page, 'section-words').click();
+    await settled(page);
     await tid(page, 'button-start-review').click();
     assert((await tid(page, 'review-word').innerText()) === 'by eye', 'word');
     assert((await tid(page, 'review-sentence').innerText()).includes('how she measured everything by eye.'), 'sentence');
@@ -86,6 +89,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
   await check('every B1–B2 chapter: each marked word opens its meaning; no sideways scrolling on a phone', async () => {
     const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('B1') } });
     await tid(page, 'section-reading').click();
+    await settled(page);
     const bad = [];
     let count = 0;
     for (const level of ['B1', 'B2']) {
@@ -124,6 +128,7 @@ const settle = (page) => page.mouse.move(1, 1).then(() => page.waitForTimeout(40
         if (wide > 0) bad.push(`${where}: page ${wide}px too wide`);
       };
       await tid(page, 'section-reading').click();
+      await settled(page);
       await look('B2 list');
       await tid(page, 'reading-tab-B1').click();
       await look('B1 list');

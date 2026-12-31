@@ -2,7 +2,7 @@
 // two approved samples, every new track's recordings and words, a new word in the deck, readable text, no sideways scrolling.
 // Usage: node tests/browser/e3a-test.cjs <siteUrl>
 const { chromium } = require('playwright');
-const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
+const { errors, check, assert, tid, report, contrast, settled } = require('./helpers.cjs');
 
 const SITE = (process.argv[2] || 'http://127.0.0.1:4290/dil-koprusu').replace(/\/$/, '');
 const PROFILE = 'dil-koprusu:profile:v1';
@@ -41,6 +41,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
     const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('A1') } });
     assert((await tid(page, 'listening-tile-note').innerText()) === 'A1–C1 · 50 dinleme', 'tile');
     await tid(page, 'section-listening').click();
+    await settled(page);
     for (const [level, n] of [['A1', 10], ['A2', 10], ['B1', 10], ['B2', 10], ['C1', 10]]) {
       await tid(page, `listening-tab-${level}`).click();
       const ids = await listIds(page);
@@ -54,6 +55,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
   await check('sample "A Birthday Present": slow first at A1, both recordings, a wrong answer red, transcript, word to the deck, saved', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A1') } });
     await tid(page, 'section-listening').click();
+    await settled(page);
     await tid(page, 'track-en-a1-listen-7').click();
     assert((await tid(page, 'track-counter').innerText()) === 'A1 · Dinleme 7 / 10', 'counter');
     assert((await tid(page, 'track-situation').innerText()).includes('Konuşanlar: Shop assistant, Ece.'), 'speakers');
@@ -84,6 +86,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
   await check('sample "Volunteers Wanted": natural first at B1, one speaker; a sentence plays from the transcript', async () => {
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('B1') } });
     await tid(page, 'section-listening').click();
+    await settled(page);
     await tid(page, 'track-en-b1-listen-7').click();
     assert((await tid(page, 'track-situation').innerText()).includes('Konuşan: Mr Hughes.'), 'speaker');
     assert((await tid(page, 'button-speed-natural').getAttribute('aria-pressed')) === 'true', 'natural first');
@@ -102,6 +105,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
   await check('every new track (12): both recordings load, 7+ words open their meaning after the answers; no sideways scrolling on a phone', async () => {
     const { context, page } = await open(browser, { viewport: { width: 360, height: 740 }, seed: { [PROFILE]: profile('A1') } });
     await tid(page, 'section-listening').click();
+    await settled(page);
     const bad = [];
     for (const [i, id] of NEW.entries()) {
       await tid(page, `listening-tab-${id.slice(3, 5).toUpperCase()}`).click();
@@ -131,6 +135,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
     const cards = { 'en-a2-listen-10:platform': { added: '2026-12-26', due: '2026-12-27', step: 0 } };
     const { context, page } = await open(browser, { seed: { [PROFILE]: profile('A2'), [WORDS]: JSON.stringify({ version: 1, cards, reviews: { date: '2026-12-26', count: 0 }, days: [] }) } });
     await tid(page, 'section-words').click();
+    await settled(page);
     await tid(page, 'button-start-review').click();
     assert((await tid(page, 'review-word').innerText()) === 'platform', 'word');
     assert((await tid(page, 'review-sentence').innerText()).includes('This train will now leave from platform six'), 'sentence');
@@ -149,6 +154,7 @@ const listIds = (page) => page.locator('[data-testid^="track-en-"]').evaluateAll
         if (wide > 0) bad.push(`${where}: page ${wide}px too wide`);
       };
       await tid(page, 'section-listening').click();
+      await settled(page);
       await look('A2 list');
       await tid(page, 'track-en-a2-listen-8').click();
       await look('A2 track');

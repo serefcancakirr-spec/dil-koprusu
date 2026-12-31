@@ -55,11 +55,11 @@ export function GrammarList({ language, level, onLevel, progress, unreadable, on
             role="tab"
             aria-selected={l === level}
             onClick={() => onLevel(l)}
-            aria-label={`${l}, ${topicsOf(language.id, l).length} konu`}
             className={`min-h-12 flex-1 basis-0 rounded-[12px] px-2 py-1 text-center sm:max-w-36 ${l === level ? 'bg-[var(--main)] text-white' : 'border-[1.5px] border-[var(--line)] bg-[var(--card)] text-[var(--main)] hover:border-[var(--main)]'}`}
             data-testid={`grammar-tab-${l}`}
           >
             <span className="block text-base font-bold leading-tight">{l}</span>
+            {' '}
             <span className="block text-xs leading-tight">{topicsOf(language.id, l).length} konu</span>
           </button>
         ))}
@@ -149,7 +149,8 @@ export function GrammarTopic({ language, topic, number, count, onPractice, onBac
           <thead>
             <tr>
               {shown.table.head.map((h, i) => (
-                <th key={i} scope="col" className="bg-[var(--soft)] px-3 py-2 text-left font-semibold text-[var(--main)]">{h}</th>
+                h ? <th key={i} scope="col" className="bg-[var(--soft)] px-3 py-2 text-left font-semibold text-[var(--main)]">{h}</th>
+                  : <td key={i} className="bg-[var(--soft)] px-3 py-2" />
               ))}
             </tr>
           </thead>

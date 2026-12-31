@@ -3,7 +3,7 @@
 // 6 deck words; playing saves nothing; readable text (WCAG AA) and no sideways scrolling on tablet and phone.
 // Usage: node tests/browser/f1a-test.cjs <siteUrl>
 const { chromium } = require('playwright');
-const { errors, check, assert, tid, report, contrast } = require('./helpers.cjs');
+const { errors, check, assert, tid, report, contrast, settled } = require('./helpers.cjs');
 
 const SITE = (process.argv[2] || 'http://127.0.0.1:4290/dil-koprusu').replace(/\/$/, '');
 const PROFILE = 'dil-koprusu:profile:v1';
@@ -40,6 +40,7 @@ async function partner(page, i) {
     const { context, page } = await open(browser, '#/');
     assert((await tid(page, 'games-tile-note').innerText()) === '4 oyun · süre yok, puan yok', await tid(page, 'games-tile-note').innerText());
     await tid(page, 'section-games').click();
+    await settled(page);
     await tid(page, 'games-page').waitFor();
     assert(page.url().endsWith('#/oyunlar'), page.url());
     assert(await tid(page, 'button-mode-columns').getAttribute('aria-pressed') === 'true', 'columns first');

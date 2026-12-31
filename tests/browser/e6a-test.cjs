@@ -36,7 +36,7 @@ const text = async (page, id) => (await tid(page, id).innerText()).replace(/\s+/
     assert(await tid(page, 'button-explain-en').getAttribute('aria-pressed') === 'true', 'English pressed');
     assert((await text(page, 'topic-when')).startsWith('When? Use “be” to say'), 'English when');
     assert((await text(page, 'topic-warning')).startsWith('Watch out! Use “be” for age'), 'English warning');
-    const head = await tid(page, 'topic-table').locator('th').allInnerTexts();
+    const head = await tid(page, 'topic-table').locator('thead th, thead td').allInnerTexts(); // H1: an empty head cell is a td
     assert(head.join('|') === '|Positive|Negative|Question', head.join('|'));
     assert((await text(page, 'topic-examples')).includes('Anahtarlarım nerede?'), 'Turkish meaning stays');
     assert(await page.getByRole('heading', { name: 'Examples' }).count() === 1, 'Examples heading');
