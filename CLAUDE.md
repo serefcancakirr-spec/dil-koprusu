@@ -473,6 +473,6 @@ Reply in the language the teacher writes in (usually Turkish).
   in a new tab (`link-footer-feedback`, `link-about-feedback`), "(internet gerekiyor)" when offline, hidden while the URL is empty.
   Privacy point 6 (`FEEDBACK_PRIVACY`) says what the form is; `d7b-about` allows only that form address. The app sends and saves
   nothing. Form: https://forms.gle/NbYAGtCPv4WLYqvz6 (sent by the teacher on 31 Dec 2026). Built and tested on branch `h2-gorus`,
-  backup tag `backup/before-stage-h2` (local only).
+  backup tag `backup/before-stage-h2` (local only); merged (PR #40), deployed.
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
