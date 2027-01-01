@@ -18,6 +18,7 @@ test('title and description name what the site is', () => {
 
 test('one address, share picture tags, search data', () => {
   assert.ok(html.includes(`<link rel="canonical" href="${SITE}" />`));
+  assert.ok(html.includes('<meta name="google-site-verification" content="2ed2rip5kM4csdOF_6GRyAsDODioyXvTZQq9uoV1PTc" />'), 'Search Console tag (teacher sent it)');
   assert.ok(html.includes(`<meta property="og:url" content="${SITE}" />`) && html.includes(`<meta property="og:image" content="${SITE}og-image.png" />`));
   const png = readFileSync('public/og-image.png');
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], 'picture size');
