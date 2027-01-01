@@ -8,7 +8,7 @@ import type { Plugin } from 'vite';
 
 const ROOT = import.meta.dirname;
 
-/** Files under public/ to keep offline (recordings are saved when first played; robots.txt and the Android app link file
+/** Files under public/ to keep offline (recordings are saved when first played; robots.txt, sitemap.xml, og-image.png (Stage I1) and the Android app link file
  * .well-known/assetlinks.json (Stage G2, read by Chrome and Google Play from the network) are not needed). */
 function publicFiles(dir: string, base = ''): string[] {
   const out: string[] = [];
@@ -16,7 +16,7 @@ function publicFiles(dir: string, base = ''): string[] {
     const rel = base ? `${base}/${entry.name}` : entry.name;
     if (entry.isDirectory()) {
       if (rel !== 'audio' && rel !== '.well-known') out.push(...publicFiles(path.join(dir, entry.name), rel));
-    } else if (rel !== 'robots.txt') {
+    } else if (!['robots.txt', 'sitemap.xml', 'og-image.png'].includes(rel)) {
       out.push(rel);
     }
   }
