@@ -39,7 +39,7 @@ Reply in the language the teacher writes in (usually Turkish).
 - Run: `pnpm install`, `pnpm run dev` (port 4280), `BASE_PATH=/ pnpm run build`, `pnpm run serve`. Typecheck: `pnpm run typecheck`.
 - All tests: `bash tests/run-tests.sh` (typecheck; logic tests `tests/model/*.test.ts` run by Node's own TypeScript support,
   so imports end in `.ts`; browser tests `tests/browser/*-test.cjs` with Playwright against a GitHub Pages copy at
-  `/dil-koprusu/` and at `/`). Expected today: logic 246/246; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, e8b-test 5/5, e6b-test 6/6, f1a-test 8/8, f1b-test 7/7, f2-test 8/8, f3a-test 6/6, f3b-test 3/3, g2-test 2/2, h1-test 7/7, h2-test 5/5, h3-test 6/6, h4-test 8/8, each twice. Shared browser helpers (contrast check,
+  `/dil-koprusu/` and at `/`). Expected today: logic 251/251; d0-test 9/9, d1-test 8/8, d2-test 11/11, d3a-test 12/12, d3b-test 6/6, d3c-test 6/6, d4a-test 13/13, d4b-test 7/7, d4c-test 7/7, d5a-test 9/9, d5b-test 7/7, d5c-test 7/7, d6a-test 7/7, d6b-test 4/4, d6c-test 4/4, d7a-test 9/9, d7b-test 6/6, d7c-test 7/7, d8-test 6/6, e1-test 5/5, e2-test 7/7, e3a-test 8/8, e3b-test 8/8, e4-test 6/6, e5-test 8/8, e6a-test 6/6, e7a-test 7/7, e8a-test 6/6, e8b-test 5/5, e6b-test 6/6, f1a-test 8/8, f1b-test 7/7, f2-test 8/8, f3a-test 6/6, f3b-test 3/3, g2-test 2/2, h1-test 7/7, h2-test 5/5, h3-test 6/6, h4-test 8/8, i1-test 4/4, each twice. Shared browser helpers (contrast check,
   `answerTest`) in `tests/browser/helpers.cjs`; D2 tests fix the clock to 12 Dec 2026, Europe/Istanbul.
 - `src/languages.ts`: `LANGUAGES` (en, de), `LEVELS`, `SECTIONS` (six parts; "yakında" tiles until their stage, the road map
   is a real button since D2), `CAN_DO` (Turkish "what you can do" per level), `PLACEMENT_PUBLISHED` ({en: true, de: false}).
@@ -187,6 +187,16 @@ Reply in the language the teacher writes in (usually Turkish).
   `tests/browser/h1-test.cjs` runs axe-core (dev dependency 4.10.3) on 18 screens, phone and tablet: no serious or critical problem.
 - Measured with Lighthouse 12 (phone, slow 4G, compressed like GitHub Pages, local copy): performance 87–90 → 99–100,
   first paint 3.1 s → 1.5 s. No change in look, texts, addresses or saved data; no new storage key.
+
+## Google search (Stage I1; teacher chose 1A = short intro text, 2A = HTML tag verification)
+- `index.html`: title "Dil Köprüsü – Ücretsiz İngilizce Öğren (A1–C1, Türkçe anlatım)", longer description, canonical
+  https://dil-koprusu.com.tr/, share tags (og:*, twitter card) with `public/og-image.png` (1200×630, Menti + name; rebuild with
+  `node scripts/make-og-image.cjs` after a build), search data (schema.org WebApplication, free, Turkish; never invented ratings),
+  and a short Turkish intro inside `#root` (shown until the app starts; React replaces it). `public/robots.txt` + `public/sitemap.xml`
+  (home address only: the app uses # addresses, so Google sees one page). These three files are not precached.
+- Google Search Console: the teacher adds the site (URL prefix) and sends the `google-site-verification` meta tag; it goes in
+  `index.html` (not a secret). Then the teacher submits `sitemap.xml` and asks for indexing. No analytics code is added.
+- The same-named site dilkoprusu.com (checked 1 Jan 2027) did not answer (no public DNS record); search found nothing about it.
 
 ## Writing (Stage H4; teacher chose 1A = its own "Yazma" part, 2A = only finish dates saved, 3A = 6 tasks per level; samples approved)
 - No live AI, no scores. `src/writing/writing-types.ts` (pure, tested): `WORD_RANGE` A1 25–40, A2 40–60, B1 70–100, B2 100–130, C1 120–160;
@@ -508,6 +518,8 @@ Reply in the language the teacher writes in (usually Turkish).
 - H3 word audio (plan approved; teacher chose 1A = female voice Emma, 2A = words only): see "Word audio" above. Built and tested on
   branch `h3-kelime-sesi`, backup tag `backup/before-stage-h3` (local only); merged (PR #41), deployed. The teacher heard "ache" wrong; fixed with voice 7 (PR #42). Tested on the tablet and approved by the teacher.
 - H4 writing tasks (plan 1A 2A 3A and samples approved): see "Writing" above. Built and tested on branch `h4-yazma`, backup tag
-  `backup/before-stage-h4` (local only).
+  `backup/before-stage-h4` (local only); merged (PR #43), deployed. Tested on the tablet and approved by the teacher.
+- I1 Google search (plan 1A 2A approved): see "Google search" above. Built and tested on branch `i1-google`, backup tag
+  `backup/before-stage-i1` (local only). Waiting for the teacher's Search Console verification tag.
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
