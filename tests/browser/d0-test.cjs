@@ -32,7 +32,7 @@ async function open(browser, { viewport = { width: 800, height: 1280 }, at = '/'
 
   await check('page title and app name are "Dil Köprüsü", page is Turkish', async () => {
     const { context, page } = await open(browser);
-    assert(await page.title() === 'Dil Köprüsü', `title ${await page.title()}`);
+    assert(await page.title() === 'Dil Köprüsü – Ücretsiz İngilizce Öğren (A1–C1, Türkçe anlatım)', `title ${await page.title()}`); // I1: longer title for search results
     assert((await tid(page, 'app-name').innerText()).includes('Dil Köprüsü'), 'name');
     assert(await page.getAttribute('html', 'lang') === 'tr', 'lang');
     await context.close();
