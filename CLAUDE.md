@@ -520,6 +520,6 @@ Reply in the language the teacher writes in (usually Turkish).
 - H4 writing tasks (plan 1A 2A 3A and samples approved): see "Writing" above. Built and tested on branch `h4-yazma`, backup tag
   `backup/before-stage-h4` (local only); merged (PR #43), deployed. Tested on the tablet and approved by the teacher.
 - I1 Google search (plan 1A 2A approved): see "Google search" above. Built and tested on branch `i1-google`, backup tag
-  `backup/before-stage-i1` (local only). Search Console verification tag added (teacher sent it on 1 Jan 2027).
+  `backup/before-stage-i1` (local only); merged (PR #44), deployed. Search Console verification tag added (teacher sent it on 1 Jan 2027).
   An installed app updates when the learner taps "Yenile" in the "Yeni sürüm hazır" notice (close and reopen first); never uninstall.
 - Custom domain dil-koprusu.com.tr (teacher bought it, DNS check passed, workflow re-run with BASE_PATH=/ on 24 Dec 2026); site, www, old-address redirect and install guide checked on the tablet and approved by the teacher.
